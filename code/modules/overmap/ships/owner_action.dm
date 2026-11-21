@@ -262,6 +262,47 @@
 			GLOB.ship_select_tgui?.update_static_data_for_all_viewers()
 			return TRUE
 
+		if("sendMessage")
+			var/datum/ship_application/target_app = locate(params["ref"])
+			// if the app isn't found, or it's not in the parent ship's application list
+			if(!target_app || target_app != parent_ship.applications[ckey(target_app.app_key)])
+				return TRUE
+			send_application_message(user, target_app)
+			return TRUE
+
+/datum/action/ship_owner/Topic(href, href_list)
+	. = ..()
+	if(href_list["sendMessage"])
+		if(usr != parent_ship.owner_mob)
+			return
+		var/datum/ship_application/target_app = locate(href_list["ref"])
+		if(!target_app || target_app != parent_ship.applications[ckey(target_app.app_key)])
+			return
+		send_application_message(usr, target_app)
+	else if(href_list["response"])
+		respond_to_ship(href_list)
+
+/datum/action/ship_owner/proc/send_application_message(mob/sender, datum/ship_application/target_app)
+	if(!target_app || target_app.status != SHIP_APPLICATION_PENDING)
+		return
+	var/message = tgui_input_text(sender, "Enter a message for the applicant to receive", "Ship Application Message", , 1024, FALSE, TRUE)
+	if(message && length(message))
+		SEND_SOUND(target_app.app_mob, sound('sound/misc/mail.ogg', volume=50))
+		to_chat(target_app.app_mob,
+			"<span class='looc'>You have received a message to your application from ([parent_ship.name]): [message]\n" + "<a href='byond://?src=[REF(src)];response=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
+
+/datum/action/ship_owner/proc/respond_to_ship(list/params)
+	var/datum/ship_application/target_app = locate(params["ref"])
+	// if the app isn't found, or it's not in the parent ship's application list
+	if(!target_app || target_app != parent_ship.applications[ckey(target_app.app_key)])
+		return TRUE
+	if(target_app.status != SHIP_APPLICATION_PENDING)
+		return TRUE
+	var/message = tgui_input_text(target_app.app_mob, "Enter a message to respond with", "Application Response", , 1024, FALSE, TRUE)
+	if(message && length(message))
+		SEND_SOUND(parent_ship.owner_mob, sound('sound/misc/mail.ogg', volume=50))
+		to_chat(parent_ship.owner_mob, "<span class='looc'>You have received a message from applicant ([target_app.app_mob]: [target_app.app_job]): [message]</span>", MESSAGE_TYPE_INFO)
+	return TRUE
 // Admin-only ship owner action.
 
 /datum/action/ship_owner/admin
