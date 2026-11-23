@@ -31,8 +31,8 @@
 	var/success_sound
 	/// Sound played if the step fails
 	var/failure_sound
-	/// The amount of experience given for successfully completing the step.
-	var/experience_given = MEDICAL_SKILL_EASY
+	/// Trait required to have a good chance of success.
+	var/trait_required = TRAIT_SURGEON
 
 /datum/surgery_step/proc/try_op(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
 	var/success = FALSE
@@ -82,7 +82,7 @@
 
 #define SURGERY_SLOWDOWN_CAP_MULTIPLIER 2 //increase to make surgery slower but fail less, and decrease to make surgery faster but fail more
 
-/datum/surgery_step/proc/initiate(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
+/datum/surgery_step/proc/initiate(mob/living/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
 	surgery.step_in_progress = TRUE
 	var/speed_mod = 1
 	var/fail_prob = 0//100 - fail_prob = success_prob
@@ -101,11 +101,13 @@
 		implement_speed_mod = implements[implement_type] / 100.0
 
 	speed_mod /= (get_location_modifier(target) * (1 + surgery.speed_modifier) * implement_speed_mod)
-	var/modded_time = time * speed_mod * user.mind.get_skill_modifier(/datum/skill/healing, SKILL_SPEED_MODIFIER)
-
+	var/modded_time = time * speed_mod * (1 - (user.get_ability_modifier(ABILITY_FIN)) / 10)
 
 	fail_prob = min(max(0, modded_time - (time * SURGERY_SLOWDOWN_CAP_MULTIPLIER)),99)//if modded_time > time * modifier, then fail_prob = modded_time - time*modifier. starts at 0, caps at 99
 	modded_time = min(modded_time, time * SURGERY_SLOWDOWN_CAP_MULTIPLIER)//also if that, then cap modded_time at time*modifier
+
+	if(trait_required && !HAS_TRAIT(user, trait_required))
+		fail_prob = (fail_prob + 20) * 2 // eeyikes!
 
 	if(iscyborg(user))//any immunities to surgery slowdown should go in this check.
 		modded_time = time
@@ -167,7 +169,6 @@
 		display_results(user, target, span_notice("You succeed."),
 				span_notice("[user] succeeds!"),
 				span_notice("[user] finishes."))
-	user?.mind.adjust_experience(/datum/skill/healing, round(experience_given))
 	return TRUE
 
 /datum/surgery_step/proc/play_success_sound(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)

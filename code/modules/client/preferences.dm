@@ -163,6 +163,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							BODY_ZONE_R_LEG = PROSTHETIC_NORMAL,
 							BODY_ZONE_TAIL = PROSTHETIC_NORMAL,
 						)
+	/// Physical/Mental attributes of this character. (1-10)
+	var/list/abilities = list(
+		ABILITY_STR = 5,
+		ABILITY_FIN = 5,
+		ABILITY_END = 5,
+		ABILITY_INT = 5,
+		ABILITY_PER = 5,
+	)
+	/// Learned skills this character has.
+	var/list/skills = list()
+	/// Cached total ability costs of all skills selected.
+	var/list/cached_skill_costs = list()
 	var/fbp = FALSE
 	var/scarred_eye_side = SCAR_RIGHT
 	var/list/alt_titles_preferences = list()
@@ -336,6 +348,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<center><h2>Quirk Setup</h2>"
 				dat += "<a href='byond://?_src_=prefs;preference=trait;task=menu'>Configure Quirks</a><br></center>"
 				dat += "<center><b>Current Quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
+
+			dat += "<a href='byond://?_src_=prefs;preference=skills'>Skills Setup</a>"
+
 			dat += "<h2>Identity</h2>"
 			dat += "<table width='100%'><tr><td width='24%' valign='top'>"
 			if(is_banned_from(user.ckey, "Appearance"))
@@ -1589,6 +1604,47 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		return 1
 	return 0
 
+/datum/preferences/proc/ability_points_available()
+	var/points_remaining = ABILITY_POINTS_TOTAL
+	for(var/ability in abilities)
+		points_remaining -= abilities[ability]
+	return points_remaining
+
+/datum/preferences/proc/update_skill_costs()
+	cached_skill_costs = list()
+	var/datum/skill/skill
+	for(var/skill_type in skills)
+		skill = SSskills.all_skills[skill_type]
+		if(!skill)
+			stack_trace("Invalid skill [skill_type]!")
+			continue
+		for(var/ability in skill.ability_costs)
+			cached_skill_costs[ability] += skill.ability_costs[ability]
+
+/datum/preferences/proc/sanitize_abilities(list/abilities_list)
+	var/list/new_abilities_list = list()
+	for(var/ability in ALL_ABILITIES)
+		new_abilities_list[ability] = clamp(abilities_list?[ability] || ABILITY_MIDPOINT, 1, ABILITY_MAX)
+	if(ability_points_available() < 0)
+		for(var/ability in new_abilities_list)
+			new_abilities_list[ability] = ABILITY_MIDPOINT
+		to_chat(parent, span_userdanger("Your ability points have been reset!"))
+	return new_abilities_list
+
+/datum/preferences/proc/sanitize_skills(list/skills_list)
+	var/list/new_skills_list = list()
+	var/datum/skill/skill
+	for(var/skill_type in skills_list)
+		skill = SSskills.all_skills[skill_type]
+		if(!skill)
+			continue
+		new_skills_list += skill_type
+	return new_skills_list
+
+/datum/preferences/proc/late_sanitize_skills()
+	skills = sanitize_skills(skills)
+	update_skill_costs()
+
 /// Cleans up any cases of limbs being where they shouldn't when loading prefs or changing character species. Fairly expensive, so only use it when needed.
 /datum/preferences/proc/sanitize_custom_limbs(list/limbs_list, species_change = FALSE)
 	var/list/new_limbs = list()
@@ -1714,6 +1770,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				SetQuirks(user)
 			else
 				SetQuirks(user)
+		return TRUE
+
+	if(href_list["preference"] == "skills")
+		SSskills.ui_interact(user)
 		return TRUE
 
 	if(href_list["preference"] == "gear")
@@ -2886,6 +2946,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				character.grant_partial_language(lang_type, understanding)
 			if(0 to POINT_DISCOUNT_THRESHOLD_LOW)
 				character.remove_language(lang_type)
+	if(!character_setup)
+		character.physiology.abilities = abilities.Copy()
+		if(!character.mind)
+			character.mind_initialize()
+		character.mind.skills |= skills
+		var/datum/skill/skill
+		for(var/skill_type in skills)
+			skill = SSskills.all_skills[skill_type]
+			if(!skill)
+				stack_trace("Invalid skill [skill_type]!")
+				continue
+			skill.on_apply(character)
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)

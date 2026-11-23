@@ -96,8 +96,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/punchdamagelow = 1
 	///Highest possible punch damage this species can give.
 	var/punchdamagehigh = 10
-	///Damage at which punches from this race will stun
-	var/punchstunthreshold = 10 //yes it should be to the attacked race but it's not useful that way even if it's logical
+	///Minimum roll required to stun
+	var/punchstunthreshold = 0.9 //yes it should be to the attacked race but it's not useful that way even if it's logical
 	///Base electrocution coefficient.  Basically a multiplier for damage from electrocutions.
 	var/siemens_coeff = 1
 	///What kind of damage overlays (if any) appear on our species when wounded? If this is "", does not add an overlay.
@@ -1499,13 +1499,21 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			else
 				user.do_attack_animation(target, ATTACK_EFFECT_PUNCH)
 
-		var/damage = rand(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh)
+		var/is_martial_artist = HAS_TRAIT(user, TRAIT_PERFECT_ATTACKER)
+		var/damage_roll = rand()
+		if(is_martial_artist)
+			damage_roll = max(damage_roll, rand())
+		var/damage = LERP(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh, damage_roll)
+		damage += max(
+			user.get_ability_modifier(ABILITY_STR),
+			is_martial_artist ? user.get_ability_modifier(ABILITY_FIN) : 0,
+		)
 
 		var/obj/item/bodypart/affecting = target.get_bodypart(target.run_zone(user.zone_selected))
 
 		var/miss_chance = 100//calculate the odds that a punch misses entirely. considers stamina and brute damage of the puncher. punches miss by default to prevent weird cases
 		if(user.dna.species.punchdamagelow)
-			if(atk_verb == ATTACK_EFFECT_KICK || HAS_TRAIT(user, TRAIT_PERFECT_ATTACKER)) //kicks never miss (provided your species deals more than 0 damage)
+			if(atk_verb == ATTACK_EFFECT_KICK || is_martial_artist) //kicks never miss (provided your species deals more than 0 damage)
 				miss_chance = 0
 			else
 				miss_chance = min((user.dna.species.punchdamagehigh/user.dna.species.punchdamagelow) + user.getStaminaLoss() + (user.getBruteLoss()*0.5), 100) //old base chance for a miss + various damage. capped at 100 to prevent weirdness in prob()
@@ -1542,7 +1550,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			target.apply_damage(damage*1.5, STAMINA, affecting, armor_block)
 			log_combat(user, target, "punched")
 
-		if((target.stat != DEAD) && damage >= user.dna.species.punchstunthreshold)
+		if((target.stat != DEAD) && damage_roll >= user.dna.species.punchstunthreshold)
 			target.visible_message(
 				span_danger("[user] knocks [target] down!"),
 				span_userdanger("You're knocked down by [user]!"),

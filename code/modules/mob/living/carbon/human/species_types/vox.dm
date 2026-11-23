@@ -18,6 +18,7 @@
 	species_eye_path = 'icons/mob/species/vox/vox_parts.dmi'
 	punchdamagelow = 6
 	punchdamagehigh = 12
+	punchstunthreshold = 0.75
 	species_language_holder = /datum/language_holder/vox
 
 	bodytemp_heat_divisor = VOX_BODYTEMP_HEAT_DIVISOR

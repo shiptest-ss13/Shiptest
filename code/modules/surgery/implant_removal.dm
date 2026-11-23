@@ -14,7 +14,6 @@
 		/obj/item/kitchen/fork = 33)
 	time = 6.4 SECONDS
 	success_sound = 'sound/surgery/hemostat1.ogg'
-	experience_given = MEDICAL_SKILL_MEDIUM
 	var/obj/item/implant/I = null
 
 /datum/surgery_step/extract_implant/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)

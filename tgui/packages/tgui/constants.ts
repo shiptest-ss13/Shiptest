@@ -161,6 +161,29 @@ export const RADIO_CHANNELS = [
   },
 ] as const;
 
+export const SKILL_CATEGORIES = [
+  {
+    name: 'Combat',
+    color: 'crimson',
+  },
+  {
+    name: 'Survival',
+    color: 'olive',
+  },
+  {
+    name: 'Medicine',
+    color: 'cornflowerblue',
+  },
+  {
+    name: 'Engineering',
+    color: 'sandybrown',
+  },
+  {
+    name: 'Languages',
+    color: 'plum',
+  },
+];
+
 const GASES = [
   {
     id: 'o2',
