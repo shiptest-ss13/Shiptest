@@ -276,32 +276,47 @@
 		if(usr != parent_ship.owner_mob)
 			return
 		var/datum/ship_application/target_app = locate(href_list["ref"])
-		if(!target_app || target_app != parent_ship.applications[ckey(target_app.app_key)])
+		if(!istype(target_app, /datum/ship_application))
 			return
 		send_application_message(usr, target_app)
 	else if(href_list["response"])
-		respond_to_ship(href_list)
+		var/datum/ship_application/target_app = locate(href_list["ref"])
+		if(!istype(target_app, /datum/ship_application))
+			return
+		respond_to_ship(target_app)
 
 /datum/action/ship_owner/proc/send_application_message(mob/sender, datum/ship_application/target_app)
+	// to prevent being able to use the message button
 	if(!target_app || target_app.status != SHIP_APPLICATION_PENDING)
+		to_chat(sender, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
 		return
+	// if the app isn't found, or it's not in the parent ship's application list
+	if(!target_app || !target_app.app_key || target_app != LAZYACCESS(parent_ship.applications, ckey(target_app.app_key)))
+		to_chat(sender, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
+		return TRUE
 	var/message = tgui_input_text(sender, "Enter a message for the applicant to receive", "Ship Application Message", , 1024, FALSE, TRUE)
-	if(message && length(message))
+	if(message && length(message) && target_app.status == SHIP_APPLICATION_PENDING)
+		to_chat(sender, span_notice("Message sent."), MESSAGE_TYPE_INFO)
 		SEND_SOUND(target_app.app_mob, sound('sound/misc/mail.ogg', volume=50))
+		usr.log_talk(message, LOG_LOOC, tag="ship application message: [parent_ship.owner_mob] to [target_app.app_mob]")
 		to_chat(target_app.app_mob,
 			"<span class='looc'>You have received a message to your application from ([parent_ship.name]): [message]\n" + "<a href='byond://?src=[REF(src)];response=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
 
-/datum/action/ship_owner/proc/respond_to_ship(list/params)
-	var/datum/ship_application/target_app = locate(params["ref"])
+/datum/action/ship_owner/proc/respond_to_ship(datum/ship_application/target_app)
+	// to prevent being able to use the message button
+	if(!target_app || target_app.status != SHIP_APPLICATION_PENDING)
+		to_chat(usr, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
+		return
 	// if the app isn't found, or it's not in the parent ship's application list
-	if(!target_app || target_app != parent_ship.applications[ckey(target_app.app_key)])
-		return TRUE
-	if(target_app.status != SHIP_APPLICATION_PENDING)
+	if(!target_app || !target_app.app_key || target_app != LAZYACCESS(parent_ship.applications, ckey(target_app.app_key)))
+		to_chat(usr, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
 		return TRUE
 	var/message = tgui_input_text(target_app.app_mob, "Enter a message to respond with", "Application Response", , 1024, FALSE, TRUE)
-	if(message && length(message))
+	if(message && length(message) && target_app.status == SHIP_APPLICATION_PENDING)
+		to_chat(target_app.app_mob, span_notice("Message sent."), MESSAGE_TYPE_INFO)
 		SEND_SOUND(parent_ship.owner_mob, sound('sound/misc/mail.ogg', volume=50))
-		to_chat(parent_ship.owner_mob, "<span class='looc'>You have received a message from applicant ([target_app.app_mob]: [target_app.app_job]): [message]</span>", MESSAGE_TYPE_INFO)
+		usr.log_talk(message, LOG_LOOC, tag="ship application response: [target_app.app_mob] to [parent_ship.owner_mob]")
+		to_chat(parent_ship.owner_mob, "<span class='looc'>You have received a message from applicant ([target_app.app_name]: [target_app.app_job]): [message]\n" + "<a href='byond://?src=[REF(src)];sendMessage=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
 	return TRUE
 // Admin-only ship owner action.
 
