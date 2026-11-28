@@ -86,20 +86,20 @@
 /datum/action/cooldown/liz_lighter/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
-	var/mob/living/carbon/human/H = owner
+	var/mob/living/carbon/human/human_owner = owner
 	// Mouth covering check, has to be here or players won't get the prompt to remove their mask
-	if(H.wear_mask || (H.head && H.head.flags_inv & HIDEFACE))
-		to_chat(H, span_warning("Your mouth is covered. You can't ignite a flame."))
+	if(human_owner.wear_mask || (human_owner.head && human_owner.head.flags_inv & HIDEFACE))
+		to_chat(human_owner, span_warning("Your mouth is covered. You can't ignite a flame."))
 		return FALSE
-	var/obj/item/lighter/liz/N = new(H)
-	if(H.put_in_hands(N))
-		H.update_action_buttons_icon()
-		H.visible_message(message = span_notice("[H] ignites a small flame in their mouth!"), self_message = span_usernotice("You ignite a small flame in your mouth."))
+	var/obj/item/lighter/liz/lighter = new(human_owner)
+	if(human_owner.put_in_hands(lighter))
+		human_owner.update_action_buttons_icon()
+		human_owner.visible_message(message = span_notice("[human_owner] ignites a small flame in [human_owner.p_their()] mouth!"), self_message = span_usernotice("You ignite a small flame in your mouth."))
 		StartCooldownSelf()
 		return TRUE
 	else
-		qdel(N)
-		to_chat(H, span_warning("You don't have any free hands to direct your fire."))
+		qdel(lighter)
+		to_chat(human_owner, span_warning("You don't have any free hands to direct your fire."))
 		return FALSE
 
 /datum/species/lizard/random_name(gender,unique,lastname)
