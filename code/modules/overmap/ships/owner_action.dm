@@ -286,6 +286,9 @@
 		respond_to_ship(target_app)
 
 /datum/action/ship_owner/proc/send_application_message(mob/sender, datum/ship_application/target_app)
+	if(usr.client.prefs.muted & MUTE_SHIPAPP)
+		to_chat(sender, span_danger("You cannot send ship application messages (muted)."), MESSAGE_TYPE_INFO)
+		return
 	// to prevent being able to use the message button
 	if(!target_app || target_app.status != SHIP_APPLICATION_PENDING)
 		to_chat(sender, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
@@ -303,6 +306,9 @@
 			"<span class='looc'>You have received a message to your application from ([parent_ship.name]): [message]\n" + "<a href='byond://?src=[REF(src)];response=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
 
 /datum/action/ship_owner/proc/respond_to_ship(datum/ship_application/target_app)
+	if(usr.client.prefs.muted & MUTE_SHIPAPP)
+		to_chat(usr, span_danger("You cannot send ship application responses (muted)."), MESSAGE_TYPE_INFO)
+		return
 	// to prevent being able to use the message button
 	if(!target_app || target_app.status != SHIP_APPLICATION_PENDING)
 		to_chat(usr, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
