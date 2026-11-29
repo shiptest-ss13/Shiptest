@@ -218,7 +218,7 @@
 /obj/effect/turf_decal/siding/black,
 /obj/machinery/jukebox/boombox{
 	name = "Mr. Jams";
-	pixel_y = 7;
+	pixel_y = 5;
 	pixel_x = -3
 	},
 /turf/open/floor/suns/dark/plain,
@@ -239,6 +239,19 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/cargo)
+"aX" = (
+/obj/structure/cable/cyan{
+	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/corner/opaque/syndiered/half{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/brown/hidden/layer5,
+/obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2{
+	dir = 1
+	},
+/turf/open/floor/plasteel/tech,
+/area/ship/engineering/engine)
 "ba" = (
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line,
@@ -422,14 +435,14 @@
 	pixel_x = -24;
 	pixel_y = 16
 	},
-/obj/machinery/atmospherics/components/binary/pump/layer5{
-	name = "Fuel Line to Turbine 2"
-	},
 /obj/machinery/light/small/directional/west,
 /obj/machinery/firealarm/directional/west{
 	pixel_y = -8
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark/open,
+/obj/machinery/atmospherics/components/binary/pump{
+	name = "Fuel Line to Turbine 2"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "cc" = (
@@ -753,13 +766,12 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/machinery/atmospherics/pipe/simple/brown/hidden/layer5,
-/obj/machinery/door/airlock/engineering/glass{
-	name = "Turbine 2 Monitoring";
-	req_access = list(11)
-	},
 /obj/effect/turf_decal/industrial/stand_clear{
 	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/layer_manifold,
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Turbine 2"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -1050,7 +1062,6 @@
 /obj/structure/chair/office{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/brown/hidden/layer5,
 /obj/machinery/meter/atmos/layer4{
 	target_layer = 5
 	},
@@ -1074,6 +1085,7 @@
 	pixel_y = -6;
 	id = "strat_ignite"
 	},
+/obj/machinery/atmospherics/pipe/simple/brown/hidden,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering/engine)
 "fV" = (
@@ -1163,9 +1175,9 @@
 	pixel_x = 6;
 	pixel_y = 5
 	},
-/obj/item/seeds/coffee{
-	pixel_x = -5;
-	pixel_y = 6
+/obj/item/storage/box/coffeepack/arabica{
+	pixel_x = -10;
+	pixel_y = 8
 	},
 /obj/item/reagent_containers/glass/bottle/syrup_bottle/tea{
 	pixel_x = -2;
@@ -1613,6 +1625,12 @@
 /obj/item/reagent_containers/condiment/milk{
 	pixel_x = -4
 	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -8
+	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -4
+	},
 /turf/open/floor/suns/dark/plain,
 /area/ship/crew/ccommons)
 "hN" = (
@@ -2022,7 +2040,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/door/airlock/hatch{
 	name = "Monitoring";
-	req_access = list(11)
+	req_access = list(11, 19)
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/structure/cable/cyan{
@@ -2070,7 +2088,7 @@
 /obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	name = "Gear Room";
-	req_access = list(11)
+	req_access = list(11, 19)
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/storage)
@@ -2372,7 +2390,7 @@
 /obj/machinery/door/airlock/hatch{
 	name = "GEC-Mandated Break Room";
 	dir = 4;
-	req_access = list(11)
+	req_access = list(11, 19)
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 4
@@ -2601,10 +2619,6 @@
 /turf/open/floor/suns/dark/plain,
 /area/ship/crew/ccommons)
 "mL" = (
-/obj/structure/closet/secure_closet/freezer/fridge{
-	populate = 0;
-	anchored = 1
-	},
 /obj/machinery/light/directional/west,
 /obj/item/food/meat/slab/dofitis{
 	pixel_y = -7;
@@ -2676,6 +2690,54 @@
 	pixel_x = -4;
 	pixel_y = -1
 	},
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/item/food/grown/tea,
+/obj/machinery/smartfridge/food/inherit,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/soybeans,
+/obj/item/food/grown/onion,
+/obj/item/food/grown/onion,
+/obj/item/food/grown/onion,
+/obj/item/food/grown/onion,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/fara_li,
+/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrot,
+/obj/item/food/meat/slab/remes,
+/obj/item/food/meat/slab/remes,
+/obj/item/food/meat/slab/remes,
+/obj/item/food/meat/slab/remes,
+/obj/item/food/meat/slab/remes,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
+/obj/item/food/meat/slab,
 /turf/open/floor/suns/dark/plain,
 /area/ship/crew/ccommons)
 "mS" = (
@@ -3157,15 +3219,15 @@
 	pixel_x = -24;
 	pixel_y = -2
 	},
-/obj/machinery/atmospherics/components/binary/pump/layer5{
-	name = "Fuel Line to Turbine 1";
-	dir = 1
-	},
 /obj/machinery/light/small/directional/west,
 /obj/machinery/firealarm/directional/west{
 	pixel_y = 11
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark/open,
+/obj/machinery/atmospherics/components/binary/pump{
+	dir = 1;
+	name = "Fuel Line to Turbine 1"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "oX" = (
@@ -3326,7 +3388,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/layer_manifold,
+/obj/machinery/atmospherics/pipe/simple/brown/hidden,
 /turf/open/floor/engine/hull/reinforced/interior,
 /area/ship/engineering/engine)
 "pC" = (
@@ -3589,7 +3651,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
-/obj/machinery/atmospherics/pipe/simple/brown/hidden/layer5,
 /obj/machinery/meter/atmos/layer4{
 	target_layer = 5
 	},
@@ -3616,6 +3677,7 @@
 	pixel_y = 6;
 	id = "strat_ignite2"
 	},
+/obj/machinery/atmospherics/pipe/simple/brown/hidden,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering/engine)
 "qW" = (
@@ -3722,10 +3784,10 @@
 /turf/open/floor/suns/dark/plain,
 /area/ship/engineering/hallway)
 "rz" = (
-/obj/machinery/power/shuttle/engine/electric,
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
 	},
+/obj/machinery/power/shuttle/engine/electric/premium,
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/engineering/engine)
 "rA" = (
@@ -3870,7 +3932,7 @@
 /obj/machinery/door/airlock/hatch{
 	dir = 4;
 	name = "Engineering Compartment";
-	req_access = list(11)
+	req_access = list(11, 19)
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 4
@@ -4361,12 +4423,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/machinery/atmospherics/pipe/simple/brown/hidden/layer5,
-/obj/machinery/door/airlock/engineering/glass{
-	name = "Turbine 1 Monitoring";
-	req_access = list(11)
-	},
 /obj/effect/turf_decal/industrial/stand_clear,
+/obj/machinery/atmospherics/pipe/layer_manifold,
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Turbine 1"
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "vu" = (
@@ -4504,7 +4565,7 @@
 	icon_state = "2-8"
 	},
 /obj/machinery/jukebox/boombox{
-	pixel_y = 13;
+	pixel_y = 11;
 	pixel_x = -4
 	},
 /turf/open/floor/suns/hatch/maple,
@@ -5744,10 +5805,7 @@
 	id = "st_t1"
 	},
 /obj/effect/turf_decal/industrial/warning/fulltile,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/layer_manifold,
+/obj/machinery/atmospherics/pipe/simple/brown/hidden,
 /turf/open/floor/engine/hull/reinforced/interior,
 /area/ship/engineering/engine)
 "Dz" = (
@@ -6115,6 +6173,10 @@
 /obj/machinery/light/directional/west,
 /obj/machinery/recharger{
 	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/machinery/recharger{
+	pixel_x = 6;
 	pixel_y = 6
 	},
 /turf/open/floor/plasteel/mono,
@@ -8542,6 +8604,9 @@
 	dir = 8
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/machinery/atmospherics/components/binary/pump/layer2{
+	name = "Fuel Line Flush"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Rg" = (
@@ -9212,12 +9277,16 @@
 /obj/structure/table/reinforced,
 /obj/machinery/newscaster/directional/east,
 /obj/machinery/recharger{
-	pixel_x = 5;
-	pixel_y = 6
+	pixel_x = 4;
+	pixel_y = 11
 	},
 /obj/machinery/recharger{
 	pixel_x = -6;
-	pixel_y = 6
+	pixel_y = 11
+	},
+/obj/machinery/recharger{
+	pixel_y = 1;
+	pixel_x = -1
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
@@ -9444,7 +9513,7 @@
 	},
 /obj/item/reagent_containers/condiment/rice{
 	pixel_x = 8;
-	pixel_y = -2
+	pixel_y = -5
 	},
 /obj/item/food/canned/peaches{
 	pixel_x = -7;
@@ -9453,6 +9522,18 @@
 /obj/item/food/canned/peaches{
 	pixel_x = -7;
 	pixel_y = -3
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/rice{
+	pixel_x = 8;
+	pixel_y = -9
 	},
 /turf/open/floor/suns/dark/plain,
 /area/ship/crew/ccommons)
@@ -9907,7 +9988,7 @@ fR
 oU
 vm
 Rb
-Wd
+aX
 Nr
 Bp
 kD
