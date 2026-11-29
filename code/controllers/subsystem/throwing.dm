@@ -137,8 +137,9 @@ SUBSYSTEM_DEF(throwing)
 
 	//calculate how many tiles to move, making up for any missed ticks.
 	var/tilestomove = CEILING(min(((((world.time+world.tick_lag) - start_time + delayed_time) * speed) - (actual_dist_travelled ? actual_dist_travelled : -1)), speed*MAX_TICKS_TO_MAKE_UP) * (world.tick_lag * SSthrowing.wait), 1)
+	var/thing_has_gravity = AM.has_gravity(AM.loc)
 	while (tilestomove-- > 0)
-		if ((dist_travelled_in_gravity >= min(maxrange, init_throw_dist) || AM.loc == target_turf) && AM.has_gravity(AM.loc))
+		if ((dist_travelled_in_gravity >= min(maxrange, init_throw_dist) || AM.loc == target_turf) && thing_has_gravity)
 			finalize()
 			return
 
@@ -167,7 +168,9 @@ SUBSYSTEM_DEF(throwing)
 
 		actual_dist_travelled++
 
-		if(AM.has_gravity(AM.loc))
+		thing_has_gravity = AM.has_gravity(AM.loc)
+
+		if(thing_has_gravity)
 			dist_travelled_in_gravity++
 
 		if (actual_dist_travelled > MAX_THROWING_DIST)
