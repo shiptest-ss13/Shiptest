@@ -218,3 +218,4 @@ NO_MAG_GUN_HELPER(automatic/assault/needle)
 
 /obj/item/ammo_box/magazine/needle/empty
 	start_empty = TRUE
+
