@@ -58,5 +58,5 @@ NO_MAG_GUN_HELPER(automatic/marksman/nail)
 	max_ammo = 15
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
-/obj/item/ammo_box/magazine/needle/empty
+/obj/item/ammo_box/magazine/nail/empty
 	start_empty = TRUE
