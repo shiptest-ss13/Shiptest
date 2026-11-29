@@ -588,6 +588,6 @@
 
 /datum/supply_pack/magazine/thorn
 	name = "Thorn Magazine Crate"
-	desc = "Contains a 5.8x20mm flechette box magazine, with a 25 round capacity. Hit your target guaranteed."
+	desc = "Contains a 5.8x20mm flechette box magazine, with a 20 round capacity. Hit your target guaranteed."
 	contains = list(/obj/item/ammo_box/magazine/thorn/empty)
 	cost = 500
