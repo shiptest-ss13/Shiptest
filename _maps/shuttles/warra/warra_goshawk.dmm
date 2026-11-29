@@ -1657,7 +1657,7 @@
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/hostile/automated/rover{
 	faction = list("neutral");
-	name = "Vigilitas Dog";
+	name = "The Dog";
 	desc = "A security rover that seems to be running on relatively passive software. Someone has put a collar around one of the barrels.."
 	},
 /obj/effect/turf_decal/trimline/opaque/vired/filled/line{
@@ -3502,6 +3502,14 @@
 	pixel_y = 0
 	},
 /obj/machinery/newscaster/directional/west,
+/obj/item/reagent_containers/hypospray/medipen/stimpack/crisis{
+	pixel_x = -2;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/hypospray/medipen/stimpack/crisis{
+	pixel_x = -9;
+	pixel_y = 3
+	},
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/medical)
 "ua" = (
@@ -5648,10 +5656,6 @@
 	},
 /obj/effect/turf_decal/corner/opaque/vired/full,
 /obj/effect/turf_decal/industrial/outline,
-/obj/item/attachment/gun/flare{
-	pixel_x = -3;
-	pixel_y = 7
-	},
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
 "Go" = (
