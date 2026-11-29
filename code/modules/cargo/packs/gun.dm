@@ -227,7 +227,7 @@
 /datum/supply_pack/gun/thorn
 	name = "FL-M Thorn Machine Pistol Crate"
 	desc = "Contains an automatic, high capacity flechette pistol. Chambered in 5.8x20mm."
-	cost = 2250
+	cost = 2000
 	contains = list(/obj/item/storage/guncase/thorn)
 	crate_name = "flechette pistol crate"
 
