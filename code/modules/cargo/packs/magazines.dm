@@ -591,3 +591,9 @@
 	desc = "Contains a 5.8x20mm flechette box magazine, with a 20 round capacity. Hit your target guaranteed."
 	contains = list(/obj/item/ammo_box/magazine/thorn/empty)
 	cost = 500
+
+/datum/supply_pack/magazine/nail
+	name = "Nail Magazine Crate"
+	desc = "Contains a 7x55mm flechette box magazine, with a 15 round capacity. Hit your target guaranteed."
+	contains = list(/obj/item/ammo_box/magazine/nail/empty)
+	cost = 400

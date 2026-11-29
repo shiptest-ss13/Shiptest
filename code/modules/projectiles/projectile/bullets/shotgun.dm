@@ -218,3 +218,10 @@
 	armour_penetration = 0
 	bullet_identifier = "small pellet"
 	speed = BULLET_SPEED_RIFLE
+
+/obj/projectile/bullet/slug/nail
+	name = "nail flechette"
+	damage = 11
+	armour_penetration = 30
+	bullet_identifier = "small pellet"
+	speed = BULLET_SPEED_RIFLE

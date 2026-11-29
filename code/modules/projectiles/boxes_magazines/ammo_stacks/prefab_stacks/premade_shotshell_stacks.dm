@@ -227,3 +227,17 @@
 	var/static/items_inside = list(
 		/obj/item/ammo_box/magazine/ammo_stack/prefilled/thorn = 4)
 	generate_items_inside(items_inside,src)
+
+/obj/item/ammo_box/magazine/ammo_stack/prefilled/nail
+	ammo_type = /obj/item/ammo_casing/nail
+	max_ammo = 15
+
+/obj/item/storage/box/ammo/nail
+	name = "box of 7x55mm nail flechettes"
+	desc = "A box of 7x55mm nail flechettes, likely to hit at all ranges."
+	icon_state = "nailbox"
+
+/obj/item/storage/box/ammo/nail/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/ammo_box/magazine/ammo_stack/prefilled/nail = 4)
+	generate_items_inside(items_inside,src)

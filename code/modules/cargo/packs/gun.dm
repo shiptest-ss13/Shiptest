@@ -1026,6 +1026,13 @@
 	faction_discount = 0
 	faction_locked = TRUE
 
+/datum/supply_pack/gun/nail
+	name = "FL-S Nail Marksman Rifle Crate"
+	desc = "Contains a high capacity flechette marksman rifle. Loaded in 7x55mm nail flechettes."
+	cost = 3500
+	contains = list(/obj/item/storage/guncase/nail)
+	crate_name = "flechette rifle crate"
+
 /datum/supply_pack/gun/invictus
 	name = "Invictus Automatic Rifle"
 	desc = "Contains a high-powered automattic rifle chambered in .308 and produced by Hunter's Pride. Comes with two magazines with a 20 round capacity."

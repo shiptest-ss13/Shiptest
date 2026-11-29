@@ -268,3 +268,15 @@
 	caliber = "thorn"
 
 	wear_modifier = 1
+
+/obj/item/ammo_casing/nail
+	name = "7x55mm nail flechette shell"
+	desc = "A 7x55mm nail flechette shell."
+	icon_state = "nailround"
+	pellets = 3
+	projectile_type = /obj/projectile/bullet/slug/nail
+	variance = 5
+	stack_size = 15
+	caliber = "nail"
+
+	wear_modifier = 1
