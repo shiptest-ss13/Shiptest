@@ -994,6 +994,21 @@
 /obj/structure/sign/poster/official/safety_eye_protection{
 	pixel_y = -32
 	},
+/obj/structure/closet/crate/engineering{
+	name = "material crate"
+	},
+/obj/item/stack/sheet/metal/twenty{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/obj/item/stack/sheet/glass/twenty{
+	pixel_x = 0;
+	pixel_y = 2
+	},
+/obj/item/stack/sheet/plastic/five{
+	pixel_y = 2;
+	pixel_x = 4
+	},
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo)
 "fu" = (
@@ -4569,6 +4584,17 @@
 /obj/item/clothing/mask/gas/vigilitas,
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
+"Ah" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 4
+	},
+/obj/structure/closet/crate/engineering{
+	name = "fuel crate"
+	},
+/obj/item/stack/sheet/mineral/uranium/ten,
+/obj/item/stack/sheet/mineral/plasma/twenty,
+/turf/open/floor/plasteel/patterned/grid,
+/area/ship/cargo)
 "Aj" = (
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/crew/janitor)
@@ -8808,7 +8834,7 @@ Zx
 Zx
 lK
 ch
-xo
+Ah
 KQ
 lK
 bE
