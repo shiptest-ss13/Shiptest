@@ -2674,19 +2674,19 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
 "oO" = (
+/obj/effect/turf_decal/corner/opaque/vired/three_quarters,
+/obj/effect/turf_decal/trimline/opaque/white/filled/line{
+	dir = 6
+	},
+/obj/effect/turf_decal/borderfloorblack/corner{
+	dir = 1;
+	layer = 2.030
+	},
 /obj/effect/turf_decal/trimline/opaque/white/filled/corner{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/opaque/vired/corner{
 	dir = 1
-	},
-/obj/effect/turf_decal/borderfloorblack/corner{
-	layer = 2.030;
-	dir = 1
-	},
-/obj/effect/turf_decal/corner/opaque/vired/three_quarters,
-/obj/effect/turf_decal/trimline/opaque/white/filled/line{
-	dir = 6
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
@@ -5847,21 +5847,21 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
 "HT" = (
-/obj/effect/turf_decal/trimline/opaque/white/filled/corner{
-	dir = 8
-	},
-/obj/effect/turf_decal/trimline/opaque/vired/corner{
-	dir = 8
-	},
-/obj/effect/turf_decal/borderfloorblack/corner{
-	dir = 8;
-	layer = 2.030
-	},
 /obj/effect/turf_decal/corner/opaque/vired/three_quarters{
 	dir = 8
 	},
 /obj/effect/turf_decal/trimline/opaque/white/filled/line{
 	dir = 5
+	},
+/obj/effect/turf_decal/borderfloorblack/corner{
+	layer = 2.030;
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/opaque/white/filled/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/opaque/vired/corner{
+	dir = 8
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
