@@ -3935,7 +3935,8 @@
 /obj/structure/closet/secure_closet/armory1{
 	anchored = 1;
 	populate = 0;
-	name = "armory gear locker"
+	name = "armory gear locker";
+	req_access = list(1)
 	},
 /obj/item/clothing/mask/gas/vigilitas{
 	pixel_x = 5;
