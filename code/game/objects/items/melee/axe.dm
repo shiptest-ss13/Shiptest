@@ -79,11 +79,70 @@
 
 /obj/item/melee/axe/frontiersmen_axe
 	name = "hullsplitter axe"
-	desc = "A terrifying combination of a bearded axe and a warpick made up of reinforced sharpened plasteel that is most commonly wielded by the most deranged of frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might just struggle to wield this."
+	desc = "A terrifying combination of a bearded axe and a jagged, armor-piercing warpick made up of reinforced sharpened plasteel that is most commonly wielded by the most deranged of frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might just struggle to wield this."
 	icon_state = "frontiersmen_axe"
 	base_icon_state = "frontiersmen_axe"
+	attack_verb = list("chopped", "cleaved", "torn", "cut")
 	force_wielded = 40
 	attack_cooldown = HEAVY_WEAPON_CD
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	wound_bonus = 10
-	armour_penetration = 20
+	armour_penetration = -30
+
+	var/secondary_active = FALSE
+
+	var/secondary_force = 20
+	var/secondary_armour_penetration = 40 // get fucked lol
+	var/secondary_wound_bonus = 40
+	var/secondary_bare_wound_bonus = -10 // evil ass way of penetrating wound armor a bit
+
+	var/secondary_attack_cooldown = 2 SECONDS
+	var/secondary_attack_verb = list("impaled", "gored", "pierced", "punctured")
+
+	var/secondary_demolition_mod = 4
+
+/obj/item/melee/axe/frontiersmen_axe/Initialize()
+	. = ..()
+	desc += span_notice("\nYou could <b>right click</b> while wielding the axe to attack with the warpick.")
+
+/obj/item/melee/axe/frontiersmen_axe/set_force_string()
+	. = ..()
+	if(HAS_TRAIT(src, TRAIT_WIELDED))
+		force_string += " / very robust"
+
+/obj/item/melee/axe/frontiersmen_axe/attack(mob/living/target_mob, mob/living/user, params)
+	if(!HAS_TRAIT(src, TRAIT_WIELDED))
+		return ..()
+
+	var/list/click_parameters = params2list(params)
+
+	if(LAZYACCESS(click_parameters, RIGHT_CLICK))
+		set_secondary_active(user, TRUE)
+	else if(secondary_active)
+		set_secondary_active(user, FALSE)
+
+	. = ..()
+
+	set_secondary_active(user, FALSE)
+
+	return
+
+/obj/item/melee/axe/frontiersmen_axe/proc/set_secondary_active(mob/living/user, force_active = FALSE) // this might be evil
+	if(force_active || !secondary_active)
+		force = secondary_force
+		armour_penetration = secondary_armour_penetration
+		wound_bonus = secondary_wound_bonus
+		bare_wound_bonus = secondary_bare_wound_bonus
+		attack_verb = secondary_attack_verb
+
+		demolition_mod = secondary_demolition_mod
+
+		user.changeNext_move(secondary_attack_cooldown)
+	else
+		force = force_wielded
+		armour_penetration = initial(armour_penetration)
+		wound_bonus = initial(wound_bonus)
+		bare_wound_bonus = initial(wound_bonus)
+		attack_verb = initial(attack_verb)
+
+		demolition_mod = initial(demolition_mod)
