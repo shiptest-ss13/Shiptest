@@ -331,6 +331,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_COLORBLIND "colorblind"
 /// You flip over when you lie down.
 #define TRAIT_FLIP_ON_LYING "flip_on_lying"
+/// Fast swimming!
+#define TRAIT_SWIMMER "swimmer"
 
 /* Traits for ventcrawling.
  * Both give access to ventcrawling, but *_NUDE requires the user to be

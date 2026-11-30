@@ -4,12 +4,12 @@
 #define SKILL_CAT_SURVIVAL "Survival"
 /// Medical and chemistry skills. Used for diagnosing and treating medical problems.
 #define SKILL_CAT_MEDICINE "Medicine"
-/// Engineering skills. Repair ships, machines, and robots.
-#define SKILL_CAT_ENGINEERING "Engineering"
+/// Practical skills. Repair robots, mine rocks, pilot exosuits.
+#define SKILL_CAT_UTILITY "Utility"
 /// Languages.
 #define SKILL_CAT_LANGUAGE "Languages"
 
-#define ALL_SKILL_CATEGORIES list(SKILL_CAT_COMBAT, SKILL_CAT_SURVIVAL, SKILL_CAT_MEDICINE, SKILL_CAT_ENGINEERING, SKILL_CAT_LANGUAGE)
+#define ALL_SKILL_CATEGORIES list(SKILL_CAT_COMBAT, SKILL_CAT_SURVIVAL, SKILL_CAT_MEDICINE, SKILL_CAT_UTILITY, SKILL_CAT_LANGUAGE)
 
 #define ABILITY_STR "Strength"
 #define ABILITY_FIN "Finesse"

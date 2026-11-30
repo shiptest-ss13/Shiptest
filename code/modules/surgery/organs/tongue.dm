@@ -25,7 +25,6 @@
 		/datum/language/ratvar,
 		/datum/language/codespeak,
 		/datum/language/aphasia,
-		/datum/language/league_kalixcian,
 	))
 
 /obj/item/organ/tongue/Initialize(mapload)
@@ -106,7 +105,6 @@
 		/datum/language/ratvar,
 		/datum/language/codespeak,
 		/datum/language/aphasia,
-		/datum/language/league_kalixcian,
 	))
 
 /obj/item/organ/tongue/bone/Initialize()
@@ -173,7 +171,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,
@@ -198,7 +195,6 @@
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
 		/datum/language/teceti_unified,
-		/datum/language/league_kalixcian,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,
 		/datum/language/monkey,
@@ -218,7 +214,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,
@@ -241,7 +236,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,
@@ -265,7 +259,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/codespeak,
@@ -309,7 +302,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,
@@ -445,7 +437,6 @@
 		/datum/language/galactic_common,
 		/datum/language/gezena_kalixcian,
 		/datum/language/zohil_kalixcian,
-		/datum/language/league_kalixcian,
 		/datum/language/teceti_unified,
 		/datum/language/solarian_international,
 		/datum/language/vox_pidgin,

@@ -266,7 +266,12 @@
 	if(!attacking_item.force)
 		return FALSE
 
-	apply_damage(attacking_item.force, attacking_item.damtype, blocked = armor_value)
+	var/damage_bonus = 0
+	if(attacking_item.attack_cooldown < CLICK_CD_MELEE) // fast weapons can use finesse
+		damage_bonus = min(user.get_ability_modifier(ABILITY_STR), user.get_ability_modifier(ABILITY_FIN))
+	else
+		damage_bonus = user.get_ability_modifier(ABILITY_STR)
+	apply_damage(attacking_item.force + damage_bonus, attacking_item.damtype, blocked = armor_value)
 
 	if(attacking_item.damtype == BRUTE && prob(33))
 		attacking_item.add_mob_blood(src)

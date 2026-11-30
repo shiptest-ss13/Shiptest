@@ -25,8 +25,8 @@ SUBSYSTEM_DEF(skills)
 	for(var/cat in ALL_SKILL_CATEGORIES)
 		categories[cat] = list()
 	for(var/skill_type in subtypesof(/datum/skill))
-		var/datum/skill/skill = new skill_type
-		if(!skill.category)
+		var/datum/skill/skill = new skill_type()
+		if(!skill.category || !skill.name)
 			qdel(skill)
 			continue
 		all_skills[skill.type] = skill
@@ -65,10 +65,14 @@ SUBSYSTEM_DEF(skills)
 		var/list/skills_data = list()
 		for(var/datum/skill/skill as anything in categories[cat])
 			var/ab_string = ""
-			for(var/ability in skill.ability_costs)
-				if(ab_string)
-					ab_string += ", "
-				ab_string += "[ability] [skill.ability_costs[ability]]"
+			var/list/ab_costs = skill.get_costs(user_prefs)
+			if(ab_costs?.len)
+				for(var/ability in ab_costs)
+					if(ab_string)
+						ab_string += ", "
+					ab_string += "[ability] [ab_costs[ability]]"
+			else
+				ab_string = "None"
 			var/list/req_skillnames = list()
 			for(var/datum/skill/req in skill.skill_req)
 				req_skillnames += req.name

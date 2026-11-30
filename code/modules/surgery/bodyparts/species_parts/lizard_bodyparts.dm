@@ -61,6 +61,7 @@
 	body_damage_coeff = 0.6
 	body_weight = 8
 	can_thump = TRUE
+	weaponized = TRUE
 	/// Keeps track of which spines should be displayed.
 	var/spines
 
@@ -101,6 +102,7 @@
 	max_damage = 20
 	max_stamina_damage = 20
 	body_weight = 4
+	weaponized = FALSE // sorry too short
 
 /obj/item/bodypart/tail/lizard/synth
 	name = "prosthetic sarathi tail"

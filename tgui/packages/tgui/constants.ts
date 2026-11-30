@@ -175,7 +175,7 @@ export const SKILL_CATEGORIES = [
     color: 'cornflowerblue',
   },
   {
-    name: 'Engineering',
+    name: 'Utility',
     color: 'sandybrown',
   },
   {
