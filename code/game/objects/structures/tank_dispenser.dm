@@ -82,6 +82,7 @@
 		to_chat(user, span_notice("You take [tank] from [src]."))
 		usr.put_in_hands(tank)
 		oxygentanks--
+		playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE)
 	. = TRUE
 	update_appearance()
 
@@ -95,6 +96,7 @@
 		to_chat(user, span_notice("You take [tank] from [src]."))
 		usr.put_in_hands(tank)
 		plasmatanks--
+		playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE)
 	. = TRUE
 	update_appearance()
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN

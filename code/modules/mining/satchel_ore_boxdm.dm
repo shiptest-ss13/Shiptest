@@ -34,17 +34,20 @@
 	. = ..()
 	. += span_notice("If you have a mining satchel equipped, any ores you walk over will be automatically deposited if you are dragging this.")
 	. += span_notice("You could <b>right click</b> this to dump its contents.")
-	. += span_notice("A display reads that the box contains:")
-	var/my_ores = list()
-	for(var/obj/item/stack/ore/O in src)
-		my_ores[O.type] += O.amount
-	if(!length(my_ores))
-		. += span_notice("Nothing.")
+	if(in_range(user, src) || isobserver(user))
+		. += span_notice("A small display reveals that the box contains:")
+		var/my_ores = list()
+		for(var/obj/item/stack/ore/O in src)
+			my_ores[O.type] += O.amount
+		if(!length(my_ores))
+			. += span_notice("\tNothing.")
 
-	for(var/type in my_ores)
-		var/obj/item/stack/ore/O = type
-		var/my_name = initial(O.name)
-		. += span_notice("[my_name]: [my_ores[type]]")
+		for(var/type in my_ores)
+			var/obj/item/stack/ore/O = type
+			var/my_name = initial(O.name)
+			. += span_notice("\t[my_name]: <b>[my_ores[type]]</b>")
+	else
+		. += span_notice("There is a small display you could read if you were closer.")
 
 /obj/structure/ore_box/proc/dump_box_contents()
 	var/drop = drop_location()
@@ -77,6 +80,7 @@
 	if(do_after(user, 1 SECONDS, src))
 		dump_box_contents()
 		to_chat(usr, span_notice("You open the release hatch on the box."))
+		playsound(src, 'sound/machines/crate_open.ogg', 50, FALSE)
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/structure/ore_box/deconstruct(disassembled = TRUE, mob/user)
