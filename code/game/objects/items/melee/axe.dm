@@ -95,7 +95,7 @@
 	var/secondary_armour_penetration = 40 // get fucked lol
 	var/secondary_wound_bonus = 40
 	var/secondary_bare_wound_bonus = -10 // evil ass way of penetrating wound armor a bit
-
+	var/secondary_sharpness = SHARP_POINTY
 	var/secondary_attack_cooldown = 2 SECONDS
 	var/secondary_attack_verb = list("impaled", "gored", "pierced", "punctured")
 
@@ -134,7 +134,7 @@
 		wound_bonus = secondary_wound_bonus
 		bare_wound_bonus = secondary_bare_wound_bonus
 		attack_verb = secondary_attack_verb
-
+		sharpness = secondary_sharpness
 		demolition_mod = secondary_demolition_mod
 
 		user.changeNext_move(secondary_attack_cooldown)
@@ -144,5 +144,5 @@
 		wound_bonus = initial(wound_bonus)
 		bare_wound_bonus = initial(wound_bonus)
 		attack_verb = initial(attack_verb)
-
+		sharpness = initial(sharpness)
 		demolition_mod = initial(demolition_mod)
