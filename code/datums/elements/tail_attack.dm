@@ -29,6 +29,8 @@
 	var/obj/item/bodypart/tail/user_tail = user.get_bodypart(BODY_ZONE_TAIL)
 	if(!user_tail?.weaponized)
 		return NONE // weak ass tail
+	if(user_tail.bodypart_disabled)
+		return NONE
 	if(user.next_move > world.time)
 		return COMSIG_MOB_CANCEL_CLICKON
 	if(HAS_TRAIT(user, TRAIT_TAIL_ATTACKING))
