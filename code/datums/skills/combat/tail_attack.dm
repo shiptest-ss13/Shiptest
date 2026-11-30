@@ -1,6 +1,6 @@
 /datum/skill/tail_attack
 	name = "Tail Whip"
-	desc = "You're adept at using your tail as a weapon. In combat, Right Click will perform a tail whip attack, dealing damage with a high chance to knock down weakened targets. Requires a Sarathi or Vox tail."
+	desc = "You're adept at using your tail as a weapon. In combat, Right Click will perform a tail whip attack, dealing damage with a high chance to knock down weakened targets. Requires a strong tail."
 	category = SKILL_CAT_COMBAT
 	ability_costs = list(
 		ABILITY_STR = 1,
