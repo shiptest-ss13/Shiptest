@@ -38,8 +38,8 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	var/spawn_sound = list('sound/effects/break_stone.ogg') // sound for spawning
 	var/spawner_type = /datum/component/spawner // type of component to put on spawners
 
-	var/spawner_distance_min = 1 // min distance a spawner can place a mob
-	var/spawner_distance_max = 1 // max distance a spawner can place a mob
+	var/spawner_distance_min = 1 // minimum distance a spawner can place a mob
+	var/spawner_distance_max = 1 // maximum distance a spawner can place a mob
 	var/spawn_distance_min = 4 // minimum distance a vein can place a spawner
 	var/spawn_distance_max = 6 // maximum distance a vein can place a spawner
 
