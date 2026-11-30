@@ -1314,7 +1314,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			if(initial(O.can_be_admin_equipped))
 				job_outfits[initial(O.name)] = path
 
-	var/outfit_choice = input(user, "Please select which job to preview outfits for.", "Outfit selection", job_outfits)
+	var/outfit_choice = tgui_input_list(user, "Please select which job to preview outfits for.", "Outfit selection", job_outfits)
 	if(!job_outfits[outfit_choice])
 		return
 	outfit_choice = job_outfits[outfit_choice]
@@ -1325,7 +1325,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	if(!SSmapping)
 		return
 
-	var/ship_selection = input(user, "Please select which ship to preview outfits for.", "Outfit selection", (list("None") + SSmapping.ship_purchase_list))
+	var/ship_selection = tgui_input_list(user, "Please select which ship to preview outfits for.", "Outfit selection", (list("None") + SSmapping.ship_purchase_list))
 	if(ship_selection == "None")
 		selected_outfit = new /datum/outfit //The base type outfit is nude
 
@@ -1333,7 +1333,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	if(!ship)
 		return
 
-	var/datum/job/preview_job = input(user, "Please select which job to preview outfits for on the [ship.name].", "Outfit selection", ship.job_slots)
+	var/datum/job/preview_job = tgui_input_list(user, "Please select which job to preview outfits for on the [ship.name].", "Outfit selection", ship.job_slots)
 	if(!preview_job?.outfit)
 		return
 
@@ -1794,12 +1794,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			switch(href_list["preference"])
 				if("ghostform")
 					if(unlock_content)
-						var/new_form = input(user, "Thanks for supporting BYOND - Choose your ghostly form:","Thanks for supporting BYOND",null) as null|anything in GLOB.ghost_forms
+						var/new_form = tgui_input_list(user, "Thanks for supporting BYOND - Choose your ghostly form:","Thanks for supporting BYOND", GLOB.ghost_forms)
 						if(new_form)
 							ghost_form = new_form
 				if("ghostorbit")
 					if(unlock_content)
-						var/new_orbit = input(user, "Thanks for supporting BYOND - Choose your ghostly orbit:","Thanks for supporting BYOND", null) as null|anything in GLOB.ghost_orbits
+						var/new_orbit = tgui_input_list(user, "Thanks for supporting BYOND - Choose your ghostly orbit:","Thanks for supporting BYOND", GLOB.ghost_orbits)
 						if(new_orbit)
 							ghost_orbit = new_orbit
 
@@ -1824,14 +1824,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							ghost_others = GHOST_OTHERS_SIMPLE
 
 				if("name")
-					var/new_name =  reject_bad_name( input(user, "Choose your character's name:", "Character Preferences")  as text|null)
+					var/new_name =  reject_bad_name( tgui_input_text(user, "Choose your character's name:", "Character Preferences", max_length = MAX_NAME_LEN))
 					if(new_name)
 						real_name = new_name
 					else
 						to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, 0-9, and the following punctuation: ' - . ~ | @ : # $ % & * +</font>")
 
 				if("age")
-					var/new_age = input(user, "Choose your character's age:\n([pref_species.species_age_min]-[pref_species.species_age_max])", "Character Preferences") as num|null
+					var/new_age = tgui_input_number(user, "Choose your character's age:\n([pref_species.species_age_min]-[pref_species.species_age_max])", "Character Preferences")
 					if(new_age)
 						age = clamp(round(text2num(new_age)), pref_species.species_age_min, pref_species.species_age_max)
 
@@ -1841,18 +1841,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						features["flavor_text"] = msg
 
 				if("hair")
-					var/new_hair = input(user, "Choose your character's hair colour:", "Character Preferences","#"+hair_color) as color|null
+					var/new_hair = input(user, "Choose your character's hair color:", "Character Preferences","#"+hair_color) as color|null
 					if(new_hair)
 						hair_color = sanitize_hexcolor(new_hair)
 
 				if("hairstyle")
 					var/new_hairstyle
 					if(gender == MALE)
-						new_hairstyle = input(user, "Choose your character's hairstyle:", "Character Preferences")  as null|anything in GLOB.hairstyles_male_list
+						new_hairstyle = tgui_input_list(user, "Choose your character's hairstyle:", "Character Preferences", GLOB.hairstyles_male_list)
 					else if(gender == FEMALE)
-						new_hairstyle = input(user, "Choose your character's hairstyle:", "Character Preferences")  as null|anything in GLOB.hairstyles_female_list
+						new_hairstyle = tgui_input_list(user, "Choose your character's hairstyle:", "Character Preferences", GLOB.hairstyles_female_list)
 					else
-						new_hairstyle = input(user, "Choose your character's hairstyle:", "Character Preferences")  as null|anything in GLOB.hairstyles_list
+						new_hairstyle = tgui_input_list(user, "Choose your character's hairstyle:", "Character Preferences", GLOB.hairstyles_list)
 					if(new_hairstyle)
 						hairstyle = new_hairstyle
 
@@ -1873,18 +1873,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						hairstyle = previous_list_item(hairstyle, GLOB.hairstyles_list)
 
 				if("facial")
-					var/new_facial = input(user, "Choose your character's facial-hair colour:", "Character Preferences","#"+facial_hair_color) as color|null
+					var/new_facial = input(user, "Choose your character's facial-hair color:", "Character Preferences","#"+facial_hair_color) as color|null
 					if(new_facial)
 						facial_hair_color = sanitize_hexcolor(new_facial)
 
 				if("facial_hairstyle")
 					var/new_facial_hairstyle
 					if(gender == MALE)
-						new_facial_hairstyle = input(user, "Choose your character's facial-hairstyle:", "Character Preferences")  as null|anything in GLOB.facial_hairstyles_male_list
+						new_facial_hairstyle = tgui_input_list(user, "Choose your character's facial-hairstyle:", "Character Preferences", GLOB.facial_hairstyles_male_list)
 					else if(gender == FEMALE)
-						new_facial_hairstyle = input(user, "Choose your character's facial-hairstyle:", "Character Preferences")  as null|anything in GLOB.facial_hairstyles_female_list
+						new_facial_hairstyle = tgui_input_list(user, "Choose your character's facial-hairstyle:", "Character Preferences", GLOB.facial_hairstyles_female_list)
 					else
-						new_facial_hairstyle = input(user, "Choose your character's facial-hairstyle:", "Character Preferences")  as null|anything in GLOB.facial_hairstyles_list
+						new_facial_hairstyle = tgui_input_list(user, "Choose your character's facial-hairstyle:", "Character Preferences", GLOB.facial_hairstyles_list)
 					if(new_facial_hairstyle)
 						facial_hairstyle = new_facial_hairstyle
 
@@ -1905,13 +1905,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						facial_hairstyle = previous_list_item(facial_hairstyle, GLOB.facial_hairstyles_list)
 
 				if("hair_gradient")
-					var/new_hair_gradient_color = input(user, "Choose your character's hair gradient colour:", "Character Preferences","#"+features["grad_color"]) as color|null
+					var/new_hair_gradient_color = input(user, "Choose your character's hair gradient color:", "Character Preferences","#"+features["grad_color"]) as color|null
 					if(new_hair_gradient_color)
 						features["grad_color"] = sanitize_hexcolor(new_hair_gradient_color)
 
 				if("hair_gradient_style")
 					var/new_gradient_style
-					new_gradient_style = input(user, "Choose your character's hair gradient style:", "Character Preferences")  as null|anything in GLOB.hair_gradients_list
+					new_gradient_style = tgui_input_list(user, "Choose your character's hair gradient style:", "Character Preferences", GLOB.hair_gradients_list)
 					if(new_gradient_style)
 						features["grad_style"] = new_gradient_style
 
@@ -1923,7 +1923,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("underwear")
 					var/new_underwear
-					new_underwear = input(user, "Choose your character's underwear:", "Character Preferences")  as null|anything in GLOB.underwear_list
+					new_underwear = tgui_input_list(user, "Choose your character's underwear:", "Character Preferences", GLOB.underwear_list)
 					if(new_underwear)
 						underwear = new_underwear
 
@@ -1934,7 +1934,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("undershirt")
 					var/new_undershirt
-					new_undershirt = input(user, "Choose your character's undershirt:", "Character Preferences") as null|anything in GLOB.undershirt_list
+					new_undershirt = tgui_input_list(user, "Choose your character's undershirt:", "Character Preferences", GLOB.undershirt_list)
 					if(new_undershirt)
 						undershirt = new_undershirt
 
@@ -1945,7 +1945,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("socks")
 					var/new_socks
-					new_socks = input(user, "Choose your character's socks:", "Character Preferences") as null|anything in GLOB.socks_list
+					new_socks = tgui_input_list(user, "Choose your character's socks:", "Character Preferences", GLOB.socks_list)
 					if(new_socks)
 						socks = new_socks
 
@@ -1955,14 +1955,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						socks_color = sanitize_hexcolor(new_socks_color)
 
 				if("eyes")
-					var/new_eyes = input(user, "Choose your character's eye colour:", "Character Preferences","#"+eye_color) as color|null
+					var/new_eyes = input(user, "Choose your character's eye color:", "Character Preferences","#"+eye_color) as color|null
 					if(new_eyes)
 						eye_color = sanitize_hexcolor(new_eyes)
 
 				if("height_filter")
 					var/list/height_filters_available = list()
 					height_filters_available ^= GLOB.height_filters
-					var/new_height = input(user, "Choose your character's height:", "Character Preferences") as null|anything in height_filters_available
+					var/new_height = tgui_input_list(user, "Choose your character's height:", "Character Preferences", height_filters_available)
 					if(new_height)
 						height_filter = new_height
 
@@ -2011,49 +2011,49 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("face_markings")
 					var/new_face_markings
-					new_face_markings = input(user, "Choose your character's face markings:", "Character Preferences") as null|anything in GLOB.face_markings_list
+					new_face_markings = tgui_input_list(user, "Choose your character's face markings:", "Character Preferences", GLOB.face_markings_list)
 					if(new_face_markings)
 						features["face_markings"] = new_face_markings
 
 				if("horns")
 					var/new_horns
-					new_horns = input(user, "Choose your character's horns:", "Character Preferences") as null|anything in GLOB.horns_list
+					new_horns = tgui_input_list(user, "Choose your character's horns:", "Character Preferences", GLOB.horns_list)
 					if(new_horns)
 						features["horns"] = new_horns
 
 				if("ears")
 					var/new_ears
-					new_ears = input(user, "Choose your character's mutant ears:", "Character Preferences") as null|anything in GLOB.ears_list
+					new_ears = tgui_input_list(user, "Choose your character's mutant ears:", "Character Preferences", GLOB.ears_list)
 					if(new_ears)
 						features["ears"] = new_ears
 
 				if("wings")
 					var/new_wings
-					new_wings = input(user, "Choose your character's wings:", "Character Preferences") as null|anything in GLOB.r_wings_list
+					new_wings = tgui_input_list(user, "Choose your character's wings:", "Character Preferences", GLOB.r_wings_list)
 					if(new_wings)
 						features["wings"] = new_wings
 
 				if("frills")
 					var/new_frills
-					new_frills = input(user, "Choose your character's frills:", "Character Preferences") as null|anything in GLOB.frills_list
+					new_frills = tgui_input_list(user, "Choose your character's frills:", "Character Preferences", GLOB.frills_list)
 					if(new_frills)
 						features["frills"] = new_frills
 
 				if("spines")
 					var/new_spines
-					new_spines = input(user, "Choose your character's spines:", "Character Preferences") as null|anything in GLOB.spines_list
+					new_spines = tgui_input_list(user, "Choose your character's spines:", "Character Preferences", GLOB.spines_list)
 					if(new_spines)
 						features["spines"] = new_spines
 
 				if("body_markings")
 					var/new_body_markings
-					new_body_markings = input(user, "Choose your character's body markings:", "Character Preferences") as null|anything in GLOB.body_markings_list
+					new_body_markings = tgui_input_list(user, "Choose your character's body markings:", "Character Preferences", GLOB.body_markings_list)
 					if(new_body_markings)
 						features["body_markings"] = new_body_markings
 
 				if("moth_head")
 					var/new_moth_head
-					new_moth_head = input(user, "Choose your character's head type:", "Character Preferences") as null|anything in GLOB.moth_head_list
+					new_moth_head = tgui_input_list(user, "Choose your character's head type:", "Character Preferences", GLOB.moth_head_list)
 					if(new_moth_head)
 						features["moth_head"] = new_moth_head
 
@@ -2065,7 +2065,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("moth_wings")
 					var/new_moth_wings
-					new_moth_wings = input(user, "Choose your character's wings:", "Character Preferences") as null|anything in GLOB.moth_wings_list
+					new_moth_wings = tgui_input_list(user, "Choose your character's wings:", "Character Preferences", GLOB.moth_wings_list)
 					if(new_moth_wings)
 						features["moth_wings"] = new_moth_wings
 
@@ -2088,7 +2088,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("moth_fluff")
 					var/new_moth_fluff
-					new_moth_fluff = input(user, "Choose your character's fluff:", "Character Preferences") as null|anything in GLOB.moth_fluff_list
+					new_moth_fluff = tgui_input_list(user, "Choose your character's fluff:", "Character Preferences", GLOB.moth_fluff_list)
 					if(new_moth_fluff)
 						features["moth_fluff"] = new_moth_fluff
 
@@ -2111,7 +2111,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("moth_markings")
 					var/new_moth_markings
-					new_moth_markings = input(user, "Choose your character's markings:", "Character Preferences") as null|anything in GLOB.moth_markings_list
+					new_moth_markings = tgui_input_list(user, "Choose your character's markings:", "Character Preferences", GLOB.moth_markings_list)
 					if(new_moth_markings)
 						features["moth_markings"] = new_moth_markings
 
@@ -2134,7 +2134,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("moth_antennae")
 					var/new_moth_antennae
-					new_moth_antennae = input(user, "Choose your character's antennae style:", "Character Preferences") as null|anything in GLOB.moth_antennae_list
+					new_moth_antennae = tgui_input_list(user, "Choose your character's antennae style:", "Character Preferences", GLOB.moth_antennae_list)
 					if(new_moth_antennae)
 						features["moth_antennae"] = new_moth_antennae
 
@@ -2157,20 +2157,20 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("spider_legs")
 					var/new_spider_legs
-					new_spider_legs = input(user, "Choose your character's variant of spider legs:", "Character Preferences") as null|anything in GLOB.spider_legs_list
+					new_spider_legs = tgui_input_list(user, "Choose your character's variant of spider legs:", "Character Preferences", GLOB.spider_legs_list)
 					if(new_spider_legs)
 						features["spider_legs"] = new_spider_legs
 
 				if("spider_spinneret")
 					var/new_spider_spinneret
-					new_spider_spinneret = input(user, "Choose your character's spinneret markings:", "Character Preferences") as null|anything in GLOB.spider_spinneret_list
+					new_spider_spinneret = tgui_input_list(user, "Choose your character's spinneret markings:", "Character Preferences", GLOB.spider_spinneret_list)
 					if(new_spider_spinneret)
 						features["spider_spinneret"] = new_spider_spinneret
 
 				if("ipc_screen")
 					var/new_ipc_screen
 
-					new_ipc_screen = input(user, "Choose your character's screen:", "Character Preferences") as null|anything in GLOB.ipc_screens_list
+					new_ipc_screen = tgui_input_list(user, "Choose your character's screen:", "Character Preferences", GLOB.ipc_screens_list)
 
 					if(new_ipc_screen)
 						features["ipc_screen"] = new_ipc_screen
@@ -2178,7 +2178,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("ipc_antenna")
 					var/new_ipc_antenna
 
-					new_ipc_antenna = input(user, "Choose your character's antenna:", "Character Preferences") as null|anything in GLOB.ipc_antennas_list
+					new_ipc_antenna = tgui_input_list(user, "Choose your character's antenna:", "Character Preferences", GLOB.ipc_antennas_list)
 
 					if(new_ipc_antenna)
 						features["ipc_antenna"] = new_ipc_antenna
@@ -2186,66 +2186,65 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("ipc_chassis")
 					var/new_ipc_chassis
 
-					new_ipc_chassis = input(user, "Choose your character's chassis:", "Character Preferences") as null|anything in GLOB.ipc_chassis_list
+					new_ipc_chassis = tgui_input_list(user, "Choose your character's chassis:", "Character Preferences", GLOB.ipc_chassis_list)
 
 					if(new_ipc_chassis)
 						features["ipc_chassis"] = new_ipc_chassis
 
 				if("ipc_brain")
 					var/new_ipc_brain
-					new_ipc_brain = input(user, "Choose your character's brain type:", "Character Preferences") as null|anything in GLOB.ipc_brain_list
+					new_ipc_brain = tgui_input_list(user, "Choose your character's brain type:", "Character Preferences", GLOB.ipc_brain_list)
 					if(new_ipc_brain)
 						features["ipc_brain"] = new_ipc_brain
 
 				if("kepori_feathers")
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's plumage type:", "Character Preferences") as null|anything in GLOB.kepori_feathers_list
+					new_kepori_feathers = tgui_input_list(user, "Choose your character's plumage type:", "Character Preferences", GLOB.kepori_feathers_list)
 					if (new_kepori_feathers)
 						features["kepori_feathers"] = new_kepori_feathers
 
 				if("kepori_head_feathers")
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's head feathers:", "Character Preferences") as null|anything in GLOB.kepori_head_feathers_list
-					if (new_kepori_feathers)
+					new_kepori_feathers = tgui_input_list(user, "Choose your character's head feathers:", "Character Preferences", GLOB.kepori_head_feathers_list)
 						features["kepori_head_feathers"] = new_kepori_feathers
 
 				if("kepori_body_feathers")
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's body feathers:", "Character Preferences") as null|anything in GLOB.kepori_body_feathers_list
+					new_kepori_feathers = tgui_input_list(user, "Choose your character's body feathers:", "Character Preferences", GLOB.kepori_body_feathers_list)
 					if (new_kepori_feathers)
 						features["kepori_body_feathers"] = new_kepori_feathers
 
 				if("kepori_tail_feathers")
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's tail feathers:", "Character Preferences") as null|anything in GLOB.kepori_tail_feathers_list
+					new_kepori_feathers = tgui_input_list(user, "Choose your character's tail feathers:", "Character Preferences", GLOB.kepori_tail_feathers_list)
 					if (new_kepori_feathers)
 						features["kepori_tail_feathers"] = new_kepori_feathers
 
 				if("vox_head_quills")
 					var/new_vox_head_quills
-					new_vox_head_quills = input(user, "Choose your character's face type:", "Character Preferences") as null|anything in GLOB.vox_head_quills_list
+					new_vox_head_quills = tgui_input_list(user, "Choose your character's face type:", "Character Preferences", GLOB.vox_head_quills_list)
 					if (new_vox_head_quills)
 						features["vox_head_quills"] = new_vox_head_quills
 
 				if("vox_neck_quills")
 					var/new_vox_neck_quills
-					new_vox_neck_quills = input(user, "Choose your character's face type:", "Character Preferences") as null|anything in GLOB.vox_neck_quills_list
+					new_vox_neck_quills = tgui_input_list(user, "Choose your character's face type:", "Character Preferences", GLOB.vox_neck_quills_list)
 					if (new_vox_neck_quills)
 						features["vox_neck_quills"] = new_vox_neck_quills
 
 				if("elzu_horns")
 					var/new_elzu_horns
-					new_elzu_horns = input(user, "Choose your character's horns:", "Character Preferences") as null|anything in GLOB.elzu_horns_list
+					new_elzu_horns = tgui_input_list(user, "Choose your character's horns:", "Character Preferences", GLOB.elzu_horns_list)
 					if(new_elzu_horns)
 						features["elzu_horns"] = new_elzu_horns
 
 				if("s_tone")
-					var/new_s_tone = input(user, "Choose your character's skin-tone:", "Character Preferences")  as null|anything in GLOB.skin_tones
+					var/new_s_tone = tgui_input_list(user, "Choose your character's skin-tone:", "Character Preferences", GLOB.skin_tones)
 					if(new_s_tone)
 						skin_tone = new_s_tone
 
 				if("ooccolor")
-					var/new_ooccolor = input(user, "Choose your OOC colour:", "Game Preference",ooccolor) as color|null
+					var/new_ooccolor = input(user, "Choose your OOC color:", "Game Preference",ooccolor) as color|null
 					if(new_ooccolor)
 						ooccolor = new_ooccolor
 
@@ -2258,28 +2257,28 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					var/list/valid_paths = list()
 					for(var/datum/outfit/outfit_path as anything in subtypesof(/datum/outfit))
 						valid_paths[initial(outfit_path.name)] = outfit_path
-					var/new_outfit = input(user, "Choose your briefing officer outfit:", "Game Preference") as null|anything in valid_paths
+					var/new_outfit = tgui_input_list(user, "Choose your briefing officer outfit:", "Game Preference", valid_paths)
 					new_outfit = valid_paths[new_outfit]
 					if(new_outfit)
 						brief_outfit = new_outfit
 
 				if("bag")
-					var/new_backpack = input(user, "Choose your character's style of bag:", "Character Preferences")  as null|anything in GLOB.backpacklist
+					var/new_backpack = tgui_input_list(user, "Choose your character's style of bag:", "Character Preferences", GLOB.backpacklist)
 					if(new_backpack)
 						backpack = new_backpack
 
 				if("suit")
-					var/new_suit = input(user, "Choose your character's style of uniform:", "Character Preferences")  as null|anything in GLOB.jumpsuitlist
+					var/new_suit = tgui_input_list(user, "Choose your character's style of uniform:", "Character Preferences", GLOB.jumpsuitlist)
 					if(new_suit)
 						jumpsuit_style = new_suit
 
 				if("exo")
-					var/new_exo = input(user, "Choose your character's style of outerwear:", "Character Preferences")  as null|anything in GLOB.exowearlist
+					var/new_exo = tgui_input_list(user, "Choose your character's style of outerwear:", "Character Preferences", GLOB.exowearlist)
 					if(new_exo)
 						exowear = new_exo
 
 				if("ai_core_icon")
-					var/ai_core_icon = input(user, "Choose your preferred AI core display screen:", "AI Core Display Screen Selection") as null|anything in GLOB.ai_core_display_screens
+					var/ai_core_icon = tgui_input_list(user, "Choose your preferred AI core display screen:", "AI Core Display Screen Selection", GLOB.ai_core_display_screens)
 					if(ai_core_icon)
 						preferred_ai_core_display = ai_core_icon
 
@@ -2331,18 +2330,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					learned_languages = sanitize_learned_languages()
 
 				if ("clientfps")
-					var/desiredfps = input(user, "Choose your desired fps. (0 = default, 60 FPS))", "Character Preferences", clientfps)  as null|num //WS Edit - Client FPS Tweak -
+					var/desiredfps = tgui_input_number(user, "Choose your desired fps. (0 = default, 60 FPS))", "Character Preferences", clientfps)
 					if (!isnull(desiredfps))
 						clientfps = desiredfps
 						parent.fps = desiredfps
 				if("ui")
-					var/pickedui = input(user, "Choose your UI style.", "Character Preferences", UI_style)  as null|anything in sortList(GLOB.available_ui_styles)
+					var/pickedui = tgui_input_list(user, "Choose your UI style.", "Character Preferences", sortList(GLOB.available_ui_styles))
 					if(pickedui)
 						UI_style = pickedui
 						if (parent && parent.mob && parent.mob.hud_used)
 							parent.mob.hud_used.update_ui_style(ui_style2icon(UI_style))
 				if("pda_style")
-					var/pickedPDAStyle = input(user, "Choose your PDA style.", "Character Preferences", pda_style)  as null|anything in GLOB.pda_styles
+					var/pickedPDAStyle = tgui_input_list(user, "Choose your PDA style.", "Character Preferences", GLOB.pda_styles)
 					if(pickedPDAStyle)
 						pda_style = pickedPDAStyle
 				if("pda_color")
@@ -2363,14 +2362,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("generic_adjective")
 					var/selectAdj
 					if(istype(pref_species, /datum/species/ipc))
-						selectAdj = input(user, "In one word, how would you describe your character's appearance?", "Character Preferences", generic_adjective) as null|anything in GLOB.ipc_preference_adjectives
+						selectAdj = tgui_input_list(user, "In one word, how would you describe your character's appearance?", "Character Preferences", GLOB.ipc_preference_adjectives)
 					else
-						selectAdj = input(user, "In one word, how would you describe your character's appearance?", "Character Preferences", generic_adjective) as null|anything in GLOB.organic_preference_adjectives
+						selectAdj = tgui_input_list(user, "In one word, how would you describe your character's appearance?", "Character Preferences", GLOB.organic_preference_adjectives)
 					if(selectAdj)
 						generic_adjective = selectAdj
 
 				if ("max_chat_length")
-					var/desiredlength = input(user, "Choose the max character length of shown Runechat messages. Valid range is 1 to [CHAT_MESSAGE_MAX_LENGTH] (default: [initial(max_chat_length)]))", "Character Preferences", max_chat_length)  as null|num
+					var/desiredlength = tgui_input_number(user, "Choose the max character length of shown Runechat messages. Valid range is 1 to [CHAT_MESSAGE_MAX_LENGTH] (default: [initial(max_chat_length)]))", "Character Preferences", max_chat_length)
 					if (!isnull(desiredlength))
 						max_chat_length = clamp(desiredlength, 1, CHAT_MESSAGE_MAX_LENGTH)
 
@@ -2382,11 +2381,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(unlock_content)
 						toggles ^= MEMBER_PUBLIC
 				if("gender")
-					var/pickedGender = input(user, "Choose your gender.", "Character Preferences", gender) as null|anything in friendlyGenders
+					//input(user, "Choose your gender.", "Character Preferences", gender) as null|anything in friendlyGenders
+					var/pickedGender = tgui_input_list(user, "Choose your gender.", "Character Preferences", friendlyGenders)
 					if(pickedGender && friendlyGenders[pickedGender] != gender)
 						gender = friendlyGenders[pickedGender]
 				if("pronouns")
-					var/pickedPronouns = input(user, "Choose your pronouns.", "Character Preferences", pronouns) as null|anything in friendlyPronouns
+					var/pickedPronouns = tgui_input_list(user, "Choose your pronouns.", "Character Preferences", friendlyPronouns)
 					if(pickedPronouns)
 						pronouns = friendlyPronouns[pickedPronouns]
 				if("fbp")
@@ -2895,7 +2895,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	if(!namedata)
 		return
 
-	var/raw_name = input(user, "Choose your character's [namedata["qdesc"]]:","Character Preferences") as text|null
+	var/raw_name = tgui_input_text(user, "Choose your character's [namedata["qdesc"]]:","Character Preferences")
 	if(!raw_name)
 		if(namedata["allow_null"])
 			custom_names[name_id] = get_default_name(name_id)
