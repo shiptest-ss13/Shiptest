@@ -32,6 +32,7 @@
 
 /obj/structure/ore_box/examine(mob/living/user)
 	. = ..()
+	. += span_notice("If you have a mining satchel equipped, any ores you walk over will be automatically deposited if you are dragging this.")
 	. += span_notice("You could <b>right click</b> this to dump its contents.")
 	. += span_notice("A display reads that the box contains:")
 	var/my_ores = list()
