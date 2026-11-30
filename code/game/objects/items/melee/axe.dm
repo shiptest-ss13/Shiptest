@@ -82,7 +82,7 @@
 	desc = "A terrifying combination of a bearded axe and a warpick made up of reinforced sharpened plasteel that is most commonly wielded by the most deranged of frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might just struggle to wield this."
 	icon_state = "frontiersmen_axe"
 	base_icon_state = "frontiersmen_axe"
-	force_wielded = 60
+	force_wielded = 40
 	attack_cooldown = HEAVY_WEAPON_CD
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	wound_bonus = 10
