@@ -349,7 +349,14 @@
 	if(!O)
 		return 0
 
-	if (O.equip(src, visualsOnly, preference_source)) // Need the mob equipped to access its ID
+	hold_icons() // each item equipped rebuilds our icons otherwise
+	try
+		. = O.equip(src, visualsOnly, preference_source)
+	catch(var/exception/error)
+		release_icons()
+		throw error
+	release_icons()
+	if (.) // Need the mob equipped to access its ID
 		var/datum/overmap/ship/controlled/ship = SSshuttle.get_ship(src)
 		if (ship)
 			var/obj/item/card/id/idcard = get_idcard(TRUE)
@@ -369,7 +376,7 @@
 /// take the most recent item out of a slot or place held item in a slot
 
 /mob/living/carbon/human/proc/smart_equip_targeted(slot_type = ITEM_SLOT_BELT, slot_item_name = "belt")
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 	var/obj/item/thing = get_active_held_item()
 	var/obj/item/equipped_item = get_item_by_slot(slot_type)

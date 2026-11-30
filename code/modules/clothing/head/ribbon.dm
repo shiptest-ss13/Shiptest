@@ -31,9 +31,11 @@
 	. = ..()
 	if(slot_flags == ITEM_SLOT_HEAD)
 		slot_flags = ITEM_SLOT_EARS
+		mob_overlay_icon = 'icons/mob/clothing/ears.dmi'
 		to_chat(user, span_notice("You adjust [src] to fit on your ear"))
 	else
 		slot_flags = ITEM_SLOT_HEAD
+		mob_overlay_icon = 'icons/mob/clothing/head/color.dmi'
 		to_chat(user, span_notice("You adjust [src] to fit on your head"))
 
 /obj/item/clothing/head/ribbon/white
