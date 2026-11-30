@@ -688,7 +688,6 @@
 	add_overlay(custom_fire_overlay ? custom_fire_overlay : GLOB.fire_overlay)
 	fire_intensity = reagents.get_total_accelerant_quality()
 	var/timer_length = isGlass ? rand(10, 25) : rand(2, 5)
-	balloon_alert_to_viewers("[timer_length] time to detonate")
 	if(fire_intensity > 1000)
 		timer_length = timer_length * min((fire_intensity - 1000) / 3000, 0.6)
 
