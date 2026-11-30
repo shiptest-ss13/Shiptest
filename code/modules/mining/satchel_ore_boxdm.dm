@@ -31,20 +31,19 @@
 	return TRUE
 
 /obj/structure/ore_box/examine(mob/living/user)
-	if(Adjacent(user) && istype(user))
-		ui_interact(user)
 	. = ..()
+	. += span_notice("You could <b>right click</b> this to dump its contents.")
+	. += span_notice("A display reads that the box contains:")
+	var/my_ores = list()
+	for(var/obj/item/stack/ore/O in src)
+		my_ores[O.type] += O.amount
+	if(!length(my_ores))
+		. += span_notice("Nothing.")
 
-/obj/structure/ore_box/attack_hand(mob/user)
-	. = ..()
-	if(.)
-		return
-	if(Adjacent(user))
-		ui_interact(user)
-
-/obj/structure/ore_box/attack_robot(mob/user)
-	if(Adjacent(user))
-		ui_interact(user)
+	for(var/type in my_ores)
+		var/obj/item/stack/ore/O = type
+		var/my_name = initial(O.name)
+		. += span_notice("[my_name]: [my_ores[type]]")
 
 /obj/structure/ore_box/proc/dump_box_contents()
 	var/drop = drop_location()
@@ -57,12 +56,6 @@
 		if(TICK_CHECK)
 			stoplag()
 			drop = drop_location()
-
-/obj/structure/ore_box/ui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "OreBox", name)
-		ui.open()
 
 /obj/structure/ore_box/ui_data()
 	var/contents = list()
@@ -78,18 +71,12 @@
 
 	return data
 
-/obj/structure/ore_box/ui_act(action, params)
+/obj/structure/ore_box/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
-	if(.)
-		return
-	if(!Adjacent(usr))
-		return
-	add_fingerprint(usr)
-	usr.set_machine(src)
-	switch(action)
-		if("removeall")
-			dump_box_contents()
-			to_chat(usr, span_notice("You open the release hatch on the box.."))
+	if(do_after(user, 1 SECONDS, src))
+		dump_box_contents()
+		to_chat(usr, span_notice("You open the release hatch on the box."))
+	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/structure/ore_box/deconstruct(disassembled = TRUE, mob/user)
 	var/obj/item/stack/sheet/metal/new_sheet = new (loc, 4)
