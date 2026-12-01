@@ -33,24 +33,25 @@
 /obj/structure/ore_box/examine(mob/living/user)
 	. = ..()
 	. += span_notice("If you have a mining satchel equipped, any ores you walk over will be automatically deposited if you are dragging this.")
-	. += span_notice("You could <b>right click</b> this to dump its contents.")
+	. += span_notice("You could <b>right click</b> this or <b>drag and drop</b> it onto the floor to dump its contents.")
+	var/box_buf = ""
 	if(in_range(user, src) || isobserver(user))
-		. += span_notice("A small display reveals that the box contains:")
+		box_buf += span_notice("A small display reveals that the box contains:\n")
 		var/my_ores = list()
 		for(var/obj/item/stack/ore/O in src)
 			my_ores[O.type] += O.amount
 		if(!length(my_ores))
-			. += span_notice("\tNothing.")
+			box_buf += span_notice("\tNothing.\n")
 
-		for(var/type in my_ores)
-			var/obj/item/stack/ore/O = type
+		for(var/my_type in my_ores)
+			var/obj/item/stack/ore/O = my_type
 			var/my_name = initial(O.name)
-			. += span_notice("\t[my_name]: <b>[my_ores[type]]</b>")
+			box_buf += span_notice("\t[icon2html(my_type, user)] [my_name]: <b>[my_ores[my_type]]</b>\n")
 	else
-		. += span_notice("There is a small display you could read if you were closer.")
+		box_buf += span_notice("There is a small display you could read if you were closer.")
+	. += custom_boxed_message("blue_box", span_notice(box_buf))
 
-/obj/structure/ore_box/proc/dump_box_contents()
-	var/drop = drop_location()
+/obj/structure/ore_box/proc/dump_box_contents(drop)
 	for(var/obj/item/stack/ore/O in src)
 		if(QDELETED(O))
 			continue
@@ -78,14 +79,32 @@
 /obj/structure/ore_box/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
 	if(do_after(user, 1 SECONDS, src))
-		dump_box_contents()
+		dump_box_contents(drop_location())
 		to_chat(usr, span_notice("You open the release hatch on the box."))
 		playsound(src, 'sound/machines/crate_open.ogg', 50, FALSE)
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+
+/obj/structure/ore_box/MouseDrop(atom/drop_atom, src_location, over_location)
+	. = ..()
+	var/mob/living/user = usr
+	if(!isliving(user))
+		return // no ghosts allowed
+	if(!isturf(user.loc) || user.is_incapacitated() || user.body_position == LYING_DOWN)
+		return // standing up and not incapacitated and shit
+	if(get_dist(drop_atom, src) != 1 || get_dist(drop_atom, user) != 1)
+		return // are we adjacent
+	if(istype(drop_atom, /turf/open) && user.Adjacent(drop_atom))
+		if(do_after(user, 1 SECONDS, src))
+			dump_box_contents(drop_atom)
+			to_chat(usr, span_notice("You open the release hatch on the box."))
+			playsound(src, 'sound/machines/crate_open.ogg', 50, FALSE)
+			return TRUE
+		return FALSE
+
 
 /obj/structure/ore_box/deconstruct(disassembled = TRUE, mob/user)
 	var/obj/item/stack/sheet/metal/new_sheet = new (loc, 4)
 	if(user)
 		new_sheet.add_fingerprint(user)
-	dump_box_contents()
+	dump_box_contents(drop_location())
 	qdel(src)
