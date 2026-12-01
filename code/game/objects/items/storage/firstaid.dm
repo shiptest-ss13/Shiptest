@@ -748,6 +748,14 @@
 	var/static/items_inside = list(/obj/item/reagent_containers/hypospray/medipen/badstop = 4)
 	generate_items_inside(items_inside,src)
 
+/obj/item/storage/medpack/blood_loss
+	name = "pack of hypovolemic-response injectors"
+	desc = "A sealed, sterile-white plastic package full of hypovolemic-response injectors."
+
+/obj/item/storage/medpack/blood_loss/PopulateContents()
+	var/static/items_inside = list(/obj/item/reagent_containers/hypospray/medipen/blood_loss = 4)
+	generate_items_inside(items_inside,src)
+
 /obj/item/storage/medpack/gambling
 	name = "pack of unlabeled autoinjectors"
 	desc = "A conspicuously unlabeled package full of autoinjectors."
