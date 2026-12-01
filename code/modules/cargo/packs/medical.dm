@@ -271,6 +271,16 @@
 	faction_locked = TRUE
 	faction_discount = 0
 
+/datum/supply_pack/medical/blood_loss
+	name = "hypovolemic-response Autoinjector Pack"
+	desc = "Contains a pack of four hypovolemic-response autoinjectors for use in medical emergencies. Produced by Matahari Pharmaceuticals."
+	cost = 800
+	contains = list(/obj/item/storage/medpack/blood_loss)
+	faction = /datum/faction/warra
+	faction_locked = TRUE
+	faction_discount = 0
+
+
 /datum/supply_pack/medical/badstop
 	name = "Stabilizer Injectors"
 	desc = "Contains a pack of four stabilizer injectors for use in medical emergencies. A Cybersun Biodynamics product."
