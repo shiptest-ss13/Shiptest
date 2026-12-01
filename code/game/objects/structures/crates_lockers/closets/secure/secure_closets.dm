@@ -58,10 +58,6 @@
 	req_access = list(ACCESS_HOS)
 	icon_state = "hos"
 
-/obj/structure/closet/secure_closet/suns
-	name = "SUNS locker"
-	icon_state = "suns"
-
 /obj/structure/closet/secure_closet/personal
 	desc = "It's a secure locker for personnel."
 	name = "personal closet"
