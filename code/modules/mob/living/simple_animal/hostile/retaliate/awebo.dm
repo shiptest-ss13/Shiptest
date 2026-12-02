@@ -14,13 +14,27 @@
 	speak_chance = 4 //yapper
 	butcher_results = list(/obj/item/food/meat/slab/chicken = 2)
 	egg_type = /obj/item/food/egg/small
-	food_type = list(/obj/item/food/grown/wheat)
-	wanted_objects = list(
+	food_type = list( //things you can handfeed them
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/berries,
+		/obj/item/food/grown/cherries,
+		/obj/item/food/grown/grapes,
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/peas,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/soybeans,
+		/obj/item/food/grown/bluecherries,
+		/obj/item/food/grown/grapes/green
+		)
+	wanted_objects = list( //things they'll search for and eat on their own
 		/obj/structure/flora/ash/garden,
 		/obj/item/food/grown/oat,
 		/obj/item/food/grown/berries,
 		/obj/item/food/grown/bluecherries,
-	) //all based off their irl diet
+		/obj/item/food/grown/grapes/green
+	) //forage list based off their irl diet
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -38,5 +52,4 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	melee_damage_lower = 5
 	melee_damage_upper = 10
-
 	footstep_type = FOOTSTEP_MOB_CLAW

@@ -155,7 +155,12 @@
 	turns_per_move = 3
 	butcher_results = list(/obj/item/food/meat/slab/chicken = 2)
 	var/egg_type = /obj/item/food/egg
-	food_type = list(/obj/item/food/grown/wheat)
+	food_type = list(
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/corn,
+		) //domesticated version requires handfeeding grains
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -251,7 +256,20 @@
 	turns_per_move = 3
 	butcher_results = list(/obj/item/food/meat/slab/chicken = 2)
 	var/egg_type = /obj/item/food/egg
-	food_type = list(/obj/item/food/grown/wheat)
+	food_type = list(
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/berries,
+		/obj/item/food/grown/cherries,
+		/obj/item/food/grown/grapes,
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/peas,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/soybeans,
+		/obj/item/food/grown/bluecherries,
+		/obj/item/food/grown/grapes/green
+		) //can handfeed them anything either variant eats in the wild
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -264,7 +282,7 @@
 	health = 25
 	maxHealth = 25
 	var/eggsleft = 2 //two eggs to start for wild ones sounds okay. they only lay more after foraging or being fed
-	var/max_eggs = 8 //feeding or foragin won't raise eggsleft past this
+	var/max_eggs = 8 //feeding or foraging won't raise eggsleft past this
 	var/eggsFertile = FALSE //maybe infinitely proliferating  wild chickens is a bad idea
 	var/body_color
 	var/icon_prefix = "chicken"
@@ -278,10 +296,14 @@
 	melee_damage_upper = 10
 	wanted_objects = list(
 		/obj/structure/flora/ash/garden,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/berries,
+		/obj/item/food/grown/cherries,
+		/obj/item/food/grown/grapes,
 		/obj/item/food/grown/wheat,
-		/obj/item/food/grown/banana,
-		/obj/item/food/grown/pineapple,
-		/obj/item/food/grown/watermelon,
+		/obj/item/food/grown/peas,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/soybeans
 	)
 	COOLDOWN_DECLARE(forage_cooldown)
 
