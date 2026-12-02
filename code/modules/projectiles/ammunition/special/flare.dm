@@ -7,7 +7,7 @@
 	caseless = TRUE
 	projectile_type = /obj/projectile/flare
 	auto_rotate = FALSE
-	stack_size = 0
+	stack_size = 1
 
 /obj/item/ammo_casing/flare/signal
 	name = "signal flare"

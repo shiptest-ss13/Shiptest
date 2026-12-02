@@ -916,7 +916,7 @@
 /obj/item/storage/box/flares
 	name = "box of flares"
 	desc = "A box made to hold flares - and nothing else."
-	illustration = "flare"
+	icon_state = "flarebox"
 
 /obj/item/storage/box/flares/ComponentInitialize()
 	. = ..()
