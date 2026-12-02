@@ -78,15 +78,12 @@
 	return "<B>[condition.Join()][severity >= WOUND_SEVERITY_SEVERE ? "!" : "."]</B>"
 
 /datum/wound/burn/flesh/get_scanner_description(mob/user)
-	. = ..()
-	. += "<div class='ml-3'>"
+	. = "Type: [name]\nSeverity: [severity_text()]\nDescription: [desc]\nRecommended Treatment: "
 
 	if(flesh_damage / flesh_healing_decrement <= flesh_healing)
 		. += "No further treatment required: Burns will heal shortly."
 	else
-		if(flesh_damage > 0)
-			. += "Flesh damage detected: Application of ointment, regenerative mesh, Synthflesh, or ingestion of \"Miner's Salve\" will repair damaged flesh. Good nutrition, rest, and keeping the wound clean can also slowly repair flesh.\n"
-	. += "</div>"
+		. += "Application of ointment, regenerative mesh, Synthflesh, or ingestion of \"Miner's Salve\" will repair damaged flesh. Good nutrition, rest, and keeping the wound clean can also slowly repair flesh.\n"
 
 /*
 	new burn common procs
