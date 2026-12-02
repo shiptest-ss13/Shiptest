@@ -9,7 +9,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
 	attack_cooldown = HEAVY_WEAPON_CD
-	attack_verb = list("attacked", "chopped", "cleaved", "torn", "cut")
+	attack_verb = list("attacked", "chopped", "cleaved", "cut")
 	hitsound = list('sound/weapons/melee/heavyaxe_hit1.ogg', 'sound/weapons/melee/heavyaxe_hit2.ogg')
 	pickup_sound = 'sound/weapons/melee/heavy_pickup.ogg'
 	sharpness = SHARP_EDGED
@@ -78,28 +78,31 @@
 	bare_wound_bonus = 10
 
 /obj/item/melee/axe/frontiersmen_axe
-	name = "hullsplitter axe"
-	desc = "A terrifying combination of a bearded axe and a jagged, armor-piercing warpick made up of reinforced sharpened plasteel that is most commonly wielded by the most deranged of frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might just struggle to wield this."
+	name = "hullpiercer axe"
+	desc = "A terrifying combination of a bearded axe and an armor-piercing warpick made of reinforced sharpened plasteel. Most commonly wielded by the most deranged of Frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might struggle to wield this."
 	icon_state = "frontiersmen_axe"
 	base_icon_state = "frontiersmen_axe"
-	attack_verb = list("chopped", "cleaved", "torn", "cut")
-	force_wielded = 40
-	attack_cooldown = HEAVY_WEAPON_CD
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
-	wound_bonus = 10
-	armour_penetration = -30
+	force = 15
+	attack_cooldown = 15
 
-	var/secondary_active = FALSE
+	force_wielded = 40
+	armour_penetration = 10
+	wound_bonus = 25
+	bare_wound_bonus = 15
+	sharpness = SHARP_EDGED
+	demolition_mod = 1.5
+	attack_verb = list("chopped", "cleaved", "torn", "cut") // if you change this, change it in set_secondary_active() as well
 
-	var/secondary_force = 20
+	var/secondary_force = 25
 	var/secondary_armour_penetration = 40 // get fucked lol
-	var/secondary_wound_bonus = 40
+	var/secondary_wound_bonus = 25
 	var/secondary_bare_wound_bonus = -10 // evil ass way of penetrating wound armor a bit
 	var/secondary_sharpness = SHARP_POINTY
-	var/secondary_attack_cooldown = 2 SECONDS
+	var/secondary_demolition_mod = 4
 	var/secondary_attack_verb = list("impaled", "gored", "pierced", "punctured")
 
-	var/secondary_demolition_mod = 4
+	var/secondary_active = FALSE
 
 /obj/item/melee/axe/frontiersmen_axe/Initialize()
 	. = ..()
@@ -127,22 +130,37 @@
 
 	return
 
-/obj/item/melee/axe/frontiersmen_axe/proc/set_secondary_active(mob/living/user, force_active = FALSE) // this might be evil
-	if(force_active || !secondary_active)
+/obj/item/melee/axe/frontiersmen_axe/attack_obj(obj/O, mob/living/user, params)
+	if(!HAS_TRAIT(src, TRAIT_WIELDED))
+		return ..()
+
+	var/list/click_parameters = params2list(params)
+
+	if(LAZYACCESS(click_parameters, RIGHT_CLICK))
+		set_secondary_active(user, TRUE)
+	else if(secondary_active)
+		set_secondary_active(user, FALSE)
+
+	. = ..()
+
+	set_secondary_active(user, FALSE)
+
+	return
+
+/obj/item/melee/axe/frontiersmen_axe/proc/set_secondary_active(mob/living/user, set_active = FALSE) // this might be evil
+	if(set_active)
 		force = secondary_force
 		armour_penetration = secondary_armour_penetration
 		wound_bonus = secondary_wound_bonus
 		bare_wound_bonus = secondary_bare_wound_bonus
-		attack_verb = secondary_attack_verb
 		sharpness = secondary_sharpness
 		demolition_mod = secondary_demolition_mod
-
-		user.changeNext_move(secondary_attack_cooldown)
+		attack_verb = secondary_attack_verb
 	else
-		force = force_wielded
+		force = initial(force_wielded)
 		armour_penetration = initial(armour_penetration)
 		wound_bonus = initial(wound_bonus)
 		bare_wound_bonus = initial(wound_bonus)
-		attack_verb = initial(attack_verb)
 		sharpness = initial(sharpness)
 		demolition_mod = initial(demolition_mod)
+		attack_verb = list("chopped", "cleaved", "torn", "cut") // it doesn't work if I don't explicity define it here. idk bro
