@@ -322,7 +322,7 @@
 	default_firemode = FIREMODE_SEMIAUTO
 
 	recoil = 2
-	recoil_unwielded = 12
+	recoil_unwielded = 8
 
 /obj/item/gun/energy/cybersun/lorentz/impactor/empty_cell
 	spawn_no_ammo = TRUE

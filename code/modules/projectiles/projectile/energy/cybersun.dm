@@ -97,8 +97,7 @@
 	name = "lorentz bolt"
 	icon_state = ""
 
-	/* to set */
-	damage = 10
+	damage = 12
 	armour_penetration = -5
 	damage_type = BURN
 	wound_bonus = -20
