@@ -9,7 +9,7 @@
 	// Imgur removed, as they 404 any img requests with a referrer of 127.0.0.1 for some reason.
 	// If we're ever able to change referrerPolicy on the flavor text img, we can readd this to the regex.
 	// i\.imgur\.com/[0-9A-z]{7}
-	var/static/flavortext_regex = regex(@"https://(?:i\.gyazo\.com/[0-9A-z]{32}|forums\.shiptest\.net/uploads/.+|i\.ibb\.co/[0-9A-z]{8}/.+)\.(?:png|jpe?g)")
+	var/static/flavortext_regex = regex(@"https://(?:i\.gyazo\.com/[0-9A-z]{32}|forums\.shiptest\.net/assets/files/.+|i\.ibb\.co/[0-9A-z]{8}/.+)\.(?:png|jpe?g)")
 
 /datum/component/flavor_text/Initialize(_flavor_text, _portrait_url, _portrait_source)
 	//You could technically use this on any atom, but... no.
