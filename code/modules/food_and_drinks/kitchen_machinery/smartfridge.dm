@@ -357,6 +357,7 @@
 	desc = "A refrigerated storage unit for food."
 
 /obj/machinery/smartfridge/food/inherit/Initialize(mapload)
+	. = ..()
 	if(mapload)
 		for(var/obj/item/food_to_snag in loc)
 			if(accept_check(food_to_snag))
