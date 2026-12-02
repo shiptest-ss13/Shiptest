@@ -333,12 +333,12 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 
 /obj/item/ammo_box/magazine/c22lr_pounder_pan
 	name = "pan magazine (.22 LR)"
-	desc = "A 50-round pan magazine for the Pounder submachine gun."
+	desc = "A 100-round pan magazine for the Pounder submachine gun."
 	icon_state = "firestorm_pan"
 	base_icon_state = "firestorm_pan"
 	ammo_type = /obj/item/ammo_casing/c22lr
 	caliber = "22lr"
-	max_ammo = 50
+	max_ammo = 100
 	w_class = WEIGHT_CLASS_NORMAL
 
 /obj/item/ammo_box/magazine/c22lr_pounder_pan/update_icon_state()
