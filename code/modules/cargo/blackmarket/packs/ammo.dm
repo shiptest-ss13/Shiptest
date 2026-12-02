@@ -331,7 +331,7 @@
 
 /datum/blackmarket_item/ammo/pounder_mag
 	name = "Pounder Pan Magazine"
-	desc = "A 50 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
+	desc = "A 100 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
 	item = /obj/item/ammo_box/magazine/c22lr_pounder_pan
 
 	cost_min = 150
