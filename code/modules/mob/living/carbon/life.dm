@@ -316,10 +316,11 @@
 		if(IS_ORGANIC_LIMB(limb))
 			organic_damage_total += limb.brute_dam + limb.burn_dam
 
-	var/try_passive_heal = (organic_damage_total + getToxLoss() + getOxyLoss() < 20) && (nutrition > NUTRITION_LEVEL_STARVING)
+	var/try_passive_heal = (organic_damage_total + getToxLoss() + getOxyLoss() < 20)
+	var/passive_heal_chance = nutrition > NUTRITION_LEVEL_STARVING ? 5 : 2.5 // ~400 seconds (6:40) to heal 10 damage, 800 (13:20) if you're starving
 
 	for(var/obj/item/bodypart/current_limb in limbs)
-		. |= current_limb.on_life(seconds_per_tick, times_fired, try_passive_heal)
+		. |= current_limb.on_life(seconds_per_tick, times_fired, try_passive_heal, passive_heal_chance)
 
 /mob/living/carbon/proc/handle_organs(seconds_per_tick, times_fired)
 	if(stat != DEAD)
