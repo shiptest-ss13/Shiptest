@@ -1895,7 +1895,7 @@
 /area/outpost/exterior/rock)
 "eh" = (
 /obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
-/obj/machinery/autodoc_vendor,
+/obj/structure/table/reinforced,
 /turf/open/floor/plasteel/tech,
 /area/outpost/medical)
 "ei" = (
@@ -5013,8 +5013,10 @@
 	dir = 5
 	},
 /obj/structure/railing{
-	dir = 1
+	dir = 1;
+	layer = 2.89
 	},
+/obj/machinery/vending/outpost_pharmacy,
 /turf/open/floor/plasteel/tech,
 /area/outpost/medical)
 "kT" = (
@@ -5401,6 +5403,7 @@
 	dir = 9;
 	layer = 2.89
 	},
+/obj/machinery/autodoc_vendor,
 /turf/open/floor/plasteel/tech,
 /area/outpost/medical)
 "lG" = (
