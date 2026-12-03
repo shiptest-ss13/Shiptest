@@ -47,7 +47,7 @@
 /obj/item/cutting_board/examine(mob/user)
 	. = ..()
 	. += span_notice("You can process food similar to a food processor by putting food on this and using a <b>knife</b> on it.")
-	. += span_notice("It can be (un)secured with <b>wrench</b>")
+	. += span_notice("It can be [anchored ? "unsecured" : "secured"] with <b>wrench</b>")
 	. += span_notice("You can make it drop its item with <b>Alt Click</b>")
 	if(length(contents))
 		. += span_notice("It has [contents[1]] sitting on it.")
