@@ -6,9 +6,9 @@
 	species_age_max = 280
 	mutant_bodyparts = list("vox_head_quills", "vox_neck_quills")
 	default_features = list("mcolor" = "0F0", "wings" = "None", "vox_head_quills" = "None", "vox_neck_quills" = "None")
-	meat = /obj/item/food/meat/slab/chicken
-	disliked_food = GRAIN
+	disliked_food = NONE
 	liked_food = MEAT
+	toxic_food = NONE
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP
 	loreblurb = "Vox are a big bird-like species with quills, much larger and much more long-lasting than other species. Sadly, not much else is known."
 	attack_verb = "slash"
@@ -89,15 +89,33 @@
 	offset_clothing = list(
 		"[SUIT_STORE_LAYER]" = list(
 							"[NORTH]" = list("x" = 8, "y" = 0),
-							"[EAST]" = list("x" = 8, "y" = 0),
+							"[EAST]" = list("x" = 16, "y" = 0),
 							"[SOUTH]" = list("x" = 8, "y" = 0),
-							"[WEST]" = list("x" =  -8, "y" = 0)
+							"[WEST]" = list("x" =  0, "y" = 0)
+							),
+		"[BACK_LAYER]" = list(
+							"[NORTH]" = list("x" = 8, "y" = 0),
+							"[EAST]" = list("x" = 16, "y" = 0),
+							"[SOUTH]" = list("x" = 8, "y" = 0),
+							"[WEST]" = list("x" =  0, "y" = 0)
 							),
 		"[EARS_LAYER]" = list(
 							"[NORTH]" = list("x" = 8, "y" = 0),
 							"[EAST]" = list("x" = 8, "y" = 0),
 							"[SOUTH]" = list("x" = 8, "y" = 0),
 							"[WEST]" = list("x" =  -8, "y" = 0)
+							),
+		"[UNIFORM_LAYER]" = list( // To catch uniform edgecases, these won't overwrite fallback sprites. They look slightly less horrible.
+							"[NORTH]" = list("x" = 9, "y" = 1),
+							"[EAST]" = list("x" = 12, "y" = 1),
+							"[SOUTH]" = list("x" = 9, "y" = 1),
+							"[WEST]" = list("x" =  6, "y" = 1)
+							),
+		"[FLOAT_LAYER]" = list( // For accessories
+							"[NORTH]" = list("x" = 9, "y" = 1),
+							"[EAST]" = list("x" = 14, "y" = 1),
+							"[SOUTH]" = list("x" = 9, "y" = 1),
+							"[WEST]" = list("x" =  4, "y" = 1)
 							),
 	)
 
