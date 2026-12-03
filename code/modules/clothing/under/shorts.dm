@@ -196,22 +196,22 @@
 /obj/item/clothing/under/shorts/pencilskirt/navy
 	name = "navy pencil skirt"
 	icon_state = "pencilskirtnavy"
-	current_skin = "white pencil skirt"
+	current_skin = "navy pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/tan
 	name = "tan pencil skirt"
 	icon_state = "pencilskirttan"
-	current_skin = "white pencil skirt"
+	current_skin = "tan pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/brown
 	name = "brown pencil skirt"
 	icon_state = "pencilskirtbrown"
-	current_skin = "white pencil skirt"
+	current_skin = "brown pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/olive
 	name = "olive pencil skirt"
 	icon_state = "pencilskirtolive"
-	current_skin = "white pencil skirt"
+	current_skin = "olive pencil skirt"
 
 /obj/item/clothing/under/shorts/cargo
 	name = "cargo shorts"
