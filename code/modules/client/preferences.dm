@@ -474,7 +474,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			if(pref_species.use_skintones)
 
 				dat += "<h3>Skin Tone</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_s_tone;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_s_tone;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=s_tone;task=input'>[skin_tone]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_SKIN_TONE]'>[(randomise[RANDOM_SKIN_TONE]) ? "Lock" : "Unlock"]</A>"
 				dat += "<br>"
@@ -483,7 +483,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			if(pref_species.use_height)
 
 				dat += "<h3>Height</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_height_filter;task=input'>&#8595;</a> <a href='byond://?_src_=prefs;preference=next_height_filter;task=input'>&#8593;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=height_filter;task=input'>[height_filter]</a><BR>"
 
 			// Everyone gets mutant colors now.
@@ -562,7 +562,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Face Marking</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_face_markings;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_face_markings;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=face_markings;task=input'>[features["face_markings"]]</a><BR>"
 
 				mutant_category++
@@ -575,7 +575,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Horns</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_horns;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_horns;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=horns;task=input'>[features["horns"]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
@@ -590,7 +590,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Frills</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_frills;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_frills;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=frills;task=input'>[features["frills"]]</a><BR>"
 
 				mutant_category++
@@ -603,7 +603,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Spines</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_spines;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_spines;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=spines;task=input'>[features["spines"]]</a><BR>"
 
 				mutant_category++
@@ -616,7 +616,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Body Markings</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_body_markings;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_body_markings;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=body_markings;task=input'>[features["body_markings"]]</a><BR>"
 
 				mutant_category++
@@ -629,7 +629,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Wings</h3>"
-
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothwing_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothwing_style;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=moth_wings;task=input'>[features["moth_wings"]]</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_wings_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_wings_color;task=input'>Change</a><BR>"
@@ -644,7 +643,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Fluff</h3>"
-
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothfluff_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothfluff_style;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=moth_fluff;task=input'>[features["moth_fluff"]]</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_neckfluff_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_neckfluff_color;task=input'>Change</a><BR>"
@@ -659,7 +657,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Markings</h3>"
-
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothmarkings_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothmarkings_style;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=moth_markings;task=input'>[features["moth_markings"]]</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_markings_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_markings_color;task=input'>Change</a><BR>"
@@ -674,7 +671,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Antennae</h3>"
-
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothantennae_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothantennae_style;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=moth_antennae;task=input'>[features["moth_antennae"]]</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_antennae_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_antennae_color;task=input'>Change</a><BR>"
@@ -689,7 +685,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 				dat += "<h3>Extra Legs</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_spider_legs;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_spider_legs;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=spider_legs;task=input'>[features["spider_legs"]]</a><BR>"
 
 				mutant_category++
@@ -701,7 +697,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 				dat += "<h3>Spinneret</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_spider_spinneret;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_spider_spinneret;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=spider_spinneret;task=input'>[features["spider_spinneret"]]</a><BR>"
 
 				mutant_category++
@@ -714,7 +710,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Screen Style</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_ipc_screen;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_ipc_screen;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=ipc_screen;task=input'>[features["ipc_screen"]]</a><BR>"
 
 				dat += "<span style='border: 1px solid #161616; background-color: #[eye_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=eyes;task=input'>Change</a><BR>"
@@ -729,7 +725,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Antenna Style</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_ipc_antenna;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_ipc_antenna;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=ipc_antenna;task=input'>[features["ipc_antenna"]]</a><BR>"
 
 				dat += "<span style='border:1px solid #161616; background-color: #[facial_hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=facial;task=input'>Change</a><BR>"
@@ -745,6 +741,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				dat += "<h3>Chassis Style</h3>"
 
+				dat += "<a href='byond://?_src_=prefs;preference=previous_ipc_chassis;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_ipc_chassis;task=input'>&gt;</a>"
 				var/datum/sprite_accessory/body/ipc_chassis/chassis_style = GLOB.ipc_chassis_list[features["ipc_chassis"]]
 				if(!chassis_style)
 					chassis_style = pick(GLOB.ipc_chassis_list)
@@ -776,6 +773,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Plumage</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_kepori_feathers;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_kepori_feathers;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_feathers;task=input'>[features["kepori_feathers"]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
@@ -790,6 +788,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Head Feathers</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_kepori_head_feathers;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_kepori_head_feathers;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_head_feathers;task=input'>[features["kepori_head_feathers"]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
@@ -803,6 +802,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Body Feathers</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_kepori_body_feathers;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_kepori_body_feathers;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_body_feathers;task=input'>[features["kepori_body_feathers"]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
@@ -816,6 +816,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Tail Feathers</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_kepori_tail_feathers;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_kepori_tail_feathers;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_tail_feathers;task=input'>[features["kepori_tail_feathers"]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
@@ -829,6 +830,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Vox Head Quills</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_vox_head_quills;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_vox_head_quills;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=vox_head_quills;task=input'>[features["vox_head_quills"]]</a><BR>"
 				//dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				//dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
@@ -843,6 +845,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Vox Neck Quills</h3>"
+				dat += "<a href='byond://?_src_=prefs;preference=previous_vox_neck_quills;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_vox_neck_quills;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=vox_neck_quills;task=input'>[features["vox_neck_quills"]]</a><BR>"
 				//dat += "<span style='border:1px solid #161616; background-color: #[facial_hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=facial;task=input'>Change</a><BR>"
 				//dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_FACIAL_HAIR_COLOR]'>[(randomise[RANDOM_FACIAL_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
@@ -857,7 +860,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Mutant Ears</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_ears;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_ears;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=ears;task=input'>[features["ears"]]</a><BR>"
 
 				mutant_category++
@@ -870,7 +873,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Horns</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_elzu_horns;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_elzu_horns;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=elzu_horns;task=input'>[features["elzu_horns"]]</a><BR>"
 
 				mutant_category++
@@ -908,7 +911,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Wings</h3>"
-
+				dat += "<a href='byond://?_src_=prefs;preference=previous_wings;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_wings;task=input'>&gt;</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=wings;task=input'>[features["wings"]]</a><BR>"
 
 				mutant_category++
@@ -1987,6 +1990,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_height)
 						height_filter = new_height
 
+				if("next_height_filter")
+					var/list/height_filters_available = list()
+					height_filters_available ^= GLOB.height_filters
+					height_filter = next_list_item(height_filter, height_filters_available)
+
+				if("previous_height_filter")
+					var/list/height_filters_available = list()
+					height_filters_available ^= GLOB.height_filters
+					height_filter = previous_list_item(height_filter, height_filters_available)
 
 				if("mutant_color")
 					var/new_mutantcolor = input(user, "Choose your character's primary alien/mutant color:", "Character Preferences","#" + features["mcolor"]) as color|null
@@ -2036,11 +2048,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_face_markings)
 						features["face_markings"] = new_face_markings
 
+				if("next_face_markings")
+					features["face_markings"] = next_list_item(features["face_markings"], GLOB.face_markings_list)
+
+				if("previous_face_markings")
+					features["face_markings"] = previous_list_item(features["face_markings"], GLOB.face_markings_list)
+
 				if("horns")
 					var/new_horns
 					new_horns = tgui_input_list(user, "Choose your character's horns:", "Character Preferences", GLOB.horns_list)
 					if(new_horns)
 						features["horns"] = new_horns
+
+				if("next_horns")
+					features["horns"] = next_list_item(features["horns"], GLOB.horns_list)
+
+				if("previous_horns")
+					features["horns"] = previous_list_item(features["horns"], GLOB.horns_list)
 
 				if("ears")
 					var/new_ears
@@ -2048,11 +2072,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_ears)
 						features["ears"] = new_ears
 
+				if("next_ears")
+					features["ears"] = next_list_item(features["ears"], GLOB.ears_list)
+
+				if("previous_ears")
+					features["ears"] = previous_list_item(features["ears"], GLOB.ears_list)
+
 				if("wings")
 					var/new_wings
 					new_wings = tgui_input_list(user, "Choose your character's wings:", "Character Preferences", GLOB.r_wings_list)
 					if(new_wings)
 						features["wings"] = new_wings
+
+				if("next_wings")
+					features["wings"] = next_list_item(features["wings"], GLOB.r_wings_list)
+
+				if("previous_wings")
+					features["wings"] = previous_list_item(features["wings"], GLOB.r_wings_list)
 
 				if("frills")
 					var/new_frills
@@ -2060,17 +2096,35 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_frills)
 						features["frills"] = new_frills
 
+				if("next_frills")
+					features["frills"] = next_list_item(features["frills"], GLOB.frills_list)
+
+				if("previous_frills")
+					features["frills"] = previous_list_item(features["frills"], GLOB.frills_list)
+
 				if("spines")
 					var/new_spines
 					new_spines = tgui_input_list(user, "Choose your character's spines:", "Character Preferences", GLOB.spines_list)
 					if(new_spines)
 						features["spines"] = new_spines
 
+				if("next_spines")
+					features["spines"] = next_list_item(features["spines"], GLOB.spines_list)
+
+				if("previous_spines")
+					features["spines"] = previous_list_item(features["spines"], GLOB.spines_list)
+
 				if("body_markings")
 					var/new_body_markings
 					new_body_markings = tgui_input_list(user, "Choose your character's body markings:", "Character Preferences", GLOB.body_markings_list)
 					if(new_body_markings)
 						features["body_markings"] = new_body_markings
+
+				if("next_body_markings")
+					features["body_markings"] = next_list_item(features["body_markings"], GLOB.body_markings_list)
+
+				if("previous_body_markings")
+					features["body_markings"] = previous_list_item(features["body_markings"], GLOB.body_markings_list)
 
 				if("moth_head")
 					var/new_moth_head
@@ -2182,11 +2236,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_spider_legs)
 						features["spider_legs"] = new_spider_legs
 
+				if("next_spider_legs")
+					features["spider_legs"] = next_list_item(features["spider_legs"], GLOB.spider_legs_list)
+
+				if("previous_spider_legs")
+					features["spider_legs"] = previous_list_item(features["spider_legs"], GLOB.spider_legs_list)
+
 				if("spider_spinneret")
 					var/new_spider_spinneret
 					new_spider_spinneret = tgui_input_list(user, "Choose your character's spinneret markings:", "Character Preferences", GLOB.spider_spinneret_list)
 					if(new_spider_spinneret)
 						features["spider_spinneret"] = new_spider_spinneret
+
+				if("next_spider_spinneret")
+					features["spider_spinneret"] = next_list_item(features["spider_spinneret"], GLOB.spider_spinneret_list)
+
+				if("previous_spider_spinneret")
+					features["spider_spinneret"] = previous_list_item(features["spider_spinneret"], GLOB.spider_spinneret_list)
 
 				if("ipc_screen")
 					var/new_ipc_screen
@@ -2196,6 +2262,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_ipc_screen)
 						features["ipc_screen"] = new_ipc_screen
 
+				if("next_ipc_screen")
+					features["ipc_screen"] = next_list_item(features["ipc_screen"], GLOB.ipc_screens_list)
+
+				if("previous_ipc_screen")
+					features["ipc_screen"] = previous_list_item(features["ipc_screen"], GLOB.ipc_screens_list)
+
 				if("ipc_antenna")
 					var/new_ipc_antenna
 
@@ -2204,6 +2276,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_ipc_antenna)
 						features["ipc_antenna"] = new_ipc_antenna
 
+				if("next_ipc_antenna")
+					features["ipc_antenna"] = next_list_item(features["ipc_antenna"], GLOB.ipc_antennas_list)
+
+				if("previous_ipc_antenna")
+					features["ipc_antenna"] = previous_list_item(features["ipc_antenna"], GLOB.ipc_antennas_list)
+
 				if("ipc_chassis")
 					var/new_ipc_chassis
 
@@ -2211,6 +2289,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 					if(new_ipc_chassis)
 						features["ipc_chassis"] = new_ipc_chassis
+
+				if("next_ipc_chassis")
+					features["ipc_chassis"] = next_list_item(features["ipc_chassis"], GLOB.ipc_chassis_list)
+
+				if("previous_ipc_chassis")
+					features["ipc_chassis"] = previous_list_item(features["ipc_chassis"], GLOB.ipc_chassis_list)
 
 				if("ipc_brain")
 					var/new_ipc_brain
@@ -2224,10 +2308,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if (new_kepori_feathers)
 						features["kepori_feathers"] = new_kepori_feathers
 
+				if("next_kepori_feathers")
+					features["kepori_feathers"] = next_list_item(features["kepori_feathers"], GLOB.kepori_feathers_list)
+
+				if("previous_kepori_feathers")
+					features["kepori_feathers"] = previous_list_item(features["kepori_feathers"], GLOB.kepori_feathers_list)
+
 				if("kepori_head_feathers")
 					var/new_kepori_feathers
 					new_kepori_feathers = tgui_input_list(user, "Choose your character's head feathers:", "Character Preferences", GLOB.kepori_head_feathers_list)
 						features["kepori_head_feathers"] = new_kepori_feathers
+
+				if("next_kepori_head_feathers")
+					features["kepori_head_feathers"] = next_list_item(features["kepori_head_feathers"], GLOB.kepori_head_feathers_list)
+
+				if("previous_kepori_head_feathers")
+					features["kepori_head_feathers"] = previous_list_item(features["kepori_head_feathers"], GLOB.kepori_head_feathers_list)
+
 
 				if("kepori_body_feathers")
 					var/new_kepori_feathers
@@ -2235,11 +2332,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if (new_kepori_feathers)
 						features["kepori_body_feathers"] = new_kepori_feathers
 
+				if("next_kepori_body_feathers")
+					features["kepori_body_feathers"] = next_list_item(features["kepori_body_feathers"], GLOB.kepori_body_feathers_list)
+
+				if("previous_kepori_body_feathers")
+					features["kepori_body_feathers"] = previous_list_item(features["kepori_body_feathers"], GLOB.kepori_body_feathers_list)
+
 				if("kepori_tail_feathers")
 					var/new_kepori_feathers
 					new_kepori_feathers = tgui_input_list(user, "Choose your character's tail feathers:", "Character Preferences", GLOB.kepori_tail_feathers_list)
 					if (new_kepori_feathers)
 						features["kepori_tail_feathers"] = new_kepori_feathers
+
+				if("next_kepori_tail_feathers")
+					features["kepori_tail_feathers"] = next_list_item(features["kepori_tail_feathers"], GLOB.kepori_tail_feathers_list)
+
+				if("previous_kepori_tail_feathers")
+					features["kepori_tail_feathers"] = previous_list_item(features["kepori_tail_feathers"], GLOB.kepori_tail_feathers_list)
 
 				if("vox_head_quills")
 					var/new_vox_head_quills
@@ -2247,11 +2356,23 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if (new_vox_head_quills)
 						features["vox_head_quills"] = new_vox_head_quills
 
+				if("next_vox_head_quills")
+					features["vox_head_quills"] = next_list_item(features["vox_head_quills"], GLOB.vox_head_quills_list)
+
+				if("previous_vox_head_quills")
+					features["vox_head_quills"] = previous_list_item(features["vox_head_quills"], GLOB.vox_head_quills_list)
+
 				if("vox_neck_quills")
 					var/new_vox_neck_quills
 					new_vox_neck_quills = tgui_input_list(user, "Choose your character's face type:", "Character Preferences", GLOB.vox_neck_quills_list)
 					if (new_vox_neck_quills)
 						features["vox_neck_quills"] = new_vox_neck_quills
+
+				if("next_vox_neck_quills")
+					features["vox_neck_quills"] = next_list_item(features["vox_neck_quills"], GLOB.vox_neck_quills_list)
+
+				if("previous_vox_neck_quills")
+					features["vox_neck_quills"] = previous_list_item(features["vox_neck_quills"], GLOB.vox_neck_quills_list)
 
 				if("elzu_horns")
 					var/new_elzu_horns
@@ -2259,10 +2380,22 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_elzu_horns)
 						features["elzu_horns"] = new_elzu_horns
 
+				if("next_elzu_horns")
+					features["elzu_horns"] = next_list_item(features["elzu_horns"], GLOB.elzu_horns_list)
+
+				if("previous_elzu_horns")
+					features["elzu_horns"] = previous_list_item(features["elzu_horns"], GLOB.elzu_horns_list)
+
 				if("s_tone")
 					var/new_s_tone = tgui_input_list(user, "Choose your character's skin-tone:", "Character Preferences", GLOB.skin_tones)
 					if(new_s_tone)
 						skin_tone = new_s_tone
+
+				if("next_s_tone")
+					skin_tone = next_list_item(skin_tone, GLOB.skin_tones)
+
+				if("previous_s_tone")
+					skin_tone = previous_list_item(skin_tone, GLOB.skin_tones)
 
 				if("ooccolor")
 					var/new_ooccolor = input(user, "Choose your OOC color:", "Game Preference",ooccolor) as color|null
