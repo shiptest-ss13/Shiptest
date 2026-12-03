@@ -86,6 +86,8 @@
 		flag_list += span_boldnotice("Burn Treatment")
 	if(heal_flags & DO_TOX)
 		flag_list += span_boldnotice("Toxin Purge")
+	if(heal_flags & DO_OXY)
+		flag_list += span_boldnotice("Respiratory Damage")
 	if(heal_flags & DO_CLONE)
 		flag_list += span_boldnotice("Cellular Damage")
 	if(heal_flags & DO_WOUNDS)
@@ -204,7 +206,7 @@
 
 //Behaviour for dragging & dropping patients.
 /obj/machinery/autodoc/MouseDrop_T(mob/living/carbon/target, mob/user)
-	if(!istype(target) || user.incapacitated() || !target.Adjacent(user) || !Adjacent(user) || !ismob(target) || (!ishuman(user) && !iscyborg(user)) || !istype(user.loc, /turf) || target.buckled)
+	if(!istype(target) || user.is_incapacitated() || !target.Adjacent(user) || !Adjacent(user) || !ismob(target) || (!ishuman(user) && !iscyborg(user)) || !istype(user.loc, /turf) || target.buckled)
 		return
 
 	if(!state_open)
@@ -412,6 +414,12 @@
 		total_damage += max(patient.getToxLoss(), (patient.radiation / 2), highest_volume)
 		. = TRUE
 
+	if(proc_disk.heal_flags & DO_OXY && patient.getOxyLoss() > 0)
+		if(operating)
+			patient.adjustOxyLoss(heal_amount * seconds_per_tick)
+		total_damage += patient.getOxyLoss()
+		. = TRUE
+
 	if(proc_disk.heal_flags & DO_CLONE && patient.getCloneLoss() > 0)
 		if(operating)
 			patient.adjustCloneLoss(heal_amount * seconds_per_tick)
@@ -451,7 +459,7 @@
 			patient.set_heartattack(FALSE)
 			patient.emote("gasp")
 			patient.set_timed_status_effect(200 SECONDS, /datum/status_effect/jitter, only_if_higher = TRUE)
-			patient.adjustOxyLoss(60)
+			patient.adjustOxyLoss(30)
 			SEND_SIGNAL(occupant, COMSIG_LIVING_MINOR_SHOCK)
 			say("Rescusitation successful.")
 			if (patient.health > HEALTH_THRESHOLD_FULLCRIT)
@@ -607,6 +615,7 @@
 	data["do_brute"] = DO_BRUTE
 	data["do_burn"] = DO_BURN
 	data["do_tox"] = DO_TOX
+	data["do_oxy"] = DO_OXY
 	data["do_clone"] = DO_CLONE
 
 	data["do_organs"] = DO_ORGANS

@@ -179,3 +179,4 @@
 #define DO_WOUNDS (1<<5)
 #define DO_REPLACE (1<<6)
 #define DO_REVIVE (1<<7)
+#define DO_OXY (1<<8)
