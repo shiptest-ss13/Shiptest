@@ -301,12 +301,25 @@
 	if(stam_regen_start_time <= world.time)
 		if(HAS_TRAIT_FROM(src, TRAIT_INCAPACITATED, STAMINA))
 			. |= BODYPART_LIFE_UPDATE_HEALTH //make sure we remove the stamcrit
+
+	var/organic_damage_total = getToxLoss() + getOxyLoss()
+	var/list/obj/item/bodypart/limbs = list()
+
 	var/obj/item/bodypart/limb
 	for(var/zone in bodyparts)
 		limb = bodyparts[zone]
 		if(!limb)
 			continue
-		. |= limb.on_life(seconds_per_tick, times_fired)
+
+		limbs += limb
+
+		if(IS_ORGANIC_LIMB(limb))
+			organic_damage_total += limb.brute_dam + limb.burn_dam
+
+	var/try_passive_heal = (organic_damage_total + getToxLoss() + getOxyLoss() < 20) && (nutrition > NUTRITION_LEVEL_STARVING)
+
+	for(var/obj/item/bodypart/current_limb in limbs)
+		. |= current_limb.on_life(seconds_per_tick, times_fired, try_passive_heal)
 
 /mob/living/carbon/proc/handle_organs(seconds_per_tick, times_fired)
 	if(stat != DEAD)
