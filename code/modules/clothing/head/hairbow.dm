@@ -2,6 +2,7 @@
 /obj/item/clothing/head/hairbow
 	name = "hairbow"
 	desc = "A big ribbon for tying up your hair. Cute!"
+	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/clothing/head/color.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head/color.dmi'
 	icon_state = "hairbowwhite"
