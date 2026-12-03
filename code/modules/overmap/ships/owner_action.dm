@@ -294,13 +294,14 @@
 		to_chat(sender, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
 		return
 	// if the app isn't found, or it's not in the parent ship's application list
-	if(!target_app || !target_app.app_key || target_app != LAZYACCESS(parent_ship.applications, ckey(target_app.app_key)))
+	if(!target_app.app_mob || !target_app.app_key || target_app != LAZYACCESS(parent_ship.applications, ckey(target_app.app_key)))
 		to_chat(sender, span_warning("Application no longer valid."), MESSAGE_TYPE_INFO)
 		return TRUE
 	var/message = tgui_input_text(sender, "Enter a message for the applicant to receive", "Ship Application Message", , 1024, FALSE, TRUE)
 	if(message && length(message) && target_app.status == SHIP_APPLICATION_PENDING)
 		to_chat(sender, span_notice("Message sent."), MESSAGE_TYPE_INFO)
 		SEND_SOUND(target_app.app_mob, sound('sound/misc/mail.ogg', volume=50))
+		message_admins("APP MESSAGE: [ADMIN_LOOKUPFLW(usr)] sent application message: (\"[message]\") to: ([ADMIN_LOOKUP(target_app.app_mob)] : [parent_ship.name]).")
 		usr.log_talk(message, LOG_LOOC, tag="ship application message: [parent_ship.owner_mob] to [target_app.app_mob]")
 		to_chat(target_app.app_mob,
 			"<span class='looc'>You have received a message to your application from ([parent_ship.name]): [message]\n" + "<a href='byond://?src=[REF(src)];response=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
@@ -321,6 +322,7 @@
 	if(message && length(message) && target_app.status == SHIP_APPLICATION_PENDING)
 		to_chat(target_app.app_mob, span_notice("Message sent."), MESSAGE_TYPE_INFO)
 		SEND_SOUND(parent_ship.owner_mob, sound('sound/misc/mail.ogg', volume=50))
+		message_admins("APP RESPONSE: [ADMIN_LOOKUP(usr)] sent application response: (\"[message]\") to: ([ADMIN_LOOKUPFLW(parent_ship.owner_mob)] : [parent_ship.name]).")
 		usr.log_talk(message, LOG_LOOC, tag="ship application response: [target_app.app_mob] to [parent_ship.owner_mob]")
 		to_chat(parent_ship.owner_mob, "<span class='looc'>You have received a message from applicant ([target_app.app_name]: [target_app.app_job]): [message]\n" + "<a href='byond://?src=[REF(src)];sendMessage=1;ref=[REF(target_app)]'>(RESPOND)</a></span>", MESSAGE_TYPE_INFO)
 	return TRUE
