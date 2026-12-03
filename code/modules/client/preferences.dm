@@ -163,6 +163,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							BODY_ZONE_R_LEG = PROSTHETIC_NORMAL,
 							BODY_ZONE_TAIL = PROSTHETIC_NORMAL,
 						)
+	/// Physical/Mental attributes of this character. (1-10)
+	var/list/abilities = list(
+		ABILITY_STR = ABILITY_MIDPOINT,
+		ABILITY_FIN = ABILITY_MIDPOINT,
+		ABILITY_END = ABILITY_MIDPOINT,
+		ABILITY_INT = ABILITY_MIDPOINT,
+		ABILITY_PER = ABILITY_MIDPOINT,
+	)
+	/// Learned skills this character has.
+	var/list/skills = list()
+	/// Cached total ability costs of all skills selected.
+	var/list/cached_skill_costs = list()
 	var/fbp = FALSE
 	var/scarred_eye_side = SCAR_RIGHT
 	var/list/alt_titles_preferences = list()
@@ -336,6 +348,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<center><h2>Quirk Setup</h2>"
 				dat += "<a href='byond://?_src_=prefs;preference=trait;task=menu'>Configure Quirks</a><br></center>"
 				dat += "<center><b>Current Quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
+
+			dat += "<a href='byond://?_src_=prefs;preference=skills'>Skills Setup</a>"
+
 			dat += "<h2>Identity</h2>"
 			dat += "<table width='100%'><tr><td width='24%' valign='top'>"
 			if(is_banned_from(user.ckey, "Appearance"))
@@ -400,16 +415,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<a href='byond://?_src_=prefs;preference=ai_core_icon;task=input'><b>Preferred AI Core Display:</b> [preferred_ai_core_display]</a><br>"
 
 			dat += "<td><h2>Languages</h2><table>"
-			dat += "<tr><td><b>[get_language_point_balance()]</b> points left.</td></tr>"
 			dat += "<tr><td><a href='byond://?_src_=prefs;preference=native_language;task=input'><b>Native Language: </b>[initial(native_language.name)]</a></td></tr>"
-			if(!learned_languages?.len)
-				learned_languages = sanitize_learned_languages()
-			for(var/datum/language/lang_type as anything in learned_languages)
-				if(lang_type == native_language)
-					continue
-				dat += "<tr><td><b>[initial(lang_type.name)]: </b></td>"
-				dat += "<td><a href='byond://?_src_=prefs;preference=learned_language;task=input;language=[REF(GLOB.language_datum_instances[lang_type])]'>[learned_languages[lang_type]]</a></td></tr>"
-			dat += "<tr><td><a href='byond://?_src_=prefs;preference=reset_languages;task=input'>Reset Languages</a></td></tr></table></td>"
 
 			dat += "</tr></table>"
 
@@ -1539,54 +1545,49 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		if(SSquirks.quirk_points[q] > 0)
 			.++
 
-/datum/preferences/proc/sanitize_learned_languages(list/language_list)
-	var/list/new_language_list = list()
-	for(var/datum/language/lang_type as anything in subtypesof(/datum/language))
-		if(!(initial(lang_type.flags) & ROUNDSTART_LANGUAGE))
-			continue
-		if(!(lang_type in language_list))
-			new_language_list[lang_type] = LANGUAGE_UNKNOWN
-			continue
-		new_language_list[lang_type] = language_list[lang_type]
-	return new_language_list
+/datum/preferences/proc/ability_points_available()
+	var/points_remaining = ABILITY_POINTS_TOTAL
+	for(var/ability in abilities)
+		points_remaining -= abilities[ability]
+	return points_remaining
 
-/datum/preferences/proc/get_language_point_balance()
-	var/points_balance = MAX_LANGUAGE_POINTS
-	var/list/checked_langs = list()
-	for(var/datum/language/lang_type as anything in learned_languages)
-		if(lang_type == native_language)
-			continue // this should happen but just in case
-		var/level = learned_languages[lang_type]
-		if(level == LANGUAGE_UNKNOWN)
+/datum/preferences/proc/update_skill_costs()
+	cached_skill_costs = list()
+	var/list/ab_costs
+	var/datum/skill/skill
+	for(var/skill_type in skills)
+		skill = SSskills.all_skills[skill_type]
+		if(!skill)
+			stack_trace("Invalid skill [skill_type]!")
 			continue
-		points_balance -= language_level_data[learned_languages[lang_type]][INDEX_POINT_COST]
-		var/discount = get_intelligibility_discount(lang_type, native_language)
-		if(discount < MAXIMUM_POINT_DISCOUNT)
-			for(var/datum/language/mutual_type as anything in checked_langs)
-				if(level != LANGUAGE_FLUENT && learned_languages[mutual_type] != LANGUAGE_FLUENT)
-					continue
-				discount = max(discount, get_intelligibility_discount(lang_type, mutual_type))
-				if(discount >= MAXIMUM_POINT_DISCOUNT)
-					break
-		points_balance += discount
-		checked_langs += lang_type
-	if("Trilingual" in all_quirks)
-		points_balance += 2
-	if("Polyglot" in all_quirks)
-		points_balance += 5
-	if("Monolingual" in all_quirks)
-		points_balance -= 2
-	return points_balance
+		ab_costs = skill.get_costs(src)
+		for(var/ability in ab_costs)
+			cached_skill_costs[ability] += ab_costs[ability]
 
-/datum/preferences/proc/get_intelligibility_discount(datum/language/first_type, datum/language/second_type)
-	var/datum/language/first_instance = GLOB.language_datum_instances[first_type]
-	var/datum/language/second_instance = GLOB.language_datum_instances[second_type]
-	var/intelligibility = max(first_instance.mutual_understanding?[second_type], second_instance.mutual_understanding?[first_type])
-	if(intelligibility >= POINT_DISCOUNT_THRESHOLD_HIGH)
-		return 2
-	if(intelligibility >= POINT_DISCOUNT_THRESHOLD_LOW)
-		return 1
-	return 0
+/datum/preferences/proc/sanitize_abilities(list/abilities_list)
+	var/list/new_abilities_list = list()
+	for(var/ability in ALL_ABILITIES)
+		new_abilities_list[ability] = clamp(abilities_list?[ability] || ABILITY_MIDPOINT, 1, ABILITY_MAX)
+	if(ability_points_available() < 0)
+		for(var/ability in new_abilities_list)
+			new_abilities_list[ability] = ABILITY_MIDPOINT
+		to_chat(parent, span_userdanger("Your ability points have been reset!"))
+	return new_abilities_list
+
+/datum/preferences/proc/sanitize_skills(list/skills_list)
+	var/list/new_skills_list = list()
+	var/datum/skill/skill
+	for(var/skill_type in skills_list)
+		skill = SSskills.all_skills[skill_type]
+		if(!skill)
+			to_chat(parent, span_warning("Some of your selected skills have been removed from the game."))
+			continue
+		new_skills_list += skill_type
+	return new_skills_list
+
+/datum/preferences/proc/late_sanitize_skills()
+	skills = sanitize_skills(skills)
+	update_skill_costs()
 
 /// Cleans up any cases of limbs being where they shouldn't when loading prefs or changing character species. Fairly expensive, so only use it when needed.
 /datum/preferences/proc/sanitize_custom_limbs(list/limbs_list, species_change = FALSE)
@@ -1713,6 +1714,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				SetQuirks(user)
 			else
 				SetQuirks(user)
+		return TRUE
+
+	if(href_list["preference"] == "skills")
+		SSskills.ui_interact(user)
 		return TRUE
 
 	if(href_list["preference"] == "gear")
@@ -2294,45 +2299,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					var/datum/language/new_lang = language_list[tgui_input_list(user, "Select a native language:", "Native Language", language_list)]
 					if(ispath(new_lang, /datum/language) && (initial(new_lang.flags) & ROUNDSTART_LANGUAGE)) // double-check to prevent exploits to gain codespeak or something as a native language
 						native_language = new_lang
-						learned_languages[new_lang] = LANGUAGE_UNKNOWN
-
-				if("learned_language")
-					var/datum/language/selected_lang = locate(href_list["language"])
-					if(selected_lang.type == native_language) // wuh oh
-						CRASH("[usr] attempted to change level of understanding for [selected_lang] despite it being their native language!")
-					if(selected_lang && (selected_lang.flags & ROUNDSTART_LANGUAGE)) // no using html exploits to learn codespeak
-						var/discount = get_intelligibility_discount(selected_lang.type, native_language)
-						if(discount < MAXIMUM_POINT_DISCOUNT)
-							for(var/datum/language/lang_type as anything in learned_languages)
-								if(learned_languages[lang_type] != LANGUAGE_FLUENT)
-									continue
-								discount = max(discount, get_intelligibility_discount(selected_lang.type, lang_type))
-								if(discount >= MAXIMUM_POINT_DISCOUNT)
-									break
-						var/list/level_options = list()
-						for(var/option in language_level_data)
-							var/cost = language_level_data[option][INDEX_POINT_COST]
-							if(cost && cost <= discount)
+						var/datum/skill/language/lang_skill
+						for(var/skill_type in skills) // this is annoying
+							lang_skill = SSskills.all_skills[skill_type]
+							if(istype(lang_skill, /datum/skill/language))
 								continue
-							level_options["[option] ([cost ? (cost - discount) : 0])"] = option
-						var/understanding = level_options[tgui_input_list(
-							user,
-							"Select level of understanding for [selected_lang.name]. [discount ? "Discounted by [discount] points due to mutual intelligibility." : ""]",
-							"Learn Language",
-							level_options,
-						)]
-						if(!understanding)
-							return
-						if(!(understanding in language_level_data))
-							CRASH("[usr] attempted to set level of understanding for [selected_lang.type] to \"[understanding]\"")
-						var/old_value = learned_languages[selected_lang.type]
-						learned_languages[selected_lang.type] = understanding
-						if(get_language_point_balance() < 0 && understanding != LANGUAGE_UNKNOWN) // in case something breaks REAL bad, you can still disable languages to fix it
-							learned_languages[selected_lang.type] = old_value
-							to_chat(usr, span_warning("You don't have enough language points!"))
-
-				if("reset_languages")
-					learned_languages = sanitize_learned_languages()
+							if(lang_skill::lang_type == native_language)
+								skills -= skill_type
+								break
 
 				if ("clientfps")
 					var/desiredfps = input(user, "Choose your desired fps. (0 = default, 60 FPS))", "Character Preference", clientfps)  as null|num //WS Edit - Client FPS Tweak -
@@ -2863,26 +2837,20 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		character.update_body_parts(TRUE)
 	character.set_mob_height(GLOB.height_filters[height_filter])
 
-	if(!character_setup && get_language_point_balance() < 0)
-		learned_languages = sanitize_learned_languages() // no exploits allowed
 	character.grant_language(native_language)
 	character.get_language_holder().selected_language = native_language
-	for(var/datum/language/lang_type as anything in learned_languages)
-		if(lang_type == native_language)
-			continue
-		var/understanding = language_level_data[learned_languages[lang_type]][INDEX_UNDERSTANDING]
-		switch(understanding)
-			if(100 to INFINITY)
-				character.grant_language(lang_type)
-			if(POINT_DISCOUNT_THRESHOLD_HIGH to 100)
-				character.grant_language(lang_type, SPOKEN_LANGUAGE)
-				character.remove_language(lang_type, UNDERSTOOD_LANGUAGE)
-				character.grant_partial_language(lang_type, understanding)
-			if(POINT_DISCOUNT_THRESHOLD_LOW to POINT_DISCOUNT_THRESHOLD_HIGH)
-				character.remove_language(lang_type)
-				character.grant_partial_language(lang_type, understanding)
-			if(0 to POINT_DISCOUNT_THRESHOLD_LOW)
-				character.remove_language(lang_type)
+	if(!character_setup)
+		character.physiology.abilities = abilities.Copy()
+		if(!character.mind)
+			character.mind_initialize()
+		character.mind.skills |= skills
+		var/datum/skill/skill
+		for(var/skill_type in skills)
+			skill = SSskills.all_skills[skill_type]
+			if(!skill)
+				stack_trace("Invalid skill [skill_type]!")
+				continue
+			skill.on_apply(character)
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)

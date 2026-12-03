@@ -20,8 +20,6 @@
 	var/other_delay = 0
 	/// If we've still got more and the patient is still hurt, should we keep going automatically?
 	var/repeating = FALSE
-	/// How much medical XP is given per use?
-	var/experience_given = 1
 	/// Sound/Sounds to play when this is applied
 	var/apply_sounds
 	/// How much brute we heal per application. This is the only number that matters for simplemobs

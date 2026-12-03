@@ -124,17 +124,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 			pronouns = "It"
 		else
 			pronouns = "They"
-	if(current_version < 44)
-		for(var/datum/language/lang_type as anything in learned_languages)
-			switch(learned_languages[lang_type])
-				if("Unknown (0)")
-					learned_languages[lang_type] = LANGUAGE_UNKNOWN
-				if("Recognized (1)")
-					learned_languages[lang_type] = LANGUAGE_FAMILIAR
-				if("Familiar (2)")
-					learned_languages[lang_type] = LANGUAGE_CONVERSATIONAL
-				if("Fluent (3)")
-					learned_languages[lang_type] = LANGUAGE_FLUENT
+
 	if(current_version < 45)
 		var/list/prosthetic_limbs = list()
 		READ_FILE(S["prosthetic_limbs"], prosthetic_limbs)
@@ -513,6 +503,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["randomise"],  randomise)
 	READ_FILE(S["height_filter"], height_filter)
 	READ_FILE(S["custom_limbs"], custom_limbs)
+	READ_FILE(S["abilities"], abilities)
+	READ_FILE(S["skills"], skills)
 	READ_FILE(S["learned_languages"], learned_languages)
 	READ_FILE(S["native_language"], native_language)
 	native_language ||= /datum/language/galactic_common
@@ -601,8 +593,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	real_name = reject_bad_name(real_name)
 	gender = sanitize_gender(gender)
 	pronouns = sanitize_pronouns(pronouns)
-	learned_languages = sanitize_learned_languages(learned_languages)
 	custom_limbs = sanitize_custom_limbs(custom_limbs, FALSE)
+	abilities = sanitize_abilities(abilities)
+	if(SSskills.initialized)
+		skills = sanitize_skills(skills)
+		update_skill_costs()
+	else
+		SSskills.defer_pref_update(src)
+
 	if(!real_name)
 		real_name = random_unique_name(gender)
 
@@ -737,6 +735,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["generic_adjective"]			, generic_adjective)
 	WRITE_FILE(S["height_filter"]				, height_filter)
 	WRITE_FILE(S["custom_limbs"]				, custom_limbs)
+	WRITE_FILE(S["abilities"]					, abilities)
+	WRITE_FILE(S["skills"]						, skills)
 	WRITE_FILE(S["learned_languages"]			, learned_languages)
 	WRITE_FILE(S["native_language"]				, native_language)
 	WRITE_FILE(S["feature_mcolor"]				, features["mcolor"])

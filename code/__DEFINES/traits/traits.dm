@@ -265,6 +265,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_ABDUCTOR_TRAINING "abductor-training"
 #define TRAIT_ABDUCTOR_SCIENTIST_TRAINING "abductor-scientist-training"
 #define TRAIT_SURGEON "surgeon"
+#define TRAIT_MECHANIC "mechanic"
+#define TRAIT_MINER "miner"
 #define TRAIT_STRONG_GRABBER "strong_grabber"
 #define TRAIT_MAGIC_CHOKE "magic_choke"
 #define TRAIT_SOOTHED_THROAT "soothed-throat"
@@ -333,6 +335,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_COLORBLIND "colorblind"
 /// You flip over when you lie down.
 #define TRAIT_FLIP_ON_LYING "flip_on_lying"
+/// Fast swimming!
+#define TRAIT_SWIMMER "swimmer"
 
 /* Traits for ventcrawling.
  * Both give access to ventcrawling, but *_NUDE requires the user to be

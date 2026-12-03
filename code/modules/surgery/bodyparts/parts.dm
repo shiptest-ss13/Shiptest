@@ -463,6 +463,8 @@
 	var/wagging = FALSE
 	/// Allows equipping certain storage items
 	var/sturdy = TRUE
+	/// Can be used as a weapon
+	var/weaponized = FALSE
 
 /obj/item/bodypart/tail/set_owner(new_owner)
 	. = ..()

@@ -1355,6 +1355,13 @@
 		return FALSE
 	return ..()
 
+/mob/living/carbon/human/get_ability(ability)
+	return physiology.abilities[ability]
+
+/// Checks the modifier of a mob's ability score. Defaults to zero.
+/mob/living/carbon/human/get_ability_modifier(ability)
+	return physiology.abilities[ability] - ABILITY_MIDPOINT
+
 /mob/living/carbon/human/monkeybrain
 	ai_controller = /datum/ai_controller/monkey
 

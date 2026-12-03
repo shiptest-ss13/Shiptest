@@ -980,9 +980,10 @@
  *
  * Not recommended to use, listen for the [COMSIG_ATOM_DIR_CHANGE] signal instead (sent by this proc)
  */
-/atom/proc/setDir(newdir)
+/atom/proc/setDir(newdir, forced = FALSE)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_ATOM_DIR_CHANGE, dir, newdir)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_DIR_CHANGE, dir, newdir, forced) & COMPONENT_BLOCK_DIR_CHANGE)
+		return
 	dir = newdir
 
 ///Handle melee attack by a mech
