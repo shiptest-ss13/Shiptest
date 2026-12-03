@@ -377,6 +377,8 @@
 	icon_state = "smallbow"
 	icon = 'icons/obj/clothing/head/color.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head/color.dmi'
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
 	unique_reskin = list(
 		"small black hairbow" = "smallbow",
 		"small white hairbow" = "smallbow_white",

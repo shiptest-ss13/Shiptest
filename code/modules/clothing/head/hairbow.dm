@@ -7,6 +7,8 @@
 	icon_state = "hairbowwhite"
 	item_state = "hairbowwhite"
 	supports_variations = KEPORI_VARIATION | VOX_VARIATION
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
 	unique_reskin = list(
 		"white hairbow" = "hairbowwhite",
 		"grey hairbow" = "hairbowgrey",
