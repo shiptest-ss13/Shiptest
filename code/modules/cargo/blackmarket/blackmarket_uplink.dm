@@ -17,6 +17,7 @@
 	var/list/accessible_markets = list(/datum/blackmarket_market/blackmarket)
 	// Linked LTSRBT for uplink to send to.
 	var/obj/machinery/ltsrbt/target
+	var/market_timer
 
 /obj/item/blackmarket_uplink/Initialize()
 	. = ..()
@@ -25,6 +26,12 @@
 		var/list/categories = SSblackmarket.markets[viewing_market].categories
 		if(categories && categories.len)
 			viewing_category = categories[1]
+
+/obj/item/blackmarket_uplink/examine(mob/user)
+	. = ..()
+	if(viewing_market)
+		var/datum/blackmarket_market/to_view = SSblackmarket.markets[viewing_market]
+		. += span_notice("New sellers arrive in: [time2text(timeleft(to_view.cycle_timer),"mm:ss")].")
 
 /obj/item/blackmarket_uplink/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/holochip) || istype(I, /obj/item/spacecash/bundle) || istype(I, /obj/item/coin))

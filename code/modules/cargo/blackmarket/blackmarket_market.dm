@@ -11,10 +11,11 @@
 	/// Item categories available from this market, only items which are in these categories can be gotten from this market.
 	var/list/categories	= list()
 	var/local_good_id = 1 // each local good gets a number automatically assigned to it to prevent purchase of wrong items
+	var/cycle_timer
 
 /datum/blackmarket_market/New()
 	. = ..()
-	addtimer(CALLBACK(src, PROC_REF(cycle_stock)), 60 MINUTES, TIMER_STOPPABLE|TIMER_LOOP|TIMER_DELETE_ME)
+	cycle_timer = addtimer(CALLBACK(src, PROC_REF(cycle_stock)), 60 MINUTES, TIMER_STOPPABLE|TIMER_LOOP|TIMER_DELETE_ME)
 
 /datum/blackmarket_market/proc/cycle_stock()
 	var/list/pair_items_to_handle = list()
