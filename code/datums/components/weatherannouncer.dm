@@ -98,15 +98,19 @@
 
 /// Returns a string we should display to communicate what you should be doing
 /datum/component/weather_announcer/proc/get_warning_message()
-	if (!is_weather_dangerous)
-		return "No risk expected from incoming weather front."
 	switch(warning_level)
 		if(WEATHER_ALERT_CLEAR)
 			return "All clear, no weather alerts to report."
 		if(WEATHER_ALERT_INCOMING)
-			return "Weather front incoming, begin to seek shelter."
+			if(is_weather_dangerous)
+				return "Hazardous weather front incoming, begin to seek shelter."
+			else
+				return "No risk expected from incoming weather front."
 		if(WEATHER_ALERT_IMMINENT_OR_ACTIVE)
-			return "Weather front imminent, find shelter immediately."
+			if(is_weather_dangerous)
+				return "Hazardous front imminent, find shelter immediately."
+			else
+				return "No risk expected from incoming weather front."
 	return "Error in meteorological calculation. Please report this deviation to a trained programmer."
 
 /datum/component/weather_announcer/proc/time_till_storm()
