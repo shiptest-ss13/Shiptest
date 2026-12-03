@@ -292,14 +292,14 @@
 	return bodypart_organs
 
 //Return TRUE to get whatever mob this is in to update health.
-/obj/item/bodypart/proc/on_life(seconds_per_tick, times_fired, try_passive_heal)
+/obj/item/bodypart/proc/on_life(seconds_per_tick, times_fired, try_passive_heal, passive_heal_chance)
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(stamina_dam > DAMAGE_PRECISION && owner.stam_regen_start_time <= world.time) //DO NOT update health here, it'll be done in the carbon's life.
 		heal_damage(0, 0, INFINITY, null, FALSE)
 		. |= BODYPART_LIFE_UPDATE_HEALTH
 
-	if(try_passive_heal && IS_ORGANIC_LIMB(src) && (brute_dam + burn_dam > DAMAGE_PRECISION) && (brute_dam + burn_dam <= 10) && prob(5)) // about 400 seconds (6 mins 40 sec) to heal 10 damage
+	if(try_passive_heal && IS_ORGANIC_LIMB(src) && (brute_dam + burn_dam > DAMAGE_PRECISION) && (brute_dam + burn_dam <= 10) && prob(passive_heal_chance))
 		var/passive_heal_amount = HUMAN_PASSIVE_REGEN_AMOUNT * seconds_per_tick
 		heal_damage(passive_heal_amount, passive_heal_amount, 0, null, FALSE)
 		. |= BODYPART_LIFE_UPDATE_HEALTH
