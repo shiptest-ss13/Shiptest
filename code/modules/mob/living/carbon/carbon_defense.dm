@@ -79,7 +79,7 @@
 	if(!affecting) //missing limb? we select the first bodypart (you can never have zero, because of chest)
 		affecting = get_first_available_bodypart()
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
-	send_item_attack_message(I, user, affecting.name, affecting)
+	send_item_attack_message(I, user, affecting.plaintext_zone, affecting)
 
 	if(I.force)
 		var/attack_direction = get_dir(user, src)
@@ -105,7 +105,7 @@
 						update_inv_head()
 		return TRUE //successful attack
 
-/mob/living/carbon/send_item_attack_message(obj/item/I, mob/living/user, hit_area, obj/item/bodypart/hit_bodypart)
+/mob/living/carbon/send_item_attack_message(obj/item/I, mob/living/user, hit_area_text, obj/item/bodypart/hit_bodypart)
 	var/message_verb = "attacked"
 	if(length(I.attack_verb))
 		message_verb = "[pick(I.attack_verb)]"
@@ -147,8 +147,8 @@
 				extra_wound_details = ", [sharpness_text] at the remaining [tissue_text]"
 
 	var/message_hit_area = ""
-	if(hit_area)
-		message_hit_area = " in the [hit_area]"
+	if(hit_area_text)
+		message_hit_area = " in the [hit_area_text]"
 
 	var/attack_message = "[src] is [message_verb][message_hit_area] with [I][extra_wound_details]!"
 	var/attack_message_local = "You're [message_verb][message_hit_area] with [I][extra_wound_details]!"
