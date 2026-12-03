@@ -557,5 +557,5 @@
 /datum/supply_pack/ammo/nail_boxcrate
 	name = "7x55mm Nail Flechette Ammo Box Crate"
 	desc = "Contains one 60-round 7x55mm flechette box for the FL-S Nail."
-	contains = list(/obj/item/storage/box/ammo/thorn)
+	contains = list(/obj/item/storage/box/ammo/nail)
 	cost = 375 //vibes based I'm Not whipping the calc out
