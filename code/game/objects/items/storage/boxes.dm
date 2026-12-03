@@ -214,10 +214,7 @@
 	if(!isnull(medipen_type))
 		new medipen_type(src)
 
-	if(!isplasmaman(loc))
-		new internal_type(src)
-	else
-		new /obj/item/tank/internals/plasmaman/belt(src)
+	new internal_type(src)
 
 // Mining survival box
 /obj/item/storage/box/survival/mining

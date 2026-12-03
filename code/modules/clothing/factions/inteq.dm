@@ -119,7 +119,6 @@
 		/obj/item/soap,
 		/obj/item/sensor_device,
 		/obj/item/tank/internals/emergency_oxygen,
-		/obj/item/tank/internals/plasmaman,
 		/obj/item/ammo_box,
 		/obj/item/gun/ballistic,
 		/obj/item/gun/energy,

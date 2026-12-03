@@ -27,22 +27,6 @@
 	contains = list(/obj/item/oxygen_candle)
 	crate_name = "oxygen candle crate"
 
-/datum/supply_pack/emergency/plasmaman_tank
-	name = "Phorid Internals Crate"
-	desc = "Contains a Phorid belt tank, for when you just can't bear to refill a normal tank with plasma. Plasma canisters sold separately."
-	cost = 50
-	contains = list(/obj/item/tank/internals/plasmaman/belt/full)
-	crate_name = "phorid internals crate"
-
-/datum/supply_pack/emergency/plasmaman_suit
-	name = "Phorid Suit Kit"
-	desc = "Keep the Phorid in your life comfy with a Phorid envirosuit. Refills sold seperately."
-	cost = 500 //halves the price, halves the equipment. It's unlikely you need to equip more than 1 phorid at a time anyway
-	contains = list(/obj/item/clothing/under/plasmaman,
-					/obj/item/clothing/head/helmet/space/plasmaman,
-					/obj/item/clothing/gloves/color/plasmaman)
-	crate_name = "phorid supply kit"
-
 /*
 		Niche protection
 */

@@ -1155,9 +1155,6 @@
 		if(isskeleton(H))
 			cookiealt = /obj/item/reagent_containers/condiment/milk
 
-		else if(isplasmaman(H))
-			cookiealt = /obj/item/reagent_containers/condiment/milk
-
 		else if(iselzuose(H))
 			cookiealt = /obj/item/food/energybar
 

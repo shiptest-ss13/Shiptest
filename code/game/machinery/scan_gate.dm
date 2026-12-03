@@ -9,7 +9,6 @@
 #define SCANGATE_HUMAN "human"
 #define SCANGATE_LIZARD "lizard"
 #define SCANGATE_FLY "fly"
-#define SCANGATE_PLASMAMAN "plasma"
 #define SCANGATE_MOTH "moth"
 #define SCANGATE_JELLY "jelly"
 #define SCANGATE_POD "pod"
@@ -123,8 +122,6 @@
 						scan_species = /datum/species/lizard
 					if(SCANGATE_FLY)
 						scan_species = /datum/species/fly
-					if(SCANGATE_PLASMAMAN)
-						scan_species = /datum/species/plasmaman
 					if(SCANGATE_MOTH)
 						scan_species = /datum/species/moth
 					if(SCANGATE_ZOMBIE)
@@ -220,7 +217,6 @@
 #undef SCANGATE_HUMAN
 #undef SCANGATE_LIZARD
 #undef SCANGATE_FLY
-#undef SCANGATE_PLASMAMAN
 #undef SCANGATE_MOTH
 #undef SCANGATE_JELLY
 #undef SCANGATE_POD

@@ -33,11 +33,11 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	)
 
 	species_blacklist = list(
-		"Blood Deficiency" = list(SPECIES_IPC, SPECIES_PLASMAMAN, SPECIES_VAMPIRE),
-		"Alcohol Tolerance" = list(SPECIES_IPC, SPECIES_PLASMAMAN),
-		"Light Drinker" = list(SPECIES_IPC, SPECIES_PLASMAMAN),
-		"Smoker" = list(SPECIES_IPC, SPECIES_PLASMAMAN),
-		"Asthma" = list(SPECIES_IPC, SPECIES_PLASMAMAN),
+		"Blood Deficiency" = list(SPECIES_IPC,  SPECIES_VAMPIRE),
+		"Alcohol Tolerance" = list(SPECIES_IPC),
+		"Light Drinker" = list(SPECIES_IPC),
+		"Smoker" = list(SPECIES_IPC),
+		"Asthma" = list(SPECIES_IPC),
 		"Robust Metabolism" = list(SPECIES_IPC, SPECIES_ELZUOSE),
 		"Fast Metabolism" = list(SPECIES_IPC, SPECIES_ELZUOSE),
 		"Electronic Voicebox" = list(SPECIES_IPC),

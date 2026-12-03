@@ -47,7 +47,6 @@
 		/obj/item/organ/tongue/zombie,
 		/obj/item/organ/appendix,
 		/obj/item/organ/liver/fly,
-		/obj/item/organ/lungs/plasmaman,
 		/obj/item/bodypart/tail/human/cat,
 		/obj/item/bodypart/tail/lizard
 	)
