@@ -262,6 +262,12 @@
 	cost = 300
 	contains = list(/obj/item/storage/medpack/epipens)
 
+/datum/supply_pack/medical/blood_loss
+	name = "hypovolemic-response Autoinjector Pack"
+	desc = "Contains a pack of four hypovolemic-response autoinjectors for use in medical emergencies. Produced by Matahari Pharmaceuticals."
+	cost = 300
+	contains = list(/obj/item/storage/medpack/blood_loss)
+
 /datum/supply_pack/medical/crisis
 	name = "Crisis Stimpacks"
 	desc = "Contains a pack of four crisis stimpacks for use in medical emergencies. Produced by Matahari Pharmaceuticals."
