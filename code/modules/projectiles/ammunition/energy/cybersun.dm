@@ -48,7 +48,7 @@
 /obj/item/ammo_casing/energy/lorentz/skirmish
 	name = "skirmish lorentz lens"
 	projectile_type = /obj/projectile/beam/lorentz/skirmish
-	e_cost = 1000
+	e_cost = 750
 	delay = 0.3 SECONDS
 
 /obj/item/ammo_casing/energy/lorentz/mg

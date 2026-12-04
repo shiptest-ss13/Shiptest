@@ -361,15 +361,15 @@
 	gun_firemodes = list(FIREMODE_SEMIAUTO, FIREMODE_BURST)
 
 	burst_size = 2
-	burst_delay = 0.2 SECONDS
+	burst_delay = 0.25 SECONDS
 
 	default_firemode = FIREMODE_SEMIAUTO
 
 	spread = 2
 	spread_unwielded = 6
 
-	recoil = 2
-	recoil_unwielded = 12
+	recoil = 1.25
+	recoil_unwielded = 6
 
 /obj/item/gun/energy/cybersun/lorentz/inductor/empty_cell
 	spawn_no_ammo = TRUE
