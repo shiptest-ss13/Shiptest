@@ -139,8 +139,8 @@
 		qdel(src)
 		return
 
-/datum/wound/burn/flesh/on_synthflesh(amount)
-	flesh_healing += amount
+/datum/wound/burn/flesh/on_synthflesh(amount) // the reagents themselves already multiply the 'amount' arg passed here, no need to do it again
+	flesh_healing += amount // btw synthflesh is 0.5x
 
 /// When a -tane chem is applied to the victim, we call this.
 /datum/wound/burn/flesh/on_tane(amount)
@@ -148,8 +148,8 @@
 		qdel(src)
 		return
 
-	flesh_healing += amount // the reagents themselves already multiply the 'amount' var passed here, no need to do it again
-	return
+	flesh_healing += amount // the reagents themselves already multiply the 'amount' arg passed here, no need to do it again
+	return // alvitane is 0.5x, quardexane is x1, ysiltane is x3
 
 // we don't even care about first degree burns, straight to second
 /datum/wound/burn/flesh/moderate

@@ -212,7 +212,7 @@
 		return (absorption_capacity == initial(absorption_capacity))
 
 /**
- * seep_gauze() is for when a gauze wrapping absorbs blood from wounds, lowering its absorption capacity.
+ * seep_gauze() is for when a gauze wrapping absorbs blood or pus from wounds, lowering its absorption capacity.
  *
  * The passed amount of seepage is deducted from the bandage's absorption capacity, and if we reach a negative absorption capacity, the bandage won't help our wounds.
  * When the bandage is left with a low amount of absorption, it'll notify user.
@@ -230,7 +230,7 @@
 	else
 		return FALSE
 
-	//If our remaining absorption capacity is low, make so blood stains show
+	//If our remaining absorption capacity is low, make so blood and pus stains show
 	if(absorption_capacity < 3)
 		if(type == GAUZE_STAIN_BLOOD && !blood_stained)
 			blood_stained = TRUE

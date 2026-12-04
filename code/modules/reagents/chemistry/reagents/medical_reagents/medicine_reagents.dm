@@ -365,7 +365,7 @@
 			var/mob/living/carbon/burn_ward_attendee = M
 			for(var/owie in burn_ward_attendee.all_wounds)
 				var/datum/wound/burn = owie
-				burn.on_tane(reac_volume*2)
+				burn.on_tane(reac_volume*3)
 
 	..()
 
@@ -673,7 +673,7 @@
 				carbies.adjustOxyLoss((harmies+burnies)*1)
 			for(var/i in carbies.all_wounds)
 				var/datum/wound/iter_wound = i
-				iter_wound.on_synthflesh(reac_volume)
+				iter_wound.on_synthflesh(reac_volume * 0.5)
 			carbies.reagents.remove_reagent(/datum/reagent/medicine/synthflesh, reac_volume)
 			if(show_message)
 				to_chat(carbies, span_danger("You feel your burns and bruises healing! It stings like hell!"))
