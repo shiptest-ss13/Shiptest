@@ -7,6 +7,8 @@
 	icon = 'icons/obj/clothing/under/shorts_pants.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/under/shorts_pants.dmi'
 	icon_state = "greyshorts"
+	greyscale_icon_state = "shorts"
+	greyscale_colors = list(list(14, 11), list(0, 0), list(0, 0))
 	unique_reskin = list("red athletic shorts" = "redshorts",
 						"green athletic shorts" = "greenshorts",
 						"blue athletic shorts" = "blueshorts",
@@ -93,6 +95,7 @@
 	name = "short skirt"
 	desc = "a shorter skirt."
 	icon_state = "shortskirt"
+	greyscale_colors = list(list(15, 10), list(0, 0), list(0, 0))
 	unique_reskin = list("black short skirt" = "shortskirt",
 						"selago short skirt" = "shortskirtwhite",
 						"burgundy short skirt" = "shortskirtred",
@@ -226,6 +229,7 @@
 						"navy cargo pants" = "shortcargonavy",
 						"camo cargo pants" = "shortcargocamo"
 						)
+	greyscale_colors = list(list(14, 9), list(0, 0), list(0, 0))
 	supports_variations = DIGITIGRADE_VARIATION
 
 /obj/item/clothing/under/shorts/cargo/grey
