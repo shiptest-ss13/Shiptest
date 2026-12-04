@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/flare_gun
 	name = "flare gun"
-	desc = "A break action flare gun "
+	desc = "A break action flare gun made to fire flare shells over longer distances than throwing would deliver. Very effective at lighting areas."
 
 	icon = 'icons/obj/guns/manufacturer/none/48x32.dmi'
 	lefthand_file = 'icons/obj/guns/manufacturer/none/lefthand.dmi'
@@ -27,6 +27,8 @@
 	semi_auto = TRUE
 	bolt_type = BOLT_TYPE_NO_BOLT
 	manufacturer = MANUFACTURER_NONE
+	casing_ejector = FALSE
+	doesnt_keep_bullet = TRUE
 	bolt_wording = "barrel"
 	//its my code
 	safety_icon_file = 'icons/obj/guns/manufacturer/none/48x32.dmi'
@@ -50,6 +52,8 @@
 			"y" = 25,
 		),
 	)
+	//fuck you
+	var/break_action = TRUE
 
 /obj/item/gun/ballistic/flare_gun/unique_action(mob/living/user)
 	if(bolt_locked == FALSE)
@@ -82,7 +86,7 @@
 	return ..()
 
 /obj/item/gun/ballistic/flare_gun/attackby(obj/item/A, mob/user, params)
-	if(!bolt_locked)
+	if(!bolt_locked && break_action)
 		if(SEND_SIGNAL(src, COMSIG_ATOM_ATTACKBY, A, user, params) & COMPONENT_NO_AFTERATTACK)
 			return TRUE
 		to_chat(user, span_notice("The [bolt_wording] is shut closed!"))

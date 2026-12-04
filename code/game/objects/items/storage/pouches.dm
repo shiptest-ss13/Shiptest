@@ -212,5 +212,10 @@
 	STR.max_items = 8
 	STR.max_combined_w_class = 24
 	STR.set_holdable(list(
-		/obj/item/flashlight/flare
+		/obj/item/flashlight/flare,
+		/obj/item/ammo_casing/flare,
+		/obj/item/gun/ballistic/flare_gun
 		))
+	STR.can_hold_max_of_items = typecacheof(list(
+		/obj/item/gun = 1,
+	))

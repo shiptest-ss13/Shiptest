@@ -8,6 +8,10 @@
 	projectile_type = /obj/projectile/flare
 	auto_rotate = FALSE
 	stack_size = 1
+	auto_scatter = FALSE
+
+/obj/item/ammo_casing/flare/try_stacking(obj/item/ammo_casing/other_casing, mob/living/user)
+	return FALSE
 
 /obj/item/ammo_casing/flare/signal
 	name = "signal flare"
