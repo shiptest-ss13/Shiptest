@@ -17,6 +17,10 @@
 	var/min_recoil_mod = 0.1
 	var/aim_slowdown_mod = 0.2
 
+/obj/item/attachment/scope/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/zoom, require_two_handed = FALSE, stay_zoomed_while_moving = FALSE, zoom_out_radius = zoom_out_mod, zoom_out_offset = zoom_mod)
+
 /obj/item/attachment/scope/old
 	icon_state = "small_scope_old"
 
