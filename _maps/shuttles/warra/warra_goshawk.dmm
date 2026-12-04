@@ -1561,7 +1561,6 @@
 	dir = 1
 	},
 /obj/machinery/airalarm/directional/south,
-/obj/machinery/light/small/directional/east,
 /obj/machinery/vending/cigarette,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
@@ -5866,7 +5865,6 @@
 /obj/effect/turf_decal/siding/black{
 	dir = 1
 	},
-/obj/machinery/light/small/directional/west,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
 "HT" = (
@@ -7721,6 +7719,7 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
 "SY" = (
@@ -7815,6 +7814,7 @@
 /obj/item/reagent_containers/glass/bowl{
 	pixel_y = 15
 	},
+/obj/item/cutting_board,
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/crew/canteen)
 "Tv" = (
@@ -8500,6 +8500,7 @@
 	pixel_x = -20;
 	pixel_y = -12
 	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/smoking)
 "XU" = (
