@@ -357,10 +357,12 @@
 		if(!employmentCabinet.virgin)
 			employmentCabinet.addFile(employee)
 
-/mob/dead/new_player/proc/LateChoices()
+/mob/dead/new_player/LateChoices()
 	if(auth_check)
 		return
+	return ..()
 
+/mob/dead/proc/LateChoices()
 	if(!can_join_round(FALSE))
 		return
 
@@ -369,7 +371,7 @@
 
 	GLOB.ship_select_tgui.ui_interact(src)
 
-/mob/dead/new_player/proc/can_join_round(silent = FALSE)
+/mob/dead/proc/can_join_round(silent = FALSE)
 	if(SSlag_switch.measures[DISABLE_NON_OBSJOBS])
 		if(silent)
 			return
@@ -407,7 +409,6 @@
 	GLOB.joined_player_list += ckey
 
 	var/frn = CONFIG_GET(flag/force_random_names)
-	var/admin_anon_names = SSticker.anonymousnames
 	if(!frn)
 		frn = is_banned_from(ckey, "Appearance")
 		if(QDELETED(src))
@@ -415,10 +416,6 @@
 	if(frn)
 		client.prefs.random_character()
 		client.prefs.real_name = client.prefs.pref_species.random_name(gender,1)
-
-	if(admin_anon_names)//overrides random name because it achieves the same effect and is an admin enabled event tool
-		client.prefs.random_character()
-		client.prefs.real_name = anonymous_name(src)
 
 	var/is_antag
 	if(mind in GLOB.pre_setup_antags)

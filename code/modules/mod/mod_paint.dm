@@ -47,7 +47,7 @@
 
 	proxy_view.appearance = editing_mod.appearance
 	proxy_view.color = null
-	proxy_view.display_to(user)
+	proxy_view.display_to(user, ui.window)
 	ui_interact(user)
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN*/
 
@@ -58,6 +58,7 @@
 	if(!ui)
 		ui = new(user, src, "MODpaint", name)
 		ui.open()
+		proxy_view.display_to(user, ui.window)
 
 /obj/item/mod/paint/ui_host()
 	return editing_mod
@@ -153,7 +154,7 @@
 	mod.set_mod_skin(pick)
 
 /obj/item/mod/paint/proc/check_menu(obj/item/mod/control/mod, mob/user)
-	if(user.incapacitated() || !user.is_holding(src) || !mod || mod.active || mod.activating)
+	if(user.is_incapacitated() || !user.is_holding(src) || !mod || mod.active || mod.activating)
 		return FALSE
 	return TRUE
 

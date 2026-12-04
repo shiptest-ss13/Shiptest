@@ -13,7 +13,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 4,
 	)
 	tastes = list("fish" = 4, "batter" = 1, "hot peppers" = 1)
-	foodtypes = MEAT | FRIED
+	foodtypes = MEAT | HEAVILY_FRIED
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/fishmeat
@@ -27,6 +27,24 @@
 	)
 	bite_consumption = 6
 	tastes = list("fish" = 1)
+	foodtypes = MEAT
+	eatverbs = list("bite", "chew", "gnaw", "swallow", "chomp")
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/fishmeat/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/grilled_fish, rand(20 SECONDS, 45 SECONDS), TRUE, TRUE)
+
+/obj/item/food/grilled_fish
+	name = "grilled fish"
+	desc = "A fillet of grilled, flaky fish."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "grilled_fish"
+	bite_consumption = 3
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list("flaky, tender fish" = 1)
 	foodtypes = MEAT
 	eatverbs = list("bite", "chew", "gnaw", "swallow", "chomp")
 	w_class = WEIGHT_CLASS_SMALL
@@ -51,14 +69,6 @@
 	icon_state = "armorfish_fillet"
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 3,
-	)
-
-/obj/item/food/fishmeat/donkfish
-	name = "donkfillet"
-	desc = "The dreaded donkfish fillet. No sane spaceman would eat this, and it does not get better when cooked."
-	icon_state = "donkfillet"
-	food_reagents = list(
-		/datum/reagent/yuck = 3,
 	)
 
 /obj/item/food/fishmeat/carp
@@ -99,7 +109,7 @@
 	)
 	bite_consumption = 1
 	tastes = list("fish" = 1, "breadcrumbs" = 1)
-	foodtypes = MEAT | FRIED
+	foodtypes = MEAT | HEAVILY_FRIED | GRAIN
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/fishandchips
@@ -113,7 +123,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 	)
 	tastes = list("fish" = 1, "chips" = 1)
-	foodtypes = MEAT | VEGETABLES | FRIED
+	foodtypes = MEAT | VEGETABLES | HEAVILY_FRIED
 
 /obj/item/food/fishfry
 	name = "fish fry"
@@ -125,7 +135,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 3,
 	)
 	tastes = list("fish" = 1, "pan seared vegtables" = 1)
-	foodtypes = VEGETABLES | FRIED | SEAFOOD
+	foodtypes = VEGETABLES | MEAT
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/vegetariansushiroll
@@ -164,7 +174,7 @@
 	tastes = list("boiled rice" = 4, "fish" = 2, "spicyness" = 2)
 	foodtypes = VEGETABLES | MEAT
 
-/obj/item/food/vegetariansushiroll/make_processable()
+/obj/item/food/spicyfiletsushiroll/make_processable()
 	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/spicyfiletsushislice, 4, 30, table_required = TRUE)
 
 /obj/item/food/spicyfiletsushislice
@@ -259,6 +269,41 @@
 	foodtypes = MEAT | ALCOHOL
 	w_class = WEIGHT_CLASS_SMALL
 
+//Raw stuff
+/obj/item/food/raw_meatball
+	name = "raw meatball"
+	desc = "A raw sphere of ground meat."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "raw_meatball"
+	food_reagents = list(/datum/reagent/consumable/nutriment/protein = 2)
+	tastes = list("meat" = 1)
+	foodtypes = MEAT | RAW
+	w_class = WEIGHT_CLASS_SMALL
+
+	var/meatball_type = /obj/item/food/meatball
+	var/patty_type = /obj/item/food/raw_patty
+
+/obj/item/food/raw_meatball/make_grillable()
+	AddComponent(/datum/component/grillable, meatball_type, rand(30 SECONDS, 40 SECONDS), TRUE)
+
+/obj/item/food/raw_meatball/make_processable()
+	AddElement(/datum/element/processable, TOOL_ROLLINGPIN, patty_type, 1, 20)
+
+/obj/item/food/raw_meatball/xeno
+	name = "raw xeno meatball"
+	meatball_type = /obj/item/food/meatball/xeno
+	patty_type = /obj/item/food/raw_patty/xeno
+
+/obj/item/food/raw_meatball/bear
+	name = "raw bear meatball"
+	meatball_type = /obj/item/food/meatball/bear
+	patty_type = /obj/item/food/raw_patty/bear
+
+/obj/item/food/raw_meatball/chicken
+	name = "raw chicken meatball"
+	meatball_type = /obj/item/food/meatball/chicken
+	patty_type = /obj/item/food/raw_patty/chicken
+
 /obj/item/food/meatball
 	name = "meatball"
 	desc = "Ground meat shaped into small balls, popularly eaten in sandwiches and alongside pasta."
@@ -266,12 +311,96 @@
 	icon_state = "meatball"
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 2,
-		/datum/reagent/consumable/nutriment = 3,
 	)
 	tastes = list("meat" = 1)
 	foodtypes = MEAT
 	food_flags = FOOD_FINGER_FOOD
 	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/meatball/xeno
+	name = "xenomorph meatball"
+	tastes = list("meat" = 1, "acid" = 1)
+
+/obj/item/food/meatball/bear
+	name = "bear meatball"
+	tastes = list("meat" = 1, "salmon" = 1)
+
+/obj/item/food/meatball/chicken
+	name = "chicken meatball"
+	tastes = list("chicken" = 1)
+	icon_state = "chicken_meatball"
+
+/obj/item/food/raw_patty
+	name = "raw patty"
+	desc = "A raw patty of minced meat."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "raw_patty"
+	food_reagents = list(/datum/reagent/consumable/nutriment/protein = 2)
+	tastes = list("meat" = 1)
+	foodtypes = MEAT | RAW
+	w_class = WEIGHT_CLASS_SMALL
+	var/patty_type = /obj/item/food/patty/plain
+
+/obj/item/food/raw_patty/make_grillable()
+	AddComponent(/datum/component/grillable, patty_type, rand(30 SECONDS, 40 SECONDS), TRUE)
+
+/obj/item/food/raw_patty/bear
+	name = "raw bear patty"
+	tastes = list("meat" = 1, "salmon" = 1)
+	patty_type = /obj/item/food/patty/bear
+
+/obj/item/food/raw_patty/xeno
+	name = "raw xenomorph patty"
+	tastes = list("meat" = 1, "acid" = 1)
+	patty_type = /obj/item/food/patty/xeno
+
+/obj/item/food/raw_patty/chicken
+	name = "raw chicken patty"
+	tastes = list("chicken" = 1)
+	patty_type = /obj/item/food/patty/chicken
+
+/obj/item/food/patty
+	name = "patty"
+	desc = "A cooked patty of minced meat."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "patty"
+	food_reagents = list(/datum/reagent/consumable/nutriment/protein = 2)
+	tastes = list("meat" = 1)
+	foodtypes = MEAT
+	w_class = WEIGHT_CLASS_SMALL
+
+///Exists purely for the crafting recipe (because itll take subtypes)
+/obj/item/food/patty/plain
+
+/obj/item/food/patty/xeno
+	name = "xenomorph patty"
+	tastes = list("meat" = 1, "acid" = 1)
+
+/obj/item/food/patty/bear
+	name = "bear patty"
+	tastes = list("meat" = 1, "salmon" = 1)
+
+/obj/item/food/patty/chicken
+	name = "chicken patty"
+	tastes = list("chicken" = 1)
+	icon_state = "chicken_patty"
+
+/obj/item/food/raw_sausage
+	name = "raw sausage"
+	desc = "A chunk of raw meat in a sausage casing."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "raw_sausage"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/nutriment/vitamin = 2,
+	)
+	tastes = list("meat" = 1)
+	foodtypes = MEAT | RAW
+	eatverbs = list("bite","chew","nibble","gobble","chomp")
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/raw_sausage/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/sausage, rand(60 SECONDS, 75 SECONDS), TRUE)
 
 /obj/item/food/sausage
 	name = "sausage"
@@ -362,6 +491,9 @@
 	tastes = list("meat" = 1, "onions" = 1, "garlic" = 1)
 	foodtypes = MEAT | RAW
 	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/rawkhinkali/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/khinkali, rand(50 SECONDS, 60 SECONDS), TRUE)
 
 /obj/item/food/khinkali
 	name = "khinkali"
@@ -462,6 +594,9 @@
 	foodtypes = MEAT | TOXIC
 	w_class = WEIGHT_CLASS_SMALL
 
+/obj/item/food/spiderleg/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/boiledspiderleg, rand(50 SECONDS, 60 SECONDS), TRUE, TRUE)
+
 /obj/item/food/boiledspiderleg
 	name = "boiled spider leg"
 	desc = "A monstrously-sized leg from an immense spider, now rendered palatable after being boiled and steamed. The venom has neutralized into an intense spice, and the meat is not disimilar to crab." //Its cooked and not GORE, so it shouldnt imply that its gross to eat
@@ -487,20 +622,20 @@
 	)
 	bite_consumption = 4
 	tastes = list("meat" = 1, "the colour green" = 1)
-	foodtypes = MEAT | BREAKFAST
+	foodtypes = EGG | BREAKFAST
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/sashimi
-	name = "carp sashimi"
-	desc = "Carefully prepared, thinly cut space carp sashimi. Thanks to the preparation, the carpotoxin has denatured into an intensely pungent spice."
+	name = "sashimi"
+	desc = "Carefully prepared, thinly cut sashimi with soy sauce for dipping."
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "sashimi"
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 10,
-		/datum/reagent/consumable/capsaicin = 9,
 		/datum/reagent/consumable/nutriment/vitamin = 4,
+		/datum/reagent/consumable/soysauce = 5,
 	)
-	tastes = list("fish" = 1, "hot peppers" = 1)
+	tastes = list("fish" = 1, "intense umami" = 1)
 	foodtypes = MEAT
 	w_class = WEIGHT_CLASS_TINY
 

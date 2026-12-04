@@ -128,13 +128,16 @@ TURF_DECAL_COLOR_HELPER(opaque/white, COLOR_WHITE, 255)
 TURF_DECAL_COLOR_HELPER(opaque/grey, COLOR_FLOORTILE_GRAY, 255)
 TURF_DECAL_COLOR_HELPER(opaque/lightgrey, "#a8b2b6", 255)
 TURF_DECAL_COLOR_HELPER(opaque/bottlegreen, "#57967f", 255)
-TURF_DECAL_COLOR_HELPER(opaque/ntblue, "#283674", 255)
-TURF_DECAL_COLOR_HELPER(opaque/nsorange, "#FF6600", 255)
-TURF_DECAL_COLOR_HELPER(opaque/vired, "#d40000", 255)
+TURF_DECAL_COLOR_HELPER(opaque/navyblue, "#334059", 255)
+TURF_DECAL_COLOR_HELPER(opaque/warrablue, "#32426b", 255)
+TURF_DECAL_COLOR_HELPER(opaque/warrabluelight, "#2270d0", 255)
+TURF_DECAL_COLOR_HELPER(opaque/nsorange, "#f97016", 255)
+TURF_DECAL_COLOR_HELPER(opaque/vired, "#c92020", 255)
 TURF_DECAL_COLOR_HELPER(opaque/solgovblue, "#2d2a4e", 255)
 TURF_DECAL_COLOR_HELPER(opaque/solgovgold, "#eeac2e", 255)
 TURF_DECAL_COLOR_HELPER(opaque/syndiered, "#730622", 255)
 TURF_DECAL_COLOR_HELPER(opaque/inteqbrown, "#4b2a18", 255)
+TURF_DECAL_COLOR_HELPER(opaque/inteqbrownlight, "#804433", 255)
 TURF_DECAL_COLOR_HELPER(opaque/cybersunteal, "#4C9C9C", 255)
 
 //transparent
@@ -157,13 +160,16 @@ TURF_DECAL_COLOR_HELPER(transparent/white, COLOR_WHITE, 140)
 TURF_DECAL_COLOR_HELPER(transparent/grey, COLOR_FLOORTILE_GRAY, 140)
 TURF_DECAL_COLOR_HELPER(transparent/lightgrey, "#a8b2b6", 140)
 TURF_DECAL_COLOR_HELPER(transparent/bottlegreen, "#57967f", 140)
-TURF_DECAL_COLOR_HELPER(transparent/ntblue, "#283674", 140)
-TURF_DECAL_COLOR_HELPER(transparent/nsorange, "#FF6600", 140)
-TURF_DECAL_COLOR_HELPER(transparent/vired, "#d40000", 140)
+TURF_DECAL_COLOR_HELPER(transparent/navyblue, "#334059", 140)
+TURF_DECAL_COLOR_HELPER(transparent/warrablue, "#32426b", 140)
+TURF_DECAL_COLOR_HELPER(transparent/warrabluelight, "#2270d0", 140)
+TURF_DECAL_COLOR_HELPER(transparent/nsorange, "#f97016", 140)
+TURF_DECAL_COLOR_HELPER(transparent/vired, "#c92020", 140)
 TURF_DECAL_COLOR_HELPER(transparent/solgovblue, "#2d2a4e", 140)
 TURF_DECAL_COLOR_HELPER(transparent/solgovgold, "#eeac2e", 140)
 TURF_DECAL_COLOR_HELPER(transparent/syndiered, "#730622", 140)
 TURF_DECAL_COLOR_HELPER(transparent/inteqbrown, "#4b2a18", 140)
+TURF_DECAL_COLOR_HELPER(transparent/inteqbrownlight, "#804433", 140)
 TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 
 /obj/effect/turf_decal/spline/plain
@@ -197,11 +203,42 @@ TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 /obj/effect/turf_decal/industrial/warning/full
 	icon_state = "stripefull"
 
-
 /obj/effect/turf_decal/industrial/warning/cee
 	icon_state = "stripecee"
 
 /obj/effect/turf_decal/industrial/warning/fulltile
+	icon_state = "stripefulltile"
+
+/obj/effect/turf_decal/industrial/warning/green
+	color = null
+	icon_state = "stripe_green"
+
+/obj/effect/turf_decal/industrial/warning/green/corner
+	icon_state = "stripecorner_green"
+
+/obj/effect/turf_decal/industrial/warning/green/full
+	icon_state = "stripefull_green"
+
+/obj/effect/turf_decal/industrial/warning/green/cee
+	icon_state = "stripecee_green"
+
+/obj/effect/turf_decal/industrial/warning/green/fulltile
+	icon_state = "stripefulltile_green"
+
+/obj/effect/turf_decal/industrial/warning/orange
+	name = "hazard stripes"
+	color = "#eeac2e"
+
+/obj/effect/turf_decal/industrial/warning/orange/corner
+	icon_state = "stripecorner"
+
+/obj/effect/turf_decal/industrial/warning/orange/full
+	icon_state = "stripefull"
+
+/obj/effect/turf_decal/industrial/warning/orange/cee
+	icon_state = "stripecee"
+
+/obj/effect/turf_decal/industrial/warning/orange/fulltile
 	icon_state = "stripefulltile"
 
 /obj/effect/turf_decal/industrial/custodial
@@ -548,9 +585,6 @@ TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 /obj/effect/turf_decal/floordetail/traction
 	icon_state = "traction"
 
-/obj/effect/turf_decal/ntlogo
-	icon_state = "ntlogo"
-
 //Techfloor
 
 /obj/effect/turf_decal/corner_techfloor_gray
@@ -814,436 +848,189 @@ TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 /obj/effect/turf_decal/solgov/all/bottom_right
 	icon_state = "bottom-right-all"
 
-// suns
+////////// MAKOSSO-WARRA /////////
 
-/obj/effect/turf_decal/suns
-	icon = 'icons/turf/decals/suns_floor.dmi'
-	icon_state = "suns-columm1-bottom"
-
-/obj/effect/turf_decal/suns/capital_s
-	icon_state = "capital-s"
-
-/obj/effect/turf_decal/suns/capital_u
-	icon_state = "capital-u"
-
-/obj/effect/turf_decal/suns/capital_n
-	icon_state = "capital-n"
-
-/obj/effect/turf_decal/suns/capital_s/fancy
-	icon_state = "capitalfancy-s"
-
-/obj/effect/turf_decal/suns/capital_u/fancy
-	icon_state = "capitalfancy-u"
-
-/obj/effect/turf_decal/suns/capital_n/fancy
-	icon_state = "capitalfancy-n"
-
-/obj/effect/turf_decal/suns/capital_s/marble
-	icon_state = "capitalmarble-s"
-
-/obj/effect/turf_decal/suns/capital_u/marble
-	icon_state = "capitalmarble-u"
-
-/obj/effect/turf_decal/suns/capital_n/marble
-	icon_state = "capitalmarble-n"
-
-// borders
-
-/obj/effect/turf_decal/suns/line
-	icon_state = "suns-border"
-
-/obj/effect/turf_decal/suns/line/corner
-	icon_state = "suns-bordercorner"
-
-/obj/effect/turf_decal/suns/line/end
-	icon_state = "suns-borderend"
-
-/obj/effect/turf_decal/suns/line/fill
-	icon_state = "suns-fill"
-
-/obj/effect/turf_decal/suns/line/fill/corner
-	icon_state = "suns-fillcorner"
-
-/obj/effect/turf_decal/suns/line/fill/end
-	icon_state = "suns-fillend"
-
-/obj/effect/turf_decal/suns/line/fancy
-	icon_state = "sunsfancy-border"
-
-/obj/effect/turf_decal/suns/line/fancy/corner
-	icon_state = "sunsfancy-bordercorner"
-
-/obj/effect/turf_decal/suns/line/fancy/end
-	icon_state = "sunsfancy-borderend"
-
-/obj/effect/turf_decal/suns/line/fancy/fill
-	icon_state = "sunsfancy-fill"
-
-/obj/effect/turf_decal/suns/line/fancy/fill/corner
-	icon_state = "sunsfancy-fillcorner"
-
-/obj/effect/turf_decal/suns/line/fancy/fill/end
-	icon_state = "sunsfancy-fillend"
-
-/obj/effect/turf_decal/suns/line/marble
-	icon_state = "sunsmarble-border"
-
-/obj/effect/turf_decal/suns/line/marble/corner
-	icon_state = "sunsmarble-bordercorner"
-
-/obj/effect/turf_decal/suns/line/marble/end
-	icon_state = "sunsmarble-borderend"
-
-/obj/effect/turf_decal/suns/line/marble/fill
-	icon_state = "sunsmarble-fill"
-
-/obj/effect/turf_decal/suns/line/marble/fill/corner
-	icon_state = "sunsmarble-fillcorner"
-
-/obj/effect/turf_decal/suns/line/marble/fill/end
-	icon_state = "sunsmarble-fillend"
-
-// suns 3x6 decal
-
-/obj/effect/turf_decal/suns/columm1
-	icon_state = "suns-columm1-bottom"
-
-/obj/effect/turf_decal/suns/columm1/middle
-	icon_state = "suns-columm1-middle"
-
-/obj/effect/turf_decal/suns/columm1/top
-	icon_state = "suns-columm1-top"
-
-/obj/effect/turf_decal/suns/columm2
-	icon_state = "suns-columm2-bottom"
-
-/obj/effect/turf_decal/suns/columm2/middle
-	icon_state = "suns-columm2-middle"
-
-/obj/effect/turf_decal/suns/columm2/top
-	icon_state = "suns-columm2-top"
-
-/obj/effect/turf_decal/suns/columm3
-	icon_state = "suns-columm3-bottom"
-
-/obj/effect/turf_decal/suns/columm3/middle
-	icon_state = "suns-columm3-middle"
-
-/obj/effect/turf_decal/suns/columm3/top
-	icon_state = "suns-columm3-top"
-
-/obj/effect/turf_decal/suns/columm4
-	icon_state = "suns-columm4-middle"
-
-/obj/effect/turf_decal/suns/columm4/top
-	icon_state = "suns-columm4-top"
-
-/obj/effect/turf_decal/suns/columm5
-	icon_state = "suns-columm5-middle"
-
-/obj/effect/turf_decal/suns/columm5/top
-	icon_state = "suns-columm5-top"
-
-/obj/effect/turf_decal/suns/columm6
-	icon_state = "suns-columm6-middle"
-
-/obj/effect/turf_decal/suns/columm6/top
-	icon_state = "suns-columm6-top"
-
-/obj/effect/turf_decal/suns/marble/columm1
-	icon_state = "sunsmarble-columm1-bottom"
-
-/obj/effect/turf_decal/suns/marble/columm1/middle
-	icon_state = "sunsmarble-columm1-middle"
-
-/obj/effect/turf_decal/suns/marble/columm1/top
-	icon_state = "sunsmarble-columm1-top"
-
-/obj/effect/turf_decal/suns/marble/columm2
-	icon_state = "sunsmarble-columm2-bottom"
-
-/obj/effect/turf_decal/suns/marble/columm2/middle
-	icon_state = "sunsmarble-columm2-middle"
-
-/obj/effect/turf_decal/suns/marble/columm2/top
-	icon_state = "sunsmarble-columm2-top"
-
-/obj/effect/turf_decal/suns/marble/columm3
-	icon_state = "sunsmarble-columm3-bottom"
-
-/obj/effect/turf_decal/suns/marble/columm3/middle
-	icon_state = "sunsmarble-columm3-middle"
-
-/obj/effect/turf_decal/suns/marble/columm3/top
-	icon_state = "sunsmarble-columm3-top"
-
-/obj/effect/turf_decal/suns/marble/columm4
-	icon_state = "sunsmarble-columm4-middle"
-
-/obj/effect/turf_decal/suns/marble/columm4/top
-	icon_state = "sunsmarble-columm4-top"
-
-/obj/effect/turf_decal/suns/marble/columm5
-	icon_state = "sunsmarble-columm5-middle"
-
-/obj/effect/turf_decal/suns/marble/columm5/top
-	icon_state = "sunsmarble-columm5-top"
-
-/obj/effect/turf_decal/suns/marble/columm6
-	icon_state = "sunsmarble-columm6-middle"
-
-/obj/effect/turf_decal/suns/marble/columm6/top
-	icon_state = "sunsmarble-columm6-top"
-
-/obj/effect/turf_decal/suns/fancy/columm1
-	icon_state = "sunsfancy-columm1-bottom"
-
-/obj/effect/turf_decal/suns/fancy/columm1/middle
-	icon_state = "sunsfancy-columm1-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm1/top
-	icon_state = "sunsfancy-columm1-top"
-
-/obj/effect/turf_decal/suns/fancy/columm2
-	icon_state = "sunsfancy-columm2-bottom"
-
-/obj/effect/turf_decal/suns/fancy/columm2/middle
-	icon_state = "sunsfancy-columm2-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm2/top
-	icon_state = "sunsfancy-columm2-top"
-
-/obj/effect/turf_decal/suns/fancy/columm3
-	icon_state = "sunsfancy-columm3-bottom"
-
-/obj/effect/turf_decal/suns/fancy/columm3/middle
-	icon_state = "sunsfancy-columm3-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm3/top
-	icon_state = "sunsfancy-columm3-top"
-
-/obj/effect/turf_decal/suns/fancy/columm4
-	icon_state = "sunsfancy-columm4-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm4/top
-	icon_state = "sunsfancy-columm4-top"
-
-/obj/effect/turf_decal/suns/fancy/columm5
-	icon_state = "sunsfancy-columm5-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm5/top
-	icon_state = "sunsfancy-columm5-top"
-
-/obj/effect/turf_decal/suns/fancy/columm6
-	icon_state = "sunsfancy-columm6-middle"
-
-/obj/effect/turf_decal/suns/fancy/columm6/top
-	icon_state = "sunsfancy-columm6-top"
-
-
-// suns alt decal
-
-/obj/effect/turf_decal/suns/alt
-	icon_state = "sunsalt-top-left"
-
-/obj/effect/turf_decal/suns/alt/top_left
-	icon_state = "sunsalt-top-left"
-
-/obj/effect/turf_decal/suns/alt/top_center
-	icon_state = "sunsalt-top-center"
-
-/obj/effect/turf_decal/suns/alt/top_right
-	icon_state = "sunsalt-top-right"
-
-/obj/effect/turf_decal/suns/alt/middle_left
-	icon_state = "sunsalt-middle-left"
-
-/obj/effect/turf_decal/suns/alt/middle_center
-	icon_state = "sunsalt-middle-center"
-
-/obj/effect/turf_decal/suns/alt/middle_right
-	icon_state = "sunsalt-middle-right"
-
-/obj/effect/turf_decal/suns/alt/bottom_left
-	icon_state = "sunsalt-bottom-left"
-
-/obj/effect/turf_decal/suns/alt/bottom_center
-	icon_state = "sunsalt-bottom-center"
-
-/obj/effect/turf_decal/suns/alt/bottom_right
-	icon_state = "sunsalt-bottom-right"
-
-/obj/effect/turf_decal/suns/alt/fancy
-	icon_state = "sunsaltfancy-top-left"
-
-/obj/effect/turf_decal/suns/alt/fancy/top_left
-	icon_state = "sunsaltfancy-top-left"
-
-/obj/effect/turf_decal/suns/alt/fancy/top_center
-	icon_state = "sunsaltfancy-top-center"
-
-/obj/effect/turf_decal/suns/alt/fancy/top_right
-	icon_state = "sunsaltfancy-top-right"
-
-/obj/effect/turf_decal/suns/alt/fancy/middle_left
-	icon_state = "sunsaltfancy-middle-left"
-
-/obj/effect/turf_decal/suns/alt/fancy/middle_center
-	icon_state = "sunsaltfancy-middle-center"
-
-/obj/effect/turf_decal/suns/alt/fancy/middle_right
-	icon_state = "sunsaltfancy-middle-right"
-
-/obj/effect/turf_decal/suns/alt/fancy/bottom_left
-	icon_state = "sunsaltfancy-bottom-left"
-
-/obj/effect/turf_decal/suns/alt/fancy/bottom_center
-	icon_state = "sunsaltfancy-bottom-center"
-
-/obj/effect/turf_decal/suns/alt/fancy/bottom_right
-	icon_state = "sunsaltfancy-bottom-right"
-
-/obj/effect/turf_decal/suns/alt/marble
-	icon_state = "sunsaltmarble-top-left"
-
-/obj/effect/turf_decal/suns/alt/marble/top_left
-	icon_state = "sunsaltmarble-top-left"
-
-/obj/effect/turf_decal/suns/alt/marble/top_center
-	icon_state = "sunsaltmarble-top-center"
-
-/obj/effect/turf_decal/suns/alt/marble/top_right
-	icon_state = "sunsaltmarble-top-right"
-
-/obj/effect/turf_decal/suns/alt/marble/middle_left
-	icon_state = "sunsaltmarble-middle-left"
-
-/obj/effect/turf_decal/suns/alt/marble/middle_center
-	icon_state = "sunsaltmarble-middle-center"
-
-/obj/effect/turf_decal/suns/alt/marble/middle_right
-	icon_state = "sunsaltmarble-middle-right"
-
-/obj/effect/turf_decal/suns/alt/marble/bottom_left
-	icon_state = "sunsaltmarble-bottom-left"
-
-/obj/effect/turf_decal/suns/alt/marble/bottom_center
-	icon_state = "sunsaltmarble-bottom-center"
-
-/obj/effect/turf_decal/suns/alt/marble/bottom_right
-	icon_state = "sunsaltmarble-bottom-right"
-
-/obj/effect/turf_decal/suns/alt/transparent
-	icon_state = "sunsalttrans-top-left"
-
-/obj/effect/turf_decal/suns/alt/transparent/top_left
-	icon_state = "sunsalttrans-top-left"
-
-/obj/effect/turf_decal/suns/alt/transparent/top_center
-	icon_state = "sunsalttrans-top-center"
-
-/obj/effect/turf_decal/suns/alt/transparent/top_right
-	icon_state = "sunsalttrans-top-right"
-
-/obj/effect/turf_decal/suns/alt/transparent/middle_left
-	icon_state = "sunsalttrans-middle-left"
-
-/obj/effect/turf_decal/suns/alt/transparent/middle_center
-	icon_state = "sunsalttrans-middle-center"
-
-/obj/effect/turf_decal/suns/alt/transparent/middle_right
-	icon_state = "sunsalttrans-middle-right"
-
-/obj/effect/turf_decal/suns/alt/transparent/bottom_left
-	icon_state = "sunsalttrans-bottom-left"
-
-/obj/effect/turf_decal/suns/alt/transparent/bottom_center
-	icon_state = "sunsalttrans-bottom-center"
-
-/obj/effect/turf_decal/suns/alt/transparent/bottom_right
-	icon_state = "sunsalttrans-bottom-right"
-
-// suns 3x6 decal transparent
-
-/obj/effect/turf_decal/suns/transparent/columm1
-	icon_state = "sunstrans-columm1-bottom"
-
-/obj/effect/turf_decal/suns/transparent/columm1/middle
-	icon_state = "sunstrans-columm1-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm1/top
-	icon_state = "sunstrans-columm1-top"
-
-/obj/effect/turf_decal/suns/transparent/columm2
-	icon_state = "sunstrans-columm2-bottom"
-
-/obj/effect/turf_decal/suns/transparent/columm2/middle
-	icon_state = "sunstrans-columm2-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm2/top
-	icon_state = "sunstrans-columm2-top"
-
-/obj/effect/turf_decal/suns/transparent/columm3
-	icon_state = "sunstrans-columm3-bottom"
-
-/obj/effect/turf_decal/suns/transparent/columm3/middle
-	icon_state = "sunstrans-columm3-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm3/top
-	icon_state = "sunstrans-columm3-top"
-
-/obj/effect/turf_decal/suns/transparent/columm4
-	icon_state = "sunstrans-columm4-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm4/top
-	icon_state = "sunstrans-columm4-top"
-
-/obj/effect/turf_decal/suns/transparent/columm5
-	icon_state = "sunstrans-columm5-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm5/top
-	icon_state = "sunstrans-columm5-top"
-
-/obj/effect/turf_decal/suns/transparent/columm6
-	icon_state = "sunstrans-columm6-middle"
-
-/obj/effect/turf_decal/suns/transparent/columm6/top
-	icon_state = "sunstrans-columm6-top"
-
-// nanotrasen
-
-/obj/effect/turf_decal/nanotrasen //placeholder for sorting these together, add 3x3 NT and Vigilitas logos later
-	icon = 'icons/obj/nanotrasen_floor.dmi'
+/obj/effect/turf_decal/warra //placeholder for sorting these together, add 3x3 MW and Vigilitas logos later
+	icon = 'icons/obj/warra_floor.dmi'
 	icon_state = "NS-2x2" //also placeholder
 
-/obj/effect/turf_decal/nanotrasen/ns
+// M-W
+
+/obj/effect/turf_decal/warra/modern/left
+	icon_state = "MW-left"
+
+/obj/effect/turf_decal/warra/modern/right
+	icon_state = "MW-right"
+
+/obj/effect/turf_decal/warra/modern/tile/top_left
+	icon_state = "MW-tile-top-left"
+
+/obj/effect/turf_decal/warra/modern/tile/top_right
+	icon_state = "MW-tile-top-right"
+
+/obj/effect/turf_decal/warra/modern/tile/bottom_left
+	icon_state = "MW-tile-bottom-left"
+
+/obj/effect/turf_decal/warra/modern/tile/bottom_right
+	icon_state = "MW-tile-bottom-right"
+
+// M-W OLD
+
+/obj/effect/turf_decal/warra/old/top_left
+	icon_state = "MW-old-top-left"
+
+/obj/effect/turf_decal/warra/old/top_right
+	icon_state = "MW-old-top-right"
+
+/obj/effect/turf_decal/warra/old/bottom_left
+	icon_state = "MW-old-bottom-left"
+
+/obj/effect/turf_decal/warra/old/bottom_right
+	icon_state = "MW-old-bottom-right"
+
+/obj/effect/turf_decal/warra/old/tile/top_left
+	icon_state = "MW-oldtile-top-left"
+
+/obj/effect/turf_decal/warra/old/tile/top_right
+	icon_state = "MW-oldtile-top-right"
+
+/obj/effect/turf_decal/warra/old/tile/bottom_left
+	icon_state = "MW-oldtile-bottom-left"
+
+/obj/effect/turf_decal/warra/old/tile/bottom_right
+	icon_state = "MW-oldtile-bottom-right"
+
+// M-W BIG
+
+/obj/effect/turf_decal/warra/modern_big/corner_left
+	icon_state = "MW-3x3-corner-left"
+
+/obj/effect/turf_decal/warra/modern_big/top
+	icon_state = "MW-3x3-top"
+
+/obj/effect/turf_decal/warra/modern_big/corner_right
+	icon_state = "MW-3x3-corner-right"
+
+/obj/effect/turf_decal/warra/modern_big/side
+	icon_state = "MW-3x3-side"
+
+/obj/effect/turf_decal/warra/modern_big/center
+	icon_state = "MW-3x3-center"
+
+/obj/effect/turf_decal/warra/modern_big/top_left
+	icon_state = "MW-tile-3x3-top-left"
+
+/obj/effect/turf_decal/warra/modern_big/top_center
+	icon_state = "MW-tile-3x3-top-center"
+
+/obj/effect/turf_decal/warra/modern_big/top_right
+	icon_state = "MW-tile-3x3-top-right"
+
+/obj/effect/turf_decal/warra/modern_big/center_left
+	icon_state = "MW-tile-3x3-center-left"
+
+/obj/effect/turf_decal/warra/modern_big/center
+	icon_state = "MW-tile-3x3-center"
+
+/obj/effect/turf_decal/warra/modern_big/center_right
+	icon_state = "MW-tile-3x3-center-right"
+
+/obj/effect/turf_decal/warra/modern_big/bottom_left
+	icon_state = "MW-tile-3x3-bottom-left"
+
+/obj/effect/turf_decal/warra/modern_big/bottom_center
+	icon_state = "MW-tile-3x3-bottom-center"
+
+/obj/effect/turf_decal/warra/modern_big/bottom_right
+	icon_state = "MW-tile-3x3-bottom-right"
+
+//M-W OLD BIG
+
+/obj/effect/turf_decal/warra/old_big/top_left
+	icon_state = "MW-old-3x3-top-left"
+
+/obj/effect/turf_decal/warra/old_big/top_center
+	icon_state = "MW-old-3x3-top-center"
+
+/obj/effect/turf_decal/warra/old_big/top_right
+	icon_state = "MW-old-3x3-top-right"
+
+/obj/effect/turf_decal/warra/old_big/center_left
+	icon_state = "MW-old-3x3-center-left"
+
+/obj/effect/turf_decal/warra/old_big/center
+	icon_state = "MW-old-3x3-center"
+
+/obj/effect/turf_decal/warra/old_big/center_right
+	icon_state = "MW-old-3x3-center-right"
+
+/obj/effect/turf_decal/warra/old_big/bottom_left
+	icon_state = "MW-old-3x3-bottom-left"
+
+/obj/effect/turf_decal/warra/old_big/bottom_center
+	icon_state = "MW-old-3x3-bottom-center"
+
+/obj/effect/turf_decal/warra/old_big/bottom_right
+	icon_state = "MW-old-3x3-bottom-right"
+
+/obj/effect/turf_decal/warra/old_big/tile/top_left
+	icon_state = "MW-oldtile-3x3-top-left"
+
+/obj/effect/turf_decal/warra/old_big/tile/top_center
+	icon_state = "MW-oldtile-3x3-top-center"
+
+/obj/effect/turf_decal/warra/old_big/tile/top_right
+	icon_state = "MW-oldtile-3x3-top-right"
+
+/obj/effect/turf_decal/warra/old_big/tile/center_left
+	icon_state = "MW-oldtile-3x3-center-left"
+
+/obj/effect/turf_decal/warra/old_big/tile/center
+	icon_state = "MW-oldtile-3x3-center"
+
+/obj/effect/turf_decal/warra/old_big/tile/center_right
+	icon_state = "MW-oldtile-3x3-center-right"
+
+/obj/effect/turf_decal/warra/old_big/tile/bottom_left
+	icon_state = "MW-oldtile-3x3-bottom-left"
+
+/obj/effect/turf_decal/warra/old_big/tile/bottom_center
+	icon_state = "MW-oldtile-3x3-bottom-center"
+
+/obj/effect/turf_decal/warra/old_big/tile/bottom_right
+	icon_state = "MW-oldtile-3x3-bottom-right"
+
+
+// N + S
+
+/obj/effect/turf_decal/warra/ns
 	icon_state = "NS-2x2"
 
-/obj/effect/turf_decal/nanotrasen/ns/top_left
+/obj/effect/turf_decal/warra/ns/top_left
 	icon_state = "NS-top-left"
 
-/obj/effect/turf_decal/nanotrasen/ns/top
+/obj/effect/turf_decal/warra/ns/top
 	icon_state = "NS-top-center"
 
-/obj/effect/turf_decal/nanotrasen/ns/top_right
+/obj/effect/turf_decal/warra/ns/top_right
 	icon_state = "NS-top-right"
 
-/obj/effect/turf_decal/nanotrasen/ns/center_left
+/obj/effect/turf_decal/warra/ns/center_left
 	icon_state = "NS-center-left"
 
-/obj/effect/turf_decal/nanotrasen/ns/center
+/obj/effect/turf_decal/warra/ns/center
 	icon_state = "NS-center"
 
-/obj/effect/turf_decal/nanotrasen/ns/center_right
+/obj/effect/turf_decal/warra/ns/center_right
 	icon_state = "NS-center-right"
 
-/obj/effect/turf_decal/nanotrasen/ns/bottom_left
+/obj/effect/turf_decal/warra/ns/bottom_left
 	icon_state = "NS-bottom-left"
 
-/obj/effect/turf_decal/nanotrasen/ns/bottom
+/obj/effect/turf_decal/warra/ns/bottom
 	icon_state = "NS-bottom-center"
 
-/obj/effect/turf_decal/nanotrasen/ns/bottom_right
+/obj/effect/turf_decal/warra/ns/bottom_right
 	icon_state = "NS-bottom-right"
 
 /obj/effect/turf_decal/road
@@ -1452,47 +1239,44 @@ TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 /obj/effect/turf_decal/ihejirika_big/eight
 	icon_state = "ihejirika_big-8"
 
-//NT Spaceworks
-/obj/effect/turf_decal/ntspaceworks_small
-	name = "small ntspaceworks logo"
-	icon_state = "ntspaceworks-center"
+//M-W Spaceworks
 
-/obj/effect/turf_decal/ntspaceworks_small/left
-	icon_state = "ntspaceworks-left"
+/obj/effect/turf_decal/warraspaceworks_small
+	name = "small mwspaceworks logo"
+	icon_state = "mwspaceworks-center"
 
-/obj/effect/turf_decal/ntspaceworks_small/right
-	icon_state = "ntspaceworks-right"
+/obj/effect/turf_decal/warraspaceworks_small/left
+	icon_state = "mwspaceworks-left"
 
+/obj/effect/turf_decal/warraspaceworks_small/right
+	icon_state = "mwspaceworks-right"
 
-/obj/effect/turf_decal/ntspaceworks_big
-	name = "big ntspaceworks logo"
+/obj/effect/turf_decal/warraspaceworks_big
+	name = "big mwspaceworks logo"
 
-/obj/effect/turf_decal/ntspaceworks_big/one
-	icon_state = "ntspaceworks_big-1"
+/obj/effect/turf_decal/warraspaceworks_big/one
+	icon_state = "mwspaceworks_big-1"
 
-/obj/effect/turf_decal/ntspaceworks_big/two
-	icon_state = "ntspaceworks_big-2"
+/obj/effect/turf_decal/warraspaceworks_big/two
+	icon_state = "mwspaceworks_big-2"
 
-/obj/effect/turf_decal/ntspaceworks_big/two
-	icon_state = "ntspaceworks_big-2"
+/obj/effect/turf_decal/warraspaceworks_big/three
+	icon_state = "mwspaceworks_big-3"
 
-/obj/effect/turf_decal/ntspaceworks_big/three
-	icon_state = "ntspaceworks_big-3"
+/obj/effect/turf_decal/warraspaceworks_big/four
+	icon_state = "mwspaceworks_big-4"
 
-/obj/effect/turf_decal/ntspaceworks_big/four
-	icon_state = "ntspaceworks_big-4"
+/obj/effect/turf_decal/warraspaceworks_big/five
+	icon_state = "mwspaceworks_big-5"
 
-/obj/effect/turf_decal/ntspaceworks_big/five
-	icon_state = "ntspaceworks_big-5"
+/obj/effect/turf_decal/warraspaceworks_big/six
+	icon_state = "mwspaceworks_big-6"
 
-/obj/effect/turf_decal/ntspaceworks_big/six
-	icon_state = "ntspaceworks_big-6"
+/obj/effect/turf_decal/warraspaceworks_big/seven
+	icon_state = "mwspaceworks_big-7"
 
-/obj/effect/turf_decal/ntspaceworks_big/seven
-	icon_state = "ntspaceworks_big-7"
-
-/obj/effect/turf_decal/ntspaceworks_big/eight
-	icon_state = "ntspaceworks_big-8"
+/obj/effect/turf_decal/warraspaceworks_big/eight
+	icon_state = "mwspaceworks_big-8"
 
 //Etherbor Lihmona Shipyards
 
@@ -1504,6 +1288,34 @@ TURF_DECAL_COLOR_HELPER(transparent/cybersunteal, "#4C9C9C", 140)
 
 /obj/effect/turf_decal/etherbor/right
 	icon_state = "etherbor_right"
+
+//Axilai Orbital Works
+/obj/effect/turf_decal/axilai/left
+	icon_state = "axilai_left"
+
+/obj/effect/turf_decal/axilai/center
+	icon_state = "axilai_center"
+
+/obj/effect/turf_decal/axilai/right
+	icon_state = "axilai_right"
+
+/obj/effect/turf_decal/axilai/offset/upper_left
+	icon_state = "axilai_upper_left"
+
+/obj/effect/turf_decal/axilai/offset/lower_left
+	icon_state = "axilai_lower_left"
+
+/obj/effect/turf_decal/axilai/offset/upper_center
+	icon_state = "axilai_upper_center"
+
+/obj/effect/turf_decal/axilai/offset/lower_center
+	icon_state = "axilai_lower_center"
+
+/obj/effect/turf_decal/axilai/offset/upper_right
+	icon_state = "axilai_upper_right"
+
+/obj/effect/turf_decal/axilai/offset/lower_right
+	icon_state = "axilai_lower_right"
 
 //Hardline Salvage and Mining
 

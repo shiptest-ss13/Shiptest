@@ -2,6 +2,7 @@
 	name = "chemical patch"
 	desc = "A chemical patch for touch based applications."
 	icon = 'icons/obj/chemical/medicine.dmi'
+	world_file = null
 	icon_state = "bandaid"
 	item_state = "bandaid"
 	possible_transfer_amounts = list()
@@ -54,3 +55,8 @@
 	name = "starlight patch"
 	desc = "A patch of a vision enhancing compound known as Starlight."
 	list_reagents = list(/datum/reagent/drug/stardrop/starlight = 10)
+
+/obj/item/reagent_containers/pill/patch/strider
+	name = "strider patch"
+	desc = "A patch made to give the user a burst of physical endurance."
+	list_reagents = list(/datum/reagent/drug/cinesia = 10, /datum/reagent/medicine/hadrakine = 5)

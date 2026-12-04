@@ -18,32 +18,34 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 //FLAGS BITMASK
 
 /// conducts electricity (metal etc.)
-#define CONDUCT_1 (1<<5)
+#define CONDUCT_1 (1<<1)
 /// For machines and structures that should not break into parts, eg, holodeck stuff
-#define NODECONSTRUCT_1 (1<<7)
+#define NODECONSTRUCT_1 (1<<2)
 /// item has priority to check when entering or leaving
-#define ON_BORDER_1 (1<<8)
-//Whether or not this atom shows screentips when hovered over
-#define NO_SCREENTIPS_1 (1<<9)
+#define ON_BORDER_1 (1<<3)
+/// Whether or not this atom shows screentips when hovered over
+#define NO_SCREENTIPS_1 (1<<4)
 /// Prevent clicking things below it on the same turf eg. doors/ fulltile windows
-#define PREVENT_CLICK_UNDER_1 (1<<10)
-#define HOLOGRAM_1 (1<<11)
+#define PREVENT_CLICK_UNDER_1 (1<<5)
+#define HOLOGRAM_1 (1<<6)
 /// Prevents mobs from getting chainshocked by teslas and the supermatter
-#define SHOCKED_1 (1<<12)
-///Whether /atom/Initialize() has already run for the object
-#define INITIALIZED_1 (1<<13)
+#define SHOCKED_1 (1<<7)
+/// Whether /atom/Initialize() has already run for the object
+#define INITIALIZED_1 (1<<8)
 /// was this spawned by an admin? used for stat tracking stuff.
-#define ADMIN_SPAWNED_1 (1<<14)
+#define ADMIN_SPAWNED_1 (1<<9)
 /// should not get harmed if this gets caught by an explosion?
-#define PREVENT_CONTENTS_EXPLOSION_1 (1<<15)
+#define PREVENT_CONTENTS_EXPLOSION_1 (1<<10)
 /// should the contents of this atom be acted upon
-#define RAD_PROTECT_CONTENTS_1 (1 << 16)
+#define RAD_PROTECT_CONTENTS_1 (1<<11)
 /// should this object be allowed to be contaminated
-#define RAD_NO_CONTAMINATE_1 (1 << 17)
+#define RAD_NO_CONTAMINATE_1 (1<<12)
+/// Is this atom on top of another atom, and as such has click priority?
+#define IS_ONTOP_1 (1<<13)
 ///Use when this shouldn't be obscured by large icons, like trees.
-#define SHOW_BEHIND_LARGE_ICONS_1 (1<<18)
+#define SHOW_BEHIND_LARGE_ICONS_1 (1<<14)
 /// Should we use the initial icon for display? Mostly used by overlay only objects
-#define HTML_USE_INITAL_ICON_1 (1<<19)
+#define HTML_USE_INITAL_ICON_1 (1<<15)
 
 // Update flags for [/atom/proc/update_appearance]
 /// Update the atom's name
@@ -60,7 +62,6 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 #define UPDATE_SMOOTHING (1<<5)
 /// Update the atom's icon
 #define UPDATE_ICON (UPDATE_ICON_STATE|UPDATE_OVERLAYS)
-
 
 //turf-only flags
 #define NOJAUNT_1 (1<<0)
@@ -97,23 +98,41 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 #define SHIP_SMOOTHING (1<<8)
 /// If false, allows light bulbs and light tubes to randomly break upon late initialization
 #define NO_RANDOM_LIGHT_BREAKAGE (1<<9)
+/// Whether lights in this area have a randomised delay for turning on
+#define STAGGER_LIGHTS (1<<10)
 
 /*
 	These defines are used specifically with the atom/pass_flags bitmask
 	the atom/checkpass() proc uses them (tables will call movable atom checkpass(PASSTABLE) for example)
 */
 //flags for pass_flags
+/// Allows you to pass over tables.
 #define PASSTABLE (1<<0)
+/// Allows you to pass over glass(this generally includes anything see-through that's glass-adjacent, ie. windows, windoors, airlocks with glass, etc.)
 #define PASSGLASS (1<<1)
+/// Allows you to pass over grilles.
 #define PASSGRILLE (1<<2)
+
+/// Allows you to pass over mobs.
 #define PASSMOB (1<<4)
+/// Allows you to pass over closed turfs, ie. walls.
 #define PASSCLOSEDTURF (1<<5)
 /// Let thrown things past us. **ONLY MEANINGFUL ON pass_flags_self!**
 #define LETPASSTHROW (1<<6)
+/// Allows you to pass through the bottom hatches on airlocks
 #define PASSDOORHATCH (1<<7)
+/// Allows you to pass platforms if you couldn't.
 #define PASSPLATFORM (1<<8)
+/// Allows you to pass over airlocks and mineral doors.
+#define PASSDOOR (1<<9)
+/// Allows you to pass over structures, ie. racks, tables(if you don't already have PASSTABLE), etc.
+#define PASSSTRUCTURE (1<<10)
+/// Allows you to pass through weak structures (crates, hedges, other objects that should be able to be shot through...)
+#define PASSWEAKSTRUCTURE (1<<11)
+/// Allows you to pass through machinery
+#define PASSMACHINE (1<<12)
 /// Do not intercept click attempts during Adjacent() checks. See [turf/proc/ClickCross]. **ONLY MEANINGFUL ON pass_flags_self!**
-#define LETPASSCLICKS (1<<9)
+#define LETPASSCLICKS (1<<13)
 
 //Movement Types
 #define GROUND (1<<0)
@@ -123,6 +142,9 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 /// When moving, will Cross()/Uncross() everything, but won't stop or Bump() anything.
 #define PHASING (1<<4)
 #define THROWN (1<<5)
+
+/// Combination flag for movetypes which, for all intents and purposes, mean the mob is not touching the ground
+#define MOVETYPES_NOT_TOUCHING_GROUND (FLYING|FLOATING)
 
 //Fire and Acid stuff, for resistance_flags
 #define LAVA_PROOF (1<<0)
@@ -207,6 +229,10 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 #define NSCOMPONENT(d) (d&(NORTH|SOUTH))
 ///True if the dir is east/west, false otherwise
 #define EWCOMPONENT(d) (d&(EAST|WEST))
+///The corner a diagonal step from start to finish passes through going east/west first
+#define DIAGONAL_CORNER_X(start, finish) locate((finish).x, (start).y, (start).z)
+///The corner a diagonal step from start to finish passes through if it goes north/south first
+#define DIAGONAL_CORNER_Y(start, finish) locate((start).x, (finish).y, (start).z)
 ///Flips the dir for north/south directions
 #define NSDIRFLIP(d) (d^(NORTH|SOUTH))
 ///Flips the dir for east/west directions
@@ -216,3 +242,12 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 
 /// 33554431 (2^24 - 1) is the maximum value our bitflags can reach.
 #define MAX_BITFLAG_DIGITS 8
+
+
+//flags for unique reskin
+/// does the reskin change the object's base icon state
+#define UNIQUE_RESKIN_CHANGES_BASE_ICON (1<<0)
+/// does the reskin alter the object's inhand icon
+#define UNIQUE_RESKIN_CHANGES_INHAND (1<<1)
+/// if the reskin changes the object name to the new skin's name
+#define UNIQUE_RESKIN_CHANGES_NAME (1<<2)

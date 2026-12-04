@@ -127,18 +127,6 @@
 			if(uses_left == 0)
 				emag_on = FALSE
 
-/obj/item/card/emagfake
-	desc = "It's a card with a magnetic strip attached to some circuitry. Closer inspection shows that this card is a poorly made replica, with a \"DonkCo\" logo stamped on the back."
-	name = "cryptographic sequencer"
-	icon_state = "emag"
-	item_state = "card-id"
-	lefthand_file = 'icons/mob/inhands/equipment/idcards_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/equipment/idcards_righthand.dmi'
-
-/obj/item/card/emagfake/afterattack()
-	. = ..()
-	playsound(src, 'sound/items/bikehorn.ogg', 50, TRUE)
-
 /obj/item/card/id
 	name = "access card"
 	desc = "These cards provide access to different sections of a ship."
@@ -202,7 +190,7 @@
 		. += "[registered_name]"
 	if(registered_age)
 		. += "<B>AGE:</B>"
-		. += "[registered_age] years old [(registered_age < AGE_MINOR) ? "There's a holographic stripe that reads <b>[span_danger("'MINOR: DO NOT SERVE ALCOHOL OR TOBACCO'")]</b> along the bottom of the card." : ""]"
+		. += "[registered_age] years old [(registered_age < AGE_DRINKING) ? "There's a holographic stripe that reads <b>[span_danger("'DO NOT SERVE ALCOHOL OR TOBACCO'")]</b> along the bottom of the card." : ""]"
 	if(length(ship_access))
 		var/list/ship_factions = list()
 		var/list/ship_names = list()
@@ -333,7 +321,7 @@ update_label()
 				return ..()
 
 		var/popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset")
-		if(user.incapacitated())
+		if(user.is_incapacitated())
 			return
 		if(popup_input == "Forge/Reset" && !forged)
 			var/input_name = stripped_input(user, "What name would you like to put on this card? Leave blank to randomise.", "Agent card name", registered_name ? registered_name : (ishuman(user) ? user.real_name : user.name), MAX_NAME_LEN)
@@ -440,8 +428,8 @@ update_label()
 		..()
 
 /obj/item/card/id/centcom
-	name = "\improper Nanotrasen Central Command access card"
-	desc = "An access card sourced from Nanotrasen's Central Command."
+	name = "\improper Makosso-Warra Central Command access card"
+	desc = "An access card sourced from Makosso-Warra's Central Command."
 	icon_state = "centcom"
 	uses_overlays = FALSE
 	registered_age = null
@@ -501,7 +489,7 @@ update_label()
 
 /obj/item/card/id/ert/deathsquad
 	desc = "An access card colored in black and red."
-	icon_state = "deathsquad" //NO NO SIR DEATH SQUADS ARENT A PART OF NANOTRASEN AT ALL
+	icon_state = "deathsquad" //NO NO SIR DEATH SQUADS ARENT A PART OF MAKOSSO-WARRA AT ALL
 	uses_overlays = FALSE
 	job_icon = "deathsquad"
 
@@ -598,16 +586,3 @@ update_label()
 	name = "\improper SolGov commander keycard"
 	desc = "A SolGov keycard with no proper access to speak of. This one indicates a Commander."
 	assignment = "Commander"
-
-/obj/item/card/id/suns
-	name = "\improper SUNS keycard"
-	desc = "A keycard belonging to the Student-Union Association of Naturalistic Sciences."
-	assignment = "Student"
-	icon_state = "suns"
-	uses_overlays = FALSE
-
-/obj/item/card/id/suns/command
-	name = "\improper SUNS command keycard"
-	desc = "A keycard belonging to the Student-Union Association of Naturalistic Sciences. This one has a gold stripe, indicating a command member."
-	assignment = "Academic Staff"
-	icon_state = "sunscommand"

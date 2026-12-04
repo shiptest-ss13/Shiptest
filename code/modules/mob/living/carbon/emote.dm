@@ -117,6 +117,24 @@
 	mob_type_allowed_typecache = list(/mob/living/carbon/human)
 	hands_use_check = TRUE
 
+/datum/emote/living/carbon/thumbup
+	key = "thumbup"
+	key_third_person = "raises a thumbs up"
+	message = "raises a thumbs up."
+	hands_use_check = TRUE
+
+/datum/emote/living/carbon/thumbdown
+	key = "thumbdown"
+	key_third_person = "shows a thumbs down"
+	message = "shows a thumbs down."
+	hands_use_check = TRUE
+
+/datum/emote/living/carbon/beckon
+	key = "beckon"
+	key_third_person = "motions to follow them"
+	message = "motions to follow them."
+	hands_use_check = TRUE
+
 /datum/emote/living/carbon/tail
 	key = "tail"
 	message = "waves their tail."
@@ -126,6 +144,30 @@
 	key = "wink"
 	key_third_person = "winks"
 	message = "winks."
+
+/datum/emote/living/carbon/sweat
+	key = "sweat"
+	key_third_person = "sweatdrops"
+	message = "sweats."
+	emote_type = EMOTE_ANIMATED | EMOTE_VISIBLE
+	sound_volume = 25
+	vary = TRUE
+	overlay_icon_state = "sweatdrop"
+	overlay_x_offset = 10
+	overlay_y_offset = 10
+	emote_length = 3 SECONDS
+	sound = 'sound/emotes/sweatdrop.ogg'
+
+/datum/emote/living/carbon/annoyed
+	key = "annoyed"
+	emote_type = EMOTE_ANIMATED | EMOTE_VISIBLE
+	sound_volume = 25
+	vary = TRUE
+	overlay_icon_state = "annoyed"
+	overlay_x_offset = 10
+	overlay_y_offset = 10
+	emote_length = 6 SECONDS
+	sound = 'sound/emotes/annoyed.ogg'
 
 /datum/emote/living/carbon/circle
 	key = "circle"
@@ -188,7 +230,7 @@
 	icon_state = "nothing"
 	force = 0
 	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
 
 /obj/item/noogie/attack(mob/living/carbon/target, mob/living/carbon/human/user)
 	if(!istype(target))
@@ -273,17 +315,16 @@
 	item_state = "nothing"
 	force = 0
 	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
 	attack_verb = list("slapped")
 	hitsound = 'sound/effects/snap.ogg'
 	/// How many smaller table smacks we can do before we're out
 	var/table_smacks_left = 3
 
 /obj/item/slapper/attack(mob/living/M, mob/living/carbon/human/user)
-	if(ishuman(M))
-		var/mob/living/carbon/human/L = M
-		if(L && L.dna && L.dna.species)
-			L.dna.species.stop_wagging_tail(M)
+	var/obj/item/bodypart/tail/target_tail = M.get_bodypart(BODY_ZONE_TAIL)
+	if(target_tail)
+		target_tail.set_wag(FALSE)
 	user.do_attack_animation(M)
 
 	var/slap_volume = 50
@@ -365,7 +406,7 @@
 	item_state = "nothing"
 	force = 0
 	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
 	/// The kind of projectile this version of the kiss blower fires
 	var/kiss_type = /obj/projectile/kiss
 	/// TRUE if the user was aiming anywhere but the mouth when they offer the kiss, if it's offered
@@ -515,7 +556,7 @@
 	icon_state = "madeyoulook"
 	force = 0
 	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
 	attack_verb = list("bopped")
 
 /obj/item/circlegame/Initialize()
@@ -523,13 +564,13 @@
 	var/mob/living/owner = loc
 	if(!istype(owner))
 		return
-	RegisterSignal(owner, COMSIG_PARENT_EXAMINE, PROC_REF(ownerExamined))
+	RegisterSignal(owner, COMSIG_ATOM_EXAMINE, PROC_REF(ownerExamined))
 
 /obj/item/circlegame/Destroy()
 	var/mob/owner = loc
 	if(!istype(owner))
 		return ..()
-	UnregisterSignal(owner, COMSIG_PARENT_EXAMINE)
+	UnregisterSignal(owner, COMSIG_ATOM_EXAMINE)
 	. = ..()
 
 /// Stage 1: The mistake is made

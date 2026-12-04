@@ -61,6 +61,7 @@
 	damage = 40
 	damage_type = BRUTE
 	nodamage = FALSE
+	flag = ENERGY
 	temperature = 0
 
 /mob/living/simple_animal/hostile/asteroid/basilisk/GiveTarget(new_target)
@@ -155,6 +156,12 @@
 			visible_message("<span class='notice'>[src]'s shell absorbs the damage, dealing minimal the [src] itself!</span>")
 	return ..()
 
+// need this so basilisks arent invulnerable to melee basicmobs. kinda a soft nerf but whatever
+/mob/living/simple_animal/hostile/asteroid/basilisk/whitesands/attack_basic_mob(mob/living/basic/user, list/modifiers)
+	if(user.melee_damage_upper > 0 && !HAS_TRAIT(user, TRAIT_PACIFISM))
+		shell_damage(rand(user.melee_damage_lower, user.melee_damage_upper))
+	return ..()
+
 /mob/living/simple_animal/hostile/asteroid/basilisk/whitesands/bullet_act(obj/projectile/P)
 	shell_damage(P.damage/4)
 	if(has_shell)
@@ -195,10 +202,6 @@
 	else
 		icon_state = "basilisk_whitesands_dead"
 
-/mob/living/simple_animal/hostile/asteroid/basilisk/whitesands/heat
-	name = "glowing basilisk"
-	projectiletype = /obj/projectile/temp/basilisk/heated
-
 //Watcher
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher
 	name = "watcher"
@@ -220,7 +223,7 @@
 	speak_emote = list("telepathically cries")
 	attack_sound = 'sound/weapons/bladeslice.ogg'
 	stat_attack = UNCONSCIOUS
-	movement_type = FLYING
+	is_flying_animal = TRUE
 	robust_searching = 1
 	attack_same = TRUE		// So we'll fight basilisks
 	mob_trophy = /obj/item/mob_trophy/watcher_wing
@@ -240,7 +243,7 @@
 		visible_message(span_warning("The focusing diamond in [src]'s eye looks intact!"))
 	..()
 
-/mob/living/simple_animal/hostile/asteroid/basilisk/watcher/Life()
+/mob/living/simple_animal/hostile/asteroid/basilisk/watcher/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	. = ..()
 	if(stat == CONSCIOUS)
 		consume_bait()
@@ -318,7 +321,7 @@
 		var/mob/living/L = target
 		if (istype(L))
 			L.adjust_fire_stacks(0.1)
-			L.IgniteMob()
+			L.ignite_mob()
 
 /obj/projectile/temp/basilisk/icewing
 	damage = 15

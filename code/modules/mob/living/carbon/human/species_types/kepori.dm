@@ -2,13 +2,12 @@
 	name = "\improper Kepori"
 	id = SPECIES_KEPORI
 	default_color = "6060FF"
-	species_traits = list(SCLERA, MUTCOLORS, EYECOLOR, MUTCOLORS_SECONDARY, HAS_FLESH, HAS_BONE)
-	inherent_traits = list(TRAIT_SCOOPABLE)
+	species_traits = list(MUTCOLORS, MUTCOLORS_SECONDARY)
+	inherent_traits = list(TRAIT_FLIP_ON_LYING)
 	mutant_bodyparts = list("kepori_body_feathers", "kepori_head_feathers", "kepori_tail_feathers", "kepori_feathers")
 	default_features = list("mcolor" = "0F0", "wings" = "None", "kepori_feathers" = "None", "kepori_head_feathers" = "None",  "kepori_body_feathers" = "None", "kepori_tail_feathers" = "None")
-	meat = /obj/item/food/meat/slab/chicken
-	disliked_food = FRIED | GROSS | CLOTH
-	liked_food = MEAT | GORE
+	disliked_food = HEAVILY_FRIED | GROSS | CLOTH
+	liked_food = MEAT | GORE | EGG
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP
 	loreblurb = "Kepori are a species covered in feathers vaguely reminiscent of earth’s extinct troodontidae. They’re small and sometimes seen as weak by other species due to their hollow bones but make up for that in speed and reflexes. They tend to woop when excited, scared, or for any other reason at all."
 	attack_verb = "slash"
@@ -30,8 +29,8 @@
 
 	bodytemp_autorecovery_divisor = HUMAN_BODYTEMP_AUTORECOVERY_DIVISOR - 4
 
+	fire_overlay = "generic"
 
-	mutanttongue = /obj/item/organ/tongue/kepori
 	species_language_holder = /datum/language_holder/kepori
 	var/datum/action/innate/keptackle/keptackle
 	/// # Inherit tackling variables #
@@ -40,7 +39,7 @@
 	/// See: [/datum/component/tackler/var/base_knockdown]
 	var/base_knockdown = 0.2 SECONDS
 	/// See: [/datum/component/tackler/var/range]
-	var/tackle_range = 8
+	var/tackle_range = 6
 	/// See: [/datum/component/tackler/var/min_distance]
 	var/min_distance = 1
 	/// See: [/datum/component/tackler/var/speed]
@@ -50,24 +49,32 @@
 
 	bodytype = BODYTYPE_KEPORI
 
-	species_chest = /obj/item/bodypart/chest/kepori
-	species_head = /obj/item/bodypart/head/kepori
-	species_l_arm = /obj/item/bodypart/l_arm/kepori
-	species_r_arm = /obj/item/bodypart/r_arm/kepori
-	species_l_leg = /obj/item/bodypart/leg/left/kepori
-	species_r_leg = /obj/item/bodypart/leg/right/kepori
+	species_organs = list(
+		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/kepori,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver,
+		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach,
+		ORGAN_SLOT_APPENDIX = /obj/item/organ/appendix,
+	)
 
-	species_robotic_chest = /obj/item/bodypart/chest/robot/kepori
-	species_robotic_head = /obj/item/bodypart/head/robot/kepori
-	species_robotic_l_arm = /obj/item/bodypart/l_arm/robot/surplus/kepori
-	species_robotic_r_arm = /obj/item/bodypart/r_arm/robot/surplus/kepori
-	species_robotic_l_leg = /obj/item/bodypart/leg/left/robot/surplus/kepori
-	species_robotic_r_leg = /obj/item/bodypart/leg/right/robot/surplus/kepori
+	species_limbs = list(
+		BODY_ZONE_CHEST = /obj/item/bodypart/chest/kepori,
+		BODY_ZONE_HEAD = /obj/item/bodypart/head/kepori,
+		BODY_ZONE_L_ARM = /obj/item/bodypart/l_arm/kepori,
+		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/kepori,
+		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/kepori,
+		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/kepori,
+		BODY_ZONE_TAIL = /obj/item/bodypart/tail/kepori,
+	)
 
-	robotic_eyes = /obj/item/organ/eyes/robotic/kepori
+	prosthetic_style = /datum/sprite_accessory/body/prosthetic/kepori
 
-	//I'm not emotionally prepared to spend ten more hours splicing overlays together
-	damage_overlay_type = ""
+	damage_overlay_type = "kepori"
+	custom_overlay_icon = 'icons/mob/species/kepori/kepori_overlays.dmi'
 
 /datum/species/kepori/New()
 	. = ..()
@@ -101,15 +108,27 @@
 							),
 		"[EARS_LAYER]" = list(
 							"[NORTH]" = list("x" = 8, "y" = -3),
-							"[EAST]" = list("x" = 19, "y" = -3),
+							"[EAST]" = list("x" = 18, "y" = -2),
 							"[SOUTH]" = list("x" = 8, "y" = -3),
-							"[WEST]" = list("x" =  -3, "y" = -3)
+							"[WEST]" = list("x" =  -2, "y" = -2)
 							),
 		"[SUIT_STORE_LAYER]" = list(
 							"[NORTH]" = list("x" = 8, "y" = -1),
-							"[EAST]" = list("x" = 8, "y" = -1),
+							"[EAST]" = list("x" = 16, "y" = -1),
 							"[SOUTH]" = list("x" = 8, "y" = -1),
-							"[WEST]" = list("x" =  -8, "y" = -1)
+							"[WEST]" = list("x" =  0, "y" = -1)
+							),
+		"[BACK_LAYER]" = list( //To catch back mounted guns/tanks/jetpacks, this doesn't affect Kepori-specific bag sprites
+							"[NORTH]" = list("x" = 8, "y" = -1),
+							"[EAST]" = list("x" = 16, "y" = -1),
+							"[SOUTH]" = list("x" = 8, "y" = -1),
+							"[WEST]" = list("x" =  0, "y" = -1)
+							),
+		"[FLOAT_LAYER]" = list( // To catch accessories attached to the uniform
+							"[NORTH]" = list("x" = 8, "y" = -2),
+							"[EAST]" = list("x" = 16, "y" = -2),
+							"[SOUTH]" = list("x" = 8, "y" = -2),
+							"[WEST]" = list("x" =  0, "y" = -2)
 							),
 	)
 
@@ -181,7 +200,11 @@
 /datum/action/innate/keptackle/Activate()
 	var/mob/living/carbon/human/H = owner
 	var/datum/species/kepori/kep = H.dna.species
-	if(H.GetComponent(/datum/component/tackler))
+	var/datum/component/tackler/tackler = H.GetComponent(/datum/component/tackler)
+	if(tackler)
+		if(tackler.tackling)
+			to_chat(H, span_warning("You can't relax while pouncing!"))
+			return
 		qdel(H.GetComponent(/datum/component/tackler))
 		to_chat(H, span_notice("You relax, no longer ready to pounce."))
 		return

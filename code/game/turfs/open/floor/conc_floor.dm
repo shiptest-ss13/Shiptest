@@ -7,10 +7,7 @@
 	broken_states = list("concdam_1", "concdam_2", "concdam_3", "concdam_4")
 	floor_tile = null
 	tiled_dirt = FALSE
-	footstep = FOOTSTEP_CONCRETE
-	barefootstep = FOOTSTEP_HARD_BAREFOOT
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_CONCRETE
 
 	var/smash_time = 3 SECONDS
 	var/time_to_harden = 20 SECONDS
@@ -100,7 +97,7 @@
 /turf/open/floor/concrete/proc/check_menu(mob/living/user)
 	if(!istype(user))
 		return FALSE
-	if(user.incapacitated() || !user.Adjacent(src))
+	if(user.is_incapacitated() || !user.Adjacent(src))
 		return FALSE
 	return TRUE
 
@@ -225,6 +222,9 @@
 	icon_state = "conc_tiles"
 	has_variation = FALSE
 
+/turf/open/floor/concrete/tiles/chlorine
+	initial_gas_mix = COMBAT_CHLORINE
+
 /turf/open/floor/concrete/reinforced
 	name = "hexacrete floor"
 	desc = "Reinforced hexacrete tiling."
@@ -249,7 +249,7 @@
 	return
 
 // modified from /turf/open/floor/engine/ex_act()
-/turf/open/floor/concrete/reinforced/ex_act(severity,target)
+/turf/open/floor/concrete/reinforced/ex_act(severity,target, light_dam = EX_LIGHT_BASE_DAM, light_item_dam = EX_LIGHT_BASE_ITEM_DAM, heavy_dam = EX_HEAVY_BASE_DAM, heavy_item_dam = EX_HEAVY_BASE_ITEM_DAM)
 	var/shielded = is_shielded()
 	contents_explosion(severity, target)
 	SEND_SIGNAL(src, COMSIG_ATOM_EX_ACT, severity, target)
@@ -285,11 +285,15 @@
 	return ..()
 
 /turf/open/floor/concrete/pavement
-	name = "pavement"
-	desc = "The hot, coarse, and somewhat pavement. Vehicles driven on this are generally quiter than on traditional concrete, and is prefered for roadways."
+	name = "strip of pavement"
+	desc = "Hot, coarse pavement. Preferred for roadways, as vehicles are generally quieter driven on this than on traditional concrete."
 	icon_state = "pavement_1"
 	base_icon_state = "pavement"
 	broken_states = null
 	shape_types = list(
 		/turf/open/floor/concrete/pavement,
 	)
+
+
+/turf/open/floor/concrete/pavement/airless
+	initial_gas_mix = AIRLESS_ATMOS

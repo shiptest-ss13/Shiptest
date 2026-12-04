@@ -129,8 +129,7 @@
 /area/ruin/powered/hunts/hotel)
 "bc" = (
 /obj/machinery/light/broken/directional/east,
-/obj/structure/flippedtable{
-	icon_state = "wood_table";
+/obj/structure/barricade/directional/flippedtable/wood{
 	dir = 4
 	},
 /turf/open/floor/carpet/jungleplanet,
@@ -178,7 +177,7 @@
 /area/ruin/powered/hunts/canteen)
 "bz" = (
 /obj/structure/table/wood,
-/obj/item/reagent_containers/glass/coffee_cup,
+/obj/item/reagent_containers/food/drinks/coffee,
 /obj/machinery/light/dim/directional/north,
 /turf/open/floor/wood/ebony/jungleplanet,
 /area/ruin/powered/hunts/gun_shop)
@@ -240,7 +239,6 @@
 "cc" = (
 /obj/structure/spacevine/dense,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/plating/asteroid/dirt/grass/jungle,
@@ -446,7 +444,6 @@
 	pixel_y = 7
 	},
 /obj/item/spacecash/bundle/c5{
-	pixel_y = 0;
 	pixel_x = 9
 	},
 /obj/item/spacecash/bundle/c5{
@@ -951,7 +948,7 @@
 "iD" = (
 /obj/structure/table/reinforced,
 /obj/item/cutting_board,
-/obj/item/food/meat/slab/human/mutant/zombie,
+/obj/item/food/meat/slab,
 /turf/open/floor/plasteel/dark/jungleplanet,
 /area/ruin/powered/hunts/canteen)
 "iH" = (
@@ -1226,7 +1223,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /obj/effect/decal/cleanable/plastic,
 /turf/open/floor/plasteel/white/jungleplanet,
 /area/ruin/powered/hunts/canteen)
@@ -1526,7 +1523,7 @@
 /turf/open/floor/plating/asteroid/dirt/grass/jungle,
 /area/overmap_encounter/planetoid/jungle/explored)
 "nQ" = (
-/obj/machinery/camera/autoname,
+/obj/machinery/camera/autoname/directional/north,
 /turf/open/floor/engine,
 /area/ruin/powered/hunts/barn)
 "nR" = (
@@ -1654,11 +1651,9 @@
 "oR" = (
 /obj/structure/rack,
 /obj/item/clothing/head/soft/utility_olive{
-	pixel_y = 0;
 	pixel_x = -11
 	},
 /obj/item/clothing/head/soft/utility_olive{
-	pixel_y = 0;
 	pixel_x = 6
 	},
 /turf/open/floor/carpet/royalblack/jungleplanet,
@@ -1808,7 +1803,6 @@
 /obj/effect/spawner/random/trash/garbage,
 /obj/effect/spawner/random/trash/garbage,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/wood/jungleplanet,
@@ -1901,7 +1895,6 @@
 /obj/effect/spawner/random/trash/garbage,
 /obj/effect/spawner/random/trash/garbage,
 /obj/effect/spawner/random/trash/garbage,
-/obj/item/food/meat/slab/human/mutant/skeleton,
 /turf/open/floor/plasteel/dark/jungleplanet,
 /area/ruin/powered/hunts/canteen)
 "qY" = (
@@ -1972,7 +1965,6 @@
 	dir = 8
 	},
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2017,8 +2009,7 @@
 "rJ" = (
 /obj/structure/table/reinforced,
 /obj/item/table_bell{
-	pixel_x = 7;
-	pixel_y = 0
+	pixel_x = 7
 	},
 /obj/item/storage/bag/tray{
 	pixel_y = 12;
@@ -2044,9 +2035,6 @@
 /turf/open/floor/concrete/pavement/jungleplanet/lit,
 /area/overmap_encounter/planetoid/jungle/explored)
 "rQ" = (
-/obj/machinery/computer/security/telescreen/entertainment{
-	pixel_x = -31
-	},
 /obj/effect/turf_decal/spline/fancy/wood{
 	dir = 10
 	},
@@ -2071,6 +2059,7 @@
 	pixel_x = -2;
 	pixel_y = 7
 	},
+/obj/machinery/light/small/broken/directional/west,
 /turf/open/floor/wood/mahogany,
 /area/ruin/powered/hunts/hotel)
 "rS" = (
@@ -2130,10 +2119,10 @@
 /turf/open/floor/wood/mahogany,
 /area/ruin/powered/hunts/hotel)
 "sq" = (
-/obj/structure/noticeboard{
+/obj/structure/noticeboard/directional/north{
 	name = "trophy board";
 	desc = "A board for hanging trophies upon.";
-	pixel_y = 29
+	pixel_y = 36
 	},
 /obj/item/mob_trophy/legion_skull{
 	pixel_y = 27
@@ -2559,8 +2548,7 @@
 /turf/open/floor/wood/mahogany,
 /area/ruin/powered/hunts/hotel)
 "vj" = (
-/obj/structure/flippedtable{
-	icon_state = "wood_table";
+/obj/structure/barricade/directional/flippedtable/wood{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2715,11 +2703,9 @@
 "wT" = (
 /obj/structure/rack,
 /obj/item/clothing/under/syndicate/camo{
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/item/clothing/under/syndicate/camo{
-	pixel_y = 0;
 	pixel_x = 7
 	},
 /turf/open/floor/carpet/royalblack/jungleplanet,
@@ -2783,7 +2769,6 @@
 	},
 /obj/structure/spacevine,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2918,7 +2903,7 @@
 /turf/open/floor/concrete/pavement/jungleplanet/lit,
 /area/overmap_encounter/planetoid/jungle/explored)
 "yo" = (
-/obj/machinery/camera/autoname,
+/obj/machinery/camera/autoname/directional/north,
 /obj/machinery/light/broken/directional/east,
 /obj/structure/spacevine/dense,
 /turf/open/floor/engine,
@@ -3014,7 +2999,7 @@
 /turf/open/floor/plasteel/stairs/wood,
 /area/ruin/powered/hunts/toilet)
 "zq" = (
-/obj/machinery/camera/autoname,
+/obj/machinery/camera/autoname/directional/north,
 /obj/structure/spider/stickyweb,
 /obj/structure/spider/fake_eggcluster,
 /turf/open/floor/engine,
@@ -3080,7 +3065,7 @@
 /turf/open/floor/wood/maple/jungleplanet,
 /area/ruin/powered/hunts/gun_shop)
 "zG" = (
-/obj/machinery/camera/autoname,
+/obj/machinery/camera/autoname/directional/north,
 /obj/item/trash/can/food,
 /turf/open/floor/engine,
 /area/ruin/powered/hunts/barn)
@@ -3167,10 +3152,7 @@
 /area/ruin/powered/hunts/canteen)
 "AG" = (
 /obj/structure/table/wood/reinforced,
-/obj/structure/noticeboard{
-	dir = 4;
-	pixel_x = -27
-	},
+/obj/structure/noticeboard/directional/west,
 /turf/open/floor/carpet/green/jungleplanet,
 /area/ruin/powered/hunts/hotel)
 "AK" = (
@@ -3189,7 +3171,9 @@
 /obj/structure/closet/mob_capture{
 	opened = 1;
 	name = "\improper Damaged Lifeform Containment Unit";
-	desc = "A large closet-like container, used to capture hostile lifeforms for retrieval and analysis. The interior is heavily armored, preventing animals from breaking out while inside. The lock on this one seems a little loose however."
+	desc = "A container used to capture hostile lifeforms for retrieval and analysis. The interior is heavily armored, preventing animals from breaking out while inside. The lock on this one seems a little loose however.";
+	secure = 0;
+	locked = 0
 	},
 /turf/open/floor/plasteel/tech,
 /area/ruin/powered/hunts/shuttle)
@@ -3350,10 +3334,6 @@
 "BR" = (
 /obj/structure/closet/wall/white/directional/north,
 /obj/item/clothing/suit/armor/vest,
-/obj/item/clothing/head/helmet{
-	pixel_x = -1;
-	pixel_y = 11
-	},
 /obj/item/clothing/glasses/sunglasses/ballistic{
 	pixel_x = 7;
 	pixel_y = 4
@@ -3368,6 +3348,7 @@
 /obj/item/ammo_box/magazine/m20_auto_elite{
 	pixel_x = -9
 	},
+/obj/item/clothing/head/helmet/m10,
 /turf/open/floor/wood,
 /area/ruin/powered/hunts/toilet)
 "BZ" = (
@@ -3805,15 +3786,12 @@
 "FJ" = (
 /obj/structure/rack,
 /obj/item/ammo_box/magazine/m12_sporter/empty{
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/item/ammo_box/magazine/m12_sporter/empty{
-	pixel_y = 0;
 	pixel_x = -2
 	},
 /obj/item/ammo_box/magazine/m12_sporter/empty{
-	pixel_y = 0;
 	pixel_x = 4
 	},
 /turf/open/floor/wood/ebony,
@@ -4013,7 +3991,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/wood/jungleplanet,
@@ -4181,7 +4158,6 @@
 "IJ" = (
 /obj/structure/spacevine,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/wood/jungleplanet,
@@ -4320,7 +4296,6 @@
 /area/ruin/powered/hunts/barn)
 "JH" = (
 /obj/structure/rack,
-/obj/item/melee/baton/cattleprod/loaded,
 /turf/open/floor/concrete/reinforced,
 /area/ruin/powered/hunts/barn)
 "JI" = (
@@ -4394,15 +4369,12 @@
 /obj/structure/rack,
 /obj/structure/rack,
 /obj/item/clothing/under/pants/camo{
-	pixel_y = 0;
 	pixel_x = -9
 	},
 /obj/item/clothing/under/pants/camo{
-	pixel_y = 0;
 	pixel_x = 4
 	},
 /obj/structure/sign/poster/official/foam_force_ad{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/carpet/royalblack/jungleplanet,
@@ -4475,7 +4447,7 @@
 /turf/open/floor/wood/ebony/jungleplanet/lit,
 /area/ruin/powered/hunts/canteen)
 "Li" = (
-/obj/machinery/camera/autoname,
+/obj/machinery/camera/autoname/directional/north,
 /obj/machinery/light/broken/directional/west,
 /turf/open/floor/engine,
 /area/ruin/powered/hunts/barn)
@@ -4489,10 +4461,10 @@
 	pixel_y = 5;
 	pixel_x = -5
 	},
-/obj/structure/noticeboard{
+/obj/structure/noticeboard/directional/north{
 	name = "trophy board";
 	desc = "A board for hanging trophies upon.";
-	pixel_y = 29
+	pixel_y = 36
 	},
 /obj/item/clothing/mask/rat/fox{
 	pixel_y = 29;
@@ -4576,10 +4548,10 @@
 /turf/open/floor/carpet/jungleplanet,
 /area/ruin/powered/hunts/canteen)
 "LL" = (
-/obj/structure/noticeboard{
+/obj/structure/noticeboard/directional/north{
 	name = "trophy board";
 	desc = "A board for hanging trophies upon.";
-	pixel_y = 29
+	pixel_y = 36
 	},
 /obj/item/clothing/mask/rat/bear{
 	pixel_y = 26;
@@ -4621,11 +4593,6 @@
 "Mh" = (
 /obj/effect/turf_decal/siding/white/corner,
 /turf/open/floor/concrete/pavement/jungleplanet/lit,
-/area/overmap_encounter/planetoid/jungle/explored)
-"Mi" = (
-/obj/structure/spacevine,
-/obj/vehicle/ridden/lawnmower,
-/turf/open/floor/wood/jungleplanet,
 /area/overmap_encounter/planetoid/jungle/explored)
 "Mj" = (
 /obj/structure/flora/rock/jungle,
@@ -4887,7 +4854,6 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/asteroid/hivelord/legion/advanced,
 /turf/open/floor/plasteel/patterned,
 /area/ruin/powered/hunts/shuttle)
 "OG" = (
@@ -4993,7 +4959,6 @@
 "PJ" = (
 /obj/structure/spacevine,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/plating/asteroid/dirt/grass/jungle,
@@ -5004,15 +4969,15 @@
 /obj/structure/sign/painting/library{
 	pixel_y = 29
 	},
-/obj/item/clothing/head/HoS/cybersun,
+/obj/item/clothing/head/cybersun,
 /turf/open/floor/carpet/red/jungleplanet,
 /area/ruin/powered/hunts/hotel)
 "PP" = (
 /obj/machinery/vending/snack,
-/obj/structure/noticeboard{
+/obj/structure/noticeboard/directional/north{
 	name = "trophy board";
 	desc = "A board for hanging trophies upon.";
-	pixel_y = 29
+	pixel_y = 36
 	},
 /obj/item/stack/sheet/animalhide/xeno{
 	pixel_y = 28;
@@ -5092,7 +5057,7 @@
 /turf/open/floor/engine,
 /area/ruin/powered/hunts/barn)
 "Qe" = (
-/obj/structure/closet/wall/med/directional/north{
+/obj/structure/closet/wall/white/med/directional/north{
 	icon_door = "med_wall";
 	name = "First Aid Closet"
 	},
@@ -5344,7 +5309,6 @@
 	pixel_y = 10
 	},
 /obj/item/spacecash/bundle/c5{
-	pixel_y = 0;
 	pixel_x = 9
 	},
 /turf/open/water/jungle/lit,
@@ -5425,6 +5389,14 @@
 	dir = 10
 	},
 /turf/open/floor/wood/maple,
+/area/ruin/powered/hunts/hotel)
+"SK" = (
+/obj/effect/turf_decal/spline/fancy/wood{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/computer/security/telescreen/entertainment/wall/directional/west,
+/turf/open/floor/wood/mahogany,
 /area/ruin/powered/hunts/hotel)
 "SN" = (
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/buckshot,
@@ -5588,7 +5560,6 @@
 "Uh" = (
 /obj/structure/spacevine/dense,
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /obj/structure/spacevine/dense{
@@ -5654,7 +5625,6 @@
 /area/overmap_encounter/planetoid/jungle/explored)
 "US" = (
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/plating/asteroid/dirt/grass/jungle,
@@ -5709,9 +5679,7 @@
 /obj/item/spacecash/bundle/smallrand,
 /obj/machinery/light/small/broken/directional/west,
 /obj/effect/decal/cleanable/blood,
-/obj/effect/decal/cleanable/blood{
-	pixel_y = 0
-	},
+/obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood{
 	icon_state = "floor3";
 	pixel_y = 28
@@ -5728,9 +5696,6 @@
 /turf/open/floor/concrete/pavement/jungleplanet/lit,
 /area/overmap_encounter/planetoid/jungle/explored)
 "Vy" = (
-/obj/machinery/computer/security/telescreen/entertainment{
-	pixel_x = -31
-	},
 /obj/effect/turf_decal/spline/fancy/wood{
 	dir = 9
 	},
@@ -5752,6 +5717,7 @@
 	pixel_x = -9
 	},
 /obj/item/clothing/suit/toggle/windbreaker,
+/obj/machinery/light/small/broken/directional/west,
 /turf/open/floor/wood/mahogany,
 /area/ruin/powered/hunts/hotel)
 "VB" = (
@@ -5875,11 +5841,11 @@
 	dir = 10
 	},
 /obj/item/clothing/under/misc/pj/blue,
-/obj/item/clothing/suit/cybersun_suit{
+/obj/item/clothing/suit/cybersun{
 	pixel_x = 7;
 	pixel_y = -3
 	},
-/obj/item/clothing/under/syndicate/cybersun/officer{
+/obj/item/clothing/under/cybersun/officer{
 	pixel_y = -7;
 	pixel_x = -5
 	},
@@ -5945,7 +5911,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/spacevine{
-	pixel_y = 0;
 	pixel_x = -32
 	},
 /turf/open/floor/wood/jungleplanet,
@@ -5986,6 +5951,13 @@
 	},
 /turf/open/floor/engine/hull/interior,
 /area/ruin/powered/hunts/shuttle)
+"Xo" = (
+/obj/effect/turf_decal/spline/fancy/wood{
+	dir = 8
+	},
+/obj/machinery/computer/security/telescreen/entertainment/wall/directional/west,
+/turf/open/floor/wood/mahogany,
+/area/ruin/powered/hunts/hotel)
 "Xp" = (
 /mob/living/simple_animal/hostile/asteroid/goliath/beast,
 /obj/structure/cable{
@@ -6019,7 +5991,7 @@
 /turf/open/floor/concrete/pavement/jungleplanet/lit,
 /area/overmap_encounter/planetoid/jungle/explored)
 "XA" = (
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/dark/jungleplanet,
 /area/ruin/powered/hunts/canteen)
 "XC" = (
@@ -6247,8 +6219,7 @@
 /area/overmap_encounter/planetoid/jungle/explored)
 "ZD" = (
 /obj/structure/railing/wood,
-/obj/structure/flippedtable{
-	icon_state = "wood_table";
+/obj/structure/barricade/directional/flippedtable/wood{
 	dir = 8
 	},
 /turf/open/floor/wood/ebony/jungleplanet/lit,
@@ -7009,7 +6980,7 @@ HI
 TN
 Ey
 Vy
-Tk
+SK
 bb
 Ey
 mr
@@ -7025,7 +6996,7 @@ Cy
 Nz
 Ey
 ZZ
-LI
+Xo
 rQ
 Ey
 rO
@@ -8348,7 +8319,7 @@ hM
 ye
 hM
 ZS
-Mi
+hM
 lL
 TN
 Va

@@ -140,9 +140,9 @@
 	aiPDA.ownjob = "pAI Messenger"
 	aiPDA.name = real_name + " (" + aiPDA.ownjob + ")"
 
-/mob/living/silicon/pai/proc/process_hack()
+/mob/living/silicon/pai/proc/process_hack(seconds_per_tick, times_fired)
 	if(cable && cable.machine && istype(cable.machine, /obj/machinery/door) && cable.machine == hackdoor && get_dist(src, hackdoor) <= 1)
-		hackprogress = clamp(hackprogress + 4, 0, 100)
+		hackprogress = clamp(hackprogress + (2 * seconds_per_tick), 0, 100)
 	else
 		temp = "Door Jack: Connection to airlock has been lost. Hack aborted."
 		hackprogress = 0
@@ -201,7 +201,7 @@
 	icon_icon = 'icons/mob/actions/actions_silicon.dmi'
 	var/mob/living/silicon/pai/P
 
-/datum/action/innate/pai/Trigger()
+/datum/action/innate/pai/Trigger(trigger_flags)
 	if(!ispAI(owner))
 		return 0
 	P = owner
@@ -211,7 +211,7 @@
 	button_icon_state = "pai"
 	background_icon_state = "bg_tech"
 
-/datum/action/innate/pai/software/Trigger()
+/datum/action/innate/pai/software/Trigger(trigger_flags)
 	..()
 	P.paiInterface()
 
@@ -220,7 +220,7 @@
 	button_icon_state = "pai_holoform"
 	background_icon_state = "bg_tech"
 
-/datum/action/innate/pai/shell/Trigger()
+/datum/action/innate/pai/shell/Trigger(trigger_flags)
 	..()
 	if(P.holoform)
 		P.fold_in(0)
@@ -232,7 +232,7 @@
 	button_icon_state = "pai_chassis"
 	background_icon_state = "bg_tech"
 
-/datum/action/innate/pai/chassis/Trigger()
+/datum/action/innate/pai/chassis/Trigger(trigger_flags)
 	..()
 	P.choose_chassis()
 
@@ -241,7 +241,7 @@
 	button_icon_state = "pai_rest"
 	background_icon_state = "bg_tech"
 
-/datum/action/innate/pai/rest/Trigger()
+/datum/action/innate/pai/rest/Trigger(trigger_flags)
 	..()
 	P.toggle_resting()
 
@@ -251,7 +251,7 @@
 	button_icon_state = "emp"
 	background_icon_state = "bg_tech"
 
-/datum/action/innate/pai/light/Trigger()
+/datum/action/innate/pai/light/Trigger(trigger_flags)
 	..()
 	P.toggle_integrated_light()
 
@@ -267,7 +267,7 @@
 	. = ..()
 	. += "A personal AI in holochassis mode. Its master ID string seems to be [master]."
 
-/mob/living/silicon/pai/Life()
+/mob/living/silicon/pai/Life(seconds_per_tick, times_fired)
 	. = ..()
 	if(QDELETED(src) || stat == DEAD)
 		return
@@ -277,7 +277,7 @@
 			T.visible_message(span_warning("[cable] rapidly retracts back into its spool."), span_hear("You hear a click and the sound of wire spooling rapidly."))
 			QDEL_NULL(cable)
 	if(hacking)
-		process_hack()
+		process_hack(seconds_per_tick, times_fired)
 	silent = max(silent - 1, 0)
 
 /mob/living/silicon/pai/updatehealth()

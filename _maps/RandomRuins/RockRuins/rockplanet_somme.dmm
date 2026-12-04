@@ -8,9 +8,7 @@
 	id = "somme_lz_holo";
 	dir = 1
 	},
-/obj/structure/cable{
-	icon_state = "0-1"
-	},
+/obj/structure/cable,
 /turf/open/floor/concrete/slab_2,
 /area/ruin/rockplanet/somme/landing)
 "af" = (
@@ -71,12 +69,12 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "ap" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 4
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/platform/wood/corner{
+	dir = 8
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "au" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -116,12 +114,20 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "aB" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
+/obj/structure/platform/wood{
+	dir = 8
+	},
+/turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"aC" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-10"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "aD" = (
 /obj/effect/turf_decal/rechargefloor,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -380,11 +386,14 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/seclock)
 "bD" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
+/obj/structure/platform/wood{
+	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "bH" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 1;
@@ -418,20 +427,15 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/rockplanet/somme/restroom)
-"bQ" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
+"bP" = (
+/obj/structure/platform/wood/corner{
+	dir = 8
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
-"bW" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 10
+/obj/structure/cable{
+	icon_state = "4-9"
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "ca" = (
 /obj/structure/platform/wood{
 	dir = 10
@@ -447,6 +451,9 @@
 	},
 /obj/structure/platform/wood{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -526,12 +533,25 @@
 /area/ruin/rockplanet/somme/trench)
 "cv" = (
 /obj/machinery/porta_turret/ruin/frontiersmen/light,
+/obj/structure/cable,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "cx" = (
 /obj/structure/geyser/random,
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"cy" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "cz" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 10;
@@ -715,6 +735,15 @@
 	icon_state = "wood-broken4"
 	},
 /area/ruin/rockplanet/somme/trench)
+"dp" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "dr" = (
 /obj/effect/turf_decal/trimline/opaque/yellow/filled/warning{
 	dir = 5
@@ -759,14 +788,12 @@
 	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
-"dw" = (
-/obj/structure/flora/rock/pile/rockplanet,
-/obj/effect/turf_decal/siding/wood,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "dy" = (
 /obj/structure/platform/wood/corner{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
@@ -820,14 +847,17 @@
 "dJ" = (
 /obj/structure/chair/bench/grey/directional/west,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/officer/internals/neutered,
+/mob/living/basic/human/frontier/ranged/officer/internals/neutered,
 /turf/open/floor/hangar/plasteel/dark,
 /area/ruin/rockplanet/somme/hallway)
 "dK" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/structure/platform/wood/corner{
+	dir = 1;
+	pixel_x = -5
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "dL" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 8;
@@ -876,6 +906,9 @@
 	icon_state = "trails_2";
 	dir = 10
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "dU" = (
@@ -905,16 +938,12 @@
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "dZ" = (
-/obj/structure/railing,
-/obj/structure/noticeboard{
-	dir = 8;
-	pixel_x = 25
-	},
+/obj/structure/noticeboard/directional/east,
 /obj/item/paper/fluff/ruins{
 	pixel_y = 8;
 	pixel_x = -10;
 	name = "field acquisitions";
-	default_raw_text = "<center><h1>ATTENTION</h1></center>I don't understand what it is about you fucks that means the words <i>do not use Inteq weapons</i> pass through one ear and out the other. It is a liability and your 'field acquisition' of the weapons is only liable to get yourself shot by your friends. It's because of you fucks that I've had to put the 'pretty' SKM in my personal safe. <b>STOP. FUCKING. TOUCHING. THEM.</b><br><br>- Big Boss Ross"
+	default_raw_text = "<center><h1>ATTENTION</h1></center>I don't understand what it is about you fucks that means the words <i>do not use Inteq weapons</i> pass through one ear and out the other. It is a liability and your 'field acquisition' of the weapons is only liable to get yourself shot by your friends. It's because of you fucks that I've had to put the 'pretty' FA2 in my personal safe. <b>STOP. FUCKING. TOUCHING. THEM.</b><br><br>- Big Boss Ross"
 	},
 /obj/item/paper/fluff/ruins{
 	pixel_x = 2;
@@ -978,12 +1007,14 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "ee" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 1
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/structure/platform/wood{
+	dir = 6
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "ei" = (
 /obj/machinery/light/small/directional/south,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -1046,14 +1077,17 @@
 /turf/closed/wall/concrete,
 /area/ruin/rockplanet/somme/restroom)
 "eE" = (
-/obj/effect/turf_decal/siding/wood/corner{
+/obj/structure/platform/wood,
+/obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 8
+/obj/effect/decal/cleanable/dirt,
+/mob/living/basic/human/frontier/ranged/internals/neutered{
+	retreat_distance = 2;
+	environment_smash = 0
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "eG" = (
 /obj/effect/turf_decal/industrial/warning{
 	dir = 4
@@ -1127,6 +1161,17 @@
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
+"eT" = (
+/obj/structure/platform/wood,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "5-9"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "eU" = (
@@ -1182,7 +1227,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered{
+/mob/living/basic/human/frontier/ranged/trooper/internals/neutered{
 	environment_smash = 0
 	},
 /obj/structure/cable{
@@ -1251,6 +1296,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2"
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "fy" = (
@@ -1293,7 +1341,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/rockplanet/somme/mainlock)
 "fL" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/officer/rifle/internals/neutered,
+/mob/living/basic/human/frontier/ranged/officer/rifle/internals/neutered,
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
@@ -1308,7 +1356,7 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
+/mob/living/basic/human/frontier/ranged/internals/neutered{
 	retreat_distance = 2;
 	environment_smash = 0
 	},
@@ -1368,6 +1416,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "vomit_1"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -1493,6 +1544,9 @@
 /area/ruin/rockplanet/somme/seclock)
 "gE" = (
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "gH" = (
@@ -1551,6 +1605,17 @@
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"gP" = (
+/obj/structure/cable{
+	icon_state = "6-8"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken"
+	},
+/area/ruin/rockplanet/somme/trench)
 "gQ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /obj/effect/turf_decal/corner/opaque/brown{
@@ -1574,6 +1639,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/landing)
+"gS" = (
+/obj/structure/cable{
+	icon_state = "2-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken"
+	},
+/area/ruin/rockplanet/somme/trench)
 "gT" = (
 /turf/closed/mineral/random/rockplanet,
 /area/overmap_encounter/planetoid/rockplanet/explored)
@@ -1671,6 +1744,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "splatter5"
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "hp" = (
@@ -1709,12 +1785,14 @@
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "hC" = (
-/obj/effect/turf_decal/siding/wood{
+/obj/structure/platform/wood{
 	dir = 8
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "hE" = (
 /obj/machinery/power/smes/engineering,
 /obj/structure/cable{
@@ -1753,12 +1831,13 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "hM" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 8
+/obj/structure/platform/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "hQ" = (
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -1782,11 +1861,19 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"hV" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "hY" = (
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered,
+/mob/living/basic/human/frontier/ranged/trooper/internals/neutered,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /turf/open/floor/wood/birch,
@@ -1801,6 +1888,9 @@
 	},
 /obj/effect/turf_decal/siding/wood/corner,
 /obj/item/ammo_casing/spent/pistol_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "ih" = (
@@ -1866,6 +1956,12 @@
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/hallway)
+"iv" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "iw" = (
 /turf/closed/wall/concrete,
 /area/ruin/rockplanet/somme/hallway)
@@ -1911,23 +2007,8 @@
 	icon_state = "wood-broken2"
 	},
 /area/ruin/rockplanet/somme/trench)
-"iK" = (
-/obj/structure/platform/wood,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
-	retreat_distance = 2;
-	environment_smash = 0
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/concrete/slab_1/rockplanet,
-/area/ruin/rockplanet/somme/trench)
 "iL" = (
-/obj/structure/noticeboard{
-	pixel_x = -1;
-	pixel_y = 25
-	},
+/obj/structure/noticeboard/directional/north,
 /obj/item/paper/fluff/ruins{
 	pixel_x = 2;
 	pixel_y = 8;
@@ -1938,7 +2019,7 @@
 	pixel_y = 8;
 	pixel_x = -10;
 	name = "field acquisitions";
-	default_raw_text = "<center><h1>ATTENTION</h1></center>I don't understand what it is about you fucks that means the words <i>do not use Inteq weapons</i> pass through one ear and out the other. It is a liability and your 'field acquisition' of the weapons is only liable to get yourself shot by your friends. It's because of you fucks that I've had to put the 'pretty' SKM in my personal safe. <b>STOP. FUCKING. TOUCHING. THEM.</b><br><br>- Big Boss Ross"
+	default_raw_text = "<center><h1>ATTENTION</h1></center>I don't understand what it is about you fucks that means the words <i>do not use Inteq weapons</i> pass through one ear and out the other. It is a liability and your 'field acquisition' of the weapons is only liable to get yourself shot by your friends. It's because of you fucks that I've had to put the 'pretty' FA2 in my personal safe. <b>STOP. FUCKING. TOUCHING. THEM.</b><br><br>- Big Boss Ross"
 	},
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -1960,6 +2041,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2";
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "2-5"
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -1994,7 +2078,7 @@
 /obj/structure/closet/wall/red/directional/north{
 	name = "confiscated weapons"
 	},
-/obj/item/gun/ballistic/automatic/pistol/commander/inteq/no_mag{
+/obj/item/gun/ballistic/automatic/pistol/challenger/inteq/no_mag{
 	pixel_y = 6
 	},
 /obj/item/ammo_box/magazine/co9mm/empty{
@@ -2027,7 +2111,7 @@
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 10
 	},
-/obj/item/gun/ballistic/automatic/smg/skm_carbine/inteq/no_mag{
+/obj/item/gun/ballistic/automatic/smg/fa2_carbine/inteq/no_mag{
 	pixel_x = -7;
 	pixel_y = -5
 	},
@@ -2048,6 +2132,9 @@
 "iU" = (
 /obj/structure/platform/wood/corner{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
@@ -2154,13 +2241,6 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
 /turf/open/floor/wood/walnut,
 /area/ruin/rockplanet/somme/dorms)
-"jn" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
-	dir = 5
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "jo" = (
 /obj/structure/platform/wood{
 	dir = 6
@@ -2245,7 +2325,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/skm/internals/neutered,
+/mob/living/basic/human/frontier/ranged/trooper/fa2/internals/neutered,
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/armory)
 "jN" = (
@@ -2256,6 +2336,17 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /turf/open/floor/wood/birch,
 /area/ruin/rockplanet/somme/hallway)
+"jU" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/structure/platform/wood,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "jV" = (
 /obj/structure/platform/wood/corner{
 	dir = 4
@@ -2267,11 +2358,12 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "jX" = (
-/obj/structure/geyser/random,
-/obj/effect/turf_decal/siding/wood{
-	dir = 9
+/obj/structure/platform/wood{
+	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 4
+	},
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "jZ" = (
 /obj/structure/platform/wood{
@@ -2284,12 +2376,18 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
 /area/ruin/rockplanet/somme/trench)
 "kb" = (
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken"
 	},
@@ -2356,6 +2454,9 @@
 	},
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "gibleg"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -2446,8 +2547,11 @@
 	dir = 6
 	},
 /obj/machinery/porta_turret/ruin/frontiersmen,
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "kS" = (
 /obj/structure/platform/wood/corner{
 	dir = 4
@@ -2470,6 +2574,14 @@
 /obj/structure/bedsheetbin,
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/seclock)
+"kY" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken7"
+	},
+/area/ruin/rockplanet/somme/trench)
 "lb" = (
 /obj/structure/platform/wood{
 	dir = 4
@@ -2585,9 +2697,20 @@
 	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"lD" = (
+/obj/structure/cable{
+	icon_state = "4-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken4"
+	},
+/area/ruin/rockplanet/somme/trench)
 "lE" = (
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "splatter5"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
@@ -2614,11 +2737,10 @@
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "lP" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 4
+/obj/structure/platform/wood{
+	dir = 8
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
+/turf/open/floor/plasteel/stairs/wood/mid,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "lQ" = (
 /obj/structure/cable{
@@ -2640,6 +2762,9 @@
 	icon_state = "gibbl4"
 	},
 /obj/structure/platform/wood/corner,
+/obj/structure/cable{
+	icon_state = "2-5"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -2741,8 +2866,7 @@
 "mr" = (
 /obj/structure/toilet{
 	dir = 8;
-	pixel_x = 8;
-	pixel_y = 0
+	pixel_x = 8
 	},
 /obj/structure/chair/handrail{
 	dir = 4
@@ -2761,7 +2885,19 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/concrete/slab_4/rockplanet/lit,
+/area/ruin/rockplanet/somme/trench)
+"mu" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken"
+	},
 /area/ruin/rockplanet/somme/trench)
 "mv" = (
 /obj/effect/turf_decal/siding/wood/corner{
@@ -2798,6 +2934,14 @@
 	},
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"my" = (
+/obj/structure/cable{
+	icon_state = "5-10"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "mA" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	filter_types = list("co2","bz","water_vapor","freon","tritium","n20");
@@ -2871,17 +3015,13 @@
 	icon_state = "wood-broken3"
 	},
 /area/ruin/rockplanet/somme/trench)
-"nm" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
-	dir = 9
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "nq" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/platform/military/corner{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -2898,6 +3038,9 @@
 "nC" = (
 /obj/structure/platform/military/corner,
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "4-10"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
@@ -2913,7 +3056,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/rockplanet/somme/landing)
 "nG" = (
-/mob/living/simple_animal/hostile/human/frontier/internals{
+/mob/living/basic/human/frontier/internals{
 	environment_smash = 0
 	},
 /obj/structure/chair/plastic,
@@ -2999,6 +3142,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"nZ" = (
+/obj/structure/cable{
+	icon_state = "6-10"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "ob" = (
 /obj/structure/platform/wood{
 	dir = 8
@@ -3009,19 +3158,16 @@
 "og" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/siding/wood{
-	dir = 2
-	},
+/obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
-/area/ruin/rockplanet/somme/trench)
-"oh" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"oh" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/platform/wood/corner,
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "oj" = (
 /obj/structure/platform/wood{
 	dir = 10
@@ -3034,6 +3180,13 @@
 	dir = 8
 	},
 /turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
+"op" = (
+/obj/item/ammo_casing/spent/pistol_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "or" = (
 /obj/machinery/light/directional/north,
@@ -3118,13 +3271,6 @@
 	},
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
-"oM" = (
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 8
-	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "oO" = (
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "splatter5"
@@ -3133,6 +3279,16 @@
 	icon_state = "gibhead"
 	},
 /turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
+"oP" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/end,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "oQ" = (
 /obj/structure/platform/wood/corner,
@@ -3210,13 +3366,15 @@
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/cave/explored)
-"pc" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
+"pb" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "6-9"
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken7"
+	},
+/area/ruin/rockplanet/somme/trench)
 "pf" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -3242,13 +3400,13 @@
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "ph" = (
 /obj/structure/platform/wood/corner{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/skm/internals/neutered{
+/mob/living/basic/human/frontier/ranged/trooper/fa2/internals/neutered{
 	retreat_distance = 2;
 	environment_smash = 0
 	},
@@ -3262,6 +3420,9 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "pr" = (
@@ -3304,12 +3465,6 @@
 	dir = 4
 	},
 /turf/open/floor/wood/birch,
-/area/ruin/rockplanet/somme/hallway)
-"py" = (
-/obj/structure/chair/bench/grey/directional/east,
-/mob/living/simple_animal/hostile/human/frontier/internals,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/hangar/plasteel/dark,
 /area/ruin/rockplanet/somme/hallway)
 "pz" = (
 /obj/structure/platform/wood{
@@ -3362,10 +3517,6 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
-	retreat_distance = 2;
-	environment_smash = 0
-	},
 /obj/structure/platform/wood{
 	dir = 6
 	},
@@ -3427,12 +3578,14 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "qw" = (
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 4
+/obj/structure/platform/wood{
+	dir = 1
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "qx" = (
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/cave/explored)
@@ -3453,7 +3606,7 @@
 /area/ruin/rockplanet/somme/trench)
 "qE" = (
 /obj/item/storage/toolbox/mechanical,
-/obj/item/clothing/gloves/color/latex/nitrile{
+/obj/item/clothing/gloves/nitrile/blue{
 	pixel_x = 1;
 	pixel_y = 8
 	},
@@ -3534,6 +3687,9 @@
 	},
 /obj/structure/platform/wood{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -3653,6 +3809,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_3/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"rE" = (
+/obj/structure/cable{
+	icon_state = "5-10"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "rG" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/decal/cleanable/dirt,
@@ -3662,7 +3824,7 @@
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken4"
 	},
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "rH" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -3712,6 +3874,9 @@
 "sc" = (
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken4"
 	},
@@ -3741,7 +3906,7 @@
 /area/ruin/rockplanet/somme/trench)
 "sj" = (
 /obj/structure/chair/bench/grey/directional/west,
-/mob/living/simple_animal/hostile/human/frontier/ranged/wasp/internals/neutered,
+/mob/living/basic/human/frontier/ranged/wasp/internals/neutered,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/hangar/plasteel/dark,
 /area/ruin/rockplanet/somme/hallway)
@@ -3759,6 +3924,9 @@
 /area/ruin/rockplanet/somme/medical)
 "sm" = (
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-10"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken6"
 	},
@@ -3804,6 +3972,9 @@
 	},
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -3884,21 +4055,14 @@
 /obj/structure/platform/wood/corner,
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/rockplanet/explored)
-"sL" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 6
-	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "sM" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
+/obj/structure/platform/wood{
+	dir = 4
 	},
-/obj/effect/turf_decal/siding/wood{
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "sQ" = (
 /obj/effect/turf_decal/siding/wood{
@@ -4019,15 +4183,14 @@
 /obj/structure/platform/wood{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "drip3"
 	},
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "coatblood"
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
 	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -4057,7 +4220,7 @@
 	dir = 5
 	},
 /turf/open/floor/wood/rockplanet,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "tE" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -4121,7 +4284,6 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/engineeering)
 "tS" = (
-/obj/effect/turf_decal/siding/wood,
 /obj/structure/barricade/sandbags,
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/cave/explored)
@@ -4157,6 +4319,9 @@
 	dir = 9
 	},
 /obj/structure/platform/wood/corner,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "ud" = (
@@ -4195,6 +4360,12 @@
 	},
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/rockplanet/somme/medical)
+"uC" = (
+/obj/structure/cable{
+	icon_state = "4-10"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "uD" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -4213,11 +4384,10 @@
 /turf/closed/wall/concrete,
 /area/overmap_encounter/planetoid/cave/explored)
 "uM" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 9
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 1
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "uP" = (
 /obj/effect/turf_decal/box,
@@ -4318,6 +4488,9 @@
 	icon_state = "trails_2";
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "5-8"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/trench)
 "uV" = (
@@ -4395,6 +4568,9 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "vk" = (
@@ -4476,7 +4652,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/internals/neutered/sentry,
+/mob/living/basic/human/frontier/ranged/mosin/internals/neutered/sentry,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/trench)
 "vB" = (
@@ -4493,6 +4669,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2";
 	dir = 10
+	},
+/obj/structure/cable{
+	icon_state = "1-6"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -4542,9 +4721,12 @@
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "vT" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
+/mob/living/basic/human/frontier/ranged/internals/neutered{
 	retreat_distance = 2;
 	environment_smash = 0
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -4557,6 +4739,9 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -4601,8 +4786,11 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/porta_turret/ruin/frontiersmen/light,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "wa" = (
 /obj/structure/platform/wood{
 	dir = 8
@@ -4634,7 +4822,7 @@
 	},
 /area/ruin/rockplanet/somme/trench)
 "wg" = (
-/mob/living/simple_animal/hostile/human/frontier/internals{
+/mob/living/basic/human/frontier/internals{
 	environment_smash = 0
 	},
 /obj/structure/chair/plastic{
@@ -4673,7 +4861,7 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/pounder/internals{
+/mob/living/basic/human/frontier/ranged/pounder/internals{
 	environment_smash = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -4791,6 +4979,14 @@
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"wF" = (
+/obj/structure/cable{
+	icon_state = "5-10"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "wI" = (
 /obj/structure/platform/wood/corner{
 	dir = 8
@@ -4826,6 +5022,9 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "2-5"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "wO" = (
@@ -4930,11 +5129,20 @@
 /obj/item/ammo_casing/spent/pistol_brass,
 /obj/item/ammo_casing/spent/pistol_brass,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-6"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "xk" = (
 /turf/open/floor/plating/asteroid/rockplanet/cracked,
 /area/overmap_encounter/planetoid/cave/explored)
+"xl" = (
+/obj/structure/cable{
+	icon_state = "6-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "xp" = (
 /obj/structure/platform/wood{
 	dir = 4
@@ -4956,6 +5164,9 @@
 /area/ruin/rockplanet/somme/armory)
 "xx" = (
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
@@ -4976,11 +5187,22 @@
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "xJ" = (
-/obj/effect/turf_decal/siding/wood/end{
-	dir = 8
+/obj/structure/platform/wood{
+	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 4
+	},
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"xK" = (
+/obj/structure/cable{
+	icon_state = "5-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "xL" = (
 /obj/structure/closet/body_bag{
 	tagged = 1;
@@ -4990,10 +5212,6 @@
 	mob_gender = "male";
 	outfit = /datum/outfit/job/clip/correspondent;
 	mob_name = "Chunce Whatney"
-	},
-/obj/effect/landmark/mission_poi/main{
-	already_spawned = 1;
-	mission_index = 2
 	},
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "floor6"
@@ -5114,12 +5332,16 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/rockplanet/somme/landing)
 "yw" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
-	dir = 10
+/obj/effect/decal/cleanable/blood/splatter{
+	icon_state = "gibbl2"
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/structure/platform/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "yA" = (
 /obj/machinery/light/small/directional/north,
 /obj/structure/platform/wood{
@@ -5157,10 +5379,10 @@
 	dir = 6
 	},
 /turf/open/floor/wood/rockplanet,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "yO" = (
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/skm/internals/neutered{
+/mob/living/basic/human/frontier/ranged/trooper/fa2/internals/neutered{
 	retreat_distance = 2
 	},
 /turf/open/floor/wood/rockplanet,
@@ -5181,11 +5403,14 @@
 	icon_state = "wood-broken3"
 	},
 /area/ruin/rockplanet/somme/trench)
-"yR" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood/corner,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+"yS" = (
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken2"
+	},
+/area/ruin/rockplanet/somme/trench)
 "yU" = (
 /obj/structure/platform/wood/corner,
 /turf/open/floor/wood/rockplanet{
@@ -5250,6 +5475,9 @@
 	},
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "zv" = (
@@ -5286,9 +5514,7 @@
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "zF" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/high_volume/on/layer4{
-	dir = 2
-	},
+/obj/machinery/atmospherics/components/unary/vent_pump/high_volume/on/layer4,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
@@ -5327,6 +5553,9 @@
 	},
 /obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -5342,6 +5571,12 @@
 "zV" = (
 /obj/structure/platform/wood{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "8-10"
+	},
+/obj/structure/cable{
+	icon_state = "4-10"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken7"
@@ -5365,6 +5600,9 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Aj" = (
@@ -5406,9 +5644,10 @@
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ruin/rockplanet/somme/landing)
 "At" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/pounder/internals{
+/mob/living/basic/human/frontier/ranged/pounder/internals{
 	environment_smash = 0
 	},
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Av" = (
@@ -5475,7 +5714,7 @@
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/box,
-/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/insulated,
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
@@ -5515,6 +5754,9 @@
 	},
 /obj/structure/platform/wood{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "2-9"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
@@ -5565,7 +5807,6 @@
 	},
 /area/ruin/rockplanet/somme/trench)
 "Bb" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/walnut,
 /area/ruin/rockplanet/somme/dorms)
@@ -5614,7 +5855,7 @@
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken5"
 	},
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "Bq" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -5633,17 +5874,12 @@
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/trench)
 "BA" = (
-/obj/structure/platform/wood{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "drip2"
 	},
-/turf/open/floor/concrete/slab_1/rockplanet,
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken4"
+	},
 /area/ruin/rockplanet/somme/trench)
 "BF" = (
 /obj/structure/platform/wood,
@@ -5680,9 +5916,7 @@
 "BV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
-/obj/structure/noticeboard{
-	dir = 8;
-	pixel_x = 25;
+/obj/structure/noticeboard/directional/east{
 	name = "shipping board"
 	},
 /obj/structure/cable{
@@ -5694,6 +5928,14 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/rockplanet/somme/landing)
+"BW" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 8
+	},
+/area/ruin/rockplanet/somme/trench)
 "BZ" = (
 /obj/structure/platform/wood{
 	dir = 6
@@ -5706,6 +5948,9 @@
 	},
 /obj/structure/platform/wood{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
@@ -5733,11 +5978,10 @@
 	},
 /area/ruin/rockplanet/somme/trench)
 "Cm" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood/end{
-	dir = 8
+/obj/structure/platform/wood,
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 4
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "Cn" = (
 /obj/structure/platform/wood{
@@ -5764,6 +6008,9 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Ct" = (
@@ -5823,6 +6070,9 @@
 /obj/structure/platform/wood{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "CL" = (
@@ -5844,7 +6094,7 @@
 /area/ruin/rockplanet/somme/trench)
 "CO" = (
 /obj/structure/table,
-/obj/item/trash/cheesie,
+/obj/item/trash/gummycarps,
 /turf/open/floor/hangar/plasteel/dark,
 /area/ruin/rockplanet/somme/hallway)
 "CR" = (
@@ -5902,12 +6152,18 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/platform/wood/corner,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Dh" = (
 /obj/structure/platform/wood,
 /obj/structure/platform/wood{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 8
@@ -6059,6 +6315,9 @@
 /obj/structure/platform/wood{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "1-6"
+	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
 	},
@@ -6089,6 +6348,9 @@
 	},
 /obj/structure/platform/wood/corner,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "DX" = (
@@ -6110,9 +6372,7 @@
 "DY" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered{
-	environment_smash = 0
-	},
+/mob/living/basic/human/frontier/mace/internals,
 /turf/open/floor/wood/walnut{
 	icon_state = "wood-broken5"
 	},
@@ -6133,12 +6393,16 @@
 /obj/structure/platform/wood/corner{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
 /area/ruin/rockplanet/somme/trench)
 "Eg" = (
 /obj/effect/decal/cleanable/dirt,
+/mob/living/basic/human/frontier/internals,
 /turf/open/floor/wood/walnut{
 	icon_state = "wood-broken5"
 	},
@@ -6157,7 +6421,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/internals/neutered/sentry{
+/mob/living/basic/human/frontier/ranged/mosin/internals/neutered/sentry{
 	desc = "A member of the brutal Frontiersman terrorist fleet! This one waits patiently, their finger on the trigger, as the glint of their scope in the sun catches your eye. A pin on their lapel reads 'proudly vegan!'."
 	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
@@ -6204,6 +6468,13 @@
 	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"Eq" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "5-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Ev" = (
 /obj/machinery/light/small/directional/west,
 /obj/effect/decal/cleanable/dirt,
@@ -6215,6 +6486,30 @@
 	},
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/restroom)
+"Ey" = (
+/obj/structure/platform/wood/corner{
+	dir = 8
+	},
+/obj/structure/platform/wood/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
+"EA" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "EB" = (
 /obj/structure/platform/wood,
 /turf/open/floor/wood/rockplanet,
@@ -6537,6 +6832,9 @@
 /obj/structure/platform/wood/corner{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "FO" = (
@@ -6562,9 +6860,6 @@
 "Gb" = (
 /obj/structure/chair/plastic{
 	dir = 4
-	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/wasp/internals/neutered{
-	environment_smash = 0
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/cave/explored)
@@ -6602,6 +6897,15 @@
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/cave/explored)
+"Gj" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "5-10"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken2"
+	},
+/area/ruin/rockplanet/somme/trench)
 "Gk" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/turf_decal/siding/wood{
@@ -6680,7 +6984,7 @@
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "GC" = (
 /obj/structure/platform/wood{
 	dir = 9
@@ -6703,6 +7007,14 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/engineeering)
+"GL" = (
+/obj/structure/cable{
+	icon_state = "4-10"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken2"
+	},
+/area/ruin/rockplanet/somme/trench)
 "GW" = (
 /obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt,
@@ -6725,12 +7037,31 @@
 	},
 /area/ruin/rockplanet/somme/trench)
 "Hd" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
+/turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"He" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	icon_state = "4-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
+"Hg" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "6-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Hh" = (
 /obj/machinery/door/poddoor{
 	dir = 4;
@@ -6772,15 +7103,6 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
-"Ho" = (
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "Hq" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -6789,6 +7111,25 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/hangar/plasteel/dark,
 /area/ruin/rockplanet/somme/hallway)
+"Hs" = (
+/obj/structure/platform/wood{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/platform/wood{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/splatter{
+	icon_state = "trails_2"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	icon_state = "2-9"
+	},
+/turf/open/floor/plating/asteroid/dirt/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Hu" = (
 /obj/structure/platform/wood{
 	dir = 4
@@ -6883,7 +7224,18 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
+"HK" = (
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken"
+	},
 /area/ruin/rockplanet/somme/trench)
 "HM" = (
 /obj/structure/platform/wood{
@@ -6891,6 +7243,9 @@
 	},
 /obj/structure/platform/wood/corner{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
@@ -7022,7 +7377,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/internals/neutered/sentry,
+/mob/living/basic/human/frontier/ranged/mosin/internals/neutered/sentry,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/trench)
 "It" = (
@@ -7058,6 +7413,14 @@
 /obj/item/ammo_casing/spent/slug/buck,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"Iz" = (
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "IA" = (
 /obj/structure/table,
 /obj/structure/reagent_dispensers/servingdish,
@@ -7080,6 +7443,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/landing)
+"IG" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken4"
+	},
+/area/ruin/rockplanet/somme/trench)
 "IH" = (
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "gibbl4"
@@ -7098,6 +7469,9 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/wood/end,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "IK" = (
@@ -7154,7 +7528,7 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/engineeering)
 "IT" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered,
+/mob/living/basic/human/frontier/axe/internals,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/engineeering)
 "Ja" = (
@@ -7192,7 +7566,6 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/borderfloor{
-	dir = 2;
 	color = "#74746c"
 	},
 /turf/open/floor/wood/walnut,
@@ -7266,7 +7639,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered{
+/mob/living/basic/human/frontier/ranged/trooper/internals/neutered{
 	environment_smash = 0
 	},
 /turf/open/floor/concrete/slab_1/rockplanet,
@@ -7277,6 +7650,9 @@
 	dir = 4
 	},
 /obj/machinery/light/small/directional/south,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Jx" = (
@@ -7299,12 +7675,20 @@
 	},
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ruin/rockplanet/somme/landing)
+"JE" = (
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "JH" = (
 /obj/structure/platform/wood{
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/internals/neutered/sentry,
+/mob/living/basic/human/frontier/ranged/wasp/internals/neutered{
+	environment_smash = 0
+	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
 /area/ruin/rockplanet/somme/trench)
 "JJ" = (
@@ -7362,6 +7746,9 @@
 /obj/structure/platform/wood/corner,
 /obj/structure/platform/wood/corner{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -7421,15 +7808,8 @@
 	dir = 1
 	},
 /obj/machinery/porta_turret/ruin/frontiersmen,
+/obj/structure/cable,
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
-/area/ruin/rockplanet/somme/trench)
-"Kf" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "Kk" = (
 /obj/structure/flora/stump,
@@ -7442,6 +7822,9 @@
 /obj/item/flashlight/lantern{
 	pixel_x = -7;
 	on = 1
+	},
+/obj/structure/cable{
+	icon_state = "5-10"
 	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
@@ -7463,6 +7846,9 @@
 	dir = 1
 	},
 /obj/structure/platform/wood,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 8
 	},
@@ -7628,6 +8014,16 @@
 	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"Lq" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/machinery/light/small/directional/north,
+/obj/structure/cable{
+	icon_state = "6-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Lr" = (
 /obj/structure/platform/wood{
 	dir = 10
@@ -7673,7 +8069,7 @@
 /obj/structure/platform/wood{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
+/mob/living/basic/human/frontier/ranged/internals/neutered{
 	environment_smash = 0
 	},
 /obj/structure/platform/wood{
@@ -7682,6 +8078,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -7873,6 +8272,9 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-9"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Mp" = (
@@ -7887,6 +8289,9 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/item/ammo_casing/spent/slug/buck,
+/obj/structure/cable{
+	icon_state = "2-5"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Ms" = (
@@ -7897,13 +8302,6 @@
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
-"Mt" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 5
-	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "Mu" = (
 /obj/structure/platform/wood{
 	dir = 6
@@ -7914,12 +8312,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
-/area/overmap_encounter/planetoid/rockplanet/explored)
-"Mx" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 2
-	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "My" = (
 /obj/effect/turf_decal/borderfloor{
@@ -7945,13 +8337,13 @@
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "MC" = (
-/obj/structure/railing{
-	dir = 8
+/obj/structure/platform/wood{
+	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
-/turf/open/floor/wood/walnut,
-/area/ruin/rockplanet/somme/armory)
+/turf/open/floor/plasteel/stairs/wood/mid{
+	dir = 1
+	},
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "MG" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable{
@@ -8048,9 +8440,10 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/rockplanet/somme/armory)
 "Ne" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
+/obj/structure/platform/wood{
+	dir = 4
+	},
+/turf/open/floor/plasteel/stairs/wood/mid,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "Nf" = (
 /obj/structure/platform/wood/corner{
@@ -8092,6 +8485,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"Nr" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "Ns" = (
 /obj/item/ammo_casing/spent/pistol_brass,
 /turf/open/floor/wood/rockplanet{
@@ -8125,8 +8527,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
+/obj/structure/cable,
 /turf/open/floor/wood/rockplanet,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "ND" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -8140,7 +8543,7 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
+/mob/living/basic/human/frontier/ranged/internals/neutered{
 	environment_smash = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8156,9 +8559,6 @@
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "NG" = (
-/obj/structure/railing/corner{
-	dir = 8
-	},
 /obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -8239,17 +8639,22 @@
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "NU" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/siding/wood/corner{
-	dir = 8
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/obj/structure/platform/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "NV" = (
 /obj/structure/platform/wood{
 	dir = 1
 	},
 /obj/machinery/light/small/directional/north,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -8272,12 +8677,13 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/landing)
 "Oa" = (
-/obj/structure/platform/wood,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/ammo_casing/spent/pistol_brass,
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
+	},
+/obj/structure/platform/wood{
+	dir = 10
+	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Ob" = (
@@ -8290,12 +8696,8 @@
 /obj/structure/chair/office{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/officer/wasp/internals/somme{
+/mob/living/basic/human/frontier/ranged/officer/wasp/internals/somme{
 	environment_smash = 0
-	},
-/obj/effect/landmark/mission_poi/main/kill{
-	already_spawned = 1;
-	type_to_spawn = /mob/living/simple_animal/hostile/human/frontier/ranged/officer/wasp/internals/somme
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/rockplanet/somme/armory)
@@ -8332,6 +8734,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "trails_2"
 	},
+/obj/structure/cable{
+	icon_state = "1-10"
+	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
 	},
@@ -8348,6 +8753,9 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -8396,6 +8804,9 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "2-9"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Oy" = (
@@ -8546,10 +8957,10 @@
 	},
 /area/ruin/rockplanet/somme/trench)
 "Pe" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/heavy/internals/buckshot/neutered{
-	casingtype = /obj/item/ammo_casing/shotgun;
+/mob/living/basic/human/frontier/ranged/trooper/heavy/internals/buckshot/neutered{
 	name = "Frontiersman Slugger";
-	desc = "A horrifically still mass of plasteel and flesh. Its motions are filled with a deliberate and exacting malice. Its weapon is raised, and it prepares to pull the trigger that will bring forth the rain of lead."
+	desc = "A horrifically still mass of plasteel and flesh. Its motions are filled with a deliberate and exacting malice. Its weapon is raised, and it prepares to pull the trigger that will bring forth the rain of lead.";
+	casing_type = /obj/item/ammo_casing/shotgun
 	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 4
@@ -8563,11 +8974,12 @@
 "Pg" = (
 /turf/closed/mineral/random/rockplanet,
 /area/overmap_encounter/planetoid/cave/explored)
-"Pq" = (
-/obj/effect/turf_decal/siding/wood/corner,
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+"Pm" = (
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Pr" = (
 /obj/structure/platform/wood,
 /turf/open/floor/plasteel/stairs/wood/mid{
@@ -8587,6 +8999,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
+"Pw" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "Py" = (
 /obj/structure/platform/wood,
 /obj/effect/decal/cleanable/dirt,
@@ -8602,13 +9022,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1/rockplanet,
 /area/ruin/rockplanet/somme/trench)
-"PA" = (
-/obj/effect/turf_decal/siding/wood/corner{
+"PC" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 1
 	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/area/ruin/rockplanet/somme/trench)
 "PE" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -8625,6 +9046,9 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
+/obj/structure/cable{
+	icon_state = "8-10"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "PH" = (
@@ -8634,8 +9058,17 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/engineeering)
+"PI" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "PL" = (
-/mob/living/simple_animal/hostile/human/frontier/internals,
+/mob/living/basic/human/frontier/internals,
 /obj/machinery/atmospherics/components/unary/vent_pump/high_volume/on/layer4{
 	dir = 4
 	},
@@ -8665,10 +9098,25 @@
 	icon_state = "wood-broken2"
 	},
 /area/ruin/rockplanet/somme/trench)
+"PU" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken6"
+	},
+/area/ruin/rockplanet/somme/trench)
+"PZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Qg" = (
 /obj/structure/platform/wood,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered{
+/mob/living/basic/human/frontier/ranged/internals/neutered{
 	environment_smash = 0
 	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
@@ -8684,7 +9132,7 @@
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "Qp" = (
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken6"
@@ -8698,6 +9146,9 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
@@ -8759,6 +9210,9 @@
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/item/ammo_casing/spent/rifle_brass,
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken5"
 	},
@@ -8781,6 +9235,12 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "QH" = (
@@ -8789,6 +9249,9 @@
 	},
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -8839,6 +9302,9 @@
 	dir = 1
 	},
 /obj/structure/platform/wood,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "QW" = (
@@ -8929,13 +9395,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/landing)
-"Rw" = (
-/obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
+"Rz" = (
+/obj/structure/cable{
+	icon_state = "4-10"
 	},
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken4"
+	},
+/area/ruin/rockplanet/somme/trench)
 "RB" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 4
@@ -8977,6 +9444,17 @@
 	},
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/rockplanet/somme/medical)
+"RH" = (
+/obj/structure/platform/wood{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken5"
+	},
+/area/ruin/rockplanet/somme/trench)
 "RJ" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 1;
@@ -9036,6 +9514,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/platform/wood/corner{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -9100,6 +9581,19 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet,
 /area/ruin/rockplanet/somme/ross)
+"Sh" = (
+/obj/structure/platform/wood{
+	dir = 4
+	},
+/obj/structure/platform/wood{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/concrete/slab_1/rockplanet,
+/area/ruin/rockplanet/somme/trench)
 "Si" = (
 /obj/effect/turf_decal/industrial/loading{
 	dir = 1
@@ -9191,6 +9685,9 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/rockplanet/somme/landing)
 "Sv" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plasteel/stairs/wood/mid{
 	dir = 4
 	},
@@ -9263,7 +9760,16 @@
 	dir = 1;
 	color = "#74746c"
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/internals/neutered/sentry,
+/mob/living/basic/human/frontier/ranged/mosin/internals/neutered/sentry,
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken2"
+	},
+/area/ruin/rockplanet/somme/trench)
+"SY" = (
+/obj/structure/platform/wood,
+/obj/structure/cable{
+	icon_state = "5-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken2"
 	},
@@ -9278,6 +9784,14 @@
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/rockplanet/explored)
+"Ta" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken"
+	},
+/area/ruin/rockplanet/somme/trench)
 "Tb" = (
 /obj/structure/flora/ash/garden/arid,
 /obj/effect/decal/cleanable/blood/splatter{
@@ -9327,6 +9841,9 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "gibleg"
 	},
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Tp" = (
@@ -9340,7 +9857,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/mob/living/simple_animal/hostile/human/frontier/internals,
+/mob/living/basic/human/frontier/internals,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -9385,6 +9902,15 @@
 	},
 /turf/open/floor/concrete/slab_2,
 /area/ruin/rockplanet/somme/dorms)
+"TK" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken3"
+	},
+/area/ruin/rockplanet/somme/trench)
 "TM" = (
 /obj/effect/turf_decal/box,
 /obj/structure/crate_shelf,
@@ -9421,9 +9947,6 @@
 /area/ruin/rockplanet/somme/trench)
 "Ua" = (
 /obj/structure/barricade/sandbags,
-/obj/effect/turf_decal/siding/wood{
-	dir = 6
-	},
 /turf/open/floor/plating/asteroid/rockplanet/lit,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "Ud" = (
@@ -9479,11 +10002,13 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "Uq" = (
 /obj/effect/turf_decal/borderfloor{
-	dir = 2;
 	color = "#74746c"
 	},
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -9508,6 +10033,9 @@
 /area/ruin/rockplanet/somme/trench)
 "UJ" = (
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "5-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken7"
 	},
@@ -9574,9 +10102,6 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/rockplanet/somme/landing)
 "UU" = (
-/obj/structure/railing{
-	dir = 10
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
@@ -9658,12 +10183,18 @@
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "gibbl4"
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken6"
 	},
 /area/ruin/rockplanet/somme/trench)
 "Vq" = (
 /obj/item/ammo_casing/spent/slug/buck,
+/obj/structure/cable{
+	icon_state = "6-9"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken5"
 	},
@@ -9837,14 +10368,14 @@
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "VT" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/internals/neutered,
+/mob/living/basic/human/frontier/ranged/trooper/internals/neutered,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
 	},
 /turf/open/floor/wood/birch,
 /area/ruin/rockplanet/somme/seclock)
 "VW" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/internals/neutered,
+/mob/living/basic/human/frontier/ranged/internals/neutered,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
 	},
@@ -9882,9 +10413,6 @@
 /turf/open/floor/concrete/slab_2,
 /area/ruin/rockplanet/somme/armory)
 "Wc" = (
-/obj/structure/railing{
-	dir = 10
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /turf/open/floor/wood/walnut,
@@ -9932,6 +10460,9 @@
 	},
 /obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet,
 /area/ruin/rockplanet/somme/trench)
 "WC" = (
@@ -9951,8 +10482,11 @@
 	dir = 8
 	},
 /obj/machinery/porta_turret/ruin/frontiersmen/light,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
 /turf/open/floor/concrete/slab_1/rockplanet/lit,
-/area/ruin/rockplanet/somme/trench)
+/area/overmap_encounter/planetoid/rockplanet/explored)
 "WE" = (
 /obj/item/ammo_casing/spent/magnum_brass,
 /obj/effect/turf_decal/siding/wood{
@@ -9994,6 +10528,14 @@
 /obj/machinery/door/airlock/external,
 /turf/open/floor/concrete/slab_2,
 /area/ruin/rockplanet/somme/seclock)
+"WP" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/wood/rockplanet{
+	icon_state = "wood-broken2"
+	},
+/area/ruin/rockplanet/somme/trench)
 "WS" = (
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "gibbearcore"
@@ -10039,6 +10581,9 @@
 /area/ruin/rockplanet/somme/armory)
 "Xa" = (
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken5"
 	},
@@ -10046,7 +10591,6 @@
 "Xc" = (
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/borderfloor{
-	dir = 2;
 	color = "#74746c"
 	},
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -10057,6 +10601,9 @@
 /area/ruin/rockplanet/somme/landing)
 "Xl" = (
 /obj/item/ammo_casing/spent/rifle_brass,
+/obj/structure/cable{
+	icon_state = "1-10"
+	},
 /turf/open/floor/wood/rockplanet{
 	icon_state = "wood-broken3"
 	},
@@ -10166,6 +10713,9 @@
 "XH" = (
 /obj/effect/turf_decal/siding/wood/end{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/ruin/rockplanet/somme/trench)
@@ -10345,13 +10895,6 @@
 /obj/effect/turf_decal/industrial/warning/corner,
 /turf/closed/wall/concrete,
 /area/ruin/rockplanet/somme/mainlock)
-"YG" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 2
-	},
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
-/area/overmap_encounter/planetoid/rockplanet/explored)
 "YJ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/siding/thinplating/dark/end,
@@ -10432,9 +10975,7 @@
 	id = "somme_cargo_holo";
 	dir = 1
 	},
-/obj/structure/cable{
-	icon_state = "0-1"
-	},
+/obj/structure/cable,
 /obj/machinery/door/poddoor{
 	dir = 4;
 	id = "somme_cargo_blast_doors"
@@ -10480,11 +11021,12 @@
 /turf/open/floor/wood/walnut,
 /area/ruin/rockplanet/somme/dorms)
 "Zn" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
+/obj/structure/platform/wood,
+/obj/structure/platform/wood{
+	dir = 1
 	},
-/obj/item/ammo_casing/spent/pistol_brass,
-/turf/open/floor/plating/asteroid/rockplanet/lit,
+/obj/item/ammo_casing/spent/slug/buck,
+/turf/open/floor/plating/asteroid/dirt/rockplanet,
 /area/overmap_encounter/planetoid/rockplanet/explored)
 "Zq" = (
 /obj/structure/closet/body_bag{
@@ -10942,10 +11484,10 @@ mm
 BK
 BK
 BK
-yR
-Hd
-Hd
-ap
+Ua
+Ua
+Ua
+Ua
 BK
 BK
 BK
@@ -10997,26 +11539,26 @@ BK
 BK
 BK
 BK
-yR
-Hd
-sL
+BK
+Ua
+Ua
 js
 Is
-Mt
+Ua
+BK
+BK
+Ua
+Ua
+jX
 Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-Hd
-ap
+Cm
+Ua
+Ua
+BK
+BK
+BK
+Ua
+Ua
 BK
 BK
 BK
@@ -11025,11 +11567,11 @@ BK
 BK
 BK
 BK
-WJ
-bD
-bD
-bD
-Mp
+BK
+BK
+BK
+BK
+BK
 AW
 BK
 "}
@@ -11053,8 +11595,8 @@ BK
 BK
 BK
 BK
-yR
-Ua
+BK
+BK
 Oy
 Bq
 tE
@@ -11064,16 +11606,16 @@ Bq
 Bq
 Bq
 wT
-Bq
-Bq
-Bq
+NU
+Xp
+dK
 Bq
 Bq
 Bq
 Bq
 Fb
 fN
-aB
+Ua
 BK
 Kk
 BK
@@ -11081,13 +11623,13 @@ BK
 BK
 BK
 Zd
-WJ
-Tp
+BK
+BK
 BT
 gg
 oj
-AD
-Mp
+BK
+BK
 BK
 "}
 (10,1,1) = {"
@@ -11100,17 +11642,17 @@ BK
 BK
 BK
 BK
-yR
-Hd
-Hd
-ap
-BK
-BK
-BK
-BK
-BK
-yR
 Ua
+Ua
+Ua
+Ua
+BK
+BK
+BK
+BK
+BK
+BK
+BK
 SP
 rW
 Xp
@@ -11130,21 +11672,21 @@ Qp
 Xp
 Qp
 Gg
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-WJ
-bD
-Tp
+BK
+BK
+BK
 qt
 uS
 Qo
 HF
 oj
-LP
+BK
 AW
 "}
 (11,1,1) = {"
@@ -11155,17 +11697,17 @@ hG
 hG
 BK
 BK
-yR
-pc
-sL
+Ua
+Ua
+Ua
 qt
 ZQ
-aB
+Ua
 BK
 BK
 BK
 BK
-yR
+Ua
 Ua
 Oy
 rW
@@ -11187,21 +11729,21 @@ SG
 Ue
 sq
 Gg
-jn
-ap
+Ua
+Ua
 BK
-WJ
-bD
-bD
-Tp
+BK
+BK
+BK
+BK
 DR
 vj
 IJ
-qj
+PC
 cv
 GB
 nR
-LP
+BK
 AW
 "}
 (12,1,1) = {"
@@ -11212,16 +11754,16 @@ hG
 hG
 BK
 BK
-dK
+Ua
 kI
 DM
 KW
 Gg
-jn
-Hd
-Hd
-Hd
-Hd
+BK
+BK
+BK
+xJ
+Cm
 Ua
 Oy
 rW
@@ -11245,20 +11787,20 @@ Xn
 Xp
 cS
 ox
-jn
-ap
-Mx
+Ua
+Ua
+BK
 ua
 vj
 vj
 Ai
-xJ
+BK
 WT
 wI
 Bp
 XB
 Eo
-LP
+BK
 AW
 "}
 (13,1,1) = {"
@@ -11268,16 +11810,16 @@ Rm
 hG
 BK
 BK
-yR
-sL
+Ua
+Ua
 Va
 JS
-am
+HK
 UV
 Fb
 NH
-Fb
-Fb
+hC
+dm
 BA
 tl
 rW
@@ -11303,19 +11845,19 @@ ii
 Xp
 Gh
 te
-jn
-Tp
+Ua
+BK
 QV
-KA
-oh
-oh
-eE
-zR
+BK
+BK
+BK
+BK
+BK
 ea
 uD
 Eo
-KA
-ay
+BK
+BK
 AW
 "}
 (14,1,1) = {"
@@ -11325,18 +11867,18 @@ hG
 BK
 BK
 BK
-Ne
+Ua
 Uh
 KW
 am
 Hb
-rx
+lD
 Uw
 yf
 Xp
 rx
 At
-Xp
+xO
 Hb
 Hb
 qs
@@ -11363,15 +11905,15 @@ wN
 vj
 cb
 Ai
-LP
 BK
 BK
 BK
-hk
-zR
+BK
+BK
+BK
 gi
-sM
-ay
+BK
+BK
 gc
 BK
 "}
@@ -11382,7 +11924,7 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 qA
 lb
 uu
@@ -11415,19 +11957,19 @@ eA
 Jl
 Dy
 lM
-Hb
+GL
 Jb
-nm
-oh
-oh
-ay
+Ua
 BK
 BK
 BK
-WJ
-Tp
+BK
+BK
+BK
+BK
+BK
 yl
-LP
+BK
 mm
 BK
 BK
@@ -11439,9 +11981,9 @@ BK
 BK
 BK
 BK
-hM
-Rw
-yw
+Ua
+Ua
+BK
 kk
 Ns
 Jv
@@ -11472,19 +12014,19 @@ bC
 Jl
 KD
 wP
-JK
+BW
 Pr
-aB
+Ua
 BK
 Kk
 BK
 BK
 BK
 BK
-dw
+pt
 OZ
 Mu
-LP
+BK
 BK
 Pg
 Pg
@@ -11498,10 +12040,10 @@ BK
 BK
 BK
 BK
-Ne
+BK
 OA
 Xp
-BF
+SY
 Pg
 Pg
 Pg
@@ -11531,17 +12073,17 @@ Xw
 Tg
 mt
 cV
-Ho
 BK
 BK
 BK
 BK
 BK
-WJ
-Tp
+BK
+BK
+BK
 Fn
-KA
-ay
+BK
+BK
 Bf
 Pg
 Pg
@@ -11555,9 +12097,9 @@ BK
 BK
 BK
 BK
-Ne
+BK
 iG
-rx
+Rz
 jr
 Pg
 Pg
@@ -11588,16 +12130,16 @@ KD
 Yk
 Sv
 MZ
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 CR
 xa
-LP
+BK
 Pg
 Pg
 Pg
@@ -11612,9 +12154,9 @@ BK
 BK
 BK
 BK
-pP
+BK
 EY
-xO
+PZ
 EB
 Pg
 Pg
@@ -11645,15 +12187,15 @@ Dr
 Sc
 xx
 Gg
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 sC
-KA
+BK
 Pg
 Pg
 Pg
@@ -11669,7 +12211,7 @@ BK
 BK
 BK
 BK
-pP
+BK
 EY
 vT
 Rq
@@ -11700,17 +12242,17 @@ Jl
 Jl
 yA
 LM
-LM
+xK
 Gg
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 yl
-LP
+BK
 Pg
 Pg
 Pg
@@ -11726,9 +12268,9 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 Bm
-Xp
+iv
 oQ
 QY
 Pg
@@ -11744,7 +12286,7 @@ RX
 RM
 An
 ls
-py
+zh
 CF
 CV
 iw
@@ -11756,18 +12298,18 @@ Jl
 Jl
 GC
 Fy
-LM
+wF
 Pz
 VZ
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 yl
-LP
+BK
 Pg
 Pg
 Pg
@@ -11783,9 +12325,9 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 OA
-Qp
+PU
 BF
 Pg
 Pg
@@ -11815,16 +12357,16 @@ Wu
 nC
 sd
 hf
-nm
-ee
+Ua
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 yl
-LP
+BK
 BK
 BK
 Pg
@@ -11840,9 +12382,9 @@ BK
 BK
 Pg
 Pg
-Ne
+Ua
 is
-rx
+IG
 GH
 uL
 Pg
@@ -11872,16 +12414,16 @@ RY
 eR
 qj
 Qg
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-WJ
-Tp
+BK
+BK
 TH
-LP
+BK
 BK
 BK
 Pg
@@ -11926,19 +12468,19 @@ AE
 Ct
 Ct
 wD
-VE
+Pw
 qj
 AB
-aB
+Ua
 BK
 BK
 BK
 BK
 BK
-pP
+BK
 DQ
 Mu
-LP
+BK
 BK
 BK
 pt
@@ -11956,7 +12498,7 @@ Pg
 Pg
 uL
 LL
-xO
+PZ
 aQ
 Pg
 Pg
@@ -11986,16 +12528,16 @@ yJ
 nq
 Qs
 JU
-aB
+Ua
 Kk
 BK
 BK
 BK
 BK
-pP
+BK
 MN
-jX
-ay
+cx
+BK
 BK
 BK
 BK
@@ -12013,7 +12555,7 @@ hg
 fm
 dG
 bs
-kb
+mu
 EB
 Pg
 Pg
@@ -12043,15 +12585,15 @@ FB
 dy
 xO
 Gg
-bQ
 BK
 BK
 BK
 BK
 BK
-NU
-di
-ay
+BK
+BK
+BK
+BK
 BK
 BK
 gc
@@ -12070,7 +12612,7 @@ hg
 Yn
 Hm
 Nf
-rx
+IG
 EB
 Pg
 Pg
@@ -12100,7 +12642,7 @@ Ct
 NV
 VE
 Gg
-bQ
+BK
 BK
 BK
 BK
@@ -12127,7 +12669,7 @@ hg
 Pg
 uL
 va
-am
+Ta
 af
 Pg
 Pg
@@ -12154,15 +12696,15 @@ dz
 pF
 bv
 XF
-va
+Hg
 Xp
 wr
-Mt
-pc
-pc
-pc
-pc
-ap
+BK
+BK
+BK
+BK
+Ua
+Ua
 BK
 VA
 VA
@@ -12184,7 +12726,7 @@ Pg
 Pg
 uL
 iQ
-Xp
+xl
 EB
 Pg
 Pg
@@ -12212,14 +12754,14 @@ zg
 yO
 wR
 va
-Qh
+He
 JT
 cb
 cb
 cb
 Ce
 Kd
-bQ
+Ua
 BK
 VA
 BK
@@ -12242,7 +12784,7 @@ qx
 uL
 XY
 Hb
-tY
+eT
 Pg
 Pg
 Pg
@@ -12269,14 +12811,14 @@ vm
 ft
 wR
 lf
-xO
+PZ
 Jb
-uM
-hC
-hC
-hC
-hC
-ee
+Ua
+BK
+BK
+BK
+Ua
+Ua
 VA
 VA
 BK
@@ -12298,7 +12840,7 @@ Pg
 qx
 tS
 MB
-Xp
+nZ
 Fa
 Yr
 Pg
@@ -12326,9 +12868,9 @@ iq
 Ji
 Ss
 zE
-xO
-Gg
-bQ
+PZ
+ee
+Ua
 BK
 BK
 BK
@@ -12356,7 +12898,7 @@ Pg
 tS
 EX
 Xp
-Xp
+Pm
 OC
 lG
 uL
@@ -12384,8 +12926,8 @@ Ct
 Ct
 lf
 xx
-Gg
-bQ
+qj
+BK
 BK
 BK
 BK
@@ -12410,11 +12952,11 @@ Pg
 Pg
 Pg
 BK
-Ne
+Ua
 qA
 OB
 Xp
-Xp
+Pm
 aN
 Iy
 Pg
@@ -12440,9 +12982,9 @@ hA
 Ct
 Dr
 kS
-xO
-Gg
-bQ
+Eq
+qj
+BK
 BK
 BK
 BK
@@ -12467,8 +13009,8 @@ Pg
 Pg
 BK
 BK
-hM
-yw
+Ua
+Ua
 Fg
 Em
 Xp
@@ -12496,10 +13038,10 @@ zj
 ex
 Ct
 Ir
-Xp
+uC
 de
 Oa
-bQ
+Ua
 BK
 Kk
 BK
@@ -12525,8 +13067,8 @@ Pg
 Pg
 BK
 BK
-hM
-yw
+BK
+BK
 RW
 sX
 Xp
@@ -12553,10 +13095,10 @@ Bh
 hE
 Ct
 Xn
-VE
+Pw
 Pz
 Vz
-aB
+Ua
 BK
 BK
 BK
@@ -12583,12 +13125,12 @@ BK
 BK
 BK
 BK
-hM
-yw
+BK
+BK
 Jq
 OB
 Qh
-Hb
+yS
 Wr
 Gs
 Pg
@@ -12610,10 +13152,10 @@ Ct
 Ct
 Ct
 jJ
-Uw
+op
 Gg
-nm
-ee
+BK
+BK
 BK
 BK
 BK
@@ -12641,12 +13183,12 @@ BK
 BK
 BK
 BK
-hM
-yw
+BK
+BK
 Vl
 bq
 Xp
-UJ
+pb
 mH
 Pg
 Pg
@@ -12667,9 +13209,9 @@ CL
 fC
 fC
 cW
-LM
-iK
-aB
+hV
+Gg
+Ua
 BK
 BK
 BK
@@ -12699,8 +13241,8 @@ BK
 BK
 BK
 BK
-hM
-yw
+BK
+BK
 Ms
 Qp
 xO
@@ -12724,10 +13266,10 @@ jf
 AY
 TY
 va
-Uw
-Gg
-jn
-qw
+op
+eE
+Ua
+Ua
 BK
 BK
 BK
@@ -12757,7 +13299,7 @@ BK
 BK
 BK
 BK
-Ne
+BK
 Ms
 xO
 Xp
@@ -12781,10 +13323,10 @@ jZ
 pl
 Qr
 QG
-VE
+Iz
 az
 mh
-aB
+Ua
 BK
 BK
 BK
@@ -12813,14 +13355,14 @@ gc
 BK
 pt
 BK
-yR
+Ua
 Ua
 OA
 Xp
 RK
 nj
 AY
-va
+dp
 lR
 Oe
 wj
@@ -12837,11 +13379,11 @@ Rb
 Rb
 Rb
 Rb
-XY
+Lq
 Hb
 xO
 Gg
-aB
+Ua
 BK
 BK
 BK
@@ -12870,7 +13412,7 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 JH
 Oo
 ky
@@ -12895,10 +13437,10 @@ Sq
 jM
 Rb
 mo
-Nf
+bP
 xO
 OT
-aB
+BK
 BK
 BK
 BK
@@ -12927,7 +13469,7 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 CA
 nW
 Xp
@@ -12952,10 +13494,10 @@ ND
 OH
 Rb
 Rb
-va
+dp
 VE
 Gg
-aB
+BK
 BK
 BK
 BK
@@ -12984,10 +13526,10 @@ BK
 BK
 BK
 BK
-oM
-bW
+Ua
+Ua
 OA
-xO
+aC
 ju
 NN
 QE
@@ -13009,10 +13551,10 @@ gw
 nI
 ET
 Rb
-zE
+oP
 Xp
 Gg
-aB
+BK
 BK
 BK
 Kk
@@ -13042,8 +13584,8 @@ BK
 BK
 BK
 BK
-Ne
-OA
+Ua
+bD
 QC
 ZW
 Gq
@@ -13061,7 +13603,7 @@ Ix
 gy
 UU
 DY
-MC
+Wc
 Wc
 sJ
 WY
@@ -13069,7 +13611,7 @@ Rb
 ho
 Hb
 Gg
-aB
+BK
 BK
 BK
 BK
@@ -13099,8 +13641,8 @@ BK
 BK
 BK
 BK
-Ne
-OA
+aB
+eI
 XH
 cF
 NN
@@ -13123,11 +13665,11 @@ dZ
 vv
 rw
 Rb
-zE
+oP
 Xp
 ed
-jn
-ap
+Ua
+Ua
 BK
 BK
 BK
@@ -13149,15 +13691,15 @@ hG
 hG
 wk
 hG
-WJ
-bD
-bD
-Mp
 BK
 BK
 BK
-Ne
-OA
+BK
+BK
+BK
+BK
+uM
+xO
 QH
 QS
 QE
@@ -13184,7 +13726,7 @@ WB
 FQ
 XE
 El
-aB
+Ua
 BK
 BK
 BK
@@ -13206,15 +13748,15 @@ AW
 BK
 hG
 BK
-pP
+BK
 Va
 tm
-aB
 BK
 BK
 BK
-Ne
-OA
+BK
+MC
+lM
 lE
 aX
 QE
@@ -13241,7 +13783,7 @@ zq
 Ka
 Fz
 jo
-aB
+Ua
 BK
 BK
 BK
@@ -13266,13 +13808,13 @@ oR
 KD
 rb
 qz
-Mt
-ap
 BK
 BK
-Ne
-OA
-Xp
+BK
+BK
+Ua
+qw
+iv
 tY
 QE
 GX
@@ -13294,17 +13836,17 @@ ZO
 Qu
 so
 Rb
-Ir
+cy
 VE
 ed
-nm
-ee
+Ua
+Ua
 BK
 BK
 BK
-WJ
-bD
-lP
+BK
+BK
+BK
 BK
 BK
 BK
@@ -13324,12 +13866,12 @@ Zk
 Hl
 ao
 Vg
-jn
-Hd
-Hd
+BK
+BK
+BK
 Ua
 OA
-Xp
+iv
 oz
 QE
 wp
@@ -13351,17 +13893,17 @@ LI
 pu
 eQ
 Rb
-jJ
+EA
 Xp
 Dc
-aB
+Ua
 BK
 BK
 BK
 BK
-pP
+BK
 QW
-LP
+BK
 BK
 BK
 BK
@@ -13378,15 +13920,15 @@ lA
 Gk
 WC
 KD
-Rw
-yw
+Ua
+Ua
 pz
 EC
 Nn
 Nn
 Pu
 EZ
-Qh
+TK
 EB
 QE
 fL
@@ -13408,7 +13950,7 @@ df
 eH
 Rb
 Rb
-sF
+RH
 xO
 sI
 BK
@@ -13416,9 +13958,9 @@ BK
 BK
 BK
 BK
-pP
+BK
 gi
-LP
+BK
 BK
 BK
 BK
@@ -13436,14 +13978,14 @@ BK
 BK
 BK
 BK
-hM
-Rw
-Rw
-Rw
-Rw
-yw
+BK
+BK
+BK
+BK
+BK
+BK
 OA
-xO
+PZ
 gI
 QE
 GX
@@ -13472,10 +14014,10 @@ BK
 BK
 BK
 Kk
-WJ
-Tp
+BK
+BK
 TH
-LP
+BK
 BK
 BK
 BK
@@ -13498,9 +14040,9 @@ BK
 BK
 BK
 BK
-Ne
+BK
 OA
-Qh
+TK
 EB
 QE
 Fc
@@ -13522,17 +14064,17 @@ Rb
 Rb
 VS
 wf
-xO
+Eq
 Ao
 Fu
-aB
+Ua
 BK
 BK
 BK
-pP
+BK
 sK
 lS
-LP
+BK
 BK
 BK
 BK
@@ -13555,9 +14097,9 @@ BK
 BK
 BK
 BK
-Ne
+BK
 OA
-LM
+hV
 tY
 QE
 QE
@@ -13578,18 +14120,18 @@ Rb
 Rb
 yq
 kS
-LM
+wF
 xO
 Pz
 VZ
-aB
+Ua
 BK
 BK
 BK
-pP
+BK
 xh
-KA
-ay
+BK
+BK
 BK
 BK
 BK
@@ -13612,9 +14154,9 @@ pt
 BK
 BK
 BK
-Ne
+BK
 OA
-Xp
+xl
 oA
 hi
 xH
@@ -13634,18 +14176,18 @@ XL
 XL
 Ek
 eI
-VE
+my
 LM
 Pz
 VZ
-nm
-ee
+Ua
+Ua
 BK
 BK
 mm
-pP
-an
-LP
+BK
+Zn
+BK
 BK
 BK
 gc
@@ -13669,11 +14211,11 @@ BK
 BK
 BK
 BK
-Ne
+BK
 OA
 Qh
-am
-Qh
+gS
+Nr
 xi
 aP
 lG
@@ -13690,19 +14232,19 @@ XL
 XL
 xD
 wf
-xx
+Gj
 xO
 Pz
 FO
-nm
-ee
 BK
 BK
 BK
 BK
-pP
+BK
+BK
+BK
 TH
-LP
+BK
 BK
 BK
 BK
@@ -13726,7 +14268,7 @@ BK
 BK
 BK
 BK
-YG
+BK
 co
 CW
 mv
@@ -13746,21 +14288,21 @@ nJ
 QN
 QN
 eI
-Xp
+rE
 Xp
 Pz
 VZ
-nm
-ee
+BK
+BK
 Kk
 BK
 BK
 BK
 BK
-pP
+BK
 TH
-AD
-Mp
+BK
+BK
 BK
 yg
 BK
@@ -13783,14 +14325,14 @@ BK
 BK
 BK
 BK
-oM
-hC
-Rw
-yw
+BK
+BK
+Ua
+Ua
 wl
 OB
 AH
-Ao
+PI
 RN
 IB
 aW
@@ -13806,18 +14348,18 @@ Xl
 xO
 Pz
 VZ
-nm
-ee
+Ua
+BK
 BK
 BK
 BK
 Zd
 BK
 BK
-pP
+BK
 YP
 ca
-LP
+BK
 BK
 BK
 Zw
@@ -13843,8 +14385,8 @@ mm
 BK
 BK
 BK
-hM
-yw
+Ua
+Ua
 qA
 CW
 sg
@@ -13858,12 +14400,12 @@ DE
 Hu
 go
 ph
-Hb
+WP
 Ny
 lb
 NE
-nm
-ee
+Ua
+Ua
 BK
 BK
 BK
@@ -13871,10 +14413,10 @@ BK
 BK
 BK
 BK
-hk
-zR
+BK
+BK
 an
-LP
+BK
 BK
 hB
 Bf
@@ -13901,11 +14443,11 @@ BK
 BK
 BK
 BK
-hM
-Rw
-yw
-OA
-yf
+Ua
+Ua
+BK
+bD
+kY
 VN
 OF
 cR
@@ -13917,9 +14459,9 @@ sH
 va
 sc
 Gg
-nm
-Rw
-ee
+Ua
+Ua
+Ua
 BK
 BK
 BK
@@ -13929,9 +14471,9 @@ BK
 BK
 BK
 BK
-pP
+BK
 TH
-LP
+BK
 oF
 RR
 RR
@@ -13960,9 +14502,9 @@ BK
 BK
 BK
 BK
-Ne
-OA
-am
+lP
+Fy
+Ta
 ec
 AT
 YW
@@ -13974,7 +14516,7 @@ cm
 lW
 Xa
 Gg
-aB
+Ua
 BK
 BK
 BK
@@ -13986,9 +14528,9 @@ BK
 gc
 BK
 BK
-pP
+BK
 xh
-LP
+BK
 BK
 sn
 BK
@@ -14018,8 +14560,8 @@ BK
 BK
 BK
 Ne
-OA
-Hb
+ap
+WP
 EB
 fo
 YW
@@ -14029,9 +14571,9 @@ rA
 YW
 VY
 LL
-Xp
+iv
 Gg
-aB
+Ua
 BK
 BK
 BK
@@ -14042,12 +14584,12 @@ BK
 BK
 BK
 BK
-WJ
-Tp
+BK
+BK
 ji
-AD
-Zn
-Mp
+BK
+yg
+BK
 sn
 BK
 BK
@@ -14074,9 +14616,9 @@ BK
 BK
 BK
 Kk
-Ne
-OA
-xO
+BK
+qw
+PZ
 JJ
 AT
 UZ
@@ -14088,23 +14630,23 @@ cm
 va
 kr
 Gg
-bQ
 BK
-Pq
-pc
-pc
-pc
-pc
-pc
-pc
-qw
-WJ
-Tp
+BK
+BK
+BK
+Ua
+Ua
+Ua
+Ua
+BK
+BK
+BK
+BK
 BM
 xU
 Nn
 Vg
-LP
+BK
 BK
 SI
 BK
@@ -14127,13 +14669,13 @@ BK
 BK
 BK
 BK
-yR
-Hd
-Hd
-Hd
-Ua
+BK
+BK
+BK
+BK
+BK
 OA
-LM
+hV
 iI
 dv
 YW
@@ -14143,25 +14685,25 @@ rA
 YW
 VY
 sF
-am
+gP
 Gg
-jn
-Hd
-sL
+BK
+BK
+BK
 Uo
 ge
 fw
 Ly
 fw
 vB
-Mt
-Ua
+BK
+BK
 ba
 jV
 rG
 pg
 Fs
-LP
+BK
 BK
 BK
 BK
@@ -14184,13 +14726,13 @@ BK
 BK
 BK
 BK
-Ne
+BK
 Df
-Nn
-Nn
-Nn
-EZ
-Xp
+Sh
+Sh
+Sh
+Ey
+JE
 JJ
 KV
 YW
@@ -14200,25 +14742,25 @@ rA
 UZ
 VY
 lf
-VE
+Pw
 Ox
 qZ
 Cs
 Cs
 RV
-uM
-hC
-hC
-bW
+Ua
+Ua
+Ua
+Ua
 dW
-su
+Hs
 su
 dT
-qj
+PC
 NA
 og
 Fs
-LP
+BK
 BK
 BK
 BK
@@ -14241,11 +14783,11 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 Dh
-nm
-Rw
-yw
+BK
+BK
+BK
 OA
 Xp
 mH
@@ -14257,25 +14799,25 @@ rA
 YW
 cm
 va
-LM
-Gg
-nm
-hC
-hC
-hC
-PA
+hV
+hM
+Ua
 BK
 BK
-oM
-hC
-hC
-yw
+BK
+BK
+BK
+BK
+BK
+BK
+BK
+BK
 XX
 SK
 tB
 yN
 Fs
-LP
+BK
 BK
 BK
 Bf
@@ -14298,11 +14840,11 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 WD
-aB
+Ua
 BK
-Ne
+BK
 OA
 xO
 aQ
@@ -14314,8 +14856,8 @@ rA
 YW
 VY
 jJ
-Xp
-OT
+iv
+yw
 aB
 BK
 BK
@@ -14326,13 +14868,13 @@ BK
 BK
 BK
 BK
-hk
-zR
+BK
+BK
 pz
 ER
 ER
 Ld
-LP
+BK
 BK
 BK
 BK
@@ -14355,11 +14897,11 @@ BK
 Bf
 BK
 BK
-hM
-Rw
-ee
+Ua
+Ua
+Ua
 mm
-Ne
+BK
 OA
 oO
 tY
@@ -14371,9 +14913,9 @@ YW
 YW
 tI
 va
-xO
-Gg
-aB
+PZ
+oh
+sM
 BK
 pt
 BK
@@ -14384,12 +14926,12 @@ BK
 BK
 BK
 BK
-hk
-oh
-oh
-oh
-oh
-ay
+BK
+BK
+BK
+BK
+BK
+BK
 BK
 BK
 BK
@@ -14416,7 +14958,7 @@ BK
 BK
 BK
 BK
-Ne
+BK
 OA
 rx
 EB
@@ -14429,8 +14971,8 @@ Dv
 qT
 gH
 UJ
-Gg
-aB
+Jb
+Ua
 BK
 BK
 BK
@@ -14473,7 +15015,7 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 OA
 Xp
 hU
@@ -14487,7 +15029,7 @@ QF
 Kl
 QA
 Gg
-aB
+Ua
 BK
 BK
 BK
@@ -14530,7 +15072,7 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 qA
 FA
 yf
@@ -14544,7 +15086,7 @@ sm
 xO
 Pz
 FO
-aB
+Ua
 BK
 BK
 BK
@@ -14587,8 +15129,8 @@ BK
 BK
 BK
 BK
-hM
-bW
+Ua
+Ua
 qA
 pT
 JK
@@ -14600,8 +15142,8 @@ lb
 HH
 qV
 oT
-nm
-ee
+Ua
+Ua
 BK
 BK
 BK
@@ -14645,19 +15187,19 @@ BK
 BK
 BK
 BK
-hM
-Rw
-Rw
-oh
-oh
-bW
+Ua
+Ua
+Ua
+BK
+BK
+Ua
 vy
 Bv
-Cm
-Fs
-nm
-hC
-ee
+Ua
+jU
+BK
+BK
+BK
 BK
 BK
 BK
@@ -14707,12 +15249,12 @@ BK
 BK
 BK
 BK
-hM
-Rw
-Rw
-Kf
-Fs
-aB
+Ua
+Ua
+Ua
+Ua
+jU
+BK
 BK
 BK
 BK
@@ -14767,9 +15309,9 @@ BK
 BK
 BK
 BK
-Ne
-Fs
-aB
+BK
+jU
+BK
 BK
 BK
 BK
@@ -14824,9 +15366,9 @@ mm
 BK
 BK
 BK
-Ne
+BK
 Ku
-aB
+BK
 BK
 BK
 BK
@@ -14881,9 +15423,9 @@ BK
 BK
 BK
 BK
-Ne
+Ua
 vZ
-aB
+Ua
 BK
 BK
 BK
@@ -14938,9 +15480,9 @@ BK
 BK
 BK
 BK
-hM
-Rw
-ee
+Ua
+Ua
+Ua
 BK
 BK
 BK

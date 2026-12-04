@@ -7,10 +7,7 @@
 	base_icon_state = "dirt"
 	icon_state = "dirt"
 	planetary_atmos = FALSE
-	footstep = FOOTSTEP_SAND
-	barefootstep = FOOTSTEP_SAND
-	clawfootstep = FOOTSTEP_SAND
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_SAND
 	canSmoothWith = list(SMOOTH_GROUP_CLOSED_TURFS, SMOOTH_GROUP_FLOOR_PLASTEEL)
 
 	dug = TRUE
@@ -23,8 +20,6 @@
 	. = ..()
 	if(has_grass)
 		return
-	if(ismob(user, /datum/species/pod))
-		. += "<span class='notice'>While this plot of land is now farmable and fertile, theres nothing growing on it. Perhaps you could add <i>grass?</i></span>"
 
 /turf/open/floor/plating/asteroid/dirt/Initialize(mapload, inherited_virtual_z)
 	. = ..()
@@ -66,10 +61,7 @@
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_FLOOR_GRASS)
 	canSmoothWith = list(SMOOTH_GROUP_CLOSED_TURFS, SMOOTH_GROUP_FLOOR_GRASS, SMOOTH_GROUP_FLOOR_PLASTEEL)
-	footstep = FOOTSTEP_GRASS
-	barefootstep = FOOTSTEP_GRASS
-	clawfootstep = FOOTSTEP_GRASS
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_GRASS
 	layer = GRASS_TURF_LAYER
 	icon = 'icons/turf/floors/grass.dmi'
 	smooth_icon = 'icons/turf/floors/grass.dmi'
@@ -108,18 +100,8 @@
 	baseturfs = /turf/open/floor/plating/asteroid/basalt/lava_land_surface/basin
 	var/current_water = 0 //yeah
 
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface/basin/examine(mob/user)
-	. = ..()
-	if(ismob(user, /datum/species/pod))
-		. += "<span class='notice'>It could hold water, maybe 50 units per meter could do the trick. Currently, it has <i>[current_water]</i> units.</span>"
-
 /turf/open/floor/plating/asteroid/whitesands/dried
 	var/current_water = 0 //yeah
-
-/turf/open/floor/plating/asteroid/whitesands/dried/examine(mob/user)
-	. = ..()
-	if(ismob(user, /datum/species/pod))
-		. += "<span class='notice'>It could hold water, maybe 50 units per meter could do the trick. Currently, it has <i>[current_water]</i> units.</span>"
 
 /turf/open/floor/plating/asteroid/sand/terraform
 	light_color = LIGHT_COLOR_TUNGSTEN
@@ -148,18 +130,6 @@
 	if(istype(exposed_object, /obj/structure/flora/rock/lava) || istype(exposed_object, /obj/structure/flora/rock/pile/lava))
 		exposed_object.icon = 'icons/obj/flora/rocks.dmi'
 		exposed_object.visible_message("<span class='notice'>[src]cools down.</span>")
-
-/obj/structure/flora/rock/lava/examine(mob/user)
-	. = ..()
-	if(ismob(user, /datum/species/pod))
-		. += "<span class='notice'>If I pour some <i>water</i> onto it, maybe it can cool down?</span>"
-
-
-/obj/structure/flora/rock/pile/lava/examine(mob/user)
-	. = ..()
-	if(ismob(user, /datum/species/pod))
-		. += "<span class='notice'>If I pour some <i>water</i> onto it, maybe it can cool down?</span>"
-
 
 //Artifical sand turfs
 /turf/open/floor/plating/asteroid/sand/ship

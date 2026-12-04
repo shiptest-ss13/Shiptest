@@ -16,8 +16,11 @@
 	if(!isliving(parent))
 		return COMPONENT_INCOMPATIBLE
 
-	START_PROCESSING(SSmood, src)
+	var/mob/living/living_parent = parent
+	if(living_parent.stat != DEAD)
+		START_PROCESSING(SSmood, src)
 
+	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	RegisterSignal(parent, COMSIG_ADD_MOOD_EVENT, PROC_REF(add_event))
 	RegisterSignal(parent, COMSIG_CLEAR_MOOD_EVENT, PROC_REF(clear_event))
 	RegisterSignal(parent, COMSIG_ENTER_AREA, PROC_REF(check_area_mood))
@@ -296,7 +299,7 @@
 	screen_obj = new
 	screen_obj.color = "#4b96c4"
 	hud.infodisplay += screen_obj
-	RegisterSignal(hud, COMSIG_PARENT_QDELETING, PROC_REF(unmodify_hud))
+	RegisterSignal(hud, COMSIG_QDELETING, PROC_REF(unmodify_hud))
 	RegisterSignal(screen_obj, COMSIG_CLICK, PROC_REF(hud_click))
 
 /datum/component/mood/proc/unmodify_hud(datum/source)
@@ -374,10 +377,17 @@
 		if(BEAUTY_LEVEL_GREAT to INFINITY)
 			add_event(null, "area_beauty", /datum/mood_event/greatroom)
 
+//dead mobs don't need their mood ticked; resumed in on_revive
+/datum/component/mood/proc/on_death(datum/source)
+	SIGNAL_HANDLER
+
+	STOP_PROCESSING(SSmood, src)
+
 ///Called when parent is ahealed.
 /datum/component/mood/proc/on_revive(datum/source, full_heal)
 	SIGNAL_HANDLER
 
+	START_PROCESSING(SSmood, src)
 	if(!full_heal)
 		return
 	remove_temp_moods()

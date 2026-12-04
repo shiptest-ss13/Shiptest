@@ -237,7 +237,8 @@
 		put_in_hand(new dna.species.mutanthands(), index)
 	if(I == wear_suit)
 		if(s_store && invdrop)
-			dropItemToGround(s_store, TRUE) //It makes no sense for your suit storage to stay on you if you drop your suit.
+			if(!(HAS_TRAIT(s_store, TRAIT_FORCE_SUIT_STORAGE) || HAS_TRAIT(s_store, TRAIT_FORCE_SUIT_STORAGE_ALWAYS))) //Don't drop things that don't need a suit
+				dropItemToGround(s_store, TRUE) //It makes no sense for your suit storage to stay on you if you drop your suit.
 		if(wear_suit.breakouttime) //when unequipping a straightjacket
 			REMOVE_TRAIT(src, TRAIT_RESTRAINED, SUIT_TRAIT)
 			drop_all_held_items() //suit is restraining
@@ -257,6 +258,8 @@
 				dropItemToGround(wear_id)
 			if(belt)
 				dropItemToGround(belt)
+			if(s_store && !wear_suit && !HAS_TRAIT(s_store, TRAIT_FORCE_SUIT_STORAGE_ALWAYS))
+				dropItemToGround(s_store, TRUE)
 		w_uniform = null
 		update_suit_sensors()
 		if(!QDELETED(src))
@@ -346,7 +349,14 @@
 	if(!O)
 		return 0
 
-	if (O.equip(src, visualsOnly, preference_source)) // Need the mob equipped to access its ID
+	hold_icons() // each item equipped rebuilds our icons otherwise
+	try
+		. = O.equip(src, visualsOnly, preference_source)
+	catch(var/exception/error)
+		release_icons()
+		throw error
+	release_icons()
+	if (.) // Need the mob equipped to access its ID
 		var/datum/overmap/ship/controlled/ship = SSshuttle.get_ship(src)
 		if (ship)
 			var/obj/item/card/id/idcard = get_idcard(TRUE)
@@ -366,7 +376,7 @@
 /// take the most recent item out of a slot or place held item in a slot
 
 /mob/living/carbon/human/proc/smart_equip_targeted(slot_type = ITEM_SLOT_BELT, slot_item_name = "belt")
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 	var/obj/item/thing = get_active_held_item()
 	var/obj/item/equipped_item = get_item_by_slot(slot_type)
@@ -383,6 +393,9 @@
 			equipped_item.attack_hand(src)
 		else
 			to_chat(src, span_warning("You can't fit [thing] into your [equipped_item.name]!"))
+		return
+	if(!thing && storage.needs_opening(src))
+		storage.user_show_to_mob(src)
 		return
 	if(thing) // put thing in storage item
 		if(!SEND_SIGNAL(equipped_item, COMSIG_TRY_STORAGE_INSERT, thing, src))

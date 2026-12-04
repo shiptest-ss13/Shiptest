@@ -82,6 +82,27 @@
 	affecting_areas.Cut()
 	return ..()
 
+/obj/machinery/door/firedoor/CanAStarPass(obj/item/card/id/ID, to_dir, atom/movable/requester)
+	if(..())
+		return TRUE
+	return ai_opens_for(requester)
+
+/obj/machinery/door/firedoor/ai_can_open(mob/living/opener)
+	return !welded && (!is_holding_pressure() || ai_safe_to_vent(opener, src))
+
+/obj/machinery/door/firedoor/ai_open(mob/living/opener)
+	if(operating)
+		return
+	var/holding_pressure = is_holding_pressure()
+	if(holding_pressure && !do_after(opener, 2 SECONDS, src))
+		return
+	if(!density || operating || !ai_can_open(opener))
+		return
+	if(holding_pressure)
+		whack_a_mole() // nearby firelocks slam shut to stop leak
+	emergency_close_timer = world.time + 6 SECONDS // so it doesn't snap shut again instantly
+	open()
+
 /obj/machinery/door/firedoor/Bumped(atom/movable/AM)
 	if(panel_open || operating || welded || (machine_stat & NOPOWER))
 		return
@@ -510,7 +531,7 @@
 /obj/machinery/door/firedoor/window
 	name = "firelock window shutter"
 	icon = 'icons/obj/doors/doorfirewindow.dmi'
-	desc = "A second window that slides in when the original window is broken, designed to protect against hull breaches. Truly a work of genius by NT engineers."
+	desc = "A second window that slides in when the original window is broken, designed to protect against hull breaches. Truly a work of genius."
 	glass = TRUE
 	explosion_block = 0
 	max_integrity = 100

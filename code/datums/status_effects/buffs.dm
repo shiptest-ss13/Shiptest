@@ -88,7 +88,7 @@
 /datum/status_effect/blooddrunk
 	id = "blooddrunk"
 	duration = 10
-	tick_interval = 0
+	tick_interval = -1
 	alert_type = /atom/movable/screen/alert/status_effect/blooddrunk
 	var/last_health = 0
 	var/last_bruteloss = 0
@@ -112,11 +112,14 @@
 		owner.fireloss *= 10
 		if(iscarbon(owner))
 			var/mob/living/carbon/C = owner
-			for(var/X in C.bodyparts)
-				var/obj/item/bodypart/BP = X
-				BP.max_damage *= 10
-				BP.brute_dam *= 10
-				BP.burn_dam *= 10
+			var/obj/item/bodypart/limb
+			for(var/zone in C.bodyparts)
+				limb = C.bodyparts[zone]
+				if(!limb)
+					continue
+				limb.max_damage *= 10
+				limb.brute_dam *= 10
+				limb.burn_dam *= 10
 		owner.toxloss *= 10
 		owner.oxyloss *= 10
 		owner.cloneloss *= 10
@@ -196,11 +199,14 @@
 	owner.fireloss *= 0.1
 	if(iscarbon(owner))
 		var/mob/living/carbon/C = owner
-		for(var/X in C.bodyparts)
-			var/obj/item/bodypart/BP = X
-			BP.brute_dam *= 0.1
-			BP.burn_dam *= 0.1
-			BP.max_damage /= 10
+		var/obj/item/bodypart/limb
+		for(var/zone in C.bodyparts)
+			limb = C.bodyparts[zone]
+			if(!limb)
+				continue
+			limb.brute_dam *= 0.1
+			limb.burn_dam *= 0.1
+			limb.max_damage /= 10
 	owner.toxloss *= 0.1
 	owner.oxyloss *= 0.1
 	owner.cloneloss *= 0.1
@@ -309,6 +315,9 @@
 	owner.adjustFireLoss(-20)
 	owner.remove_CC()
 	owner.bodytemperature = owner.get_body_temp_normal()
+	if(istype(owner, /mob/living/carbon/human))
+		var/mob/living/carbon/human/target_human = owner
+		target_human.coretemperature = target_human.get_body_temp_normal()
 	return TRUE
 
 /datum/status_effect/regenerative_core/on_remove()
@@ -376,3 +385,74 @@
 	owner.cut_overlay(overcharge)
 	owner.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/equipment_speedmod)
 	owner.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/gun)
+
+/datum/status_effect/concealed
+	id = "concealed"
+	var/concealment_power = 75
+	alert_type = /atom/movable/screen/alert/status_effect/concealed
+	tick_interval = 2
+
+/atom/movable/screen/alert/status_effect/concealed
+	name = "Concealed"
+	desc = "You're concealed and harder to hit with projectiles."
+	icon_state = "concealed"
+
+/datum/status_effect/concealed/tick(seconds_per_tick)
+	. = ..()
+	//look for smoke on tile
+	if(locate(/obj/effect/particle_effect/smoke) in get_turf(owner))
+		return TRUE
+	qdel(src) // we didnt find any smoke, so remove status
+
+/datum/status_effect/synthflesh
+	id = "Synthflesh"
+	tick_interval = 20
+	alert_type = /atom/movable/screen/alert/status_effect/synthflesh
+	var/Rampup = 1
+
+/atom/movable/screen/alert/status_effect/synthflesh
+	name = "Synthflesh Regeneration"
+	desc = "Your body is currently regenerating due to the effects of Synthflesh. However during this time you are more vulnerable to damage!"
+	icon_state = "synthflesh"
+
+//Handles changing our rampup value, which scales how much hp we regenerate per tick.
+/datum/status_effect/synthflesh/proc/stack(value)
+	Rampup = (Rampup + value)
+
+//Flavortext
+/datum/status_effect/synthflesh/on_apply()
+	. = ..()
+	to_chat(owner, span_warning("Your flesh starts to feel like a liquid as your wounds begin to close."))
+	if(!ishuman(owner))
+		return FALSE
+
+/datum/status_effect/synthflesh/tick(mob/living/carbon/human/M)
+	. = ..()
+	var/mob/living/carbon/human/subject = owner
+	//Heal whoever has the status effect based on how many stacks we have, gaining and losing stacks is handled below.
+	owner.adjustBruteLoss(-0.1 * Rampup)
+	owner.adjustFireLoss(-0.1 * Rampup)
+	//Handles the ramping up and ramping down. We gain a multiplicitave 3% damage vulnerability each tick its going up, and lose the same each tick its going down.
+	//We check if there is synthflesh in the body and if the person using this is alive, if either of these are untrue we tick down. We check for living because if someone died with synthflesh in their system they'd gain an ungodly ammount of stacks which would suck.
+	if((owner.reagents.has_reagent(/datum/reagent/medicine/synthflesh)) && (owner.stat != DEAD))
+		subject.physiology.burn_mod *= 1.03
+		subject.physiology.brute_mod *= 1.03
+		stack(1)
+	else
+	//Rampdown, does the opposite of rampup, lowers the damage multiplier and stack count.
+		stack(-1)
+		subject.physiology.burn_mod /= 1.03
+		subject.physiology.brute_mod /= 1.03
+	//The lose stack part of code fires one more time than the gainstack, so this handles destroying the effect at 0 stacks and making sure we have the same damage mult as when we started.
+	if(Rampup < 1)
+		qdel(src)
+		subject.physiology.burn_mod *= 1.03
+		subject.physiology.brute_mod *= 1.03
+
+//flavortext 2
+/datum/status_effect/synthflesh/on_remove()
+	. = ..()
+	to_chat(owner, span_notice("Your flesh once again feels solid."))
+
+
+

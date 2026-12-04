@@ -56,7 +56,6 @@
 /obj/item/wallframe/advanced_airlock_controller
 	name = "airlock controller frame"
 	desc = "Used for building advanced airlock controllers."
-	icon = 'icons/obj/monitors.dmi'
 	icon_state = "aac_bitem"
 	result_path = /obj/machinery/advanced_airlock_controller
 	inverse = FALSE
@@ -64,7 +63,7 @@
 /obj/machinery/advanced_airlock_controller
 	name = "advanced airlock controller"
 	desc = "A machine designed to control the operation of cycling airlocks"
-	icon = 'icons/obj/monitors.dmi'
+	icon = 'icons/obj/wallmounts/airlock_control.dmi'
 	icon_state = "aac"
 	use_power = IDLE_POWER_USE
 	idle_power_usage = IDLE_DRAW_MINIMAL
@@ -349,12 +348,14 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/advanced_airlock_controller/internal,
 			for(var/V in vents)
 				var/obj/machinery/atmospherics/components/unary/vent_pump/vent = V
 				if(vents[vent] & AIRLOCK_CYCLEROLE_INT_PRESSURIZE)		// If we're already pressurizing, keep doing it
+					if(vent.on && vent.pump_direction == VENT_RELEASE && vent.pressure_checks == VENT_EXT_BOUND && vent.external_pressure_bound == interior_pressure)
+						continue
 					vent.pump_direction = VENT_RELEASE
 					vent.pressure_checks = VENT_EXT_BOUND
 					vent.external_pressure_bound = interior_pressure
 					vent.on = TRUE
 					vent.update_appearance()
-				else
+				else if(vent.on)
 					vent.on = FALSE
 					vent.update_appearance()
 			return

@@ -43,16 +43,20 @@
 
 /obj/item/storage/backpack/ComponentInitialize()
 	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.storage_flags = STORAGE_FLAGS_VOLUME_DEFAULT
-	STR.max_volume = STORAGE_VOLUME_BACKPACK
-	STR.max_w_class = MAX_WEIGHT_CLASS_BACKPACK
-	STR.use_sound = 'sound/items/storage/unzip.ogg'
-	STR.worn_access = FALSE
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.storage_flags = STORAGE_FLAGS_VOLUME_DEFAULT
+	storage.max_volume = STORAGE_VOLUME_BACKPACK
+	storage.max_w_class = MAX_WEIGHT_CLASS_BACKPACK
+	storage.use_sound = 'sound/items/storage/unzip.ogg'
+	storage.open_delay = 1 SECONDS
+	storage.open_slowdown = 0.5
 
 /obj/item/storage/backpack/examine(mob/user)
 	. = ..()
 	var/datum/component/storage/bpack = GetComponent(/datum/component/storage)
+	if(bpack.open_delay && (bpack.worn_access || bpack.carry_access))
+		var/where = bpack.delay_when_held ? "wearing or holding" : "wearing"
+		. += span_notice("It takes a moment to open while you're [where] it, and slows you down while it's open.")
 	if(bpack.worn_access == FALSE)
 		. += span_notice("You won't be able to open this once it's on your back.")
 	if(bpack.carry_access == FALSE)
@@ -83,8 +87,9 @@
 
 /obj/item/storage/backpack/holding/debug/ComponentInitialize()
 	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.worn_access = TRUE
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.open_delay = 0
+	storage.open_slowdown = 0
 
 
 /obj/item/storage/backpack/cultpack
@@ -113,7 +118,7 @@
 
 /obj/item/storage/backpack/captain
 	name = "captain's backpack"
-	desc = "It's a special backpack made exclusively for Nanotrasen officers."
+	desc = "It's a special backpack made exclusively for Makosso-Warra officers."
 	icon_state = "captainpack"
 	item_state = "captainpack"
 
@@ -201,10 +206,11 @@
 
 /obj/item/storage/backpack/satchel/ComponentInitialize()
 	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.max_volume = STORAGE_VOLUME_SATCHEL
-	STR.max_w_class = MAX_WEIGHT_CLASS_M_CONTAINER
-	STR.worn_access = TRUE
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.max_volume = STORAGE_VOLUME_SATCHEL
+	storage.max_w_class = MAX_WEIGHT_CLASS_M_CONTAINER
+	storage.open_delay = 0
+	storage.open_slowdown = 0
 
 /obj/item/storage/backpack/satchel/leather
 	name = "leather satchel"
@@ -269,7 +275,7 @@
 
 /obj/item/storage/backpack/satchel/cap
 	name = "captain's satchel"
-	desc = "An exclusive satchel for Nanotrasen officers."
+	desc = "An exclusive satchel for Makosso-Warra officers."
 	icon_state = "satchel-cap"
 	item_state = "satchel-cap"
 
@@ -331,6 +337,31 @@
 	new /obj/item/stack/telecrystal/five(src)
 	new /obj/item/storage/toolbox/syndicate(src)
 
+// lizard bags from dopplerstation by paxilmaniac
+
+/obj/item/storage/backpack/satchel/tailbag
+	name = "tailbag"
+	desc = "A pair of bags with straps for wear around a person's tail. You need a tail to wear it."
+	icon_state = "tailbag_black"
+	item_state = "tailbag_black"
+
+/obj/item/storage/backpack/satchel/tailbag/mob_can_equip(mob/living/target, mob/living/equipper, slot, bypass_equip_delay_self)
+	var/obj/item/bodypart/tail/mob_tail = target.get_bodypart(BODY_ZONE_TAIL)
+	if(!mob_tail?.sturdy)
+		return FALSE
+	return ..()
+
+/obj/item/storage/backpack/satchel/kitbag
+	name = "kitbag"
+	desc = "A bag mounted on the lower back, for storing equipment. Incompatible with tails."
+	icon_state = "backbag_black"
+	item_state = "backbag_black"
+
+/obj/item/storage/backpack/satchel/kitbag/mob_can_equip(mob/living/target, mob/living/equipper, slot, bypass_equip_delay_self)
+	var/obj/item/bodypart/tail/mob_tail = target.get_bodypart(BODY_ZONE_TAIL)
+	if(mob_tail?.sturdy)
+		return FALSE
+	return ..()
 
 /*
 * Messenger Bag Types from Baystation
@@ -344,12 +375,19 @@
 	greyscale_icon_state = "satchel"
 	greyscale_colors = list(list(15, 16), list(19, 13), list(13, 18))
 
+	equipping_sound = null
+	unequipping_sound = null
+	equip_delay_self = null
+	equip_delay_other = EQUIP_DELAY_BACK
+	strip_delay = EQUIP_DELAY_BACK
+
 /obj/item/storage/backpack/messenger/ComponentInitialize()
 	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.max_volume = STORAGE_VOLUME_SATCHEL
-	STR.max_w_class = MAX_WEIGHT_CLASS_M_CONTAINER
-	STR.worn_access = TRUE
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.max_volume = STORAGE_VOLUME_SATCHEL
+	storage.max_w_class = MAX_WEIGHT_CLASS_M_CONTAINER
+	storage.open_delay = 0
+	storage.open_slowdown = 0
 
 /obj/item/storage/backpack/messenger/chem
 	name = "chemistry messenger bag"
@@ -405,6 +443,12 @@
 	icon_state = "courierbagsec"
 	item_state = "courierbagsec"
 
+/obj/item/storage/backpack/messenger/sport
+	name = "running bag"
+	desc = "A sturdy bag built for sprinting."
+	icon_state = "sportsbag"
+	item_state = "sportsbag"
+
 /*
 * Duffelbag Types
 */
@@ -416,15 +460,18 @@
 	item_state = "duffel"
 	greyscale_colors = list(list(21, 11), list(14, 19), list(15, 16))
 	w_class = WEIGHT_CLASS_HUGE
+	drag_slowdown = 1
 
 /obj/item/storage/backpack/duffelbag/ComponentInitialize()
 	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.max_volume = STORAGE_VOLUME_DUFFLEBAG
-	STR.max_w_class = MAX_WEIGHT_CLASS_DUFFEL
-	LAZYINITLIST(STR.exception_hold) // This code allows you to fit one mob holder into a duffel bag
-	STR.exception_hold += typecacheof(/obj/item/clothing/head/mob_holder)
-	STR.carry_access = FALSE
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.max_volume = STORAGE_VOLUME_DUFFLEBAG
+	storage.max_w_class = MAX_WEIGHT_CLASS_DUFFEL
+	LAZYINITLIST(storage.exception_hold) // This code allows you to fit one mob holder into a duffel bag
+	storage.exception_hold += typecacheof(/obj/item/clothing/head/mob_holder)
+	storage.open_delay = 2 SECONDS
+	storage.open_slowdown = 1
+	storage.delay_when_held = TRUE
 
 /obj/item/storage/backpack/duffelbag/captain
 	name = "captain's duffel bag"
@@ -519,14 +566,14 @@
 	STR.silent = TRUE
 
 /obj/item/storage/backpack/duffelbag/syndie/hitman
-	desc = "A large duffel bag for holding extra things. There is a Nanotrasen logo on the back."
+	desc = "A large duffel bag for holding extra things. There is a Makosso-Warra logo on the back."
 	icon_state = "duffel-syndieammo"
 	item_state = "duffel-syndieammo"
 
 /obj/item/storage/backpack/duffelbag/syndie/hitman/PopulateContents()
 	new /obj/item/clothing/under/suit/black(src)
 	new /obj/item/clothing/accessory/waistcoat(src)
-	new /obj/item/clothing/suit/toggle/lawyer/black(src)
+	new /obj/item/clothing/suit/lawyer/charcoal(src)
 	new /obj/item/clothing/shoes/laceup(src)
 	new /obj/item/clothing/gloves/color/black(src)
 	new /obj/item/clothing/glasses/sunglasses(src)
@@ -574,7 +621,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/smg/PopulateContents()
 	for(var/i in 1 to 9)
-		new /obj/item/ammo_box/magazine/m45_cobra(src)
+		new /obj/item/ammo_box/magazine/m10_cobra(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/mech
 	desc = "A large duffel bag, packed to the brim with various exosuit ammo."
@@ -604,8 +651,8 @@
 	desc = "A large duffel bag containing a C-20r, some magazines, and a cheap looking suppressor."
 
 /obj/item/storage/backpack/duffelbag/syndie/c20rbundle/PopulateContents()
-	new /obj/item/ammo_box/magazine/m45_cobra(src)
-	new /obj/item/ammo_box/magazine/m45_cobra(src)
+	new /obj/item/ammo_box/magazine/m10_cobra(src)
+	new /obj/item/ammo_box/magazine/m10_cobra(src)
 	new /obj/item/gun/ballistic/automatic/smg/cobra(src)
 	new /obj/item/attachment/silencer(src)
 
@@ -619,7 +666,7 @@
 	new /obj/item/clothing/glasses/thermal/syndi(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle
-	desc = "A large duffel bag containing a medical equipment, a Donksoft LMG, a big jumbo box of riot darts, and a knock-off pair of magboots."
+	desc = "A large duffel bag containing a medical equipment, a toy LMG, a big jumbo box of riot darts, and a knock-off pair of magboots."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle/PopulateContents()
 	new /obj/item/clothing/shoes/magboots/syndie(src)
@@ -628,7 +675,7 @@
 	new /obj/item/storage/box/ammo/foam_darts/riot(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle
-	desc = "A large duffel bag containing deadly chemicals, a handheld chem sprayer, Bioterror foam grenade, a Donksoft assault rifle, box of riot grade darts, a dart pistol, and a box of syringes."
+	desc = "A large duffel bag containing deadly chemicals, a handheld chem sprayer, Bioterror foam grenade, a toy assault rifle, box of riot grade darts, a dart pistol, and a box of syringes."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/bioterror(src)

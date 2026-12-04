@@ -5,6 +5,7 @@
 	item_state = "m_mask"
 	body_parts_covered = 0
 	clothing_flags = ALLOWINTERNALS //WS Port - Cit Internals
+	supports_variations = SNOUTED_VARIATION | KEPORI_VARIATION | VOX_VARIATION
 	visor_flags = ALLOWINTERNALS
 	w_class = WEIGHT_CLASS_SMALL
 	gas_transfer_coefficient = 0.1
@@ -39,7 +40,6 @@
 /obj/item/clothing/mask/breath/medical
 	desc = "A close-fitting sterile mask that can be connected to an air supply."
 	name = "medical mask"
-	icon_state = "medical"
 	item_state = "m_mask"
 	permeability_coefficient = 0.01
 	equip_delay_other = 10
@@ -52,3 +52,7 @@
 	mob_overlay_icon = 'icons/mob/clothing/mask.dmi'
 	supports_variations = SNOUTED_VARIATION | SNOUTED_SMALL_VARIATION | KEPORI_VARIATION
 	alternate_worn_layer = BELT_LAYER
+	flags_cover = MASKCOVERSMOUTH
+	visor_flags_cover = MASKCOVERSMOUTH
+	flags_inv = HIDEFACE | HIDEFACIALHAIR
+	visor_flags_inv = HIDEFACE | HIDEFACIALHAIR

@@ -167,16 +167,10 @@
 	pixel_x = 4;
 	pixel_y = -6
 	},
-/obj/item/clothing/suit/space/eva{
-	pixel_x = -8
-	},
-/obj/item/clothing/mask/breath{
-	pixel_y = 9;
-	pixel_x = -6
-	},
-/obj/item/clothing/head/helmet/space/eva{
-	pixel_y = 8;
-	pixel_x = 8
+/obj/item/clothing/mask/gas/roumain,
+/obj/item/clothing/suit/space/hardsuit/mining/roumain{
+	pixel_x = -5;
+	pixel_y = -5
 	},
 /turf/open/floor/wood/ebony,
 /area/ship/cargo)
@@ -336,7 +330,7 @@
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "cU" = (
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/grass/ship/jungle,
 /area/ship/hallway/central)
 "cY" = (
@@ -369,6 +363,30 @@
 	pixel_x = 8;
 	pixel_y = -6
 	},
+/obj/item/storage/box/ammo/a4570{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/storage/box/ammo/a4570{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/storage/box/ammo/a4570{
+	pixel_x = -6;
+	pixel_y = 9
+	},
+/obj/item/ammo_box/a4570{
+	pixel_x = -3;
+	pixel_y = -6
+	},
+/obj/item/ammo_box/a4570{
+	pixel_x = -8;
+	pixel_y = -6
+	},
+/obj/item/ammo_box/a4570{
+	pixel_x = -12;
+	pixel_y = -6
+	},
 /turf/open/floor/wood/ebony,
 /area/ship/storage)
 "de" = (
@@ -383,6 +401,19 @@
 	},
 /turf/open/floor/wood/maple,
 /area/ship/hallway/central)
+"dl" = (
+/obj/machinery/suit_storage_unit/inherit,
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 4;
+	pixel_y = -6
+	},
+/obj/item/clothing/mask/gas/roumain,
+/obj/item/clothing/suit/space/hardsuit/mining/roumain{
+	pixel_x = -7;
+	pixel_y = -4
+	},
+/turf/open/floor/wood/ebony,
+/area/ship/cargo)
 "dn" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -407,7 +438,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/wood/corner,
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/wood/maple,
 /area/ship/storage)
@@ -445,7 +476,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/hallway/central)
 "dR" = (
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/ship/dirt/dark,
 /area/ship/roumain)
 "dV" = (
@@ -476,7 +507,7 @@
 	pixel_y = 1
 	},
 /obj/item/stack/sheet/mineral/wood/twentyfive,
-/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/insulated,
 /obj/item/clothing/head/welding{
 	pixel_x = 5;
 	pixel_y = -4
@@ -548,7 +579,7 @@
 /turf/open/floor/wood/mahogany,
 /area/ship/bridge)
 "ff" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_x = 7;
 	pixel_y = 3
 	},
@@ -562,7 +593,7 @@
 /obj/effect/turf_decal/spline/fancy/wood{
 	dir = 8
 	},
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/wood/mahogany,
 /area/ship/bridge)
 "fs" = (
@@ -742,9 +773,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/storage)
 "hp" = (
-/obj/machinery/power/smes/shuttle/precharged{
-	dir = 4
-	},
+/obj/machinery/power/smes/shuttle/precharged,
 /obj/structure/cable/pink{
 	icon_state = "0-8"
 	},
@@ -778,9 +807,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo)
 "hZ" = (
-/obj/machinery/power/shuttle/engine/electric{
-	dir = 4
-	},
+/obj/machinery/power/shuttle/engine/electric,
 /obj/structure/cable/pink{
 	icon_state = "0-4"
 	},
@@ -962,7 +989,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/cargo)
 "kD" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_x = -7;
 	pixel_y = 4
 	},
@@ -1007,27 +1034,27 @@
 	pixel_y = 13;
 	pixel_x = 2
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 19;
 	pixel_x = -8
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 10;
 	pixel_x = -8
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 1;
 	pixel_x = -8
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 1;
 	pixel_x = -3
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 1;
 	pixel_x = 3
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 1;
 	pixel_x = 9
 	},
@@ -1058,8 +1085,8 @@
 	dir = 6
 	},
 /obj/item/clothing/suit/space/hardsuit/solgov/roumain,
-/obj/item/clothing/mask/breath,
 /obj/item/tank/internals/emergency_oxygen/double,
+/obj/item/clothing/mask/gas/roumain,
 /turf/open/floor/wood/mahogany,
 /area/ship/bridge)
 "lM" = (
@@ -1158,7 +1185,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/turf_decal/siding/brown,
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/wood/ebony,
 /area/ship/hallway/port)
 "mW" = (
@@ -1205,7 +1232,7 @@
 	pixel_x = 3;
 	pixel_y = -5
 	},
-/obj/item/reagent_containers/syringe/antiviral{
+/obj/item/reagent_containers/syringe/antibiotic{
 	pixel_y = -6;
 	pixel_x = 8
 	},
@@ -1396,7 +1423,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 6
 	},
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /obj/machinery/atmospherics/components/binary/valve/layer4{
 	dir = 1;
 	name = "Disposals Outlet Valve"
@@ -1405,7 +1432,7 @@
 /turf/open/floor/plating,
 /area/ship/engineering/atmospherics)
 "qJ" = (
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/grass/ship/jungle,
 /area/ship/roumain)
 "qN" = (
@@ -1536,6 +1563,7 @@
 	},
 /obj/item/storage/backpack/satchel/leather,
 /obj/item/clothing/accessory/waistcoat/roumain,
+/obj/item/clothing/under/suit/roumain/alt,
 /turf/open/floor/wood/ebony,
 /area/ship/storage)
 "rW" = (
@@ -1669,7 +1697,7 @@
 /obj/effect/turf_decal/siding/brown{
 	dir = 5
 	},
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_y = 13;
 	pixel_x = 1
 	},
@@ -1790,7 +1818,7 @@
 /turf/open/floor/plating,
 /area/ship/storage)
 "vn" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_x = -8
 	},
 /obj/effect/turf_decal/trimline/opaque/syndiered/arrow_cw{
@@ -1894,7 +1922,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/hallway/central)
 "wD" = (
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/grass/ship/jungle,
 /area/ship/bridge)
 "wE" = (
@@ -1989,7 +2017,7 @@
 	dir = 9
 	},
 /obj/machinery/power/apc/auto_name/directional/west,
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_y = 13;
 	pixel_x = -4
 	},
@@ -2050,6 +2078,9 @@
 /obj/item/storage/box/ammo/a44roum,
 /obj/item/storage/guncase/pistol/montagne,
 /obj/item/clothing/accessory/waistcoat/roumain,
+/obj/item/clothing/suit/armor/roumain/plate/montagne,
+/obj/item/clothing/head/helmet/roumain,
+/obj/item/clothing/under/suit/roumain/montagne,
 /turf/open/floor/wood/mahogany,
 /area/ship/bridge)
 "zH" = (
@@ -2084,7 +2115,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/wood/maple,
 /area/ship/storage)
@@ -2219,16 +2250,16 @@
 	dir = 8
 	},
 /obj/item/gun/ballistic/rifle/illestren/factory{
-	pixel_y = 3;
-	pixel_x = -4
-	},
-/obj/item/gun/ballistic/rifle/illestren/factory{
 	pixel_x = -4;
 	pixel_y = -5
 	},
 /obj/item/gun/ballistic/rifle/illestren/factory{
 	pixel_x = -4;
 	pixel_y = -1
+	},
+/obj/item/gun/ballistic/shotgun/flamingarrow/pyre/factory{
+	pixel_x = -6;
+	pixel_y = 3
 	},
 /turf/open/floor/wood/ebony,
 /area/ship/storage)
@@ -2440,7 +2471,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/turf_decal/siding/brown,
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/wood/ebony,
@@ -2453,7 +2484,7 @@
 /turf/open/floor/wood/ebony,
 /area/ship/hallway/port)
 "DL" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_y = 18
 	},
 /turf/open/floor/grass/ship/jungle,
@@ -2475,7 +2506,7 @@
 /obj/machinery/power/apc/auto_name/directional/east,
 /obj/structure/cable,
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/destructible/tribal_torch,
+/obj/structure/standing_torch,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "DV" = (
@@ -2583,6 +2614,16 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engine)
+"FE" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/machinery/emergency_panel,
+/turf/open/floor/wood/maple,
+/area/ship/hallway/central)
 "FF" = (
 /obj/machinery/atmospherics/components/binary/dp_vent_pump/high_volume/layer2{
 	dir = 1
@@ -2649,7 +2690,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/crew/cryo)
 "Hx" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_y = 6;
 	pixel_x = 10
 	},
@@ -2659,7 +2700,6 @@
 /obj/item/clothing/under/suit/roumain,
 /obj/item/clothing/suit/armor/roumain,
 /obj/item/clothing/head/cowboy/sec/roumain,
-/obj/item/clothing/suit/armor/witchhunter,
 /obj/item/flashlight/lantern,
 /obj/structure/closet/secure_closet/hunter,
 /obj/item/lighter,
@@ -2672,6 +2712,8 @@
 	},
 /obj/item/storage/backpack/satchel/leather,
 /obj/item/clothing/accessory/waistcoat/roumain,
+/obj/item/clothing/head/helmet/roumain,
+/obj/item/clothing/under/suit/roumain/alt,
 /turf/open/floor/wood/ebony,
 /area/ship/storage)
 "HB" = (
@@ -2685,10 +2727,6 @@
 	pixel_y = 8;
 	pixel_x = 8
 	},
-/obj/item/clothing/mask/breath{
-	pixel_y = 9;
-	pixel_x = -6
-	},
 /obj/item/tank/internals/emergency_oxygen{
 	pixel_x = 7;
 	pixel_y = -7
@@ -2696,6 +2734,7 @@
 /obj/effect/turf_decal/trimline/opaque/syndiered/arrow_ccw{
 	dir = 8
 	},
+/obj/item/clothing/mask/gas/roumain,
 /turf/open/floor/wood/maple,
 /area/ship/cargo)
 "HO" = (
@@ -2718,7 +2757,7 @@
 	pixel_x = -7
 	},
 /obj/item/storage/backpack/satchel/leather,
-/obj/item/gun/ballistic/revolver/detective,
+/obj/item/gun/ballistic/revolver/flint,
 /obj/item/ammo_box/c38,
 /obj/item/ammo_box/c38,
 /obj/item/storage/box/ammo/c38,
@@ -2726,6 +2765,8 @@
 /obj/item/clothing/suit/armor/roumain/colligne,
 /obj/structure/closet/secure_closet/collignes,
 /obj/item/clothing/accessory/waistcoat/roumain,
+/obj/item/clothing/head/helmet/roumain,
+/obj/item/clothing/under/suit/roumain/alt,
 /turf/open/floor/wood/mahogany,
 /area/ship/bridge)
 "Ii" = (
@@ -2746,7 +2787,7 @@
 /turf/open/floor/wood/maple,
 /area/ship/hallway/central)
 "Im" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_x = -10
 	},
 /obj/effect/turf_decal/spline/fancy/wood/cee,
@@ -2804,27 +2845,27 @@
 /turf/open/floor/wood/maple,
 /area/ship/storage)
 "IM" = (
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 11;
 	pixel_x = 9
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 11;
 	pixel_x = -8
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 11;
 	pixel_x = -3
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 11;
 	pixel_x = 3
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = 2;
 	pixel_x = -8
 	},
-/obj/item/candle/infinite{
+/obj/item/flashlight/flare/candle/infinite{
 	pixel_y = -6;
 	pixel_x = -8
 	},
@@ -3078,9 +3119,7 @@
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "Mj" = (
-/obj/machinery/power/shuttle/engine/electric{
-	dir = 4
-	},
+/obj/machinery/power/shuttle/engine/electric,
 /obj/structure/cable/pink{
 	icon_state = "0-4"
 	},
@@ -3343,6 +3382,7 @@
 /obj/item/clothing/shoes/workboots/mining,
 /obj/structure/closet/secure_closet/machinist,
 /obj/item/storage/belt/utility/full,
+/obj/item/clothing/under/suit/roumain/alt,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Oo" = (
@@ -3591,13 +3631,13 @@
 /obj/item/clothing/under/suit/roumain,
 /obj/item/storage/belt/medical,
 /obj/item/healthanalyzer,
-/obj/item/storage/firstaid,
 /obj/item/storage/box/beakers,
 /obj/item/storage/box/syringes,
 /obj/item/storage/box/bodybags,
 /obj/item/storage/box/gloves,
 /obj/item/storage/box/masks,
 /obj/effect/turf_decal/corner/opaque/blue/diagonal,
+/obj/item/storage/firstaid/regular,
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "RJ" = (
@@ -3614,9 +3654,7 @@
 /turf/open/floor/wood/ebony,
 /area/ship/hallway/port)
 "RT" = (
-/obj/machinery/power/smes/shuttle/precharged{
-	dir = 4
-	},
+/obj/machinery/power/smes/shuttle/precharged,
 /obj/structure/cable/pink{
 	icon_state = "0-8"
 	},
@@ -3689,6 +3727,7 @@
 	},
 /obj/item/storage/backpack/satchel/leather,
 /obj/item/clothing/accessory/waistcoat/roumain,
+/obj/item/clothing/under/suit/roumain/alt,
 /turf/open/floor/wood/ebony,
 /area/ship/storage)
 "Tc" = (
@@ -4007,7 +4046,7 @@
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "XI" = (
-/obj/structure/destructible/tribal_torch{
+/obj/structure/standing_torch{
 	pixel_y = 2;
 	pixel_x = 9
 	},
@@ -4702,7 +4741,7 @@ Jx
 mA
 bN
 bN
-bN
+dl
 uY
 BA
 sH
@@ -4800,7 +4839,7 @@ aP
 aP
 Wr
 Nq
-Nq
+FE
 Nq
 bv
 aP

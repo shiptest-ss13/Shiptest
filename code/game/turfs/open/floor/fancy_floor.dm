@@ -13,13 +13,18 @@
 	icon = 'icons/turf/wood.dmi'
 	floor_tile = /obj/item/stack/tile/wood
 	broken_states = list("wood-broken", "wood-broken2", "wood-broken3", "wood-broken4", "wood-broken5", "wood-broken6", "wood-broken7")
-	footstep = FOOTSTEP_WOOD
-	barefootstep = FOOTSTEP_WOOD_BAREFOOT
-	clawfootstep = FOOTSTEP_WOOD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_WOOD
 	tiled_dirt = FALSE
 	color = WOOD_COLOR_GENERIC
 	flammability = 3
+
+/turf/open/floor/wood/beach
+	initial_gas_mix = BEACHPLANET_DEFAULT_ATMOS
+
+/turf/open/floor/wood/beach/lit
+	light_range = 2
+	light_power = 0.80
+	light_color = COLOR_BEACHPLANET_LIGHT
 
 /turf/open/floor/wood/mahogany
 	color = WOOD_COLOR_RICH
@@ -27,17 +32,34 @@
 /turf/open/floor/wood/maple
 	color = WOOD_COLOR_PALE
 
+/turf/open/floor/wood/maple/chlorine
+	initial_gas_mix = COMBAT_CHLORINE
+
 /turf/open/floor/wood/ebony
 	color = WOOD_COLOR_BLACK
 
+/turf/open/floor/wood/ebony/cold
+	initial_gas_mix = "o2=22;n2=82;TEMP=275.65" // normal air but 2.5 degrees
+
 /turf/open/floor/wood/walnut
 	color = WOOD_COLOR_CHOCOLATE
+
+/turf/open/floor/wood/walnut/chlorine
+	initial_gas_mix = COMBAT_CHLORINE
 
 /turf/open/floor/wood/bamboo
 	color = WOOD_COLOR_PALE2
 
 /turf/open/floor/wood/birch
 	color = WOOD_COLOR_PALE3
+
+/turf/open/floor/wood/birch/beach
+	initial_gas_mix = BEACHPLANET_DEFAULT_ATMOS
+
+/turf/open/floor/wood/birch/beach/lit
+	light_range = 2
+	light_power = 0.80
+	light_color = COLOR_BEACHPLANET_LIGHT
 
 /turf/open/floor/wood/yew
 	color = WOOD_COLOR_YELLOW
@@ -66,7 +88,7 @@
 
 /turf/open/floor/wood/pry_tile(obj/item/C, mob/user, silent = FALSE)
 	C.play_tool_sound(src, 80)
-	return remove_tile(user, silent, (C.tool_behaviour == TOOL_SCREWDRIVER))
+	return remove_tile(user, silent, TRUE)
 
 /turf/open/floor/wood/remove_tile(mob/user, silent = FALSE, make_tile = TRUE)
 	if(broken || burnt)
@@ -77,12 +99,9 @@
 	else
 		if(make_tile)
 			if(user && !silent)
-				to_chat(user, span_notice("You unscrew the planks."))
+				to_chat(user, span_notice("You unseat the planks from the floor."))
 			if(floor_tile)
 				new floor_tile(src)
-		else
-			if(user && !silent)
-				to_chat(user, span_notice("You forcefully pry off the planks, destroying them in the process."))
 	return make_plating()
 
 /turf/open/floor/wood/airless
@@ -96,10 +115,7 @@
 	broken_states = list("sand")
 	flags_1 = NONE
 	bullet_bounce_sound = null
-	footstep = FOOTSTEP_GRASS
-	barefootstep = FOOTSTEP_GRASS
-	clawfootstep = FOOTSTEP_GRASS
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_GRASS
 	var/ore_type = /obj/item/stack/ore/glass
 	var/turfverb = "uproot"
 	tiled_dirt = FALSE
@@ -150,10 +166,7 @@
 	initial_gas_mix = FROZEN_ATMOS
 	slowdown = 2
 	bullet_sizzle = TRUE
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 	flammability = -5 // absolutely not
 
 /turf/open/floor/grass/snow/spawniconchange()
@@ -179,10 +192,7 @@
 	ore_type = /obj/item/stack/ore/glass/basalt
 	turfverb = "dig up"
 	slowdown = 0
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 
 /turf/open/floor/carpet
 	name = "carpet"
@@ -197,10 +207,7 @@
 	canSmoothWith = list(SMOOTH_GROUP_CARPET)
 	flags_1 = NONE
 	bullet_bounce_sound = null
-	footstep = FOOTSTEP_CARPET
-	barefootstep = FOOTSTEP_CARPET_BAREFOOT
-	clawfootstep = FOOTSTEP_CARPET_BAREFOOT
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_CARPET
 	tiled_dirt = FALSE
 	flammability = 5
 
@@ -326,15 +333,6 @@
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_CARPET_STELLAR)
 	canSmoothWith = list(SMOOTH_GROUP_CARPET_STELLAR)
 
-/turf/open/floor/carpet/donk
-	name = "Donk Co. carpet"
-	icon = 'icons/turf/floors/carpet_donk.dmi'
-	icon_state = "donk_carpet-255"
-	base_icon_state = "donk_carpet"
-	floor_tile = /obj/item/stack/tile/carpet/donk
-	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_CARPET_DONK)
-	canSmoothWith = list(SMOOTH_GROUP_CARPET_DONK)
-
 /turf/open/floor/carpet/nanoweave
 	name = "nanoweave carpet"
 	desc = "A padded piece of plasteel plating, used to make space-based installations a feel little less soulless."
@@ -379,6 +377,13 @@
 	floor_tile = /obj/item/stack/tile/carpet/nanoweave/orange
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_CARPET_NWORANGE)
 	canSmoothWith = list(SMOOTH_GROUP_CARPET_NWORANGE)
+
+/turf/open/floor/carpet/nanoweave/green
+	name = "nanoweave carpet (green)"
+	icon = 'icons/turf/floors/nanoweave_green.dmi'
+	floor_tile = /obj/item/stack/tile/carpet/nanoweave/green
+	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_CARPET_NWGREEN)
+	canSmoothWith = list(SMOOTH_GROUP_CARPET_NWGREEN)
 
 //*****Airless versions of most of the above.*****
 /turf/open/floor/carpet/airless

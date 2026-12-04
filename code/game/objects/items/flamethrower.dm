@@ -154,9 +154,6 @@
 	if(lit)
 		playsound(loc, acti_sound, 50, TRUE)
 		START_PROCESSING(SSobj, src)
-		if(!warned_admins)
-			message_admins("[ADMIN_LOOKUPFLW(user)] has lit a flamethrower.")
-			warned_admins = TRUE
 	else
 		playsound(loc, deac_sound, 50, TRUE)
 		STOP_PROCESSING(SSobj,src)
@@ -204,7 +201,7 @@
 		flamer_proj.range = FLAMETHROWER_RANGE
 
 	RegisterSignal(flamer_proj, COMSIG_MOVABLE_MOVED, PROC_REF(handle_flaming))
-	RegisterSignal(flamer_proj, COMSIG_PARENT_QDELETING, PROC_REF(stop_operating))
+	RegisterSignal(flamer_proj, COMSIG_QDELETING, PROC_REF(stop_operating))
 
 	flamer_proj.fire() //off it goes
 

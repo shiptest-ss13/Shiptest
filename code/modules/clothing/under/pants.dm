@@ -24,43 +24,43 @@
 						"jean cargo pants" = "cargojeans",
 						"olive cargo pants" = "cargoolive",
 						"brown cargo pants" = "cargobrown",
+						"navy cargo pants" = "cargonavy",
 						)
-	unique_reskin_changes_base_icon_state = TRUE
-	unique_reskin_changes_name = TRUE
+	supports_variations = DIGITIGRADE_VARIATION
+	greyscale_colors = list(list(14, 7), list(16, 10), list(16, 9))
 
 /obj/item/clothing/under/pants/cargo/grey
 	name = "grey cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargogrey"
 	current_skin = "grey cargo pants"
 
 /obj/item/clothing/under/pants/cargo/black
 	name = "black cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargoblack"
 	current_skin = "black cargo pants"
 
 /obj/item/clothing/under/pants/cargo/khaki
 	name = "khaki cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargokhaki"
 	current_skin = "khaki cargo pants"
 
+/obj/item/clothing/under/pants/cargo/navy
+	name = "navy cargo pants"
+	icon_state = "cargonavy"
+	current_skin = "navy cargo pants"
+
 /obj/item/clothing/under/pants/cargo/jeans
 	name = "jean cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargojeans"
 	current_skin = "jean cargo pants"
 
 /obj/item/clothing/under/pants/cargo/brown
 	name = "brown cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargobrown"
 	current_skin = "brown cargo pants"
 
 /obj/item/clothing/under/pants/cargo/olive
 	name = "olive cargo pants"
-	desc = "A pocket for every need."
 	icon_state = "cargoolive"
 	current_skin = "olive cargo pants"
 
@@ -80,16 +80,44 @@
 	icon_state = "blackpants"
 	supports_variations = DIGITIGRADE_VARIATION | VOX_VARIATION | KEPORI_VARIATION
 
-/obj/item/clothing/under/pants/tan
-	name = "tan pants"
-	desc = "Some tan pants. You look like a white collar worker with these on."
-	icon_state = "khaki"
-	supports_variations = DIGITIGRADE_VARIATION | VOX_VARIATION | KEPORI_VARIATION
+/obj/item/clothing/under/pants/brown
+	name = "brown jeans"
+	desc = "Some brown jeans. You look like a white collar worker with these on."
+	icon_state = "brownjeans"
+	supports_variations = DIGITIGRADE_VARIATION | KEPORI_VARIATION
 
 /obj/item/clothing/under/pants/track
 	name = "track pants"
 	desc = "A pair of track pants, for the athletic."
 	icon_state = "trackpants"
+	unique_reskin = list("black track pants" = "trackpants",
+						"teal track pants" = "trackpantsteal",
+						"pink track pants" = "trackpantspink",
+						"blue track pants" = "trackpantsblue",
+						"red track pants" = "trackpantsred",
+						"purple track pants" = "trackpantspurple",
+						)
+	supports_variations = DIGITIGRADE_VARIATION
+
+/obj/item/clothing/under/pants/track/teal
+	icon_state = "trackpantsteal"
+	current_skin = "teal track pants"
+
+/obj/item/clothing/under/pants/track/pink
+	icon_state = "trackpantspink"
+	current_skin = "pink track pants"
+
+/obj/item/clothing/under/pants/track/blue
+	icon_state = "trackpantsblue"
+	current_skin = "blue track pants"
+
+/obj/item/clothing/under/pants/track/red
+	icon_state = "trackpantsred"
+	current_skin = "red track pants"
+
+/obj/item/clothing/under/pants/track/purple
+	icon_state = "trackpantspurple"
+	current_skin = "purple track pants"
 
 /obj/item/clothing/under/pants/jeans
 	name = "jeans"
@@ -107,3 +135,54 @@
 	name = "camo pants"
 	desc = "A pair of woodland camouflage pants. Probably not the best choice for deep space."
 	icon_state = "camopants"
+
+/obj/item/clothing/under/pants/pajamared
+	name = "red pajama pants"
+	desc = "A comfy pair of pajamas. Probably not the best for work attire."
+	icon_state = "pajamared"
+	supports_variations = DIGITIGRADE_VARIATION
+
+/obj/item/clothing/under/pants/pajamablue
+	name = "blue pajama pants"
+	desc = "A comfy pair of pajamas. Probably not the best for work attire."
+	icon_state = "pajamablue"
+	supports_variations = DIGITIGRADE_VARIATION
+
+/obj/item/clothing/under/pants/pajamagreen
+	name = "green pajama pants"
+	desc = "A comfy pair of pajamas. Probably not the best for work attire."
+	icon_state = "pajamagreen"
+	supports_variations = DIGITIGRADE_VARIATION
+
+/obj/item/clothing/under/pants/sweat
+	name = "sweatpants"
+	desc = "A pair of sweatpants, for the athletic."
+	icon_state = "sweatpants"
+	unique_reskin = list("black sweatpants" = "sweatpants",
+						"teal sweatpants" = "sweatpantsteal",
+						"pink sweatpants" = "sweatpantspink",
+						"blue sweatpants" = "sweatpantsblue",
+						"red sweatpants" = "sweatpantsred",
+						"purple sweatpants" = "sweatpantspurple",
+						)
+	supports_variations = DIGITIGRADE_VARIATION
+
+/obj/item/clothing/under/pants/sweat/teal
+	icon_state = "sweatpantsteal"
+	current_skin = "teal sweatpants"
+
+/obj/item/clothing/under/pants/sweat/pink
+	icon_state = "sweatpantspink"
+	current_skin = "pink sweatpants"
+
+/obj/item/clothing/under/pants/sweat/blue
+	icon_state = "sweatpantsblue"
+	current_skin = "blue sweatpants"
+
+/obj/item/clothing/under/pants/sweat/red
+	icon_state = "sweatpantsred"
+	current_skin = "red sweatpants"
+
+/obj/item/clothing/under/pants/sweat/purple
+	icon_state = "sweatpantspurple"
+	current_skin = "purple sweatpants"

@@ -1,7 +1,7 @@
 /datum/outfit/job/clip/minutemen/bard
 	name = "ERT - CLIP-BARD Field Agent"
 	id_assignment = "Biohazard Assessment Field Agent"
-	jobtype = /datum/job/virologist
+	jobtype = /datum/job/ert/sec
 	job_icon = "virologist" // can someone resprite the biosuits already // fuck it i'm porting one
 
 	wallet = null
@@ -12,7 +12,7 @@
 	suit_store = /obj/item/tank/internals/oxygen
 	head = /obj/item/clothing/head/bio_hood/bard
 	mask = /obj/item/clothing/mask/surgical
-	gloves = /obj/item/clothing/gloves/color/latex
+	gloves = /obj/item/clothing/gloves/nitrile
 	shoes = /obj/item/clothing/shoes/sneakers/white
 
 	backpack = /obj/item/storage/backpack/satchel/sec/clip
@@ -63,6 +63,7 @@
 /datum/outfit/job/clip/minutemen/bard/emergency/medic
 	name = "ERT - CLIP-BARD Medical Specialist"
 	id_assignment = "Biohazard Assessment Medical Specialist"
+	jobtype = /datum/job/ert/med
 
 	head = /obj/item/clothing/head/bio_hood/bard/armored
 	glasses = /obj/item/clothing/glasses/hud/health
@@ -70,7 +71,7 @@
 	suit = /obj/item/clothing/suit/bio_suit/bard/medium
 	suit_store = /obj/item/gun/ballistic/automatic/smg/cm5
 	belt = /obj/item/storage/belt/medical/webbing/clip/prefilled
-	gloves = /obj/item/clothing/gloves/color/latex/nitrile/clip
+	gloves = /obj/item/clothing/gloves/nitrile
 	r_pocket = /obj/item/reagent_scanner
 	l_pocket = /obj/item/reagent_containers/hypospray/combat
 
@@ -111,13 +112,14 @@
 	name = "ERT - CLIP-BARD Team Leader"
 	id_assignment = "Biohazard Assessment Team Leader"
 	job_icon = "clip_navy4"
+	jobtype = /datum/job/ert/commander
 
 	head = /obj/item/clothing/head/bio_hood/bard/armored
 	ears = /obj/item/radio/headset/clip/alt
 	glasses = /obj/item/clothing/glasses/hud/health/night
 	mask = /obj/item/clothing/mask/gas/clip
 	suit = /obj/item/clothing/suit/bio_suit/bard/medium
-	suit_store = /obj/item/gun/ballistic/shotgun/cm15/incendiary
+	suit_store = /obj/item/gun/ballistic/shotgun/automatic/cm15/incendiary
 	belt = /obj/item/storage/belt/military/clip/alt/cm15_inc
 	shoes = /obj/item/clothing/shoes/jackboots/knife
 
@@ -133,9 +135,10 @@
 
 /datum/outfit/job/clip/minutemen/military_police
 	name = "ERT - C-MM Military Police"
-	jobtype = /datum/job/officer
+	jobtype = /datum/job/ert
 	id_assignment = "Military Police"
 	job_icon = "clip_cmm3"
+	jobtype = /datum/job/ert/sec
 
 	ears = /obj/item/radio/headset/clip/alt
 	neck = /obj/item/clothing/mask/whistle
@@ -157,7 +160,7 @@
 	glasses = /obj/item/clothing/glasses/sunglasses/big
 	gloves = /obj/item/clothing/gloves/combat
 	head = /obj/item/clothing/head/helmet/riot/clip
-	l_hand = /obj/item/melee/baton/loaded
+	l_hand = /obj/item/melee/classic_baton/telescopic
 	belt = /obj/item/gun/ballistic/automatic/smg/cm5/rubber
 
 	r_pocket = /obj/item/ammo_box/magazine/cm5_9mm/rubber
@@ -166,15 +169,16 @@
 	backpack_contents = null
 	box = null
 
-	backpack = /obj/item/shield/riot
-	duffelbag = /obj/item/shield/riot
-	courierbag = /obj/item/shield/riot
-	satchel = /obj/item/shield/riot
+	backpack = /obj/item/shield/heavy
+	duffelbag = /obj/item/shield/heavy
+	courierbag = /obj/item/shield/heavy
+	satchel = /obj/item/shield/heavy
 
 /datum/outfit/job/clip/minutemen/military_police/leader
 	name = "ERT - C-MM Chief Military Police"
 	id_assignment = "Chief Military Police"
 	job_icon = "clip_cmm4"
+	jobtype = /datum/job/ert/commander
 
 	head = /obj/item/clothing/head/clip/slouch/officer
 	uniform = /obj/item/clothing/under/clip/officer
@@ -188,7 +192,7 @@
 	glasses = /obj/item/clothing/glasses/sunglasses/big
 	gloves = /obj/item/clothing/gloves/tackler/combat
 	head = /obj/item/clothing/head/helmet/riot/clip
-	suit_store = /obj/item/melee/baton/loaded
+	suit_store = /obj/item/melee/classic_baton/telescopic
 	l_hand = /obj/item/megaphone/command
 	belt = /obj/item/gun/ballistic/automatic/smg/cm5/rubber
 
@@ -198,17 +202,21 @@
 	backpack_contents = null
 	box = null
 
-	backpack = /obj/item/shield/riot/flash
-	duffelbag = /obj/item/shield/riot/flash
-	courierbag = /obj/item/shield/riot/flash
-	satchel = /obj/item/shield/riot/flash
+	backpack = /obj/item/shield/heavy
+	duffelbag = /obj/item/shield/heavy
+	courierbag = /obj/item/shield/heavy
+	satchel = /obj/item/shield/heavy
 
 /datum/outfit/job/clip/minutemen/grunt/dressed/hardsuit
-	name = "CLIP Minutemen - Minuteman (Spotter Hardsuit)"
+	name = "ERT - CLIP Minutemen - Minuteman (Spotter Hardsuit)"
+	jobtype = /datum/job/ert/sec
+
 	head = null
 	suit = /obj/item/clothing/suit/space/hardsuit/clip_spotter
 
 /datum/outfit/job/clip/minutemen/grunt/lead/armed/hardsuit
-	name = "CLIP Minutemen - Field Sergeant (Spotter Hardsuit)"
+	name = "ERT = CLIP Minutemen - Field Sergeant (Spotter Hardsuit)"
+	jobtype = /datum/job/ert/commander
+
 	head = null
 	suit = /obj/item/clothing/suit/space/hardsuit/clip_spotter

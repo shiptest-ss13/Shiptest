@@ -13,7 +13,7 @@
 	pickup_sound =  'sound/items/handling/cloth_pickup.ogg'
 	cuttable = TRUE
 	clothamnt = 3
-	greyscale_colors = list(list(15, 17), list(10, 19), list(15, 10))
+	greyscale_colors = list(list(15, 17), list(14, 12), list(14, 7))
 	greyscale_icon_state = "under"
 
 	equipping_sound = EQUIP_SOUND_SHORT_GENERIC
@@ -43,6 +43,10 @@
 			. += mutable_appearance('icons/effects/item_damage.dmi', "damageduniform")
 		if(HAS_BLOOD_DNA(src))
 			. += setup_blood_overlay()
+		if(attached_accessory)
+			var/mob/living/carbon/human/H = loc
+			if(ishuman(H))
+				accessory_overlay = build_accessory_overlay(H) // Rebuild the accessory to account for species variations such as offsets. Potentially in the future only rebuild when necessary via cached species? Tried and it was kind of buggy.
 		if(accessory_overlay)
 			. += accessory_overlay
 
@@ -128,34 +132,64 @@
 /obj/item/clothing/under/proc/attach_accessory(obj/item/I, mob/user, notifyAttach = 1)
 	. = FALSE
 	if(istype(I, /obj/item/clothing/accessory))
-		var/obj/item/clothing/accessory/A = I
+		var/obj/item/clothing/accessory/accessory = I
 		if(attached_accessory)
 			if(user)
 				to_chat(user, span_warning("[src] already has an accessory."))
 			return
 		else
 
-			if(!A.can_attach_accessory(src, user)) //Make sure the suit has a place to put the accessory.
+			if(!accessory.can_attach_accessory(src, user)) //Make sure the suit has a place to put the accessory.
 				return
 			if(user && !user.temporarilyRemoveItemFromInventory(I))
 				return
-			if(!A.attach(src, user))
+			if(!accessory.attach(src, user))
 				return
 
 			if(user && notifyAttach)
-				to_chat(user, span_notice("You attach [I] to [src]."))
-
-			var/accessory_color = attached_accessory.icon_state
-			accessory_overlay = mutable_appearance(attached_accessory.mob_overlay_icon, "[accessory_color]")
-			accessory_overlay.alpha = attached_accessory.alpha
-			accessory_overlay.color = attached_accessory.color
+				to_chat(user, span_notice("You attach [accessory] to [src]."))
 
 			if(ishuman(loc))
 				var/mob/living/carbon/human/H = loc
+				accessory_overlay = build_accessory_overlay(H)
+
 				H.update_inv_w_uniform()
 				H.update_inv_wear_suit()
 
 			return TRUE
+
+/obj/item/clothing/under/proc/build_accessory_overlay(mob/living/carbon/human/H)
+	if(!attached_accessory)
+		return
+	var/obj/item/clothing/accessory/accessory = attached_accessory
+	var/accessory_state = accessory.icon_state
+	var/icon_file = accessory.mob_overlay_icon
+
+	if((H.dna.species.bodytype & BODYTYPE_DIGITIGRADE) && ((accessory.supports_variations & DIGITIGRADE_VARIATION) || (accessory.supports_variations & DIGITIGRADE_VARIATION_SAME_ICON_FILE)))
+		icon_file = DIGITIGRADE_ACCESSORY_PATH
+		if((accessory.supports_variations & DIGITIGRADE_VARIATION_SAME_ICON_FILE))
+			icon_file = accessory.mob_overlay_icon
+			accessory_state = "[accessory_state]_digi"
+
+	else if((H.dna.species.bodytype & BODYTYPE_VOX) && (accessory.supports_variations & VOX_VARIATION))
+		icon_file = VOX_ACCESSORY_PATH
+		if(accessory.vox_override_icon)
+			icon_file = accessory.vox_override_icon
+
+	else if((H.dna.species.bodytype & BODYTYPE_KEPORI) && (accessory.supports_variations & KEPORI_VARIATION))
+		icon_file = KEPORI_ACCESSORY_PATH
+		if(accessory.kepori_override_icon)
+			icon_file = accessory.kepori_override_icon
+
+	var/mutable_appearance/overlay
+	if(((H.dna.species.bodytype & BODYTYPE_KEPORI) && !(accessory.supports_variations & KEPORI_VARIATION)) || ((H.dna.species.bodytype & BODYTYPE_VOX) && !(accessory.supports_variations & VOX_VARIATION)))
+		overlay = accessory.wear_species_version(icon_file, accessory_state, FLOAT_LAYER, H.dna.species)
+	if(!overlay)
+		overlay = mutable_appearance(icon_file, "[accessory_state]")
+	overlay.alpha = accessory.alpha
+	overlay.color = accessory.color
+
+	return overlay
 
 /obj/item/clothing/under/proc/remove_accessory(mob/user)
 	if(!isliving(user))
@@ -164,12 +198,12 @@
 		return
 
 	if(attached_accessory)
-		var/obj/item/clothing/accessory/A = attached_accessory
+		var/obj/item/clothing/accessory/accessory = attached_accessory
 		attached_accessory.detach(src, user)
-		if(user.put_in_hands(A))
-			to_chat(user, span_notice("You detach [A] from [src]."))
+		if(user.put_in_hands(accessory))
+			to_chat(user, span_notice("You detach [accessory] from [src]."))
 		else
-			to_chat(user, span_notice("You detach [A] from [src] and it falls on the floor."))
+			to_chat(user, span_notice("You detach [accessory] from [src] and it falls on the floor."))
 
 		if(ishuman(loc))
 			var/mob/living/carbon/human/H = loc

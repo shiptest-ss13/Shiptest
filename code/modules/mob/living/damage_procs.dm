@@ -15,10 +15,12 @@
 
  * * wound_bonus - see /carbon/apply_damage
 
+ * * no_animation - makes it so there's no shaking animation on application
+
  * Returns TRUE if damage applied
  */
 
-/mob/living/proc/apply_damage(damage = 0,damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, attack_direction = null)
+/mob/living/proc/apply_damage(damage = 0,damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, attack_direction = null, no_animation = FALSE)
 	SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMAGE, damage, damagetype, def_zone)
 	var/hit_percent = (100-blocked)/100
 	if(!damage || (!forced && hit_percent <= 0) || !(flags_1 & INITIALIZED_1))
@@ -27,7 +29,7 @@
 	switch(damagetype)
 		if(BRUTE)
 			adjustBruteLoss(damage_amount, forced = forced)
-			if(stat <= HARD_CRIT)
+			if(stat <= HARD_CRIT && !no_animation)
 				shake_animation(damage_amount)
 		if(BURN)
 			adjustFireLoss(damage_amount, forced = forced)
@@ -41,7 +43,7 @@
 			adjustCloneLoss(damage_amount, forced = forced)
 		if(STAMINA)
 			adjustStaminaLoss(damage_amount, forced = forced)
-			if(stat <= HARD_CRIT)
+			if(stat <= HARD_CRIT && !no_animation)
 				shake_animation(damage_amount)
 	return TRUE
 
@@ -165,8 +167,9 @@
 /mob/living/proc/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status)
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
+	var/old_bruteloss = bruteloss
 	bruteloss = clamp((bruteloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
-	if(updating_health)
+	if(updating_health && bruteloss != old_bruteloss)
 		updatehealth()
 	return amount
 
@@ -178,7 +181,7 @@
 		return
 	. = oxyloss
 	oxyloss = clamp((oxyloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
-	if(updating_health)
+	if(updating_health && oxyloss != .)
 		updatehealth()
 
 
@@ -197,8 +200,9 @@
 /mob/living/proc/adjustToxLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
+	var/old_toxloss = toxloss
 	toxloss = clamp((toxloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
-	if(updating_health)
+	if(updating_health && toxloss != old_toxloss)
 		updatehealth()
 	return amount
 
@@ -216,8 +220,9 @@
 /mob/living/proc/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
+	var/old_fireloss = fireloss
 	fireloss = clamp((fireloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
-	if(updating_health)
+	if(updating_health && fireloss != old_fireloss)
 		updatehealth()
 	return amount
 
@@ -227,8 +232,9 @@
 /mob/living/proc/adjustCloneLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(!forced && ((status_flags & GODMODE) || HAS_TRAIT(src, TRAIT_NOCLONELOSS)))
 		return FALSE
+	var/old_cloneloss = cloneloss
 	cloneloss = clamp((cloneloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
-	if(updating_health)
+	if(updating_health && cloneloss != old_cloneloss)
 		updatehealth()
 	return amount
 

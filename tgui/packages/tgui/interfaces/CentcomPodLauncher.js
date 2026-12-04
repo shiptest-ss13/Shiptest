@@ -216,7 +216,7 @@ const SOUNDS = [
 const STYLES = [
   { title: 'Standard' },
   { title: 'Advanced' },
-  { title: 'Nanotrasen' },
+  { title: 'Makosso-Warra' },
   { title: 'Syndicate' },
   { title: 'Deathsquad' },
   { title: 'Cultist' },
@@ -758,8 +758,8 @@ const ReverseMenu = (props, context) => {
                 disabled={!data.effectReverse}
                 selected={
                   option.key
-                    ? data.reverse_option_list[option.key]
-                    : data.reverse_option_list[option.title]
+                    ? data.reverseOptionList[option.key]
+                    : data.reverseOptionList[option.title]
                 }
                 tooltip={option.title}
                 onClick={() =>

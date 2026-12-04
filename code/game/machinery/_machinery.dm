@@ -99,6 +99,8 @@ Class Procs:
 
 	initial_language_holder = /datum/language_holder/gal_com
 
+	pass_flags_self = PASSMACHINE
+
 	var/machine_stat = NONE
 	var/use_power = IDLE_POWER_USE
 		//0 = dont run the auto
@@ -137,6 +139,9 @@ Class Procs:
 
 	var/atmos_processing = FALSE
 	var/interacts_with_air = FALSE
+
+	var/power_flags = POWER_ALLOW_AREA
+	var/datum/powernet/powernet = null
 
 /obj/machinery/Initialize(mapload, apply_default_parts = TRUE)
 	if(!armor)
@@ -185,6 +190,7 @@ Class Procs:
 /obj/machinery/proc/exit_area(datum/source, area/A)
 	SIGNAL_HANDLER
 	set_no_power(A)
+	disconnect_from_network()
 
 /obj/machinery/Destroy()
 	GLOB.machines.Remove(src)
@@ -194,6 +200,7 @@ Class Procs:
 	QDEL_NULL(circuit)
 	QDEL_LIST(component_parts)
 	set_no_power()
+	disconnect_from_network()
 	return ..()
 
 /obj/machinery/proc/locate_machinery()
@@ -314,9 +321,10 @@ Class Procs:
 /obj/machinery/proc/on_set_is_operational(old_value)
 	return
 
-
 /obj/machinery/can_interact(mob/user)
-	if((machine_stat & (NOPOWER|BROKEN)) && !(interaction_flags_machine & INTERACT_MACHINE_OFFLINE)) // Check if the machine is broken, and if we can still interact with it if so
+	if(machine_stat & BROKEN && !(interaction_flags_machine & INTERACT_MACHINE_BROKEN)) // Check if the machine is broken, and if we can still interact with it if so
+		return FALSE
+	if(machine_stat & NOPOWER && !(interaction_flags_machine & INTERACT_MACHINE_UNPOWERED)) // Check if the machine is powered, and if we can still interact with it if not
 		return FALSE
 
 	var/silicon = issilicon(user)
@@ -339,7 +347,7 @@ Class Procs:
 			if(!(istype(H) && H.has_dna() && H.dna.check_mutation(TK)))
 				return FALSE
 
-		if(L.incapacitated()) // Finally make sure we aren't incapacitated
+		if(L.is_incapacitated()) // Finally make sure we aren't incapacitated
 			return FALSE
 
 	else // If we aren't a silicon, living, or admin ghost, bad!
@@ -479,9 +487,9 @@ Class Procs:
 		update_appearance()
 		return TRUE
 
-/obj/machinery/contents_explosion(severity, target)
+/obj/machinery/contents_explosion(severity, target, light_dam = EX_LIGHT_BASE_DAM, light_item_dam = EX_LIGHT_BASE_ITEM_DAM, heavy_dam = EX_HEAVY_BASE_DAM, heavy_item_dam = EX_HEAVY_BASE_ITEM_DAM)
 	if(occupant)
-		occupant.ex_act(severity, target)
+		occupant.ex_act(severity, target, light_dam, light_item_dam, heavy_dam, heavy_item_dam)
 
 /obj/machinery/handle_atom_del(atom/A)
 	if(A == occupant)

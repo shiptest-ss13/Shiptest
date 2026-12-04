@@ -1213,9 +1213,6 @@
 /turf/open/floor/plastic,
 /area/ship/crew/canteen/kitchen)
 "we" = (
-/mob/living/simple_animal/bot/firebot/rockplanet{
-	icon_state = "firebot1"
-	},
 /obj/structure/sign/warning/chemdiamond{
 	pixel_y = 32
 	},
@@ -1236,6 +1233,7 @@
 	},
 /obj/item/card/id/captains_spare,
 /obj/item/circuitboard/machine/autolathe/reployer,
+/mob/living/simple_animal/hostile/automated/walkmine/incendiary,
 /turf/open/floor/plating/rust,
 /area/ship/engineering/electrical)
 "wi" = (
@@ -1310,7 +1308,7 @@
 /obj/structure/cable{
 	icon_state = "2-5"
 	},
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
 	dir = 8
 	},
@@ -1589,14 +1587,14 @@
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/suit_storage_unit/inherit,
-/obj/item/clothing/suit/syndicatefake,
-/obj/item/clothing/head/syndicatefake,
 /obj/machinery/light_switch{
 	pixel_x = 10;
 	pixel_y = 23
 	},
 /obj/effect/decal/cleanable/cobweb,
 /obj/machinery/light/dim/directional/west,
+/obj/item/clothing/head/helmet/space/eva,
+/obj/item/clothing/suit/space/eva,
 /turf/open/floor/pod/dark,
 /area/ship/cargo)
 "Db" = (
@@ -2107,7 +2105,8 @@
 	dwidth = 15;
 	width = 30;
 	height = 15;
-	dir = 2
+	dir = 2;
+	name = "Junker Stern Dock"
 	},
 /turf/template_noop,
 /area/template_noop)
@@ -2121,10 +2120,10 @@
 	pixel_y = 7;
 	pixel_x = 3
 	},
-/obj/item/food/donkpocket/warm{
+/obj/item/food/shoalpocket/warm{
 	pixel_y = 14
 	},
-/obj/item/food/donkpocket/warm/pizza{
+/obj/item/food/shoalpocket/warm/pizza{
 	pixel_y = 11;
 	pixel_x = 5
 	},
@@ -2524,7 +2523,7 @@
 	pixel_y = 16;
 	pixel_x = -4
 	},
-/obj/item/food/cheesiehonkers{
+/obj/item/food/gummycarps{
 	pixel_y = 5;
 	pixel_x = 6
 	},
@@ -2579,7 +2578,7 @@
 	icon_state = "1-8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 9
 	},
@@ -2657,7 +2656,7 @@
 /obj/structure/window/reinforced/fulltile,
 /obj/docking_port/mobile{
 	launch_status = 0;
-	port_direction = 2
+	dir = 2
 	},
 /obj/structure/girder/reinforced,
 /turf/open/floor/plating,

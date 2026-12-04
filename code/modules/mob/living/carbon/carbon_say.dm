@@ -14,6 +14,12 @@
 		return 0
 	return ..()
 
+/mob/living/carbon/get_message_mods(message, list/mods)
+	var/obj/item/organ/lungs/our_lungs = getorganslot(ORGAN_SLOT_LUNGS)
+	if(our_lungs && our_lungs.received_pressure_mult < 0.5 && !mods[WHISPER_MODE] && !HAS_TRAIT(src, TRAIT_NOBREATH))
+		mods[WHISPER_MODE] = MODE_WHISPER
+	return ..(message, mods)
+
 /mob/living/carbon/can_sign(message)
 	if(usable_hands <= 0)
 		to_chat(src, span_warning((num_hands > 0) ? "You can't feel your hands!" : "You can't sign with no hands!"))
@@ -41,3 +47,19 @@
 		return T.could_speak_language(language)
 	else
 		return initial(language.flags) & TONGUELESS_SPEECH
+
+/mob/living/carbon/proc/should_muffle(datum/language/our_language) //this if statement was getting way too long
+	if(initial(our_language?.flags) & SIGNED_LANGUAGE) //dont muffle sign language
+		return FALSE
+	if(wear_mask && wear_mask.slot_flags != ITEM_SLOT_MASK) //something in our mouth?
+		return TRUE
+	if(is_holding_item_of_type(/obj/item/lighter/liz)) //including sarathi flame breath
+		return TRUE
+	if(DOING_INTERACTION(src, DOAFTER_SOURCE_EATING)) //are we eating something?
+		return TRUE
+	return FALSE
+
+/mob/living/carbon/treat_message(message, datum/language/our_language)
+	if(should_muffle(our_language))
+		message = muffle(message)
+	. = ..()

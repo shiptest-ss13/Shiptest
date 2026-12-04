@@ -56,7 +56,7 @@
 			return
 
 		//move these next two down a level if you add more mobs to this.
-		if(H.is_flying() || H.is_floating()) //check if they are able to pass over us
+		if(H.movement_type & (FLOATING|FLYING)) //check if they are able to pass over us
 			return							//gravity checking only our parent would prevent us from triggering they're using magboots / other gravity assisting items that would cause them to still touch us.
 		if(H.buckled) //if they're buckled to something, that something should be checked instead.
 			return
@@ -77,12 +77,12 @@
 
 		var/damage = rand(min_damage, max_damage)
 		var/haslightstep = HAS_TRAIT(H, TRAIT_LIGHT_STEP) //BeginWS edit - caltrops don't paralyze people with light step
-		if(haslightstep && !H.incapacitated(ignore_restraints = TRUE))
+		if(haslightstep && !H.is_incapacitated(ignore_restraints = TRUE))
 			damage *= 0.75
 
 		if(cooldown < world.time - 10) //cooldown to avoid message spam.
 			//var/atom/A = parent		WS edit
-			if(!H.incapacitated(ignore_restraints = TRUE))
+			if(!H.is_incapacitated(ignore_restraints = TRUE))
 				if(haslightstep)
 					H.visible_message(
 						span_danger("[H] carefully steps on [A]."),

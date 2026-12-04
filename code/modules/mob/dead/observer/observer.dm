@@ -130,7 +130,6 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 	real_name = name
 
 	if(!fun_verbs)
-		remove_verb(src, /mob/dead/observer/verb/boo)
 		remove_verb(src, /mob/dead/observer/verb/possess)
 
 	animate(src, pixel_y = 2, time = 10, loop = -1)
@@ -166,6 +165,10 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 	// Update our old body's medhud since we're abandoning it
 	if(mind && mind.current)
 		mind.current.med_hud_set_status()
+
+	// strip images from ghosts' clients while we can still find them
+	for(var/mob/dead/observer/other_ghost in GLOB.player_list)
+		other_ghost.client?.images -= list(ghostimage_default, ghostimage_simple)
 
 	GLOB.ghost_images_default -= ghostimage_default
 	QDEL_NULL(ghostimage_default)
@@ -375,6 +378,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		to_chat(src, span_warning("To leave your body again use the Ghost verb."))
 	mind.current.key = key
 	mind.current.client.init_verbs()
+	mind.current.ignore_SSD = FALSE
 	return TRUE
 
 /mob/dead/observer/verb/stay_dead()
@@ -418,7 +422,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 				A.add_overlay(source)
 				source.layer = old_layer
 				source.plane = old_plane
-	to_chat(src, span_ghostalert("<a href=?src=[REF(src)];reenter=1>(Click to re-enter)</a>"))
+	to_chat(src, span_ghostalert("<a href='byond://?src=[REF(src)];reenter=1'>(Click to re-enter)</a>"))
 	if(sound)
 		SEND_SOUND(src, sound(sound))
 
@@ -527,6 +531,30 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 			return
 	abandon_mob()
 
+/mob/dead/observer/verb/open_ship_select()
+	set category = "Ghost"
+	set name = "Ship List"
+	set desc = "View the ships you can join or apply to."
+
+	if(!SSticker?.IsRoundInProgress())
+		to_chat(src, span_boldwarning("The round is either not ready, or has already finished..."))
+		return
+
+	var/relevant_cap
+	var/hard_popcap = CONFIG_GET(number/hard_popcap)
+	var/extreme_popcap = CONFIG_GET(number/extreme_popcap)
+	if(hard_popcap && extreme_popcap)
+		relevant_cap = min(hard_popcap, extreme_popcap)
+	else
+		relevant_cap = max(hard_popcap, extreme_popcap)
+
+	// the join queue lives in the lobby, so send them there if they'd need to wait in it
+	if(SSticker.queued_players.len || (relevant_cap && living_player_count() >= relevant_cap && !(ckey(key) in GLOB.admin_datums)))
+		to_chat(src, span_danger("[CONFIG_GET(string/hard_popcap_message)] Respawn and use Join Game to enter the queue."))
+		return
+
+	LateChoices()
+
 /mob/dead/observer/verb/change_view_range()
 	set category = "Ghost"
 	set name = "View Range"
@@ -558,22 +586,6 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	var/max_view = client.prefs.unlock_content ? GHOST_MAX_VIEW_RANGE_MEMBER : GHOST_MAX_VIEW_RANGE_DEFAULT
 	if(input)
 		client.rescale_view(input, 0, ((max_view*2)+1) - 15)
-
-/mob/dead/observer/verb/boo()
-	set category = "Ghost"
-	set name = "Boo!"
-	set desc= "Scare your crew members because of boredom!"
-
-	if(bootime > world.time)
-		return
-	var/obj/machinery/light/L = locate(/obj/machinery/light) in view(1, src)
-	if(L)
-		L.flicker()
-		bootime = world.time + 600
-		return
-	//Maybe in the future we can add more <i>spooky</i> code here!
-	return
-
 
 /mob/dead/observer/memory()
 	set hidden = TRUE
@@ -772,7 +784,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/toggle_chem_scan()
 	set name = "Toggle Chem Scan"
-	set desc = "Toggles whether you scan living beings for chemicals and addictions on click"
+	set desc = "Toggles whether you scan living beings for chemicals on click"
 	set category = "Ghost"
 
 	if(chem_scan) //remove old huds
@@ -842,10 +854,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 			ghostimage_simple.icon_state = icon_state
 		if(NAMEOF(src, fun_verbs))
 			if(fun_verbs)
-				add_verb(src, /mob/dead/observer/verb/boo)
 				add_verb(src, /mob/dead/observer/verb/possess)
 			else
-				remove_verb(src, /mob/dead/observer/verb/boo)
 				remove_verb(src, /mob/dead/observer/verb/possess)
 
 /mob/dead/observer/reset_perspective(atom/A)

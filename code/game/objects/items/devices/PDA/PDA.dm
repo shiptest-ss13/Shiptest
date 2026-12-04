@@ -319,8 +319,8 @@ GLOBAL_LIST_EMPTY(PDAs)
 
 			if(6)
 				dat += "<h4>[PDAIMG(mail)] ExperTrak® Skill Tracker V4.26.2</h4>"
-				dat += "<i>Thank you for choosing ExperTrak® brand software! ExperTrak® inc. is proud to be a Nanotrasen employee expertise and effectiveness department subsidary!</i>"
-				dat += "<br><br>This software is designed to track and monitor your skill development as a Nanotrasen employee. Your job performance across different fields has been quantified and categorized below.<br>"
+				dat += "<i>Thank you for choosing ExperTrak® brand software! ExperTrak® inc. is proud to be a Makosso-Warra employee expertise and effectiveness department subsidary!</i>"
+				dat += "<br><br>This software is designed to track and monitor your skill development as a Makosso-Warra employee. Your job performance across different fields has been quantified and categorized below.<br>"
 				var/datum/mind/targetmind = user.mind
 				for (var/type in GLOB.skill_types)
 					var/datum/skill/S = GetSkillRef(type)
@@ -792,9 +792,7 @@ GLOBAL_LIST_EMPTY(PDAs)
 	else if(light_range)
 		set_light_on(TRUE)
 	update_appearance()
-	for(var/X in actions)
-		var/datum/action/A = X
-		A.UpdateButtonIcon()
+	update_item_action_buttons()
 
 /obj/item/pda/proc/remove_pen(mob/user)
 
@@ -1060,13 +1058,13 @@ GLOBAL_LIST_EMPTY(PDAs)
 			var/datum/picture/Pic = aicamera.selectpicture(user)
 			aiPDA.picture = Pic
 
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 
 	aiPDA.create_message(src, selected)
 
 /mob/living/silicon/proc/cmd_show_message_log(mob/user)
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 	if(!isnull(aiPDA))
 		var/HTML = "<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><title>AI PDA Message Log</title></head><body>[aiPDA.tnote]</body></html>"

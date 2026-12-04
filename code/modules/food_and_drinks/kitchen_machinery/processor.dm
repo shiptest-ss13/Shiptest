@@ -2,7 +2,7 @@
 /obj/machinery/processor
 	name = "food processor"
 	desc = "An industrial grinder used to process meat and other foods. Keep hands clear of intake area while operating."
-	icon = 'icons/obj/kitchen.dmi'
+	icon = 'icons/obj/machines/kitchen.dmi'
 	icon_state = "processor1"
 	layer = BELOW_OBJ_LAYER
 	density = TRUE
@@ -27,10 +27,12 @@
 		. += span_notice("The status display reads: Outputting <b>[rating_amount]</b> item(s) at <b>[rating_speed*100]%</b> speed.")
 
 /obj/machinery/processor/proc/process_food(datum/food_processor_process/recipe, atom/movable/what)
-	if (recipe.output && loc && !QDELETED(src))
-		for(var/i = 0, i < (rating_amount * recipe.multiplier), i++)
+	if(recipe.output && loc && !QDELETED(src))
+		var/cached_multiplier = (recipe.food_multiplier * rating_amount)
+		for(var/i in 1 to cached_multiplier)
 			new recipe.output(drop_location())
-	if (ismob(what))
+
+	if(ismob(what))
 		var/mob/themob = what
 		themob.gib(TRUE,TRUE,TRUE)
 	else
@@ -87,19 +89,22 @@
 		else
 			return ..()
 
+/obj/machinery/processor/pull_hand_act(mob/living/user, atom/movable/pulled)
+	if(processing || user.a_intent != INTENT_GRAB || !ismob(pulled) || !select_recipe(pulled))
+		return FALSE
+	if(user.grab_state < GRAB_AGGRESSIVE)
+		to_chat(user, span_warning("You need a better grip to do that!"))
+		return TRUE
+	var/mob/living/pushed_mob = pulled
+	visible_message(span_warning("[user] stuffs [pushed_mob] into [src]!"))
+	pushed_mob.forceMove(src)
+	user.stop_pulling()
+	return TRUE
+
 /obj/machinery/processor/interact(mob/user)
 	if(processing)
 		to_chat(user, span_warning("[src] is in the process of processing!"))
 		return TRUE
-	if(user.a_intent == INTENT_GRAB && ismob(user.pulling) && select_recipe(user.pulling))
-		if(user.grab_state < GRAB_AGGRESSIVE)
-			to_chat(user, span_warning("You need a better grip to do that!"))
-			return
-		var/mob/living/pushed_mob = user.pulling
-		visible_message(span_warning("[user] stuffs [pushed_mob] into [src]!"))
-		pushed_mob.forceMove(src)
-		user.stop_pulling()
-		return
 	if(contents.len == 0)
 		to_chat(user, span_warning("[src] is empty!"))
 		return TRUE

@@ -82,12 +82,16 @@
 
 /obj/structure/leaper_bubble/Initialize()
 	. = ..()
-	INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, float), TRUE)
 	QDEL_IN(src, 100)
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
 	AddElement(/datum/element/connect_loc, loc_connections)
+
+/obj/structure/leaper_bubble/ComponentInitialize()
+	. = ..()
+	AddElement(/datum/element/movetype_handler)
+	ADD_TRAIT(src, TRAIT_MOVE_FLOATING, LEAPER_BUBBLE_TRAIT)
 
 /obj/structure/leaper_bubble/Destroy()
 	new /obj/effect/temp_visual/leaper_projectile_impact(get_turf(src))
@@ -117,9 +121,9 @@
 	taste_description = "french cuisine"
 	taste_mult = 1.3
 
-/datum/reagent/toxin/leaper_venom/on_mob_life(mob/living/carbon/M)
+/datum/reagent/toxin/leaper_venom/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
 	if(volume >= 10)
-		M.adjustToxLoss(5, 0)
+		M.adjustToxLoss(5 * REAGENTS_EFFECT_MULTIPLIER * seconds_per_tick, 0)
 	..()
 
 /obj/effect/temp_visual/leaper_crush
@@ -149,7 +153,7 @@
 		return
 	if(isliving(A))
 		var/mob/living/L = A
-		if(L.incapacitated())
+		if(L.is_incapacitated())
 			BellyFlop()
 			return
 	if(hop_cooldown <= world.time)
@@ -167,13 +171,13 @@
 	if(target)
 		if(isliving(target))
 			var/mob/living/L = target
-			if(L.incapacitated())
+			if(L.is_incapacitated())
 				BellyFlop()
 				return
 		if(!hopping)
 			Hop()
 
-/mob/living/simple_animal/hostile/jungle/leaper/Life()
+/mob/living/simple_animal/hostile/jungle/leaper/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	. = ..()
 	update_icons()
 
@@ -190,7 +194,7 @@
 				return
 			if(isliving(target))
 				var/mob/living/L = target
-				if(L.incapacitated())
+				if(L.is_incapacitated())
 					return //No stunlocking. Hop on them after you stun them, you donk.
 		if(AIStatus == AI_ON && !projectile_ready && !ckey)
 			return

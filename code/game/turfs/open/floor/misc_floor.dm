@@ -173,6 +173,9 @@
 /turf/open/floor/plating/rust/plasma
 	initial_gas_mix = "plasma=104;TEMP=293.15"
 
+/turf/open/floor/plating/rust/airless
+	initial_gas_mix = AIRLESS_ATMOS
+
 /turf/open/floor/plasteel/telecomms_floor
 	icon_state = "tcomms"
 	base_icon_state = "tcomms"
@@ -196,10 +199,7 @@
 	desc = "Upon closer examination, it's still dirt."
 	icon = 'icons/turf/planetary/jungle.dmi'
 	icon_state = "dirt"
-	footstep = FOOTSTEP_SAND
-	barefootstep = FOOTSTEP_SAND
-	clawfootstep = FOOTSTEP_SAND
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_SAND
 	tiled_dirt = FALSE
 	var/ore_type = /obj/item/stack/ore/glass
 	var/turfverb = "dig up"
@@ -249,6 +249,28 @@
 	icon = 'icons/turf/floors/junglegrass.dmi'
 	smooth_icon = 'icons/turf/floors/junglegrass.dmi'
 
+/turf/open/floor/grass/ship/jungle/dark
+	name = "jungle grass"
+	desc = "Greener on the other side."
+	icon_state = "grass-255"
+	base_icon_state = "grass"
+	baseturfs = /turf/open/floor/ship/dirt/dark
+	icon = 'icons/turf/floors/darkjunglegrass.dmi'
+	smooth_icon = 'icons/turf/floors/darkjunglegrass.dmi'
+
+/turf/open/floor/grass/ship/jungle/yellow
+	name = "jungle grass"
+	desc = "Greener on the other side."
+	icon_state = "grass-255"
+	base_icon_state = "grass"
+	baseturfs = /turf/open/floor/ship/dirt/dark
+	icon = 'icons/turf/floors/yellowgrass.dmi'
+	smooth_icon = 'icons/turf/floors/yellowgrass.dmi'
+
+/turf/open/floor/grass/ship/smoothplasteel
+	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_FLOOR_GRASS)
+	canSmoothWith = list(SMOOTH_GROUP_CLOSED_TURFS, SMOOTH_GROUP_FLOOR_GRASS, SMOOTH_GROUP_FLOOR_PLASTEEL)
+
 /turf/open/floor/plating/ship/water
 	name = "water"
 	desc = "Shallow water."
@@ -258,10 +280,7 @@
 	bullet_sizzle = TRUE
 	bullet_bounce_sound = null //needs a splashing sound one day.
 
-	footstep = FOOTSTEP_WATER
-	barefootstep = FOOTSTEP_WATER
-	clawfootstep = FOOTSTEP_WATER
-	heavyfootstep = FOOTSTEP_WATER
+	turf_footstep_type = FOOTSTEP_WATER
 
 	var/datum/reagent/reagent_to_extract = /datum/reagent/water
 	var/extracted_reagent_visible_name = "water"

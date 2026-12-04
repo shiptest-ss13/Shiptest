@@ -215,7 +215,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 	)
 	tastes = list("bread" = 1, "egg" = 1, "cheese" = 1)
-	foodtypes = GRAIN | MEAT | DAIRY
+	foodtypes = GRAIN | EGG | DAIRY
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/cherrycupcake
@@ -244,6 +244,18 @@
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment = 6,
 		/datum/reagent/consumable/honey = 6,
+	)
+	tastes = list("pastry" = 1, "sweetness" = 1)
+	foodtypes = GRAIN | SUGAR
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/hotcrossbun
+	name = "hot-cross bun"
+	desc = "The Cross represents the Assistants that died for your sins."
+	icon_state = "hotcrossbun"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 6,
+		/datum/reagent/consumable/sugar = 1
 	)
 	tastes = list("pastry" = 1, "sweetness" = 1)
 	foodtypes = GRAIN | SUGAR

@@ -26,8 +26,8 @@
 	desc = "These high explosive grenades are sure to get some bang for your buck."
 	item = /obj/item/grenade/syndieminibomb/concussion
 
-	cost_min = 100
-	cost_max = 500
+	cost_min = 400
+	cost_max = 800
 	stock_min = 2
 	stock_max = 5
 	availability_prob = 25
@@ -37,8 +37,8 @@
 	desc = "Pull the pin, count to three, and throw for best results."
 	item = /obj/item/grenade/frag
 
-	cost_min = 100
-	cost_max = 500
+	cost_min = 300
+	cost_max = 700
 	stock_min = 3
 	stock_max = 5
 	availability_prob = 40
@@ -74,18 +74,6 @@
 	cost_max = 1500
 	stock = 1
 	availability_prob = 10
-
-/datum/blackmarket_item/explosive/disco_grenade
-	name = "Portable Disco Grenade"
-	desc = "Become the life of the party with this groovy grenade!"
-	item = /obj/item/grenade/discogrenade
-
-	cost_min = 500
-	cost_max = 750
-	stock_min = 2
-	stock_max = 3
-	availability_prob = 10
-	spawn_weighting = FALSE
 
 /datum/blackmarket_item/explosive/rusted_mine
 	name = "Landmine"

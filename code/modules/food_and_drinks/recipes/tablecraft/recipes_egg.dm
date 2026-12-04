@@ -1,17 +1,5 @@
-
 // see code/module/crafting/table.dm
-
 ////////////////////////////////////////////////EGG RECIPE's////////////////////////////////////////////////
-
-/datum/crafting_recipe/food/friedegg
-	name = "Fried egg"
-	reqs = list(
-		/datum/reagent/consumable/sodiumchloride = 1,
-		/datum/reagent/consumable/blackpepper = 1,
-		/obj/item/food/egg = 1
-	)
-	result = /obj/item/food/friedegg
-	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/omelette
 	name = "Omelette"
@@ -20,6 +8,16 @@
 		/obj/item/food/cheese/wedge = 2
 	)
 	result = /obj/item/food/omelette
+	subcategory = CAT_EGG
+/datum/crafting_recipe/food/scotchegg
+	name = "Scotch egg"
+	reqs = list(
+		/datum/reagent/consumable/sodiumchloride = 1,
+		/datum/reagent/consumable/blackpepper = 1,
+		/obj/item/food/boiledegg = 1,
+		/obj/item/food/meatball = 1
+	)
+	result = /obj/item/food/scotchegg
 	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/chocolateegg
@@ -44,7 +42,7 @@
 /datum/crafting_recipe/food/eggbowl
 	name = "Egg bowl"
 	reqs = list(
-		/obj/item/food/salad/boiledrice = 1,
+		/obj/item/food/boiled_rice = 1,
 		/obj/item/food/boiledegg = 1,
 		/obj/item/food/grown/carrot = 1,
 		/obj/item/food/grown/corn = 1,
@@ -56,7 +54,7 @@
 	name = "Eggrolls"
 	reqs = list(
 		/obj/item/food/grown/seaweed/sheet = 1,
-		/obj/item/food/salad/boiledrice = 1,
+		/obj/item/food/boiled_rice = 1,
 		/obj/item/food/friedegg = 1
 	)
 	result = /obj/item/food/eggrolls
@@ -70,7 +68,7 @@
 		/obj/item/food/grown/cabbage = 1,
 	)
 	result = /obj/item/food/eggwrap
-	category = CAT_EGG
+	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/chawanmushi
 	name = "Chawanmushi"
@@ -81,4 +79,4 @@
 		/obj/item/food/grown/mushroom/chanterelle = 1
 	)
 	result = /obj/item/food/chawanmushi
-	category = CAT_EGG
+	subcategory = CAT_EGG

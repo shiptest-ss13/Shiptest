@@ -257,12 +257,14 @@ Like its parent but can be applied to carbon mobs instead of clothing items
 		return
 
 	// Find any leg of our human and add that to the footprint, instead of the default which is to just add the human type
-	for(var/X in wielder.bodyparts)
-		var/obj/item/bodypart/affecting = X
-		if(affecting.body_part == LEG_RIGHT || affecting.body_part == LEG_LEFT)
-			if(!affecting.bodypart_disabled)
-				FP.species_types |= affecting.limb_id
-				break
+	var/obj/item/bodypart/affecting
+	for(var/zone in wielder.bodyparts)
+		affecting = wielder.bodyparts[zone]
+		if(!(affecting.body_part & LEG_LEFT|LEG_RIGHT))
+			continue
+		if(!affecting.bodypart_disabled)
+			FP.species_types |= affecting.limb_id
+			break
 
 
 /datum/component/bloodysoles/feet/is_obscured()

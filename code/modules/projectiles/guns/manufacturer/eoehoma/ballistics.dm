@@ -99,7 +99,7 @@
 		return
 	return ..()
 
-/obj/item/gun/ballistic/automatic/assault/e40/AltClick(mob/living/user)
+/obj/item/gun/ballistic/automatic/assault/e40/unique_action(mob/living/user)
 	var/current_firemode = gun_firemodes[firemode_index]
 	if(current_firemode == FIREMODE_OTHER)
 		if(secondary.latch_closed)
@@ -180,7 +180,7 @@
 
 /obj/item/gun/ballistic/automatic/assault/e40/toggle_safety(mob/user, silent=FALSE)
 	. = ..()
-	secondary.toggle_safety(user, silent=TRUE)
+	secondary.safety = safety
 
 /obj/item/gun/ballistic/automatic/assault/e40/fire_select(mob/living/carbon/human/user)
 	. = ..()
@@ -195,35 +195,10 @@
 /obj/item/gun/ballistic/automatic/assault/e40/examine(mob/user)
 	. = ..()
 	if(!secondary.internal_magazine)
-		. += "The cell retainment latch is [secondary.latch_closed ? span_green("CLOSED") : span_red("OPEN")]. Alt-Click to toggle the latch."
+		. += "The cell retainment latch is [secondary.latch_closed ? span_green("CLOSED") : span_red("OPEN")]. Use the Unique Action Key to toggle the latch while on laser mode. By default, this is <b>space</b>."
 	var/obj/item/ammo_casing/energy/shot = secondary.ammo_type[select]
 	if(secondary.cell)
 		. += "\The [name]'s cell has [secondary.cell.percent()]% charge remaining."
 		. += "\The [name] has [round(secondary.cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode."
 	else
 		. += span_notice("\The [name] doesn't seem to have a cell!")
-
-/obj/item/ammo_box/magazine/e40
-	name = "E-40 magazine (.299 Eoehoma caseless)"
-	icon_state = "e40_mag-1"
-	base_icon_state = "e40_mag"
-	ammo_type = /obj/item/ammo_casing/caseless/c299
-	caliber = ".299 caseless"
-	max_ammo = 30
-	multiple_sprites = AMMO_BOX_FULL_EMPTY
-
-//laser
-
-/obj/item/gun/energy/laser/e40_laser_secondary
-	name = "secondary e40 laser gun"
-	desc = "The laser component of a E-40 Hybrid Rifle. You probably shouldn't see this. If you can though, you should probably know lorewise, this is primary, the ballistic compontent in universe is secondary. Unfortunately, we cannot simulate this, So codewise this is secondary."
-	fire_sound = 'sound/weapons/gun/laser/e40_las.ogg'
-	w_class = WEIGHT_CLASS_NORMAL
-	ammo_type = list(/obj/item/ammo_casing/energy/laser/assault)
-	fire_delay = 0.2 SECONDS
-	gun_firemodes = list(FIREMODE_FULLAUTO)
-	default_firemode = FIREMODE_FULLAUTO
-	latch_toggle_delay = 1.2 SECONDS
-	valid_attachments = list()
-
-	spread_unwielded = 20

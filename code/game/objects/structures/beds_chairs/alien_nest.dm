@@ -49,7 +49,7 @@
 			add_fingerprint(user)
 
 /obj/structure/bed/nest/user_buckle_mob(mob/living/M, mob/living/user, check_loc = FALSE)
-	if (!ismob(M) || (get_dist(src, user) > 1) || (M.loc != src.loc) || user.incapacitated() || M.buckled)
+	if (!ismob(M) || (get_dist(src, user) > 1) || (M.loc != src.loc) || user.is_incapacitated() || M.buckled)
 		return
 
 	if(M.getorgan(/obj/item/organ/alien/plasmavessel))
@@ -66,14 +66,12 @@
 			span_hear("You hear squelching..."))
 
 /obj/structure/bed/nest/post_buckle_mob(mob/living/M)
-	M.pixel_y = M.base_pixel_y
-	M.pixel_x = M.base_pixel_x + 2
+	M.add_offsets(type, x_add = 2)
 	M.layer = BELOW_MOB_LAYER
 	add_overlay(nest_overlay)
 
 /obj/structure/bed/nest/post_unbuckle_mob(mob/living/M)
-	M.pixel_x = M.base_pixel_x + M.get_standard_pixel_x_offset(M.body_position == LYING_DOWN)
-	M.pixel_y = M.base_pixel_y + M.get_standard_pixel_y_offset(M.body_position == LYING_DOWN)
+	M.remove_offsets(type)
 	M.layer = initial(M.layer)
 	cut_overlay(nest_overlay)
 

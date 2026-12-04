@@ -3,10 +3,11 @@
 	desc = "The part of the gun that makes the laser go pew."
 	caliber = "energy"
 	projectile_type = /obj/projectile/energy
-	var/e_cost = 1000 //The amount of energy a cell needs to expend to create this shot.
+	///The amount of energy a cell needs to expend to create this shot.
+	var/e_cost = 1000
+	///playerfacing name of the fire mode
 	var/select_name = "energy"
 	resistance_flags = INDESTRUCTIBLE
-	fire_sound = 'sound/weapons/gun/laser/nt-fire.ogg'
-	firing_effect_type = /obj/effect/temp_visual/dir_setting/firing_effect/energy
+	fire_sound = 'sound/weapons/gun/laser/sharplite-fire.ogg'
 	heavy_metal = FALSE
 	delay = 5

@@ -15,7 +15,6 @@
 /obj/item/food/bread/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/dunkable, 10)
-	AddComponent(/datum/component/food_storage)
 
 /obj/item/food/bread/make_processable()
 	if(slice_type)
@@ -47,6 +46,10 @@
 	w_class = WEIGHT_CLASS_SMALL
 	slice_type = /obj/item/food/breadslice/plain
 
+/obj/item/food/bread/plain/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/customizable_reagent_holder, /obj/item/food/bread/empty, CUSTOM_INGREDIENT_ICON_FILL, max_ingredients = 8)
+
 /obj/item/food/breadslice/plain
 	name = "bread slice"
 	desc = "A slice of home."
@@ -55,6 +58,10 @@
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment = 2
 	)
+
+/obj/item/food/breadslice/plain/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/customizable_reagent_holder, null, CUSTOM_INGREDIENT_ICON_STACK)
 
 /obj/item/food/bread/meat
 	name = "meatbread loaf"
@@ -196,10 +203,22 @@
 	tastes = list("bread" = 10, "cheese" = 10)
 	foodtypes = GRAIN | DAIRY
 
-/obj/item/food/breadslice/custom
+/obj/item/food/bread/empty
+	name = "bread"
+	icon_state = "tofubread"
+	desc = "It's bread, customized to your wildest dreams."
+	slice_type = /obj/item/food/breadslice/empty
+
+// What you get from cutting a custom bread. Different from custom sliced bread.
+/obj/item/food/breadslice/empty
 	name = "bread slice"
 	icon_state = "tofubreadslice"
 	foodtypes = GRAIN
+	desc = "It's a slice of bread, customized to your wildest dreams."
+
+/obj/item/food/breadslice/empty/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/customizable_reagent_holder, null, CUSTOM_INGREDIENT_ICON_FILL, max_ingredients = 8)
 
 /obj/item/food/baguette
 	name = "baguette"
@@ -305,7 +324,7 @@
 			add_atom_colour(rgb(33,19,9), FIXED_COLOUR_PRIORITY)
 			name = "\proper the physical manifestation of the very concept of fried foods"
 			desc = "A heavily-fried... something. Who can tell anymore?"
-	foodtypes |= FRIED
+	foodtypes |= HEAVILY_FRIED
 
 /obj/item/food/butterbiscuit
 	name = "butter biscuit"

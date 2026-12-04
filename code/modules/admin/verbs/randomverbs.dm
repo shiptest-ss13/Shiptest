@@ -183,15 +183,15 @@
 		if(MUTE_OOC)
 			mute_string = "OOC"
 			feedback_string = "OOC"
+		if(MUTE_LOOC)
+			mute_string = "LOOC"
+			feedback_string = "LOOC"
 		if(MUTE_PRAY)
 			mute_string = "pray"
 			feedback_string = "Pray"
 		if(MUTE_ADMINHELP)
 			mute_string = "adminhelp, admin PM and ASAY"
 			feedback_string = "Adminhelp"
-		if(MUTE_MENTORHELP)
-			mute_string = "mentorhelp"
-			feedback_string = "Mentorhelp"
 		if(MUTE_DEADCHAT)
 			mute_string = "deadchat and DSAY"
 			feedback_string = "Deadchat"
@@ -373,12 +373,13 @@
 
 	if(!istype(overmap_location)) // Sanity check
 		return
-	var/confirm = alert(src, "Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?", "Distress Signal", "Yes", "No")
 
-	switch(confirm)
-		if("Yes")
+	var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
+	if(tgui_alert(src,"Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?","Distress Signal",list("Yes","No")) == "Yes")
+		if(distress_message)
+			create_distress_beacon(overmap_location, distress_message)
+		else
 			create_distress_beacon(overmap_location)
-		if("No")
 			return
 
 /client/proc/cmd_admin_distress_signal_here()
@@ -400,13 +401,12 @@
 	if(!overmap_location && !istype(overmap_location))
 		return
 
-	var/confirm = alert(src, "Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?", "Distress Signal", "Yes", "No")
-
-	switch(confirm)
-		if("Yes")
+	var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
+	if(tgui_alert(src,"Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?","Distress Signal",list("Yes","No"),0) == "Yes")
+		if(distress_message)
+			create_distress_beacon(overmap_location, distress_message)
+		else
 			create_distress_beacon(overmap_location)
-		if("No")
-			return
 
 /client/proc/cmd_admin_delete(atom/A as obj|mob|turf in world)
 	set category = "Debug"
@@ -813,22 +813,6 @@
 	log_admin("[key_name(usr)] sent \"[input]\" as the Tip of the Round.")
 	BLACKBOX_LOG_ADMIN_VERB("Show Tip")
 
-/client/proc/modify_goals()
-	set category = "Debug"
-	set name = "Modify goals"
-
-	if(!check_rights(R_ADMIN))
-		return
-
-	holder.modify_goals()
-
-/datum/admins/proc/modify_goals()
-	var/dat = ""
-	for(var/datum/station_goal/S in SSticker.mode.station_goals)
-		dat += "[S.name] - <a href='byond://?src=[REF(S)];[HrefToken()];announce=1'>Announce</a> | <a href='byond://?src=[REF(S)];[HrefToken()];remove=1'>Remove</a><br>"
-	dat += "<br><a href='byond://?src=[REF(src)];[HrefToken()];add_station_goal=1'>Add New Goal</a>"
-	usr << browse(dat, "window=goals;size=400x400")
-
 /proc/immerse_player(mob/living/carbon/target, toggle=TRUE, remove=FALSE)
 	var/list/immersion_components = list(/datum/component/manual_breathing, /datum/component/manual_blinking)
 
@@ -931,6 +915,42 @@
 		message_admins("Click here to jump to the overmap token: [ADMIN_JMP(encounter.token)]")
 	BLACKBOX_LOG_ADMIN_VERB("Spawn Planet/Ruin")
 
+/client/proc/spawn_overmap_json()
+	set name = "Spawn Overmap with JSON"
+	set category = "Event.Spawning"
+	if(!check_rights(R_ADMIN) || !check_rights(R_SPAWN))
+		return
+
+	var/json_file = input(usr, "Choose a star system to load", "Upload Map Template") as null|file
+	if(!json_file)
+		return
+
+	var/list/file_data = json_decode(file2text(json_file))
+	var/list/system_data = file_data["system_info"]
+
+
+	var/datum/overmap_star_system/nova = new /datum/overmap_star_system(FALSE)
+
+	if(!nova)
+		message_admins("Failed to generate Star System!")
+		return
+
+	// set generator to json
+	nova.generator_type = OVERMAP_GENERATOR_JSON
+	nova.json = json_file
+
+	var/system_name = "Untitled"
+	if(system_data["name"])
+		system_name = system_data["name"]
+
+	message_admins("Generating Star System [system_name], this may take some time!")
+	if(nova)
+		nova.setup_system()
+		nova = SSovermap.spawn_new_star_system(nova)
+
+	message_admins(span_big("Overmap [nova.name] successfully generated!"))
+	BLACKBOX_LOG_ADMIN_VERB("Spawn Overmap")
+
 /client/proc/spawn_overmap()
 	set name = "Spawn Overmap"
 	set category = "Event.Spawning"
@@ -953,7 +973,7 @@
 		nova.size = inputed
 
 		inputed = input(usr, "Choose Maximum amount of Dynamic Events", "Spawn Overmap", nova.max_overmap_dynamic_events) as num
-		if(!inputed)
+		if(isnull(inputed))
 			QDEL_NULL(nova)
 			return
 		nova.max_overmap_dynamic_events = inputed
@@ -1088,6 +1108,7 @@
 		ADMIN_PUNISHMENT_CRACK,
 		ADMIN_PUNISHMENT_BLEED,
 		ADMIN_PUNISHMENT_PERFORATE,
+		ADMIN_PUNISHMENT_LOTTO_CURSE,
 	)
 
 	var/punishment = input("Choose a punishment", "mods kill this guy") as null|anything in sortList(punishment_list)
@@ -1159,24 +1180,38 @@
 				to_chat(usr, span_warning("This must be used on a carbon mob."), confidential = TRUE)
 				return
 			var/mob/living/carbon/C = target
-			for(var/i in C.bodyparts)
-				var/obj/item/bodypart/squish_part = i
-				var/type_wound = pick(list(/datum/wound/blunt/severe, /datum/wound/blunt/severe, /datum/wound/blunt/moderate))
-				squish_part.force_wound_upwards(type_wound, smited=TRUE)
+			var/obj/item/bodypart/squish_part
+			for(var/zone in C.bodyparts)
+				squish_part = C.bodyparts[zone]
+				if(!squish_part)
+					continue
+				var/severity = pick(list(
+					WOUND_SEVERITY_MODERATE,
+					WOUND_SEVERITY_SEVERE,
+					WOUND_SEVERITY_SEVERE,
+					WOUND_SEVERITY_CRITICAL,
+					WOUND_SEVERITY_CRITICAL,
+				))
+				C.cause_wound_of_type_and_severity(WOUND_BLUNT, squish_part, severity)
 
 		if(ADMIN_PUNISHMENT_BLEED)
 			if(!iscarbon(target))
 				to_chat(usr, span_warning("This must be used on a carbon mob."), confidential = TRUE)
 				return
 			var/mob/living/carbon/C = target
-			for(var/i in C.bodyparts)
-				var/obj/item/bodypart/slice_part = i
-				var/type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+			var/obj/item/bodypart/slice_part
+			for(var/zone in C.bodyparts)
+				slice_part = C.bodyparts[zone]
+				if(!slice_part)
+					continue
+				var/type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
-				type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+				type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
-				type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+				type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
+		if(ADMIN_PUNISHMENT_LOTTO_CURSE)
+			ADD_TRAIT(target, TRAIT_LOTTO_CURSE, "adminabuse")
 
 		if(ADMIN_PUNISHMENT_PERFORATE)
 			if(!iscarbon(target))
@@ -1211,8 +1246,11 @@
 
 			dude.Immobilize(5 SECONDS)
 			for(var/wound_bonus_rep in 1 to repetitions)
-				for(var/i in dude.bodyparts)
-					var/obj/item/bodypart/slice_part = i
+				var/obj/item/bodypart/slice_part
+				for(var/zone in dude.bodyparts)
+					slice_part = dude.bodyparts[zone]
+					if(!slice_part)
+						continue
 					var/shots_this_limb = 0
 					for(var/t in shuffle(open_adj_turfs))
 						var/turf/iter_turf = t
@@ -1336,6 +1374,8 @@
 	var/source = "adminabuse"
 	switch(add_or_remove)
 		if("Add") //Not doing source choosing here intentionally to make this bit faster to use, you can always vv it.
+			if(GLOB.movement_type_trait_to_flag[chosen_trait]) //include the required element.
+				D.AddElement(/datum/element/movetype_handler)
 			ADD_TRAIT(D,chosen_trait,source)
 		if("Remove")
 			var/specific = input("All or specific source ?", "Trait Remove/Add") as null|anything in list("All","Specific")

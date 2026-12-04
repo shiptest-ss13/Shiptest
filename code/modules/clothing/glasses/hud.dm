@@ -57,6 +57,7 @@
 	flash_protect = FLASH_PROTECTION_SENSITIVE
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/green
+	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
 /obj/item/clothing/glasses/hud/health/sunglasses
 	name = "medical HUDSunglasses"
@@ -84,6 +85,7 @@
 	flash_protect = FLASH_PROTECTION_SENSITIVE
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/green
+	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses
 	name = "diagnostic sunglasses"
@@ -161,6 +163,7 @@
 	flash_protect = FLASH_PROTECTION_SENSITIVE
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/green
+	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
 /obj/item/clothing/glasses/hud/toggle
 	name = "Toggle HUD"
@@ -197,6 +200,7 @@
 	vision_flags = SEE_MOBS
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/red
+	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
 /obj/item/clothing/glasses/hud/toggle/thermal/attack_self(mob/user)
 	..()
@@ -217,22 +221,6 @@
 	if(. & EMP_PROTECT_SELF)
 		return
 	thermal_overload()
-
-/obj/item/clothing/glasses/hud/spacecop
-	name = "police aviators"
-	desc = "For thinking you look cool while brutalizing protestors and minorities."
-	icon_state = "bigsunglasses"
-	hud_type = ANTAG_HUD_GANGSTER
-	darkness_view = 1
-	flash_protect = FLASH_PROTECTION_FLASH
-	tint = 1
-	glass_colour_type = /datum/client_colour/glass_colour/gray
-
-/obj/item/clothing/glasses/hud/spacecop/hidden // for the undercover cop
-	name = "sunglasses"
-	desc = "These sunglasses are special, and let you view potential criminals."
-	icon_state = "sun"
-	item_state = "sunglasses"
 
 /obj/item/clothing/glasses/hud/health/prescription
 	name = "prescription health scanner HUD"

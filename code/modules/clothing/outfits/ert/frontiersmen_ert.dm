@@ -1,6 +1,6 @@
 /datum/outfit/job/frontiersmen/ert //most basic of grunts
 	name = "ERT - Frontiersman Basic"
-	jobtype = /datum/job/officer
+	jobtype = /datum/job/ert/sec
 
 	head = /obj/item/clothing/head/beret/sec/frontier
 	suit = /obj/item/clothing/suit/armor/vest/bulletproof/frontier
@@ -11,7 +11,6 @@
 	gloves = /obj/item/clothing/gloves/color/black
 	ears = /obj/item/radio/headset/pirate/alt
 	back = /obj/item/storage/backpack
-	id = null // lol
 	wallet = null
 
 	box = /obj/item/storage/box/survival/frontier
@@ -77,9 +76,8 @@
 		/obj/item/storage/backpack = 20,
 		/obj/item/storage/backpack/satchel = 20,
 		/obj/item/storage/backpack/messenger = 20,
-		/obj/item/melee/baton/cattleprod/loaded = 5,
 		/obj/item/deployable_turret_folded = 4,
-		/obj/item/gun/ballistic/automatic/hmg/skm_lmg/extended = 3,
+		/obj/item/gun/ballistic/automatic/hmg/ml3/extended = 3,
 		))
 
 	if(prob(90))
@@ -92,7 +90,7 @@
 	switch(extra_class)
 		if("Doctor")
 			backpack_contents += list(/obj/item/storage/firstaid/medical = 1)
-			gloves = /obj/item/clothing/gloves/color/latex
+			gloves = /obj/item/clothing/gloves/nitrile
 			suit = /obj/item/clothing/suit/frontiersmen
 			head = /obj/item/clothing/head/frontier
 			if(prob(50))
@@ -108,9 +106,9 @@
 			for(var/i in 1 to loops)
 				var/ammotype = pick(list(
 					/obj/item/storage/box/ammo/a8_50r,
-					/obj/item/storage/box/ammo/c45,
+					/obj/item/storage/box/ammo/a44roum,
 					/obj/item/storage/box/ammo/a357,
-					/obj/item/storage/box/ammo/c45,
+					/obj/item/storage/box/ammo/a44roum,
 					/obj/item/storage/box/ammo/a4570,
 					/obj/item/stock_parts/cell/gun/mini))
 				if(istype(back, /obj/item/storage/backpack))
@@ -133,7 +131,7 @@
 			/obj/item/gun/ballistic/revolver/firebrand,
 			/obj/item/gun/ballistic/revolver/shadow,
 			/obj/item/gun/ballistic/shotgun/doublebarrel/beacon/presawn,
-			/obj/item/gun/energy/e_gun/mini))
+			/obj/item/gun/energy/sharplite/ohm))
 			if(prob(80))
 				l_hand = pick(list(
 				/obj/item/gun/ballistic/automatic/pistol/disposable,
@@ -141,7 +139,7 @@
 				/obj/item/gun/ballistic/revolver/firebrand,
 				/obj/item/gun/ballistic/revolver/shadow,
 				/obj/item/gun/ballistic/shotgun/doublebarrel/beacon/presawn,
-				/obj/item/gun/energy/e_gun/mini))
+				/obj/item/gun/energy/sharplite/ohm))
 		if("Melee")
 			r_hand = pick_weight(list(
 			/obj/item/melee/knife/survival = 15,
@@ -159,11 +157,11 @@
 
 	backpack_contents = list(/obj/item/clothing/mask/gas/frontiersmen)
 
-/datum/outfit/job/frontiersmen/ert/skm
-	name = "ERT - Frontiersman Grunt (SKM-24 AR)"
+/datum/outfit/job/frontiersmen/ert/fa2
+	name = "ERT - Frontiersman Grunt (FA2)"
 
-	suit_store = /obj/item/gun/ballistic/automatic/assault/skm
-	belt = /obj/item/storage/belt/security/military/frontiersmen/skm_ammo
+	suit_store = /obj/item/gun/ballistic/automatic/assault/fa2
+	belt = /obj/item/storage/belt/security/military/frontiersmen/fa2_ammo
 
 /datum/outfit/job/frontiersmen/ert/mauler_mp
 	name = "ERT - Frontiersman Grunt (Mauler MP)"
@@ -186,6 +184,7 @@
 
 /datum/outfit/job/frontiersmen/ert/leader
 	name = "ERT - Frontiersman Officer"
+	jobtype = /datum/job/ert/commander
 
 	uniform = /obj/item/clothing/under/frontiersmen/officer
 	head = /obj/item/clothing/head/beret/sec/frontier/officer
@@ -221,11 +220,12 @@
 
 /datum/outfit/job/frontiersmen/ert/medic
 	name = "ERT - Frontiersman Medic"
+	jobtype = /datum/job/ert/med
 
 	head = /obj/item/clothing/head/frontier
 	back = /obj/item/storage/backpack/medic
 	mask = /obj/item/clothing/mask/surgical
-	gloves = /obj/item/clothing/gloves/color/latex/nitrile
+	gloves = /obj/item/clothing/gloves/nitrile/blue
 	belt = /obj/item/storage/belt/medical/webbing/frontiersmen/surgery
 	suit = /obj/item/clothing/suit/frontiersmen
 	suit_store = null
@@ -246,6 +246,7 @@
 
 /datum/outfit/job/frontiersmen/ert/engineer
 	name = "ERT - Frontiersman Engineer"
+	jobtype = /datum/job/ert/engi
 
 	back = /obj/item/storage/backpack/industrial
 	belt = /obj/item/storage/belt/utility/full
@@ -277,17 +278,17 @@
 
 
 /datum/outfit/job/frontiersmen/ert/sentry
-	name = "ERT - Frontiersman Sentry (SKM-24v LMG)"
+	name = "ERT - Frontiersman Sentry (ML3)"
 
 	head = /obj/item/clothing/head/helmet/frontier
 	mask = /obj/item/clothing/mask/balaclava
 	suit = /obj/item/clothing/suit/armor/vest/marine/frontier
-	suit_store = /obj/item/gun/ballistic/automatic/hmg/skm_lmg/drum_mag
+	suit_store = /obj/item/gun/ballistic/automatic/hmg/ml3/drum_mag
 	gloves = /obj/item/clothing/gloves/combat
 
-	belt = /obj/item/gun/ballistic/revolver/mateba
+	belt = /obj/item/gun/ballistic/revolver/rhino
 
-	backpack_contents = list(/obj/item/ammo_box/magazine/skm_762_40/drum=2,/obj/item/ammo_box/a357=2,/obj/item/grenade/frag=1,/obj/item/radio=1)
+	backpack_contents = list(/obj/item/ammo_box/magazine/fa2_762_40/drum=2,/obj/item/ammo_box/a357=2,/obj/item/grenade/frag=1,/obj/item/radio=1)
 
 /datum/outfit/job/frontiersmen/ert/sentry/shredder
 	name = "ERT - Frontiersman Sentry (Shredder LMG)"
@@ -296,3 +297,15 @@
 	l_hand = /obj/item/gun/ballistic/automatic/hmg/shredder // this doesnt even fit on the suit storage slot
 
 	backpack_contents = list(/obj/item/ammo_box/magazine/m12_shredder=2,/obj/item/ammo_box/a357=2,/obj/item/grenade/frag=1,/obj/item/radio=1)
+
+/datum/outfit/job/frontiersmen/ert/hullpiercer
+	name = "ERT - Frontiersman Hullpiercer"
+
+	head = /obj/item/clothing/head/helmet/frontier
+	mask = /obj/item/clothing/mask/balaclava
+	suit = /obj/item/clothing/suit/space/hardsuit/security/independent/frontier
+	suit_store = /obj/item/melee/axe/frontiersmen_axe
+	gloves = /obj/item/clothing/gloves/combat
+	belt = /obj/item/storage/belt/security/military/frontiersmen/spitter_with_ammo
+
+	backpack_contents = list(/obj/item/reagent_containers/hypospray/medipen/mammoth=3,/obj/item/grenade/smokebomb=1,/obj/item/radio=1)

@@ -16,7 +16,7 @@
 GLOBAL_LIST_EMPTY(bodycontainers) //Let them act as spawnpoints for revenants and other ghosties.
 
 /obj/structure/bodycontainer
-	icon = 'icons/obj/stationobjs.dmi'
+	icon = 'icons/obj/structures/bodycontainer.dmi'
 	icon_state = "morgue1"
 	density = TRUE
 	anchored = TRUE
@@ -309,7 +309,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
  * For overriding only
  */
 /obj/structure/tray
-	icon = 'icons/obj/stationobjs.dmi'
+	icon = 'icons/obj/structures/bodycontainer.dmi'
 	density = TRUE
 	var/obj/structure/bodycontainer/connected = null
 	anchored = TRUE
@@ -350,7 +350,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
 		var/mob/M = O
 		if(M.buckled)
 			return
-	if(!ismob(user) || user.incapacitated())
+	if(!ismob(user) || user.is_incapacitated())
 		return
 	if(isliving(user))
 		var/mob/living/L = user

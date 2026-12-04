@@ -8,7 +8,7 @@
 	bite_consumption = 5
 	food_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/sugar = 3)
 	tastes = list("donut" = 1)
-	foodtypes = JUNKFOOD | GRAIN | FRIED | SUGAR | BREAKFAST
+	foodtypes = JUNKFOOD | GRAIN | HEAVILY_FRIED | SUGAR | BREAKFAST
 	food_flags = FOOD_FINGER_FOOD
 	w_class = WEIGHT_CLASS_SMALL
 	var/decorated_icon = "donut_homer"
@@ -103,7 +103,7 @@
 		/datum/reagent/consumable/ketchup = 3
 	)
 	tastes = list("meat" = 1)
-	foodtypes = JUNKFOOD | MEAT | GORE | FRIED | BREAKFAST
+	foodtypes = JUNKFOOD | MEAT | GORE | HEAVILY_FRIED | BREAKFAST
 	is_decorated = TRUE
 
 /obj/item/food/donut/berry
@@ -204,6 +204,19 @@
 	tastes = list("donut" = 3, "matcha" = 1)
 	is_decorated = TRUE
 
+/obj/item/food/donut/laugh
+	name = "sweet pea donut"
+	desc = "Goes great with a bottle of Bastion Bourbon!"
+	icon_state = "donut_laugh"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 3,
+		/datum/reagent/consumable/sugar = 3,
+		/datum/reagent/consumable/laughsyrup = 3,
+		/datum/reagent/consumable/sprinkles = 1
+	)
+	tastes = list("donut" = 3, "fizzy tutti frutti" = 1)
+	is_decorated = TRUE
+
 //////////////////////JELLY DONUTS/////////////////////////
 
 /obj/item/food/donut/jelly
@@ -219,7 +232,7 @@
 	)
 	extra_reagent = /datum/reagent/consumable/berryjuice
 	tastes = list("jelly" = 1, "donut" = 3)
-	foodtypes = JUNKFOOD | GRAIN | FRIED | FRUIT | SUGAR | BREAKFAST
+	foodtypes = JUNKFOOD | GRAIN | HEAVILY_FRIED | FRUIT | SUGAR | BREAKFAST
 
 // Jelly donuts don't have holes, but look the same on the outside
 /obj/item/food/donut/jelly/in_box_sprite()
@@ -343,6 +356,20 @@
 	tastes = list("jelly" = 1, "donut" = 3, "matcha" = 1)
 	is_decorated = TRUE
 
+/obj/item/food/donut/jelly/laugh
+	name = "sweet pea jelly donut"
+	desc = "Goes great with a bottle of Bastion Bourbon!"
+	icon_state = "jelly_laugh"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 3,
+		/datum/reagent/consumable/sugar = 3,
+		/datum/reagent/consumable/laughsyrup = 3,
+		/datum/reagent/consumable/sprinkles = 1,
+		/datum/reagent/consumable/nutriment/vitamin = 1
+	)
+	tastes = list("jelly" = 1, "donut" = 3, "fizzy tutti frutti" = 1)
+	is_decorated = TRUE
+
 //////////////////////////SLIME DONUTS/////////////////////////
 
 /obj/item/food/donut/jelly/slimejelly
@@ -350,7 +377,7 @@
 	desc = "You jelly?"
 	icon_state = "jelly"
 	extra_reagent = /datum/reagent/toxin/slimejelly
-	foodtypes = JUNKFOOD | GRAIN | FRIED | TOXIC | SUGAR | BREAKFAST
+	foodtypes = JUNKFOOD | GRAIN | HEAVILY_FRIED | TOXIC | SUGAR | BREAKFAST
 
 /obj/item/food/donut/jelly/slimejelly/plain
 
@@ -462,6 +489,20 @@
 		/datum/reagent/consumable/nutriment/vitamin = 1
 	)
 	tastes = list("jelly" = 1, "donut" = 3, "matcha" = 1)
+	is_decorated = TRUE
+
+/obj/item/food/donut/jelly/slimejelly/laugh
+	name = "sweet pea jelly donut"
+	desc = "Goes great with a bottle of Bastion Bourbon!"
+	icon_state = "jelly_laugh"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 3,
+		/datum/reagent/consumable/sugar = 3,
+		/datum/reagent/consumable/laughsyrup = 3,
+		/datum/reagent/consumable/sprinkles = 1,
+		/datum/reagent/consumable/nutriment/vitamin = 1
+	)
+	tastes = list("jelly" = 1, "donut" = 3, "fizzy tutti frutti" = 1)
 	is_decorated = TRUE
 
 #undef DONUT_SPRINKLE_CHANCE

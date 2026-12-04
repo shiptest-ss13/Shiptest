@@ -310,7 +310,7 @@
 	if(user != occupant)
 		return 0
 	if(user && ismob(user))
-		if(!user.incapacitated())
+		if(!user.is_incapacitated())
 			return 1
 	return 0
 
@@ -452,7 +452,7 @@
 		var/lights_energy_drain = 2
 		use_power(lights_energy_drain)
 
-	if(!enclosed && occupant?.incapacitated()) //no sides mean it's easy to just sorta fall out if you're incapacitated.
+	if(!enclosed && occupant?.is_incapacitated()) //no sides mean it's easy to just sorta fall out if you're incapacitated.
 		visible_message(span_warning("[occupant] tumbles out of the cockpit!"))
 		go_out() //Maybe we should install seat belts?
 
@@ -466,7 +466,7 @@
 	if (occupant && !enclosed && !silicon_pilot)
 		if (occupant.fire_stacks < 5)
 			occupant.fire_stacks += 1
-		occupant.IgniteMob()
+		occupant.ignite_mob()
 
 /obj/mecha/proc/drop_item()//Derpfix, but may be useful in future for engineering exosuits.
 	return
@@ -500,7 +500,7 @@
 	if(phasing)
 		occupant_message(span_warning("Unable to interact with objects while phasing."))
 		return
-	if(user.incapacitated())
+	if(user.is_incapacitated())
 		return
 	if(construction_state)
 		occupant_message(span_warning("Maintenance protocols in effect."))
@@ -700,7 +700,7 @@
 		if(isobj(obstacle))
 			var/obj/object = obstacle
 			obstacle.mech_melee_attack(src)
-			if(!(object.resistance_flags & INDESTRUCTIBLE) && charge_toss_structures)
+			if(!(object.resistance_flags & INDESTRUCTIBLE) && charge_toss_structures && !QDELETED(object))
 				object.throw_at(throw_target, 4, 3)
 			visible_message(span_danger("[src] crashes into [obstacle]!"))
 			playsound(src, 'sound/effects/bang.ogg', 50, TRUE)
@@ -941,7 +941,7 @@
 		. = t_air.return_temperature()
 
 /obj/mecha/MouseDrop_T(mob/M, mob/user)
-	if((user != M) || user.incapacitated() || !Adjacent(user))
+	if((user != M) || user.is_incapacitated() || !Adjacent(user))
 		return
 	if(!ishuman(user)) // no silicons or drones in mechas.
 		return
@@ -1331,4 +1331,5 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 /// Sets the direction of the mecha and all of its occcupents, required for FOV. Alternatively one could make a recursive contents registration and register topmost direction changes in the fov component
 /obj/mecha/proc/set_dir_mecha(new_dir)
 	setDir(new_dir)
-	occupant.setDir(new_dir)
+	if(occupant)
+		occupant.setDir(new_dir)

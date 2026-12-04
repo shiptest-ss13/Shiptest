@@ -1,29 +1,3 @@
-//IMPORTANT: Multiple animate() calls do not stack well, so try to do them all at once if you can.
-/mob/living/carbon/update_transform()
-	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
-	var/final_pixel_y = pixel_y
-	var/final_dir = dir
-	var/changed = 0
-	if(lying_angle != lying_prev && rotate_on_lying)
-		changed++
-		ntransform.TurnTo(lying_prev , lying_angle)
-		if(!lying_angle) //Lying to standing
-			final_pixel_y = get_standard_pixel_y_offset()
-		else //if(lying != 0)
-			if(lying_prev == 0) //Standing to lying
-				pixel_y = base_pixel_y + get_standard_pixel_y_offset()
-				final_pixel_y = base_pixel_y + get_standard_pixel_y_offset(lying_angle)
-				if(dir & (EAST|WEST)) //Facing east or west
-					final_dir = pick(NORTH, SOUTH) //So you fall on your side rather than your face or ass
-	if(resize != RESIZE_DEFAULT_SIZE)
-		changed++
-		ntransform.Scale(resize)
-		resize = RESIZE_DEFAULT_SIZE
-
-	if(changed)
-		animate(src, transform = ntransform, time = (lying_prev == 0 || lying_angle == 0) ? 2 : 0, pixel_y = final_pixel_y, dir = final_dir, easing = (EASE_IN|EASE_OUT))
-		setMovetype(movement_type & ~FLOATING)  // If we were without gravity, the bouncing animation got stopped, so we make sure we restart it in next life().
-
 /mob/living/carbon
 	var/list/overlays_standing[TOTAL_LAYERS]
 
@@ -44,7 +18,7 @@
 	update_inv_hands()
 	update_inv_handcuffed()
 	update_inv_legcuffed()
-	update_fire()
+	update_appearance(UPDATE_OVERLAYS)
 	update_body_parts()
 
 
@@ -83,16 +57,6 @@
 	overlays_standing[HANDS_LAYER] = hands
 	apply_overlay(HANDS_LAYER)
 
-
-/mob/living/carbon/update_fire(fire_icon = "Generic_mob_burning")
-	remove_overlay(FIRE_LAYER)
-	if(on_fire || islava(loc))
-		var/mutable_appearance/new_fire_overlay = mutable_appearance('icons/mob/OnFire.dmi', fire_icon, -FIRE_LAYER)
-		new_fire_overlay.appearance_flags = RESET_COLOR
-		overlays_standing[FIRE_LAYER] = new_fire_overlay
-
-	apply_overlay(FIRE_LAYER)
-
 /mob/living/carbon/update_damage_overlays()
 
 	remove_overlay(DAMAGE_LAYER)
@@ -100,16 +64,19 @@
 	var/mutable_appearance/damage_overlay = mutable_appearance('icons/mob/dam_mob.dmi', "blank", -DAMAGE_LAYER)
 	overlays_standing[DAMAGE_LAYER] = damage_overlay
 
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		if(BP.dmg_overlay_type)
-			if(BP.brutestate)
-				var/image/brute_overlay = image(BP.dmg_overlay_icon, "[BP.dmg_overlay_type]_[BP.body_zone]_[BP.brutestate]0")
-				if(BP.use_damage_color)
-					brute_overlay.color = BP.damage_color
-				damage_overlay.add_overlay(brute_overlay)
-			if(BP.burnstate)
-				var/image/burn_overlay = image(BP.dmg_overlay_icon, "[BP.dmg_overlay_type]_[BP.body_zone]_[BP.burnstate]0")
-				damage_overlay.add_overlay(burn_overlay)
+	var/obj/item/bodypart/limb
+	for(var/zone in bodyparts)
+		limb = bodyparts[zone]
+		if(!limb?.dmg_overlay_type)
+			continue
+		if(limb.brutestate)
+			var/image/brute_overlay = image(limb.dmg_overlay_icon, "[limb.dmg_overlay_type]_[limb.body_zone]_[limb.brutestate]0")
+			if(limb.use_damage_color)
+				brute_overlay.color = limb.damage_color
+			damage_overlay.add_overlay(brute_overlay)
+		if(limb.burnstate)
+			var/image/burn_overlay = image(limb.dmg_overlay_icon, "[limb.dmg_overlay_type]_[limb.body_zone]_0[limb.burnstate]")
+			damage_overlay.add_overlay(burn_overlay)
 
 	apply_overlay(DAMAGE_LAYER)
 
@@ -119,10 +86,14 @@
 	var/mutable_appearance/wound_overlay = mutable_appearance('icons/mob/bleed_overlays.dmi', "blank", -WOUND_LAYER)//todo: species bleeding overlays. gr
 	overlays_standing[WOUND_LAYER] = wound_overlay
 
-	for(var/obj/item/bodypart/iter_part as anything in bodyparts)
-		if(iter_part.bleed_overlay_icon)
-			wound_overlay.color = iter_part.damage_color
-			wound_overlay.add_overlay(iter_part.bleed_overlay_icon)
+	var/obj/item/bodypart/limb
+	for(var/zone in bodyparts)
+		limb = bodyparts[zone]
+		if(!limb)
+			continue
+		if(limb.bleed_overlay_icon)
+			wound_overlay.color = limb.damage_color
+			wound_overlay.add_overlay(limb.bleed_overlay_icon)
 
 	apply_overlay(WOUND_LAYER)
 
@@ -234,17 +205,48 @@
 /mob/living/carbon/update_body()
 	update_body_parts()
 
+
+/// Skips body icon updates until release_icons() is called, otherwise we'd rebuild them for every limb, organ or outfit change. Holds nest; only the last release redraws
+/mob/living/carbon/proc/hold_icons()
+	icon_holds++
+
+/// Ends a hold_icons() call. The last one to release redraws the body once and returns TRUE
+/mob/living/carbon/proc/release_icons()
+	icon_holds = max(icon_holds - 1, 0)
+	if(icon_holds || QDELETED(src))
+		return FALSE
+	update_body()
+	update_hair()
+	var/update_limb_data = held_limb_data
+	held_limb_data = FALSE
+	update_body_parts(update_limb_data)
+	return TRUE
+
+/mob/living/carbon/Login()
+	. = ..()
+	if(icon_holds) // a hold left at login is stuck. set to 1 and release to force a rebuild
+		icon_holds = 1
+		release_icons()
+
 /mob/living/carbon/proc/update_body_parts(update_limb_data)
+	if(icon_holds)
+		if(update_limb_data)
+			held_limb_data = TRUE
+		return
 	//Check the cache to see if it needs a new sprite
 	update_damage_overlays()
 	var/list/needs_update = list()
 	var/limb_count_update = FALSE
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		BP.update_limb(is_creating = update_limb_data) //Update limb actually doesn't do much, get_limb_icon is the cpu eater.
-		var/old_key = icon_render_keys?[BP.body_zone]
-		icon_render_keys[BP.body_zone] = (BP.is_husked) ? BP.generate_husk_key().Join() : BP.generate_icon_key().Join()
-		if(!(icon_render_keys[BP.body_zone] == old_key))
-			needs_update += BP
+	var/obj/item/bodypart/limb
+	for(var/zone in bodyparts)
+		limb = bodyparts[zone]
+		if(!limb)
+			continue
+		limb.update_limb(is_creating = update_limb_data) //Update limb actually doesn't do much, get_limb_icon is the cpu eater.
+		var/old_key = icon_render_keys?[limb.body_zone]
+		icon_render_keys[limb.body_zone] = (limb.is_husked) ? limb.generate_husk_key().Join() : limb.generate_icon_key().Join()
+		if(!(icon_render_keys[zone] == old_key))
+			needs_update += limb
 
 
 	var/list/missing_bodyparts = get_missing_limbs()
@@ -258,13 +260,16 @@
 
 	//GENERATE NEW LIMBS
 	var/list/new_limbs = list()
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		if(BP in needs_update)
-			var/bp_icon = BP.get_limb_icon()
+	for(var/zone in bodyparts)
+		limb = bodyparts[zone]
+		if(!limb)
+			continue
+		if(limb in needs_update)
+			var/bp_icon = limb.get_limb_icon()
 			new_limbs += bp_icon
-			limb_icon_cache[icon_render_keys[BP.body_zone]] = bp_icon
+			limb_icon_cache[icon_render_keys[zone]] = bp_icon
 		else
-			new_limbs += limb_icon_cache[icon_render_keys[BP.body_zone]]
+			new_limbs += limb_icon_cache[icon_render_keys[zone]]
 
 	remove_overlay(BODYPARTS_LAYER)
 
@@ -315,7 +320,44 @@
 	. += "-[body_zone]"
 	return .
 
-GLOBAL_LIST_EMPTY(masked_leg_icons_cache)
+GLOBAL_LIST_EMPTY(masked_limb_icons_cache)
+
+/obj/item/bodypart/proc/generate_masked_limb(mutable_appearance/limb_overlay, image_dir = NONE)
+	RETURN_TYPE(/list)
+	if(!limb_overlay)
+		return
+	. = list()
+	var/icon_cache_key = "[limb_overlay.icon]-[limb_overlay.icon_state]-[body_zone]"
+	var/icon/new_limb_icon
+	var/icon/new_limb_icon_lower
+
+	//in case we do not have a cached version of the two cropped icons for this key, we have to create it
+	if(!GLOB.masked_limb_icons_cache[icon_cache_key])
+		var/icon/limb_crop_mask = icon(mask_icon, body_zone)
+		var/icon/limb_crop_mask_lower = icon(mask_icon, "[body_zone]_lower")
+
+		new_limb_icon = icon(limb_overlay.icon, limb_overlay.icon_state)
+		new_limb_icon.Blend(limb_crop_mask, ICON_MULTIPLY)
+
+		new_limb_icon_lower = icon(limb_overlay.icon, limb_overlay.icon_state)
+		new_limb_icon_lower.Blend(limb_crop_mask_lower, ICON_MULTIPLY)
+
+		GLOB.masked_limb_icons_cache[icon_cache_key] = list(new_limb_icon, new_limb_icon_lower)
+	new_limb_icon = GLOB.masked_limb_icons_cache[icon_cache_key][1]
+	new_limb_icon_lower = GLOB.masked_limb_icons_cache[icon_cache_key][2]
+
+	//this could break layering in oddjob cases, but i'm sure it will work fine most of the time... right?
+	var/mutable_appearance/new_limb_appearance = new(limb_overlay)
+	new_limb_appearance.icon = new_limb_icon
+	new_limb_appearance.layer = -bodypart_layer
+	new_limb_appearance.dir = image_dir //for some reason, things do not work properly otherwise
+	. += new_limb_appearance
+	var/mutable_appearance/new_limb_appearance_lower = new(limb_overlay)
+	new_limb_appearance_lower.icon = new_limb_icon_lower
+	new_limb_appearance_lower.layer = -BODYPARTS_LOW_LAYER
+	new_limb_appearance_lower.dir = image_dir
+	. += new_limb_appearance_lower
+	return .
 
 /obj/item/bodypart/leg/proc/generate_masked_leg(mutable_appearance/limb_overlay, image_dir = NONE)
 	RETURN_TYPE(/list)
@@ -328,7 +370,7 @@ GLOBAL_LIST_EMPTY(masked_leg_icons_cache)
 	var/icon/new_leg_icon_lower
 
 	//in case we do not have a cached version of the two cropped icons for this key, we have to create it
-	if(!GLOB.masked_leg_icons_cache[icon_cache_key])
+	if(!GLOB.masked_limb_icons_cache[icon_cache_key])
 		var/icon/leg_crop_mask = (body_zone == BODY_ZONE_R_LEG ? icon('icons/mob/leg_masks.dmi', "right_leg") : icon('icons/mob/leg_masks.dmi', "left_leg"))
 		var/icon/leg_crop_mask_lower = (body_zone == BODY_ZONE_R_LEG ? icon('icons/mob/leg_masks.dmi', "right_leg_lower") : icon('icons/mob/leg_masks.dmi', "left_leg_lower"))
 
@@ -338,9 +380,9 @@ GLOBAL_LIST_EMPTY(masked_leg_icons_cache)
 		new_leg_icon_lower = icon(limb_overlay.icon, limb_overlay.icon_state)
 		new_leg_icon_lower.Blend(leg_crop_mask_lower, ICON_MULTIPLY)
 
-		GLOB.masked_leg_icons_cache[icon_cache_key] = list(new_leg_icon, new_leg_icon_lower)
-	new_leg_icon = GLOB.masked_leg_icons_cache[icon_cache_key][1]
-	new_leg_icon_lower = GLOB.masked_leg_icons_cache[icon_cache_key][2]
+		GLOB.masked_limb_icons_cache[icon_cache_key] = list(new_leg_icon, new_leg_icon_lower)
+	new_leg_icon = GLOB.masked_limb_icons_cache[icon_cache_key][1]
+	new_leg_icon_lower = GLOB.masked_limb_icons_cache[icon_cache_key][2]
 
 	//this could break layering in oddjob cases, but i'm sure it will work fine most of the time... right?
 	var/mutable_appearance/new_leg_appearance = new(limb_overlay)
@@ -425,16 +467,20 @@ GLOBAL_LIST_EMPTY(masked_leg_icons_cache)
 	var/mutable_appearance/overlays = mutable_appearance('icons/mob/bandage_overlays.dmi', "", -BANDAGE_LAYER)
 	overlays_standing[BANDAGE_LAYER] = overlays
 
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		if(BP.current_gauze && BP.current_gauze.overlay_prefix)
-			var/bp_suffix = BP.body_zone
-			if(BP.bodytype & BODYTYPE_DIGITIGRADE)
+	var/obj/item/bodypart/limb
+	for(var/zone in bodyparts)
+		limb = bodyparts[zone]
+		if(!limb)
+			continue
+		if(limb.current_gauze && limb.current_gauze.overlay_prefix)
+			var/bp_suffix = zone
+			if(limb.bodytype & BODYTYPE_DIGITIGRADE)
 				bp_suffix += "_digitigrade"
-			overlays.add_overlay("[BP.current_gauze.overlay_prefix]_[bp_suffix]")
-		if(BP.current_splint && BP.current_splint.overlay_prefix)
-			var/bp_suffix = BP.body_zone
-			if(BP.bodytype & BODYTYPE_DIGITIGRADE)
+			overlays.add_overlay("[limb.current_gauze.overlay_prefix]_[bp_suffix]")
+		if(limb.current_splint && limb.current_splint.overlay_prefix)
+			var/bp_suffix = zone
+			if(limb.bodytype & BODYTYPE_DIGITIGRADE)
 				bp_suffix += "_digitigrade"
-			overlays.add_overlay("[BP.current_splint.overlay_prefix]_[bp_suffix]")
+			overlays.add_overlay("[limb.current_splint.overlay_prefix]_[bp_suffix]")
 
 	apply_overlay(BANDAGE_LAYER)

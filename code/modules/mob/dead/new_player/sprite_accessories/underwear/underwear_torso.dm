@@ -19,6 +19,10 @@
 	name = "Bra (Alt)"
 	icon_state = "bra_alt"
 
+/datum/sprite_accessory/undershirt/chokerbra
+	name = "Bra (choker)"
+	icon_state = "bra_choker"
+
 /datum/sprite_accessory/undershirt/sportsbra
 	name = "Sports Bra"
 	icon_state = "bra_sports"
@@ -43,14 +47,49 @@
 	name = "Halter Bra"
 	icon_state = "bra_halter"
 
+/datum/sprite_accessory/undershirt/tubetop
+	name = "Tube Top"
+	icon_state = "tubetop"
+
+/datum/sprite_accessory/undershirt/tubetopalt
+	name = "Long Tube Top"
+	icon_state = "tubetop_long"
+
 /datum/sprite_accessory/undershirt/catgirl
 	name = "Catgirl Bra" //The balance must be preserved
 	icon_state = "bra_cat"
 
-/datum/sprite_accessory/undershirt/beekini
-	name = "Bee-Kini Top"
-	icon_state = "beekini"
-	use_static = TRUE
+/datum/sprite_accessory/undershirt/camisole
+	name = "Camisole"
+	icon_state = "camisole"
+
+/datum/sprite_accessory/undershirt/camisleeve
+	name = "Camisole (sleeved)"
+	icon_state = "camisleeve"
+
+/datum/sprite_accessory/undershirt/camisolechoker
+	name = "Camisole (choker)"
+	icon_state = "camisole_choker"
+
+/datum/sprite_accessory/undershirt/spaghettitop
+	name = "Spaghetti Top"
+	icon_state = "spaghettitop"
+
+/datum/sprite_accessory/undershirt/spaghettichoker
+	name = "Spaghetti Top (choker)"
+	icon_state = "spaghetti_choker"
+
+/datum/sprite_accessory/undershirt/onepiece
+	name = "One Piece Swimsuit"
+	icon_state = "onepiece"
+
+/datum/sprite_accessory/undershirt/onepiece_turtleneck
+	name = "One Piece Turtleneck"
+	icon_state = "onepiece_turtleneck"
+
+/datum/sprite_accessory/undershirt/onepiece_compression
+	name = "One Piece Compression Top"
+	icon_state = "compone"
 
 /datum/sprite_accessory/undershirt/tshirt
 	name = "T-Shirt (Greyscale)"
@@ -60,9 +99,41 @@
 	name = "Polo Shirt (Greyscale)"
 	icon_state = "polo"
 
+/datum/sprite_accessory/undershirt/longpolo
+	name = "Long Polo Shirt (Greyscale)"
+	icon_state = "longpolo"
+
 /datum/sprite_accessory/undershirt/shortsleeve
 	name = "Short-sleeved shirt (Greyscale)"
 	icon_state = "shortsleeve"
+
+/datum/sprite_accessory/undershirt/longsleeve
+	name = "Shirt (Greyscale)"
+	icon_state = "longsleeve"
+
+/datum/sprite_accessory/undershirt/compression
+	name = "Compression Shirt (Greyscale)"
+	icon_state = "compsleeve"
+
+/datum/sprite_accessory/undershirt/comptshirt
+	name = "Compression T-shirt (Greyscale)"
+	icon_state = "compshort"
+
+/datum/sprite_accessory/undershirt/comptank
+	name = "Compression Tank Top (Greyscale)"
+	icon_state = "comptank"
+
+/datum/sprite_accessory/undershirt/compcropped
+	name = "Cropped Compression Top (Greyscale)"
+	icon_state = "compcropped"
+
+/datum/sprite_accessory/undershirt/compcroppedlong
+	name = "Cropped Sleeved Compression Top (Greyscale)"
+	icon_state = "compcroppedlong"
+
+/datum/sprite_accessory/undershirt/compcroppedshort
+	name = "Cropped Shortsleeve Compression Top (Greyscale)"
+	icon_state = "compcroppedshort"
 
 /datum/sprite_accessory/undershirt/tanktop
 	name = "Tank Top (Greyscale)"
@@ -72,9 +143,37 @@
 	name = "One Shoulder (Greyscale)"
 	icon_state = "oneshoulder"
 
+/datum/sprite_accessory/undershirt/shoulderless
+	name = "Shoulderless Top (Greyscale)"
+	icon_state = "shoulderless"
+
+/datum/sprite_accessory/undershirt/shortshoulderless
+	name = "Shortsleeve Shoulderless Top (Greyscale)"
+	icon_state = "shoulderlessshort"
+
+/datum/sprite_accessory/undershirt/longshoulderless
+	name = "Long Shoulderless Top (Greyscale)"
+	icon_state = "longshoulder"
+
+/datum/sprite_accessory/undershirt/longshoulderlesschoker
+	name = "Long Shoulderless Top (Greyscale, Choker)"
+	icon_state = "longshoulder_choker"
+
+/datum/sprite_accessory/undershirt/shortlongshoulderless // dude i suck ass at naming
+	name = "Shortsleeve Long Shoulderless Top (Greyscale)"
+	icon_state = "longshouldershort"
+
+/datum/sprite_accessory/undershirt/shortlongshoulderlesschoker //it gets worse
+	name = "Shortsleeve Long Shoulderless Top (Greyscale, Choker)"
+	icon_state = "longshouldershort_choker"
+
 /datum/sprite_accessory/undershirt/turtle
 	name = "Turtleneck (Greyscale)"
 	icon_state = "turtle"
+
+/datum/sprite_accessory/undershirt/turtle_rearless
+	name = "Backless Turtleneck"
+	icon_state = "turtle_rearless"
 
 /datum/sprite_accessory/undershirt/turtle_crop
 	name = "Cropped Turtleneck (Greyscale)"
@@ -83,6 +182,10 @@
 /datum/sprite_accessory/undershirt/turtle_sleeveless
 	name = "Sleeveless Turtleneck (Greyscale)"
 	icon_state = "turtle_sleeveless"
+
+/datum/sprite_accessory/undershirt/turtle_sleevecrop
+	name = "Sleeveless Cropped Turtleneck (Greyscale)"
+	icon_state = "turtle_sleevecrop"
 
 /datum/sprite_accessory/undershirt/turtle_smooth
 	name = "Smooth Turtleneck (Greyscale)"

@@ -2,7 +2,7 @@
 	see_invisible = SEE_INVISIBLE_LIVING
 	sight = 0
 	see_in_dark = 2
-	hud_possible = list(HEALTH_HUD,STATUS_HUD,ANTAG_HUD,NANITE_HUD,DIAG_NANITE_FULL_HUD)
+	hud_possible = list(HEALTH_HUD,STATUS_HUD,ANTAG_HUD)
 	pressure_resistance = 10
 	plane = GAME_PLANE_FOV_HIDDEN
 	flags_1 = SHOW_BEHIND_LARGE_ICONS_1
@@ -11,7 +11,8 @@
 
 	bad_type = /mob/living
 
-	var/resize = 1 ///Badminnery resize
+	///Tracks the current size of the mob in relation to its original size. Use update_transform(resize) to change it.
+	var/current_size = RESIZE_DEFAULT_SIZE
 	var/lastattacker = null
 	var/lastattackerckey = null
 
@@ -20,6 +21,8 @@
 	var/maxHealth = MAX_LIVING_HEALTH
 	/// The mob's current health.
 	var/health = MAX_LIVING_HEALTH
+	/// world.time of our last Life(), so a corpse that skips some ticks catches up on the time it missed
+	var/last_life_time = 0
 
 	//Damage related vars, NOTE: THESE SHOULD ONLY BE MODIFIED BY PROCS
 	var/bruteloss = 0	///Brutal damage caused by brute force (punching, being clubbed by a toolbox ect... this also accounts for pressure damage)
@@ -47,6 +50,8 @@
 	var/mobility_flags = MOBILITY_FLAGS_DEFAULT
 
 	var/resting = FALSE
+	/// Variable to track whether or not the mobs sprite is flipped vertically.
+	var/flipped = FALSE
 
 	/// Variable to track the body position of a mob, regardgless of the actual angle of rotation (usually matching it, but not necessarily).
 	var/body_position = STANDING_UP
@@ -80,8 +85,9 @@
 
 	var/tod = null /// Time of death
 
-	var/on_fire = 0 ///The "Are we on fire?" var
-	var/fire_stacks = 0 ///Tracks how many stacks of fire we have on, max is usually 20
+	/// Helper vars for quick access to firestacks, these should be updated every time firestacks are adjusted
+	var/on_fire = FALSE
+	var/fire_stacks = 0
 
 	var/holder = null //The holder for blood crawling
 	var/ventcrawler = 0 //0 No vent crawling, 1 vent crawling in the nude, 2 vent crawling always
@@ -118,7 +124,7 @@
 
 	var/last_bumped = 0
 	var/unique_name = 0 ///if a mob's name should be appended with an id when created e.g. Mob (666)
-	var/numba = 0 ///the id a mob gets when it's created
+	var/mob_id = 0 ///the id a mob gets when it's created
 
 	var/list/butcher_results = null ///these will be yielded from butchering with a probability chance equal to the butcher item's effectiveness
 	var/list/guaranteed_butcher_results = null ///these will always be yielded from butchering
@@ -184,12 +190,30 @@
 	///Default Y offset
 	var/body_pixel_y_offset = 0
 
+	///The height offset of a mob's maptext due to their current size.
+	var/body_maptext_height_offset = 0
+
 	/// FOV view that is applied from either nativeness or traits
 	var/fov_view
 	/// Native FOV that will be applied if a config is enabled
 	var/native_fov = FOV_90_DEGREES
 	/// Lazy list of FOV traits that will apply a FOV view when handled.
 	var/list/fov_traits
+
+	var/rotate_on_lying = FALSE
+
+	///what multiplicative slowdown we get from turfs currently.
+	var/current_turf_slowdown = 0
+
+	///how much recoil do we experience when shooting. Ideally some.
+	var/recoil_effect = 1 //i hate guncode
+	///how much recoil do we experience from being shot. Ideally some.
+	var/impact_effect = 1
+
+	/// Lazylists of pixel offsets this mob is currently using
+	/// Modify this via add_offsets and remove_offsets,
+	/// NOT directly (and definitely avoid modifying offsets directly)
+	VAR_PRIVATE/list/offsets
 
 	/// World time of the last time this mob heard a radio crackle, to reduce spamminess.
 	COOLDOWN_DECLARE(radio_crackle_cooldown)

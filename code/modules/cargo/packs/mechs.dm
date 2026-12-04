@@ -10,7 +10,7 @@ Completed Suits
 
 /datum/supply_pack/mech/ripley
 	name = "Surplus APLU MK-I"
-	desc = "A worn cargo loader that has aged out of active use. Comes with an attachable drill."
+	desc = "A worn cargo loader that has aged out of active use. Comes with an attached hydraulic clamp."
 	cost = 2000
 	contains = list(
 		/obj/mecha/working/ripley/cargo,
@@ -36,25 +36,6 @@ Build Your Own Suit
 		/obj/item/circuitboard/mecha/ripley/main
 		)
 	crate_name = "APLU construction kit"
-
-/datum/supply_pack/mech/odysseus_parts
-	name = "202r construction kit"
-	desc = "Cybersun Biodynamics' premier solution to on-the-go medical treatment. Some assembly required."
-	cost = 5000
-	contains = list(
-		/obj/item/mecha_parts/chassis/odysseus,
-		/obj/item/mecha_parts/part/odysseus_head,
-		/obj/item/mecha_parts/part/odysseus_torso,
-		/obj/item/mecha_parts/part/odysseus_left_arm,
-		/obj/item/mecha_parts/part/odysseus_right_arm,
-		/obj/item/mecha_parts/part/odysseus_left_leg,
-		/obj/item/mecha_parts/part/odysseus_right_leg,
-		/obj/item/circuitboard/mecha/odysseus/peripherals,
-		/obj/item/circuitboard/mecha/odysseus/main
-		)
-	crate_name = "202r Construction Kit"
-	faction = /datum/faction/syndicate/cybersun
-	faction_discount = 40
 
 /*
 Mech Equipment
@@ -145,21 +126,6 @@ Mech Equipment
 		/obj/item/mecha_parts/mecha_equipment/cable_layer
 	)
 
-/datum/supply_pack/mech/equipment/mech_sleeper
-	name = "Exosuit Mounted Sleeper Kit"
-	desc = "Contains a mounted sleeper device, used for retrieving and stabilizing patients."
-	cost = 1000
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/medical/sleeper
-	)
-
-/datum/supply_pack/mech/equipment/beam_gun
-	name = "Exosuit Beam Gun Kit"
-	desc = "Contains an advanced mounted medical beamgun, capable of alleviating wounds to targets."
-	cost = 7000
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam
-	)
 /datum/supply_pack/mech/equipment/rcs
 	name = "Exosuit RCS kit"
 	desc = "A gas fueled RCS pack, ideal for mechanized space operation."
@@ -232,7 +198,7 @@ Mech Equipment
 	contains = list(
 		/obj/item/mecha_parts/mecha_equipment/conversion_kit/dark_gygax
 	)
-	faction = /datum/faction/syndicate
+	faction = /datum/faction/cybersun
 	faction_discount = 0
 	faction_locked = TRUE
 
@@ -260,106 +226,3 @@ Mech Equipment
 		/obj/item/circuitboard/computer/mech_bay_power_console,
 		/obj/item/circuitboard/machine/mech_recharger
 	)
-
-/*
-weapons
-*/
-
-/datum/supply_pack/mech/weapon
-	name = "Exosuit weapons crate"
-	crate_type = /obj/structure/closet/crate/secure/weapon
-	crate_name = "exosuit weapon crate"
-
-/datum/supply_pack/mech/weapon/pka
-	name = "Exosuit-Mounted Proto-Kinetic Accelerator kit"
-	desc = "A ranged mining attachment for any exosuit."
-	cost = 750
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/energy/mecha_kineticgun
-	)
-
-/*/datum/supply_pack/mech/weapon/carbine
-	name = "Downpour kit"
-	desc = "A rapid fire energy carbine designed for combat usage."
-	cost = 1000
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/energy/carbine
-	)
-
-/datum/supply_pack/mech/weapon/biglaser
-	name = "Solaris kit"
-	desc = "A heavy beam sniper cannon designed for combat usage."
-	cost = 2000
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/energy/laser
-	)*/
-
-/datum/supply_pack/mech/weapon/ion_cannon
-	name = "MK4 ion cannon kit"
-	desc = "Contains a heavy ion cannon for disabling technology in large blasts."
-	cost = 3000
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/energy/ion
-	)
-
-/datum/supply_pack/mech/weapon/scattershot
-	name = "LBX-10 kit"
-	desc = "Contains a \"Scattershot\" gun to mount on combat exosuits."
-	cost = 1750
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/scattershot
-	)
-
-/datum/supply_pack/mech/weapon/lmg
-	name = "UMG-2 kit"
-	desc = "Contains a fully automatic mounted machine gun for combat exosuits."
-	cost = 2250
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/lmg
-	)
-
-/datum/supply_pack/mech/weapon/railgun
-	name = "PR-05 kit"
-	desc = "Contains a plasma railgun to mount on combat exosuits. Be sure to not overcharge it."
-	cost = 2700
-	contains = list(
-		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/railgun
-	)
-	faction = /datum/faction/nt
-	faction_discount = 20
-
-/*
-ammo
-*/
-
-/datum/supply_pack/mech/ammo
-	name = "Exosuit ammo crate"
-	crate_type = /obj/structure/closet/crate/secure/gear
-	crate_name = "exosuit ammo crate"
-
-/datum/supply_pack/mech/ammo/scattershot_ammo
-	name = "LBX-10 ammo box"
-	desc = "Contains a twenty four round box of upscaled buckshot, to be loaded directly in a mounted LBX-10."
-	cost = 750 //24*8*24 = 1536 total damage assuming all rounds connect
-	contains = list(
-		/obj/item/mecha_ammo/scattershot
-	)
-
-/datum/supply_pack/mech/ammo/lmg_ammo
-	name = "UMG-2 ammo box"
-	desc = "Contains a two hundred-round box of heavy ammunition for the UMG-2."
-	cost = 2500 //200*25 = 5000 damage if all rounds connect
-	contains = list(
-		/obj/item/mecha_ammo/lmg
-	)
-
-/datum/supply_pack/mech/ammo/railgun_ammo
-	name = "Railgun ammo box"
-	desc = "A box containing thirty iron-tungsten rods for the PR-05 Plasma Railgun."
-	cost = 900 //60 * 30 = 1800 damage if all rounds connect
-	contains = list(
-		/obj/item/mecha_ammo/railgun_ammo
-	)
-	faction = /datum/faction/nt
-	faction_discount = 20
-

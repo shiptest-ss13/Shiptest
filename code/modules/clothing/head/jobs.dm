@@ -53,7 +53,7 @@
 
 /obj/item/clothing/head/fedora/det_hat/Initialize()
 	. = ..()
-	new /obj/item/reagent_containers/food/drinks/flask/det(src)
+	new /obj/item/reagent_containers/food/drinks/flask/det(pocket || src)
 
 /obj/item/clothing/head/fedora/det_hat/examine_more(mob/user)
 	. = ..()
@@ -102,12 +102,6 @@
 /obj/item/clothing/head/HoS/syndicate
 	name = "syndicate cap"
 	desc = "A black cap fit for a high ranking syndicate officer."
-
-/obj/item/clothing/head/HoS/cybersun
-	name = "cybersun hat"
-	desc = "A crimson-red hat fit for a high ranking cybersun officer."
-	icon_state = "cybersunhat"
-	item_state = "cybersunhat"
 
 /obj/item/clothing/head/HoS/beret/syndicate
 	name = "syndicate beret"

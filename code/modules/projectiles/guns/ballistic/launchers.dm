@@ -2,6 +2,7 @@
 //Put handheld rocket launchers here if someone ever decides to make something so hilarious ~Paprika
 
 /obj/item/gun/ballistic/revolver/grenadelauncher//this is only used for underbarrel grenade launchers at the moment, but admins can still spawn it if they feel like being assholes
+	autowiki_hidden = TRUE //not obtainable afaik
 	desc = "A break-action, single-shot grenade launcher. A compact way to deliver a big boom."
 	name = "grenade launcher"
 	default_ammo_type = /obj/item/ammo_box/magazine/internal/grenadelauncher
@@ -21,20 +22,6 @@
 	..()
 	if(istype(A, /obj/item/ammo_box) || istype(A, /obj/item/ammo_casing))
 		chamber_round()
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/cyborg
-	desc = "A heavy grenade launcher with an oversized 6-shot cylinder."
-	name = "multi grenade launcher"
-	icon = 'icons/mecha/mecha_equipment.dmi'
-	icon_state = "mecha_grenadelnchr"
-	bad_type = /obj/item/gun/ballistic/revolver/grenadelauncher/cyborg
-	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/grenademulti
-	allowed_ammo_types = list(
-		/obj/item/ammo_box/magazine/internal/cylinder/grenademulti,
-	)
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/cyborg/attack_self()
-	return
 
 GLOBAL_LIST_INIT(rpg_scrawlings, list(
 	"\"FRONT TOWARDS ENEMY\"",
@@ -71,12 +58,14 @@ GLOBAL_LIST_INIT(rpg_scrawlings, list(
 	gun_firemodes = list(FIREMODE_SEMIAUTO)
 	burst_size = 1
 	fire_delay = 0.4 SECONDS
+	bad_type = /obj/item/gun/ballistic/rocketlauncher
 
 	weapon_weight = WEAPON_HEAVY
 	w_class = WEIGHT_CLASS_BULKY
 
 	//Bolt
 	bolt_type = BOLT_TYPE_NO_BOLT
+	doesnt_keep_bullet = TRUE
 
 	///Magazine stuff
 	cartridge_wording = "rocket"
@@ -115,19 +104,3 @@ GLOBAL_LIST_INIT(rpg_scrawlings, list(
 
 /obj/item/gun/ballistic/rocketlauncher/attack_self_tk(mob/user)
 	return //too difficult to remove the rocket with TK
-
-/obj/item/gun/ballistic/rocketlauncher/solgov
-	name = "Panzerfaust XII"
-	desc = "The standard recoiless rifle of the Solarian Confederation. Barely varies from previous models."
-
-	icon = 'icons/obj/guns/manufacturer/solararmories/48x32.dmi'
-	lefthand_file = 'icons/obj/guns/manufacturer/solararmories/lefthand.dmi'
-	righthand_file = 'icons/obj/guns/manufacturer/solararmories/righthand.dmi'
-	mob_overlay_icon = 'icons/obj/guns/manufacturer/solararmories/onmob.dmi'
-
-	//recoiless rifles use shells
-	cartridge_wording = "shell"
-
-	icon_state = "panzerfaust"
-	item_state = "panzerfaust"
-	manufacturer = MANUFACTURER_SOLARARMORIES

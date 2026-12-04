@@ -55,7 +55,9 @@ SUBSYSTEM_DEF(throwing)
 	var/speed
 	var/mob/thrower
 	var/diagonals_first
-	var/dist_travelled = 0
+	var/actual_dist_travelled = 0
+	var/dist_travelled_in_gravity = 0
+	var/init_throw_dist
 	var/start_time
 	var/dist_x
 	var/dist_y
@@ -74,7 +76,7 @@ SUBSYSTEM_DEF(throwing)
 /datum/thrownthing/New(thrownthing, target, init_dir, maxrange, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
 	. = ..()
 	src.thrownthing = thrownthing
-	RegisterSignal(thrownthing, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel))
+	RegisterSignal(thrownthing, COMSIG_QDELETING, PROC_REF(on_thrownthing_qdel))
 	src.target_turf = get_turf(target)
 	if(target_turf != target)
 		src.initial_target = WEAKREF(target)
@@ -109,7 +111,6 @@ SUBSYSTEM_DEF(throwing)
 
 /datum/thrownthing/proc/tick()
 	var/atom/movable/AM = thrownthing
-	AM.setMovetype(AM.movement_type | THROWN)
 	if (!isturf(AM.loc) || !AM.throwing)
 		finalize()
 		return
@@ -120,7 +121,7 @@ SUBSYSTEM_DEF(throwing)
 
 	var/atom/movable/actual_target = initial_target?.resolve()
 
-	if(dist_travelled) //to catch sneaky things moving on our tile while we slept
+	if(actual_dist_travelled) //to catch sneaky things moving on our tile while we slept
 		for(var/atom/movable/obstacle as anything in get_turf(thrownthing))
 			if (obstacle == thrownthing || (obstacle == thrower && !ismob(thrownthing)))
 				continue
@@ -135,19 +136,20 @@ SUBSYSTEM_DEF(throwing)
 	last_move = world.time
 
 	//calculate how many tiles to move, making up for any missed ticks.
-	var/tilestomove = CEILING(min(((((world.time+world.tick_lag) - start_time + delayed_time) * speed) - (dist_travelled ? dist_travelled : -1)), speed*MAX_TICKS_TO_MAKE_UP) * (world.tick_lag * SSthrowing.wait), 1)
+	var/tilestomove = CEILING(min(((((world.time+world.tick_lag) - start_time + delayed_time) * speed) - (actual_dist_travelled ? actual_dist_travelled : -1)), speed*MAX_TICKS_TO_MAKE_UP) * (world.tick_lag * SSthrowing.wait), 1)
+	var/thing_has_gravity = AM.has_gravity(AM.loc)
 	while (tilestomove-- > 0)
-		if ((dist_travelled >= maxrange || AM.loc == target_turf) && AM.has_gravity(AM.loc))
+		if ((dist_travelled_in_gravity >= min(maxrange, init_throw_dist) || AM.loc == target_turf) && thing_has_gravity)
 			finalize()
 			return
 
-		if (dist_travelled <= max(dist_x, dist_y)) //if we haven't reached the target yet we home in on it, otherwise we use the initial direction
+		if (actual_dist_travelled <= max(dist_x, dist_y)) //if we haven't reached the target yet we home in on it, otherwise we use the initial direction
 			step = get_step(AM, get_dir(AM, target_turf))
 		else
 			step = get_step(AM, init_dir)
 
 		if (!pure_diagonal && !diagonals_first) // not a purely diagonal trajectory and we don't want all diagonal moves to be done first
-			if (diagonal_error >= 0 && max(dist_x,dist_y) - dist_travelled != 1) //we do a step forward unless we're right before the target
+			if (diagonal_error >= 0 && max(dist_x,dist_y) - actual_dist_travelled != 1) //we do a step forward unless we're right before the target
 				step = get_step(AM, dx)
 			diagonal_error += (diagonal_error < 0) ? dist_x/2 : -dist_y
 
@@ -164,9 +166,14 @@ SUBSYSTEM_DEF(throwing)
 			finalize(TRUE, actual_target)
 			return
 
-		dist_travelled++
+		actual_dist_travelled++
 
-		if (dist_travelled > MAX_THROWING_DIST)
+		thing_has_gravity = AM.has_gravity(AM.loc)
+
+		if(thing_has_gravity)
+			dist_travelled_in_gravity++
+
+		if (actual_dist_travelled > MAX_THROWING_DIST)
 			finalize()
 			return
 
@@ -177,7 +184,6 @@ SUBSYSTEM_DEF(throwing)
 	if(!thrownthing)
 		return
 	thrownthing.throwing = null
-	thrownthing.setMovetype(thrownthing.movement_type & ~THROWN)
 	if (!hit)
 		for (var/atom/movable/obstacle as anything in get_turf(thrownthing)) //looking for our target on the turf we land on.
 			if (obstacle == target)

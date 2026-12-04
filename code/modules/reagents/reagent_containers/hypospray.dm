@@ -16,6 +16,14 @@
 #define COMBAT_SELF_SPRAY 0
 #define COMBAT_SELF_INJECT 0
 
+#define SPENT_PEN_HELPER(pen_path) \
+	/obj/item/reagent_containers/hypospray/##pen_path/empty { \
+		list_reagents = list(); \
+	/obj/item/reagent_containers/hypospray/##pen_path/empty/Initialize(mapload, vol) \
+		. = ..(); \
+		name = "spent [name]"; \
+	}
+
 /obj/item/reagent_containers/hypospray
 	name = "hypospray"
 	desc = "The hypospray is a sterile, air-needle autoinjector for rapid administration of drugs to patients."
@@ -54,7 +62,7 @@
 	var/contained = english_list(injected)
 	log_combat(user, M, "attempted to inject", src, "([contained])")
 
-	if(reagents.total_volume && (ignore_flags || M.can_inject(user, 1))) // Ignore flag should be checked first or there will be an error message.
+	if(reagents.total_volume && (ignore_flags || M.can_inject(user, injection_flags = INJECT_CHECK_PENETRATE_THICK)))
 		to_chat(M, span_warning("You feel a tiny prick!"))
 		to_chat(user, span_notice("You inject [M] with [src]."))
 		playsound(loc, pick('sound/items/hypospray.ogg','sound/items/hypospray2.ogg'), 50, TRUE)
@@ -64,7 +72,7 @@
 		if(M.reagents)
 			var/trans = 0
 			if(!infinite)
-				trans = reagents.trans_to(M, amount_per_transfer_from_this, transfered_by = user, method = INJECT)
+				trans = reagents.trans_to(M, amount_per_transfer_from_this, transfered_by = user, methods = INJECT)
 			else
 				reagents.expose(M, INJECT, fraction)
 				trans = reagents.copy_to(M, amount_per_transfer_from_this)
@@ -88,7 +96,7 @@
 	icon_state = "combat_hypo"
 	volume = 90
 	ignore_flags = 1 // So they can heal their comrades.
-	list_reagents = list(/datum/reagent/medicine/epinephrine = 30, /datum/reagent/medicine/panacea = 30, /datum/reagent/medicine/leporazine = 15, /datum/reagent/medicine/atropine = 15)
+	list_reagents = list(/datum/reagent/medicine/epinephrine = 30, /datum/reagent/medicine/panacea = 30, /datum/reagent/medicine/dimorlin = 15, /datum/reagent/medicine/atropine = 15)
 
 //MediPens
 
@@ -106,7 +114,7 @@
 	reagent_flags = DRAWABLE
 	flags_1 = null
 	list_reagents = list(/datum/reagent/medicine/epinephrine = 10, /datum/reagent/toxin/formaldehyde = 3, /datum/reagent/medicine/chitosan = 2)
-	custom_price = 150
+	custom_price = 75
 	custom_premium_price = 300
 
 /obj/item/reagent_containers/hypospray/medipen/inject(mob/living/M, mob/user)
@@ -131,22 +139,53 @@
 	else
 		. += span_notice("It is spent.")
 
-/obj/item/reagent_containers/hypospray/medipen/stimpack //goliath kiting
-	name = "stimpack medipen"
-	desc = "A rapid way to stimulate your body's adrenaline, allowing for freer movement in restrictive armor."
-	icon_state = "stimpen"
-	item_state = "stimpen"
-	volume = 20
-	amount_per_transfer_from_this = 20
-	list_reagents = list(/datum/reagent/medicine/ephedrine = 10, /datum/reagent/consumable/coffee = 10)
+/obj/item/reagent_containers/hypospray/medipen/gambling
+	name = "unlabeled medipen" // floorpill... 2!
+	desc = "A degraded autoinjector, its faded label revealing absolutely no information regarding its contents."
+	icon_state = "atropen"
+	item_state = "atropen"
+	base_icon_state = "atropen"
+	var/static/list/special_descs = list(
+		"Here's your chance. Do it. Do it now.",
+		"This is almost certainly a terrible idea.",
+		"Don't.")
+	reagent_flags = NO_REACT
+	volume = 0
+	amount_per_transfer_from_this = 0
 
-/obj/item/reagent_containers/hypospray/medipen/stimpack/crisis
-	name = "crisis stimpack"
+/obj/item/reagent_containers/hypospray/medipen/gambling/Initialize()
+	list_reagents = list()
+	var/fun_types = rand(2, 5)
+	for(var/i = 0, i < fun_types, i++)
+		var/fun_quantity = rand(5, 20)
+		list_reagents += list(get_random_reagent_id() = fun_quantity)
+		volume += fun_quantity
+		amount_per_transfer_from_this += fun_quantity
+	. = ..()
+	if(prob(10))
+		desc = pick(special_descs)
+
+/obj/item/reagent_containers/hypospray/medipen/stimpack // goliath kiting // among other uses
+	name = "stimpack"
+	desc = "A cheap, easy to produce cocktail of stimulants, painkillers, and healing agents. The lifeblood of the mining industry. While overuse has been linked to heart problems, they see frequent use recreationally."
 	icon_state = "stimpen"
 	item_state = "stimpen"
 	base_icon_state = "stimpen"
-	desc = "A modified stimulant autoinjector, containing a cocktail of potent nerve excitants and long-release healing chemicals. Designed for use in emergency situations where medical help may be hours or days away."
-	list_reagents = list(/datum/reagent/medicine/stimulants = 5, /datum/reagent/medicine/ephedrine = 5, /datum/reagent/medicine/panacea = 15)
+	custom_price = 100
+	volume = 30
+	amount_per_transfer_from_this = 30
+	list_reagents = list(/datum/reagent/drug/cinesia = 5, /datum/reagent/medicine/tramal = 5, /datum/reagent/medicine/indomide = 10, /datum/reagent/medicine/alvitane = 10)
+
+/obj/item/reagent_containers/hypospray/medipen/stimpack/crisis
+	name = "crisis stimpack"
+	desc = "An autoinjector containing a cocktail of potent stimulants and long-release healing chemicals. Designed for stabilizing and mobilizing patients in emergency situations where medical help may be hours or days away."
+	icon_state = "morphen"
+	item_state = "morphen"
+	base_icon_state = "morphen"
+	custom_price = 200
+	volume = 25
+	amount_per_transfer_from_this = 25
+	list_reagents = list(/datum/reagent/medicine/stimulants = 5, /datum/reagent/drug/cinesia = 5, /datum/reagent/medicine/panacea = 15)
 
 /obj/item/reagent_containers/hypospray/medipen/morphine
 	name = "morphine medipen"
@@ -217,6 +256,18 @@
 		return
 	icon_state = "[base_icon_state][(reagents.total_volume > 0) ? 1 : 0]"
 
+/obj/item/reagent_containers/hypospray/medipen/oculine
+	name = "oculine autoinjector"
+	desc = "An autoinjector designed to promote the repair of the cornea and the retina after damage."
+	list_reagents = list(/datum/reagent/medicine/oculine = 10)
+	custom_price = 100
+
+/obj/item/reagent_containers/hypospray/medipen/inacusiate
+	name = "inacusiate autoinjector"
+	desc = "An autoinjector designed to rapidly restore hearing after acute hearing loss."
+	list_reagents = list(/datum/reagent/medicine/inacusiate = 10)
+	custom_price = 100
+
 /obj/item/reagent_containers/hypospray/medipen/atropine
 	name = "atropine autoinjector"
 	desc = "A rapid way to save a person from a critical injury state!"
@@ -226,12 +277,12 @@
 	list_reagents = list(/datum/reagent/medicine/atropine = 10)
 	custom_price = 100
 
-/obj/item/reagent_containers/hypospray/medipen/pumpup
-	name = "maintenance pump-up"
-	desc = "A ghetto looking autoinjector filled with a cheap adrenaline shot... Great for shrugging off the effects of stunbatons."
+/obj/item/reagent_containers/hypospray/medipen/crapstims
+	name = "handmade autoinjector"
+	desc = "A crudely made injection device claiming to be full of \"ADRENALINE BOOSTER\". Better than nothing?"
 	volume = 15
 	amount_per_transfer_from_this = 15
-	list_reagents = list(/datum/reagent/drug/pumpup = 15)
+	list_reagents = list(/datum/reagent/medicine/ephedrine = 15)
 	icon_state = "maintenance"
 	base_icon_state = "maintenance"
 
@@ -254,14 +305,15 @@
 
 /obj/item/reagent_containers/hypospray/medipen/diphen
 	name = "diphenhydramine injector"
-	desc = "An effective way to stop an allergic reaction."
+	desc = "Contains a dose of antihistimine for suppressing allergic reactions. Drowsiness is a commonly reported side effect - do not use while operating heavy machinery."
 	list_reagents = list(/datum/reagent/medicine/diphenhydramine = 10)
 	volume = 10
 	amount_per_transfer_from_this = 10
+	custom_price = 50
 
 /obj/item/reagent_containers/hypospray/medipen/psicodine
 	name = "psicodine injector"
-	desc = "An injector filled with psicodine, which rapidly stabilizes the mind."
+	desc = "An injector filled with psicodine, a medication which rapidly stabilizes the mind."
 	list_reagents = list(/datum/reagent/medicine/psicodine = 10)
 	volume = 10
 	amount_per_transfer_from_this = 10
@@ -269,7 +321,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/synap
 	name = "synaptizine injector"
-	desc = "A stimulating injector with a shot of synaptizine inside."
+	desc = "An injector containing a dose of synaptizine, a medication that reduces drowsiness and suppresses hallucinations."
 	list_reagents = list(/datum/reagent/medicine/synaptizine = 5)
 	custom_price = 75
 	volume = 5
@@ -279,7 +331,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/antihol
 	name = "antihol injector"
-	desc = "An injector filled with antihol, essential for the binge drinker."
+	desc = "An injector filled with antihol, a medication that rapidly sobers up the patient. Essential for the binge drinker."
 	list_reagents = list(/datum/reagent/medicine/antihol = 10)
 	volume = 10
 	amount_per_transfer_from_this = 10
@@ -287,13 +339,14 @@
 
 /obj/item/reagent_containers/hypospray/medipen/cureall
 	name = "cureall injector"
-	desc = "An injector filled with cureall, a mildly effective healing agent."
+	desc = "An injector filled with cureall, a mild healing agent with little to no side effects."
 	list_reagents = list(/datum/reagent/medicine/cureall = 15)
 	volume = 15
 	amount_per_transfer_from_this = 15
 	icon_state = "morphen"
 	base_icon_state = "morphen"
 	item_state = "morphen"
+	custom_price = 100
 
 /obj/item/reagent_containers/hypospray/medipen/mannitol
 	name = "mannitol injector"
@@ -301,12 +354,22 @@
 	list_reagents = list(/datum/reagent/medicine/mannitol = 15)
 	volume = 15
 	amount_per_transfer_from_this = 15
-	icon_state = "morphen"
-	base_icon_state = "morphen"
-	item_state = "morphen"
+	icon_state = "brainpen"
+	base_icon_state = "brainpen"
+	item_state = "brainpen"
+
+/obj/item/reagent_containers/hypospray/medipen/neurine
+	name = "neurine injector"
+	desc = "An injector filled with neurine, a restorative compound that targets brain trauma."
+	list_reagents = list(/datum/reagent/medicine/neurine = 15)
+	volume = 15
+	amount_per_transfer_from_this = 15
+	icon_state = "brainpen"
+	base_icon_state = "brainpen"
+	item_state = "brainpen"
 
 /obj/item/reagent_containers/hypospray/medipen/badstop
-	name = "Stabilizer injector"
+	name = "stabilizer injector"
 	desc = "A 2-use injector filled with a mix of medical agents, designed to stabilize someone for immediate extraction."
 	list_reagents = list(/datum/reagent/medicine/chitosan = 5, /datum/reagent/medicine/morphine = 10, /datum/reagent/medicine/psicodine = 5, /datum/reagent/medicine/atropine = 10)
 	volume = 30
@@ -317,7 +380,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/badstop/update_icon_state()
 	. = ..()
-	if(reagents.total_volume > 30)
+	if(reagents.total_volume >= 30)
 		icon_state = base_icon_state
 		return
 	icon_state = "[base_icon_state][(reagents.total_volume > 0) ? 1 : 0]"
@@ -351,15 +414,49 @@
 	base_icon_state = "syndipen"
 	item_state = "syndipen"
 
+/obj/item/reagent_containers/hypospray/medipen/mammoth/examine(mob/examiner)
+	. = ..()
+	. += span_notice("While under the effects of mammoth, you can immediately obtain aggressive grabs and punch significantly harder. You can tear the limbs off of people you have grabbed by using disarm intent on the limb.")
+
 /obj/item/reagent_containers/hypospray/medipen/netzach
 	name = "\improper Nesah injector"
 	desc = "A combat injector filled with a tightly curated mixture of regenerative compounds. \"The Fearlessness To Go Forward\" is etched in small text opposite the activator."
-	list_reagents = list(/datum/reagent/medicine/silfrine = 10, /datum/reagent/medicine/ysiltane = 10, /datum/reagent/drug/aranesp = 10, /datum/reagent/medicine/morphine = 10)
+	list_reagents = list(/datum/reagent/medicine/silfrine = 10, /datum/reagent/medicine/ysiltane = 10, /datum/reagent/drug/cinesia = 10, /datum/reagent/medicine/morphine = 10)
 	volume = 40
 	amount_per_transfer_from_this = 40
 	icon_state = "penacid"
 	base_icon_state = "penacid"
 	item_state = "penacid"
+
+/obj/item/reagent_containers/hypospray/medipen/chrono
+	name = "chrono cocktail"
+	desc = "An injector filled with an anomalous time-altering substance. Are you sure this is a good idea?"
+	list_reagents = list(/datum/reagent/drug/chrono = 15)
+	volume = 15
+	amount_per_transfer_from_this = 15
+	icon_state = "chronopen"
+	base_icon_state = "chronopen"
+	item_state = "chronopen"
+
+/obj/item/reagent_containers/hypospray/medipen/chrono/fatal
+	name = "Perfect Kiss"
+	desc = "Romanticism surrounding the final death. The death that cannot be undone. The death that finally kills you. It doesn't look the same when you're staring at it, does it? One plunge of this injector and you'll live. You won't stop living. Then it all ends. Wouldn't that be beautiful?"
+	list_reagents = list(/datum/reagent/drug/chrono = 20)
+	volume = 20
+	amount_per_transfer_from_this = 20
+	icon_state = "chronopen"
+	base_icon_state = "chronopen"
+	item_state = "chronopen"
+
+/obj/item/reagent_containers/hypospray/medipen/assault_pack
+	name = "\improper Assault Pack"
+	desc = "A combat stimulant pack loaded with a dose of an anomalous substance. Keep moving forward. When you fall, everything'll be okay."
+	list_reagents = list(/datum/reagent/drug/chrono = 15, /datum/reagent/drug/cinesia = 10, /datum/reagent/medicine/dimorlin = 10)
+	volume = 35
+	amount_per_transfer_from_this = 35
+	icon_state = "combat_hypo"
+	base_icon_state = "combat_hypo"
+	item_state = "combat_hypo"
 
 /obj/item/reagent_containers/hypospray/medipen/placebatol
 	name = "prescription medipen"
@@ -367,27 +464,28 @@
 	list_reagents = list(/datum/reagent/drug/placebatol = 15)
 	volume = 15
 	amount_per_transfer_from_this = 15
+	custom_price = 50
 
 /obj/item/reagent_containers/hypospray/medipen/ekit
 	name = "emergency first-aid autoinjector"
 	desc = "An epinephrine medipen with extra coagulant and antibiotics to help stabilize bad cuts and burns."
 	volume = 15
 	amount_per_transfer_from_this = 15
-	list_reagents = list(/datum/reagent/medicine/epinephrine = 12, /datum/reagent/medicine/chitosan = 2.5, /datum/reagent/medicine/spaceacillin = 0.5)
+	list_reagents = list(/datum/reagent/medicine/epinephrine = 12, /datum/reagent/medicine/chitosan = 2.5, /datum/reagent/medicine/antibiotic = 0.5)
 
 /obj/item/reagent_containers/hypospray/medipen/blood_loss
 	name = "hypovolemic-response autoinjector"
 	desc = "A medipen designed to stabilize and rapidly reverse severe bloodloss."
 	volume = 15
 	amount_per_transfer_from_this = 15
-	list_reagents = list(/datum/reagent/medicine/epinephrine = 5, /datum/reagent/medicine/chitosan = 2.5, /datum/reagent/iron = 3.5, /datum/reagent/medicine/salglu_solution = 4)
+	list_reagents = list(/datum/reagent/medicine/epinephrine = 2.5, /datum/reagent/medicine/chitosan = 5, /datum/reagent/iron = 3.5, /datum/reagent/medicine/salglu_solution = 4)
 
 //A vial-loaded hypospray. Cartridge-based!
 /obj/item/hypospray/mkii
 	name = "hypospray mk.II"
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "hypo2"
-	desc = "A medical product traditionally manufactured by Nanotrasen and Cybersun, this hypospray takes 30-unit vials as the drug supply for easy swapping."
+	desc = "A class of medical device traditionally manufactured by Matahari Pharmaceutical and Cybersun, this hypospray takes 30-unit vials as the drug supply for easy swapping."
 	w_class = WEIGHT_CLASS_TINY
 	var/list/allowed_containers = list(/obj/item/reagent_containers/glass/bottle/vial/tiny, /obj/item/reagent_containers/glass/bottle/vial/small)
 	var/mode = HYPO_INJECT
@@ -399,7 +497,7 @@
 	var/spray_self = SELF_SPRAY
 	var/inject_self = SELF_INJECT
 	var/quickload = FALSE
-	var/penetrates = TRUE
+	var/inject_flags = INJECT_CHECK_PENETRATE_THICK
 
 /obj/item/hypospray/mkii/brute
 	start_vial = /obj/item/reagent_containers/glass/bottle/vial/small/preloaded/indomide
@@ -416,6 +514,14 @@
 /obj/item/hypospray/mkii/cureall
 	start_vial = /obj/item/reagent_containers/glass/bottle/vial/small/preloaded/cureall
 
+//morphine administered
+/obj/item/hypospray/mkii/morphine
+	start_vial = /obj/item/reagent_containers/glass/bottle/vial/small/preloaded/morphine
+
+/obj/item/hypospray/mkii/chimorph
+	start_vial = /obj/item/reagent_containers/glass/bottle/vial/small/preloaded/chimorph
+
+
 /obj/item/hypospray/mkii/mkiii
 	name = "hypospray mk.III"
 	allowed_containers = list(/obj/item/reagent_containers/glass/bottle/vial/tiny, /obj/item/reagent_containers/glass/bottle/vial/small, /obj/item/reagent_containers/glass/bottle/vial/large)
@@ -427,6 +533,9 @@
 	spray_wait = DELUXE_WAIT_SPRAY
 	spray_self = DELUXE_SELF_SPRAY
 	inject_self = DELUXE_SELF_INJECT
+
+/obj/item/hypospray/mkii/mkiii/empty
+	start_vial = /obj/item/reagent_containers/glass/bottle/vial/large
 
 /obj/item/hypospray/mkii/mkiii/combat
 	name = "combat hypospray mk.II"
@@ -499,7 +608,8 @@
 		to_chat(user, span_notice("This doesn't fit in [src]."))
 		return FALSE
 
-/obj/item/hypospray/mkii/AltClick(mob/user)
+/obj/item/hypospray/mkii/attack_self_secondary(mob/user, modifiers)
+	. = ..()
 	if(vial)
 		vial.attack_self(user)
 
@@ -513,7 +623,6 @@
 	spray_wait = COMBAT_WAIT_SPRAY
 	spray_self = COMBAT_SELF_INJECT
 	inject_self = COMBAT_SELF_SPRAY
-	penetrates = TRUE
 	to_chat(user, "You overcharge [src]'s control circuit.")
 	obj_flags |= EMAGGED
 	return TRUE
@@ -537,7 +646,7 @@
 	var/mob/living/L
 	if(isliving(target))
 		L = target
-		if(!penetrates && !L.can_inject(user, 1)) //This check appears another four times, since otherwise the penetrating sprays will break in do_after.
+		if(!L.can_inject(user, injection_flags = inject_flags)) //This check appears another four times, since otherwise the penetrating sprays will break in do_after.
 			return
 
 	if(!L && !target.is_injectable()) //only checks on non-living mobs, due to how can_inject() handles
@@ -569,8 +678,6 @@
 										span_userdanger("[user] is trying to inject [L] with [src]!"))
 						if(!do_after(user, inject_wait, L))
 							return
-						if(!penetrates && !L.can_inject(user, 1))
-							return
 						if(!vial.reagents.total_volume)
 							return
 						if(L.reagents.total_volume >= L.reagents.maximum_volume)
@@ -579,8 +686,6 @@
 										span_userdanger("[user] uses the [src] on [L]!"))
 					else
 						if(!do_after(user, inject_self, L))
-							return
-						if(!penetrates && !L.can_inject(user, 1))
 							return
 						if(!vial.reagents.total_volume)
 							return
@@ -591,7 +696,7 @@
 
 				var/fraction = min(vial.amount_per_transfer_from_this/vial.reagents.total_volume, 1)
 				vial.reagents.expose(L, INJECT, fraction)
-				vial.reagents.trans_to(target, vial.amount_per_transfer_from_this, method = INJECT)
+				vial.reagents.trans_to(target, vial.amount_per_transfer_from_this, methods = INJECT)
 				if(vial.amount_per_transfer_from_this >= 15)
 					playsound(loc,'sound/items/hypospray_long.ogg',50, 1, -1)
 				if(vial.amount_per_transfer_from_this < 15)
@@ -605,8 +710,6 @@
 										span_userdanger("[user] is trying to spray [L] with [src]!"))
 						if(!do_after(user, spray_wait, L))
 							return
-						if(!penetrates && !L.can_inject(user, 1))
-							return
 						if(!vial.reagents.total_volume)
 							return
 						if(L.reagents.total_volume >= L.reagents.maximum_volume)
@@ -616,8 +719,6 @@
 					else
 						if(!do_after(user, spray_self, L))
 							return
-						if(!penetrates && !L.can_inject(user, 1))
-							return
 						if(!vial.reagents.total_volume)
 							return
 						if(L.reagents.total_volume >= L.reagents.maximum_volume)
@@ -626,7 +727,7 @@
 						L.log_message("<font color='orange'>applied [src] to  themselves ([contained]).</font>", INDIVIDUAL_ATTACK_LOG)
 				var/fraction = min(vial.amount_per_transfer_from_this/vial.reagents.total_volume, 1)
 				vial.reagents.expose(L, PATCH, fraction)
-				vial.reagents.trans_to(target, vial.amount_per_transfer_from_this, method = PATCH)
+				vial.reagents.trans_to(target, vial.amount_per_transfer_from_this, methods = PATCH)
 				if(vial.amount_per_transfer_from_this >= 15)
 					playsound(loc,'sound/items/hypospray_long.ogg',50, 1, -1)
 				if(vial.amount_per_transfer_from_this < 15)
@@ -638,7 +739,7 @@
 
 /obj/item/hypospray/mkii/attack_self(mob/living/user)
 	if(user)
-		if(user.incapacitated())
+		if(user.is_incapacitated())
 			return
 		else if(!vial)
 			to_chat(user, "This Hypo needs to be loaded first!")
@@ -673,15 +774,15 @@
 			to_chat(M, "[src] is now set to spray contents on application.")
 
 /obj/item/reagent_containers/hypospray/medipen/survival
-	name = "survival stimpak"
-	desc = "A medical cocktail for surviving in the harshest of environments, quickly heals and inhibits pain to help overcome extreme conditions. WARNING: Frequent use has long-term side effects."
+	name = "LIFEPEN emergency stimpack"
+	desc = "A previously-widespread model of medical injector. Capable of restoring extreme wounding in a very short amount of time. Infamous for being both excruciatingly painful and addictive. A label reads: \"EMERGENCY USE ONLY! USE WITH CAUTION!\""
 	icon_state = "stimpen"
 	item_state = "stimpen"
 	base_icon_state = "stimpen"
 	custom_price = 500
-	volume = 35
+	volume = 36
 	amount_per_transfer_from_this = 36
-	list_reagents = list(/datum/reagent/medicine/epinephrine = 5.5, /datum/reagent/medicine/hunter_extract = 3, /datum/reagent/drug/methamphetamine = 2, /datum/reagent/medicine/morphine = 0.5, /datum/reagent/medicine/leporazine = 6, /datum/reagent/medicine/salglu_solution = 8, /datum/reagent/medicine/ysiltane = 5, /datum/reagent/medicine/silfrine = 5)
+	list_reagents = list(/datum/reagent/medicine/epinephrine = 5.5, /datum/reagent/medicine/hunter_extract = 3, /datum/reagent/drug/rahkrahene = 2, /datum/reagent/medicine/morphine = 0.5, /datum/reagent/medicine/leporazine = 6, /datum/reagent/medicine/salglu_solution = 8, /datum/reagent/medicine/ysiltane = 5, /datum/reagent/medicine/silfrine = 5)
 
 #undef HYPO_SPRAY
 #undef HYPO_INJECT
