@@ -140,7 +140,7 @@
 		return
 
 /datum/wound/burn/flesh/on_synthflesh(amount) // the reagents themselves already multiply the 'amount' arg passed here, no need to do it again
-	flesh_healing += amount // btw synthflesh is 0.5x
+	flesh_healing += amount // btw synthflesh is 1x
 
 /// When a -tane chem is applied to the victim, we call this.
 /datum/wound/burn/flesh/on_tane(amount)
