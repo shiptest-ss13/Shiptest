@@ -26,7 +26,7 @@
 	bullet_skin = "trac"
 	projectile_type = /obj/projectile/bullet/a8_50r/trac
 
-// 8x58mm Caseless (SSG-669C)
+// 8x58mm Caseless (Jura)
 
 /obj/item/ammo_casing/caseless/a858
 	name = "8x58mm caseless round"
@@ -70,7 +70,7 @@
 	bullet_skin = "rubber"
 	projectile_type = /obj/projectile/bullet/a556_42/rubber
 
-// 7.62x40mm CLIP (SKM Rifles)
+// 7.62x40mm CLIP (FA2 Rifles)
 
 /obj/item/ammo_casing/a762_40
 	name = "7.62x40mm CLIP bullet casing"

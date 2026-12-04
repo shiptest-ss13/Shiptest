@@ -43,17 +43,21 @@ Bonus
 	if(A.properties["transmittable"] >= 8) //extra stamina damage
 		pain = TRUE
 
-/datum/symptom/flesh_eating/Activate(datum/disease/advance/A)
+/datum/symptom/flesh_eating/Activate(datum/disease/advance/advanced_disease)
 	if(!..())
 		return
-	var/mob/living/M = A.affected_mob
-	switch(A.stage)
+	var/mob/living/carbon/affected_mob = advanced_disease.affected_mob
+	switch(advanced_disease.stage)
 		if(2,3)
 			if(prob(base_message_chance))
-				to_chat(M, span_warning("[pick("You feel a sudden pain across your body.", "Drops of blood appear suddenly on your skin.")]"))
+				to_chat(affected_mob, span_warning("[pick("You feel a sudden pain across your body.", "Drops of blood appear suddenly on your skin.")]"))
+			affected_mob.cause_pain(BODY_ZONES_ALL, 3 * (pain ? 2 : 1))
+			affected_mob.flash_pain_overlay(1, 2 SECONDS)
 		if(4,5)
-			to_chat(M, span_userdanger("[pick("You cringe as a violent pain takes over your body.", "It feels like your body is eating itself inside out.", "IT HURTS.")]"))
-			Flesheat(M, A)
+			to_chat(affected_mob, span_userdanger("[pick("You cringe as a violent pain takes over your body.", "It feels like your body is eating itself inside out.", "IT HURTS.")]"))
+			Flesheat(affected_mob, advanced_disease)
+			affected_mob.cause_pain(BODY_ZONES_ALL, 12 * (pain ? 2 : 1))
+			affected_mob.flash_pain_overlay(2, 2 SECONDS)
 
 /datum/symptom/flesh_eating/proc/Flesheat(mob/living/M, datum/disease/advance/A)
 	var/get_damage = rand(15,25) * power

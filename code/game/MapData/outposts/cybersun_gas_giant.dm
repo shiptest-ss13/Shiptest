@@ -11,7 +11,7 @@
 
 /turf/open/cybersun_outpost_exterior
 	name = "gas giant"
-	desc = "The gravitic bubble that protects 1000 Eyes Perch from the winds of Orucati's Rest has the side-effect of compressing down the gas giant's atmosphere into something <i>almost</i> walkable. If you're a moron with a death-wish."
+	desc = "The gravitic bubble that protects 1000 Eyes Perch from the winds of Artena has the side-effect of compressing down the gas giant's atmosphere into something <i>almost</i> walkable. If you're a moron with a death-wish."
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	planetary_atmos = TRUE
 	icon = 'icons/turf/floors.dmi'
@@ -102,7 +102,7 @@
 	canSmoothWith = null
 
 /obj/structure/elevator_platform/tile/bamboo_hatch
-	icon = 'icons/turf/floors/suns.dmi'
+	icon = 'icons/turf/floors/fancy.dmi'
 	icon_state = "lighthatched"
 	base_icon_state = "lighthatched"
 	color = WOOD_COLOR_PALE2
@@ -165,7 +165,7 @@ CYBERSUN_OUTPOST_TURF_HELPER(plasteel/mono/dark)
 CYBERSUN_OUTPOST_TURF_HELPER(plasteel/patterned/brushed)
 CYBERSUN_OUTPOST_TURF_HELPER(plasteel/patterned/grid/dark)
 CYBERSUN_OUTPOST_TURF_HELPER(plasteel/tech/techmaint)
-CYBERSUN_OUTPOST_TURF_HELPER(suns/hatch/bamboo)
+CYBERSUN_OUTPOST_TURF_HELPER(fancy/hatch/bamboo)
 CYBERSUN_OUTPOST_TURF_HELPER(plasteel/tech)
 CYBERSUN_OUTPOST_TURF_HELPER(hangar)
 CYBERSUN_OUTPOST_TURF_HELPER(engine/hull/reinforced)
@@ -177,3 +177,4 @@ CYBERSUN_OUTPOST_TURF_HELPER(engine/hull/reinforced)
 	baseturfs = /turf/open/water/csoutpost
 	planetary_atmos = FALSE
 	color = "#8ac7e6"
+	fishing_datum = null

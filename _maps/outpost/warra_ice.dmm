@@ -161,9 +161,6 @@
 /turf/open/floor/plasteel/patterned,
 /area/outpost/vacant_rooms/shop)
 "aL" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -171,8 +168,11 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/white,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/warning{
+	dir = 6
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "aQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -589,11 +589,11 @@
 /turf/open/floor/plating,
 /area/outpost/maintenance/port)
 "cJ" = (
-/obj/effect/turf_decal/corner/opaque/blue/border,
-/obj/effect/turf_decal/siding/white,
 /obj/machinery/light/directional/south,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/warning,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "cM" = (
 /obj/structure/table/wood/reinforced,
@@ -1536,6 +1536,11 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/outpost/vacant_rooms/shop)
+"hQ" = (
+/obj/machinery/firealarm/directional/north,
+/obj/machinery/camera/autoname/directional/west,
+/turf/open/floor/carpet/cyan,
+/area/outpost/medical)
 "hR" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 10
@@ -2050,17 +2055,15 @@
 	},
 /area/outpost/maintenance/starboard)
 "kp" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/end{
-	dir = 8
-	},
-/obj/effect/turf_decal/corner/opaque/blue/border{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 8
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "kq" = (
 /obj/structure/flora/tree/pine,
@@ -2245,6 +2248,12 @@
 /obj/effect/turf_decal/borderfloor,
 /turf/open/floor/plasteel/patterned/ridged,
 /area/outpost/vacant_rooms/shop)
+"lh" = (
+/obj/machinery/vending/wallmed{
+	pixel_y = 26
+	},
+/turf/open/floor/carpet/cyan,
+/area/outpost/medical)
 "li" = (
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/dorm)
@@ -2266,6 +2275,13 @@
 /obj/item/radio/intercom/directional/north,
 /turf/open/floor/plasteel/tech,
 /area/outpost/vacant_rooms/shop)
+"lr" = (
+/obj/machinery/light/directional/north,
+/obj/machinery/autodoc_vendor,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
+/area/outpost/medical)
 "ls" = (
 /obj/structure/table,
 /obj/item/toy/cards/deck{
@@ -2284,9 +2300,6 @@
 /turf/open/floor/plasteel/tech/techmaint,
 /area/outpost/maintenance/starboard)
 "lB" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
-	dir = 1
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -2296,7 +2309,11 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 10
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 4
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "lE" = (
 /obj/effect/decal/cleanable/glass{
@@ -2602,12 +2619,14 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/outpost/security/armory)
 "mH" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/end,
-/obj/effect/turf_decal/siding/white/corner,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 6
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "mJ" = (
 /obj/effect/turf_decal/borderfloor/full,
@@ -2625,6 +2644,13 @@
 "mK" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/outpost/maintenance/port)
+"mM" = (
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 9
+	},
+/turf/open/floor/plasteel/lightgrey,
+/area/outpost/medical)
 "mR" = (
 /obj/machinery/light/floor/hangar,
 /turf/open/floor/hangar/warra_outpost/lit,
@@ -3370,16 +3396,18 @@
 /turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
 /area/outpost/operations)
 "ry" = (
-/obj/effect/turf_decal/corner/opaque/blue/border{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 6
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/corner,
+/obj/effect/turf_decal/trimline/transparent/white/filled/corner{
+	dir = 1
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "rz" = (
 /obj/effect/turf_decal/industrial/hatch/yellow,
@@ -3438,9 +3466,6 @@
 /turf/open/floor/plating,
 /area/outpost/maintenance/starboard)
 "sa" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 6
-	},
 /obj/machinery/firealarm/directional/south,
 /obj/structure/rack,
 /obj/item/newspaper{
@@ -3451,7 +3476,9 @@
 	pixel_x = -7;
 	pixel_y = 6
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
 /area/outpost/medical)
 "sf" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3478,6 +3505,13 @@
 /obj/structure/grille,
 /turf/open/floor/plating,
 /area/outpost/engineering/atmospherics)
+"sl" = (
+/obj/machinery/autodoc,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/obj/effect/turf_decal/industrial/hatch/blue,
+/turf/open/floor/plasteel/mono,
+/area/outpost/medical)
 "st" = (
 /obj/structure/closet/crate/bin,
 /turf/open/floor/plasteel/telecomms_floor,
@@ -3751,11 +3785,10 @@
 /obj/structure/chair/bench/blue{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/white{
-	dir = 6
-	},
 /obj/machinery/light/directional/east,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
 /area/outpost/medical)
 "tT" = (
 /obj/effect/turf_decal/industrial/warning/fulltile,
@@ -3778,8 +3811,11 @@
 /turf/open/floor/plasteel/dark,
 /area/outpost/cargo/smeltery)
 "tV" = (
-/obj/machinery/light/directional/north,
-/turf/open/floor/carpet/cyan,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 1
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "tZ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -4763,14 +4799,12 @@
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/bar)
 "yL" = (
-/obj/effect/turf_decal/corner/opaque/blue/bordercee{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/white{
+/obj/structure/closet/crate/bin,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
 	dir = 10
 	},
-/obj/structure/closet/crate/bin,
-/turf/open/floor/plasteel/white,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "yO" = (
 /obj/effect/turf_decal/borderfloor{
@@ -5729,16 +5763,11 @@
 /turf/open/floor/plasteel/tech,
 /area/outpost/maintenance/port)
 "Ds" = (
-/obj/machinery/vending/wallmed{
-	pixel_y = 26
-	},
-/obj/effect/turf_decal/corner/opaque/blue/border{
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/white{
-	dir = 1
-	},
-/turf/open/floor/plasteel/white,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "Dt" = (
 /obj/structure/table/reinforced,
@@ -6354,14 +6383,12 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/outpost/vacant_rooms/office)
 "GH" = (
-/obj/effect/turf_decal/corner/opaque/blue/border{
-	dir = 10
-	},
-/obj/effect/turf_decal/siding/white{
-	dir = 10
-	},
 /obj/machinery/vending/coffee,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 10
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "GI" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -6786,8 +6813,11 @@
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/lounge)
 "Jd" = (
-/obj/machinery/firealarm/directional/north,
-/turf/open/floor/carpet/cyan,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/end{
+	dir = 4
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "Je" = (
 /obj/machinery/vending/cigarette,
@@ -6800,10 +6830,9 @@
 /obj/structure/chair/bench/blue{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/white{
-	dir = 4
-	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
 /area/outpost/medical)
 "Ji" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -7112,14 +7141,12 @@
 /turf/open/floor/plasteel,
 /area/outpost/crew/bar)
 "KB" = (
-/obj/effect/turf_decal/corner/opaque/blue/border{
-	dir = 1
-	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "KC" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -7287,6 +7314,14 @@
 	},
 /turf/open/floor/plasteel/mono,
 /area/outpost/crew/bathroom)
+"Ll" = (
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 9
+	},
+/obj/machinery/vending/outpost_pharmacy,
+/turf/open/floor/plasteel/lightgrey,
+/area/outpost/medical)
 "Lm" = (
 /obj/structure/chair/bench/blue{
 	dir = 8
@@ -7800,12 +7835,6 @@
 /area/outpost/exterior/warra)
 "NA" = (
 /obj/structure/table,
-/obj/effect/turf_decal/trimline/opaque/blue/filled/end{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/white{
-	dir = 4
-	},
 /obj/machinery/power/apc/auto_name/directional/east,
 /obj/structure/cable{
 	icon_state = "0-8"
@@ -7815,7 +7844,9 @@
 	dir = 4;
 	pixel_x = -2
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
 /area/outpost/medical)
 "NC" = (
 /obj/effect/turf_decal/siding/white/end{
@@ -8327,14 +8358,11 @@
 /turf/open/floor/plasteel/dark,
 /area/outpost/vacant_rooms/office)
 "Rp" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/end{
-	dir = 1
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 4
 	},
-/obj/effect/turf_decal/siding/white{
-	dir = 1
-	},
-/obj/machinery/camera/autoname/directional/north,
-/turf/open/floor/plasteel/white,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "Rq" = (
 /obj/structure/chair/sofa/blue/corpo/right/directional/south,
@@ -9140,6 +9168,9 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/outpost/maintenance/starboard)
+"Vb" = (
+/turf/closed/indestructible/edge,
+/area/space)
 "Vg" = (
 /obj/structure/chair/pew/left{
 	dir = 4
@@ -9171,20 +9202,14 @@
 /turf/open/floor/carpet/cyan,
 /area/outpost/medical)
 "VB" = (
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
-	dir = 1
-	},
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner,
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 4
+	},
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "VE" = (
 /obj/effect/turf_decal/trimline/opaque/nsorange/corner{
@@ -9412,6 +9437,14 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/outpost/crew/bar)
+"Xa" = (
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/transparent/white/filled/corner,
+/turf/open/floor/plasteel/lightgrey,
+/area/outpost/medical)
 "Xd" = (
 /obj/machinery/cryopod,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -9450,16 +9483,11 @@
 /turf/open/floor/plasteel/patterned,
 /area/outpost/crew/cryo)
 "Xi" = (
-/obj/effect/turf_decal/corner/opaque/blue/border{
-	dir = 1
-	},
-/obj/effect/turf_decal/trimline/opaque/blue/filled/corner{
+/obj/effect/turf_decal/corner/transparent/blue/full,
+/obj/effect/turf_decal/trimline/transparent/white/filled/corner{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/white/corner{
-	dir = 8
-	},
-/turf/open/floor/plasteel/white,
+/turf/open/floor/plasteel/lightgrey,
 /area/outpost/medical)
 "Xk" = (
 /obj/structure/table,
@@ -9701,13 +9729,12 @@
 /obj/structure/chair/bench/blue{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/white{
-	dir = 5
-	},
 /obj/structure/sign/poster/official/random{
 	pixel_x = 32
 	},
-/turf/open/floor/plasteel/white,
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/turf/open/floor/plasteel/mono,
 /area/outpost/medical)
 "Yj" = (
 /obj/structure/sign/poster/official/random{
@@ -10097,282 +10124,303 @@
 /area/outpost/vacant_rooms/shop)
 
 (1,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-KY
-CD
-CD
-CD
-KY
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
 "}
 (2,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-ks
-ks
-ks
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
 "}
 (3,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-ks
-ks
-ks
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
 "}
 (4,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10425,9 +10473,9 @@ Rj
 Rj
 Rj
 KY
-qk
-ks
-IC
+CD
+CD
+CD
 KY
 Rj
 Rj
@@ -10463,8 +10511,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (5,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10555,8 +10609,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (6,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10647,8 +10707,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (7,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10660,18 +10726,18 @@ Rj
 Rj
 Rj
 Rj
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
 Rj
 Rj
-wl
-wl
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
 Rj
 Rj
 Rj
@@ -10701,9 +10767,9 @@ Rj
 Rj
 Rj
 KY
+qk
 ks
-ks
-ks
+IC
 KY
 Rj
 Rj
@@ -10739,8 +10805,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (8,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10752,19 +10824,19 @@ Rj
 Rj
 Rj
 Rj
-QL
-QL
-Lh
-QL
-QL
-QL
-Lh
-QL
-QL
-QL
-wl
-wl
-QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
 Rj
 Rj
 Rj
@@ -10831,8 +10903,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (9,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -10844,21 +10922,21 @@ Rj
 Rj
 Rj
 Rj
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-wl
-wl
-QL
-QL
-QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
 Rj
 Rj
 Rj
@@ -10923,8 +11001,308 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
 (10,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+Rj
+Rj
+wl
+wl
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+KY
+ks
+ks
+ks
+KY
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(11,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+Lh
+QL
+QL
+QL
+Lh
+QL
+QL
+QL
+wl
+wl
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+ks
+ks
+ks
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(12,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+wl
+wl
+QL
+QL
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+ks
+ks
+ks
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(13,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11015,319 +11393,14 @@ Rj
 Rj
 Rj
 Rj
-"}
-(11,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-lJ
-QL
-QL
-QL
-Lh
-QL
-QL
-Lh
-QL
-QL
-QL
-wl
-wl
-QL
-QL
-QL
-Lh
-QL
-QL
-QL
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-ks
-ks
-ks
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-"}
-(12,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-wl
-wl
-wl
-QL
-QL
-QL
-QL
-QL
-CP
-QL
-QL
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-ks
-ks
-ks
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-"}
-(13,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-CP
-QL
-wl
-wl
-wl
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-KY
-CD
-CD
-CD
-KY
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
+Vb
+Vb
+Vb
 "}
 (14,1,1) = {"
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-QL
-QL
-Lh
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-wl
-wl
-wl
-wl
-QL
-Lh
-QL
-QL
-Lh
-QL
-QL
-Lh
-QL
-QL
-QL
-Rj
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11339,21 +11412,50 @@ Rj
 Rj
 Rj
 lJ
-Rj
-Rj
-Rj
-QL
-QL
-xi
 QL
 QL
 QL
-xi
+Lh
+QL
+QL
+Lh
+QL
+QL
+QL
+wl
+wl
+QL
+QL
+QL
+Lh
+QL
+QL
 QL
 Rj
 Rj
 Rj
-lJ
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+ks
+ks
+ks
 Rj
 Rj
 Rj
@@ -11383,8 +11485,22 @@ Rj
 Rj
 Rj
 Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
 "}
 (15,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
 Rj
 Rj
 Rj
@@ -11401,7 +11517,6 @@ QL
 QL
 QL
 QL
-Lh
 QL
 QL
 wl
@@ -11412,39 +11527,7 @@ QL
 QL
 QL
 QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-Rj
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-zq
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
+CP
 QL
 QL
 Rj
@@ -11468,6 +11551,9 @@ Rj
 Rj
 Rj
 Rj
+ks
+ks
+ks
 Rj
 Rj
 Rj
@@ -11475,8 +11561,42 @@ Rj
 Rj
 Rj
 Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
 "}
 (16,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11485,6 +11605,10 @@ Rj
 Rj
 Rj
 Rj
+Rj
+Rj
+QL
+QL
 QL
 QL
 QL
@@ -11492,9 +11616,6 @@ QL
 QL
 QL
 CP
-QL
-QL
-QL
 QL
 wl
 wl
@@ -11503,16 +11624,11 @@ QL
 QL
 QL
 QL
-CP
-Lh
 QL
 QL
 QL
 QL
 QL
-CP
-QL
-QL
 Rj
 Rj
 Rj
@@ -11520,29 +11636,23 @@ Rj
 Rj
 Rj
 Rj
-QL
-QL
-zq
-QL
-QL
-QL
-CP
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-QL
-zq
-QL
-QL
-CP
-QL
-QL
-QL
-lJ
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+KY
+CD
+CD
+CD
+KY
 Rj
 Rj
 Rj
@@ -11567,8 +11677,318 @@ Rj
 Rj
 Rj
 Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
 "}
 (17,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+Lh
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+wl
+wl
+wl
+wl
+QL
+Lh
+QL
+QL
+Lh
+QL
+QL
+Lh
+QL
+QL
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+lJ
+Rj
+Rj
+Rj
+QL
+QL
+xi
+QL
+QL
+QL
+xi
+QL
+Rj
+Rj
+Rj
+lJ
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(18,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+Lh
+QL
+QL
+wl
+wl
+wl
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+zq
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(19,1,1) = {"
+Vb
+Vb
+Vb
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+QL
+QL
+QL
+QL
+CP
+QL
+QL
+QL
+QL
+wl
+wl
+wl
+QL
+QL
+QL
+QL
+CP
+Lh
+QL
+QL
+QL
+QL
+QL
+CP
+QL
+QL
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+QL
+QL
+zq
+QL
+QL
+QL
+CP
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+QL
+zq
+QL
+QL
+CP
+QL
+QL
+QL
+lJ
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Rj
+Vb
+Vb
+Vb
+"}
+(20,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11659,8 +12079,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(18,1,1) = {"
+(21,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11751,8 +12177,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(19,1,1) = {"
+(22,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11843,8 +12275,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(20,1,1) = {"
+(23,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -11935,8 +12373,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(21,1,1) = {"
+(24,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12027,8 +12471,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(22,1,1) = {"
+(25,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12119,8 +12569,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(23,1,1) = {"
+(26,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12211,8 +12667,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(24,1,1) = {"
+(27,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12303,8 +12765,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(25,1,1) = {"
+(28,1,1) = {"
+Vb
+Vb
+Vb
 KY
 KY
 Rj
@@ -12348,7 +12816,7 @@ QL
 QL
 QL
 QL
-QL
+tc
 tc
 tc
 tc
@@ -12395,8 +12863,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(26,1,1) = {"
+(29,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ob
 ks
@@ -12438,12 +12912,12 @@ QL
 QL
 QL
 CP
-QL
 QL
 tc
 tc
 mZ
 Hl
+Ll
 yL
 tc
 tc
@@ -12487,8 +12961,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(27,1,1) = {"
+(30,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ks
 ks
@@ -12531,11 +13011,11 @@ Lh
 QL
 QL
 QL
-QL
 tc
-Jd
+hQ
 Vz
 bQ
+tV
 Xi
 GH
 tc
@@ -12579,8 +13059,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(28,1,1) = {"
+(31,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ZF
 ks
@@ -12622,12 +13108,12 @@ ba
 QL
 QL
 QL
-QL
-QL
 tc
-tV
+tc
+lh
 uX
 Xk
+tV
 KB
 cJ
 tc
@@ -12671,8 +13157,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(29,1,1) = {"
+(32,1,1) = {"
+Vb
+Vb
+Vb
 KY
 KY
 Rj
@@ -12714,9 +13206,9 @@ lJ
 QL
 CP
 QL
-QL
-QL
 tc
+sl
+mM
 Ds
 kp
 ry
@@ -12763,8 +13255,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(30,1,1) = {"
+(33,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12806,9 +13304,9 @@ Rj
 QL
 QL
 zq
-QL
-QL
 tc
+lr
+Xa
 Rp
 VB
 mH
@@ -12855,8 +13353,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(31,1,1) = {"
+(34,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12898,9 +13402,9 @@ Rj
 QL
 QL
 QL
-QL
-QL
 tc
+sl
+Jd
 Yi
 NA
 tO
@@ -12947,8 +13451,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(32,1,1) = {"
+(35,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -12990,8 +13500,8 @@ Rj
 QL
 QL
 Rj
-Rj
-Rj
+tc
+tc
 tc
 tc
 tc
@@ -13039,8 +13549,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(33,1,1) = {"
+(36,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13131,8 +13647,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(34,1,1) = {"
+(37,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13223,8 +13745,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(35,1,1) = {"
+(38,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13315,8 +13843,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(36,1,1) = {"
+(39,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13407,8 +13941,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(37,1,1) = {"
+(40,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13499,8 +14039,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(38,1,1) = {"
+(41,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13591,8 +14137,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(39,1,1) = {"
+(42,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13683,8 +14235,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(40,1,1) = {"
+(43,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13775,8 +14333,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(41,1,1) = {"
+(44,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13867,8 +14431,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(42,1,1) = {"
+(45,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -13959,8 +14529,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(43,1,1) = {"
+(46,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14051,8 +14627,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(44,1,1) = {"
+(47,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14143,8 +14725,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(45,1,1) = {"
+(48,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14235,8 +14823,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(46,1,1) = {"
+(49,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14327,8 +14921,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(47,1,1) = {"
+(50,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14419,8 +15019,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(48,1,1) = {"
+(51,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14511,8 +15117,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(49,1,1) = {"
+(52,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14603,8 +15215,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(50,1,1) = {"
+(53,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14695,8 +15313,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(51,1,1) = {"
+(54,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14787,8 +15411,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(52,1,1) = {"
+(55,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14879,8 +15509,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(53,1,1) = {"
+(56,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -14971,8 +15607,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(54,1,1) = {"
+(57,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15063,8 +15705,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(55,1,1) = {"
+(58,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15155,8 +15803,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(56,1,1) = {"
+(59,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15247,8 +15901,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(57,1,1) = {"
+(60,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15339,8 +15999,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(58,1,1) = {"
+(61,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15431,8 +16097,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(59,1,1) = {"
+(62,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15523,8 +16195,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(60,1,1) = {"
+(63,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15615,8 +16293,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(61,1,1) = {"
+(64,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15707,8 +16391,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(62,1,1) = {"
+(65,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15799,8 +16489,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(63,1,1) = {"
+(66,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15891,8 +16587,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(64,1,1) = {"
+(67,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -15983,8 +16685,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(65,1,1) = {"
+(68,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16075,8 +16783,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(66,1,1) = {"
+(69,1,1) = {"
+Vb
+Vb
+Vb
 KY
 KY
 Rj
@@ -16167,8 +16881,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(67,1,1) = {"
+(70,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ob
 ks
@@ -16259,8 +16979,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(68,1,1) = {"
+(71,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ks
 ks
@@ -16351,8 +17077,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(69,1,1) = {"
+(72,1,1) = {"
+Vb
+Vb
+Vb
 SA
 ZF
 ks
@@ -16443,8 +17175,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(70,1,1) = {"
+(73,1,1) = {"
+Vb
+Vb
+Vb
 KY
 KY
 Rj
@@ -16535,8 +17273,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(71,1,1) = {"
+(74,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16627,8 +17371,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(72,1,1) = {"
+(75,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16719,8 +17469,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(73,1,1) = {"
+(76,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16811,8 +17567,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(74,1,1) = {"
+(77,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16903,8 +17665,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(75,1,1) = {"
+(78,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -16995,8 +17763,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(76,1,1) = {"
+(79,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17087,8 +17861,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(77,1,1) = {"
+(80,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17179,8 +17959,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(78,1,1) = {"
+(81,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17271,8 +18057,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(79,1,1) = {"
+(82,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17363,8 +18155,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(80,1,1) = {"
+(83,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17455,8 +18253,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(81,1,1) = {"
+(84,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17547,8 +18351,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(82,1,1) = {"
+(85,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17639,8 +18449,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(83,1,1) = {"
+(86,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17731,8 +18547,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(84,1,1) = {"
+(87,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17823,8 +18645,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(85,1,1) = {"
+(88,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -17915,8 +18743,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(86,1,1) = {"
+(89,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18007,8 +18841,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(87,1,1) = {"
+(90,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18099,8 +18939,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(88,1,1) = {"
+(91,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18191,8 +19037,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(89,1,1) = {"
+(92,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18283,8 +19135,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(90,1,1) = {"
+(93,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18375,8 +19233,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(91,1,1) = {"
+(94,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18467,8 +19331,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(92,1,1) = {"
+(95,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18559,8 +19429,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(93,1,1) = {"
+(96,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18651,8 +19527,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(94,1,1) = {"
+(97,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18743,8 +19625,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(95,1,1) = {"
+(98,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18835,8 +19723,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(96,1,1) = {"
+(99,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -18927,8 +19821,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(97,1,1) = {"
+(100,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -19019,8 +19919,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(98,1,1) = {"
+(101,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -19111,8 +20017,14 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
 "}
-(99,1,1) = {"
+(102,1,1) = {"
+Vb
+Vb
+Vb
 Rj
 Rj
 Rj
@@ -19203,4 +20115,301 @@ Rj
 Rj
 Rj
 Rj
+Vb
+Vb
+Vb
+"}
+(103,1,1) = {"
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+"}
+(104,1,1) = {"
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+"}
+(105,1,1) = {"
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
+Vb
 "}

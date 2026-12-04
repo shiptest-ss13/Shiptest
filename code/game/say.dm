@@ -13,7 +13,6 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	"[FREQ_SYNDICATE]" = "syndradio",
 	"[FREQ_CYBERSUN]" = "cyradio",
 	"[FREQ_NGR]" = "ngrradio",
-	"[FREQ_SUNS]" = "sunsradio",
 	"[FREQ_CENTCOM]" = "centcomradio",
 	"[FREQ_SOLGOV]" = "solgovradio",
 	"[FREQ_WIDEBAND]" = "widebandradio",
@@ -263,7 +262,7 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		return "2"
 	return "0"
 
-/atom/movable/proc/GetVoice(if_no_voice = "Unknown")
+/atom/proc/GetVoice(if_no_voice = "Unknown")
 	return "[src]"//Returns the atom's name, prepended with 'The' if it's not a proper noun
 
 /atom/movable/proc/IsVocal()

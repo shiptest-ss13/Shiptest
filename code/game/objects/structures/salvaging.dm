@@ -595,7 +595,7 @@
 
 // common drop pool
 /obj/structure/rusted_gun_safe/proc/drop_common()
-	var/roll = rand(1,135)
+	var/roll = rand(1,145)
 	switch(roll)
 		if(1 to 5)
 			// e10
@@ -695,12 +695,15 @@
 			new /obj/item/gun/energy/sharplite/surge/resistor(loc)
 			new /obj/item/stock_parts/cell/gun/sharplite(loc)
 		if(116 to 120)
-			// pistole c
-			new /obj/item/gun/ballistic/automatic/pistol/solgov/old(loc)
+			// eiger
+			if(prob(10))
+				new /obj/item/gun/ballistic/automatic/pistol/solgov/old(loc)
+			else
+				new /obj/item/gun/ballistic/automatic/pistol/solgov(loc)
 			new /obj/item/ammo_box/magazine/pistol556mm(loc)
 		if(121 to 125)
-			// model h
-			new /obj/item/gun/ballistic/automatic/powered/gauss/modelh(loc)
+			// hasenmatt
+			new /obj/item/gun/ballistic/sol_gauss/modelh(loc)
 			new /obj/item/ammo_box/magazine/modelh(loc)
 		if(126 to 130)
 			// civvie thistle
@@ -710,10 +713,26 @@
 			// clip nettle
 			new /obj/item/gun/energy/clover/pistol(loc)
 			new /obj/item/stock_parts/cell/gun/mini(loc)
+		if(136 to 140)
+			// e20 and a conversion kit
+			new /obj/item/gun/energy/laser/e20(loc)
+			new /obj/item/stock_parts/cell/gun(loc)
+			new /obj/item/stock_parts/cell/gun(loc)
+			var/kit = pick(
+				/obj/item/attachment/e20mod/scatter,
+				/obj/item/attachment/e20mod/heavy,
+				/obj/item/attachment/e20mod/efficiency,
+				/obj/item/attachment/e20mod/pierce)
+			new kit(loc)
+		if(141 to 145)
+			// claris
+			new /obj/item/gun/ballistic/sol_gauss/claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
 
 // uncommon drop pool
 /obj/structure/rusted_gun_safe/proc/drop_uncommon()
-	var/roll = rand(1,110)
+	var/roll = rand(1,115)
 	switch(roll)
 		if(1 to 5)
 			// gaboon
@@ -729,9 +748,9 @@
 			new /obj/item/ammo_box/vickland_a8_50r(loc)
 			new /obj/item/ammo_box/vickland_a8_50r(loc)
 		if(16 to 20)
-			// skm-24
-			new /obj/item/gun/ballistic/automatic/assault/skm(loc)
-			new /obj/item/ammo_box/magazine/skm_762_40(loc)
+			// fa2
+			new /obj/item/gun/ballistic/automatic/assault/fa2(loc)
+			new /obj/item/ammo_box/magazine/fa2_762_40(loc)
 		if(21 to 25)
 			// normal hydra
 			new /obj/item/gun/ballistic/automatic/assault/hydra(loc)
@@ -800,10 +819,15 @@
 			// director
 			new /obj/item/gun/ballistic/cs_gauss/vector/export(loc)
 			new /obj/item/ammo_box/magazine/cs_gauss/rifle(loc)
+		if(111 to 115)
+			// rutli
+			new /obj/item/gun/ballistic/sol_gauss/rutli(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
 
 // rare drop pool
 /obj/structure/rusted_gun_safe/proc/drop_rare()
-	var/roll = rand(1,50)
+	var/roll = rand(1,55)
 	switch(roll)
 		if(1 to 5)
 			// invictus
@@ -840,13 +864,17 @@
 			new /obj/item/stock_parts/cell/gun/large(loc)
 		if(41 to 45)
 			// atelier
-			new /obj/item/gun/ballistic/automatic/powered/gauss/rail_cannon(loc)
+			new /obj/item/gun/ballistic/sol_gauss/rail_cannon(loc)
 			new /obj/item/storage/box/ammo/ferrorods(loc)
 		if(46 to 50)
 			// opportunist
 			new /obj/item/gun/energy/cybersun/lorentz/opportunist(loc)
 			new /obj/item/stock_parts/cell/gun/cybersun(loc)
-
+		if(51 to 55)
+			// swiss cheese
+			new /obj/item/gun/ballistic/automatic/assault/swiss_cheese(loc)
+			new /obj/item/ammo_box/magazine/swiss
+			new /obj/item/ammo_box/magazine/swiss
 
 // weird drop pool
 /obj/structure/rusted_gun_safe/proc/drop_weird()

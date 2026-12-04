@@ -50,7 +50,7 @@
 /obj/structure/guncloset{
 	anchored = 1
 	},
-/obj/item/gun/ballistic/automatic/hmg/skm_lmg/drum_mag,
+/obj/item/gun/ballistic/automatic/hmg/ml3/drum_mag,
 /obj/item/gun/energy/sharplite/volt,
 /obj/item/gun/energy/sharplite/volt,
 /obj/item/gun/ballistic/shotgun/hellfire,
@@ -89,7 +89,7 @@
 /area/outpost/hallway/aft)
 "aao" = (
 /obj/effect/spawner/random/trash/crushed_can,
-/obj/item/candle{
+/obj/item/flashlight/flare/candle{
 	pixel_x = -9;
 	pixel_y = 6
 	},
@@ -221,14 +221,10 @@
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line{
 	dir = 6
 	},
-/obj/machinery/disposal/bin,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
 /obj/structure/sign/poster/contraband/mothpill{
 	pixel_y = -30
 	},
-/obj/machinery/firealarm/directional/east,
+/obj/machinery/autodoc_vendor,
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "aaR" = (
@@ -628,7 +624,7 @@
 /obj/effect/turf_decal/siding/wood/corner/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "abY" = (
 /obj/effect/turf_decal/corner/transparent/beige/full,
@@ -1160,7 +1156,7 @@
 /obj/machinery/light/small/directional/north,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/effect/turf_decal/siding/wood/corner/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "adA" = (
 /obj/effect/turf_decal/corner/transparent/beige/full,
@@ -1602,7 +1598,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aeJ" = (
 /obj/structure/urinal{
@@ -2254,15 +2250,15 @@
 /obj/structure/closet/wall/red/directional/north{
 	name = "equipment locker"
 	},
-/obj/item/melee/baton{
+/obj/item/melee/classic_baton/telescopic{
 	pixel_x = -10;
 	pixel_y = 9
 	},
-/obj/item/melee/baton{
+/obj/item/melee/classic_baton/telescopic{
 	pixel_x = -10;
 	pixel_y = 3
 	},
-/obj/item/melee/baton{
+/obj/item/melee/classic_baton/telescopic{
 	pixel_x = -10;
 	pixel_y = -3
 	},
@@ -2952,7 +2948,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aik" = (
 /obj/machinery/camera/autoname/directional/north,
@@ -3040,7 +3036,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aix" = (
 /obj/effect/turf_decal/trimline/transparent/green/filled/line{
@@ -3237,7 +3233,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "ajg" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -3344,7 +3340,7 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/outpost/hallway/port)
 "ajt" = (
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aju" = (
 /obj/structure/rack,
@@ -4265,7 +4261,7 @@
 	pixel_y = 30
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "amr" = (
 /obj/machinery/door/airlock/maintenance,
@@ -4517,7 +4513,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "ane" = (
 /obj/structure/grille/indestructible,
@@ -5051,12 +5047,11 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/corner,
-/obj/item/kirbyplants{
-	icon_state = "plant-14"
-	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/machinery/airalarm/directional/south,
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "aoW" = (
@@ -5337,7 +5332,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "apQ" = (
 /obj/structure/cable/yellow{
@@ -5532,10 +5527,6 @@
 	},
 /turf/open/floor/plating/asteroid,
 /area/outpost/external)
-"aqv" = (
-/obj/effect/turf_decal/corner/transparent/lightgrey/full,
-/turf/closed/wall/r_wall,
-/area/outpost/medical)
 "aqy" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/trimline/transparent/green/filled/line,
@@ -5769,7 +5760,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "ark" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -5846,23 +5837,17 @@
 /area/outpost/engineering/atmospherics)
 "ary" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/full,
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line{
 	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 10
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
@@ -6623,13 +6608,9 @@
 /obj/machinery/vending/wallmed{
 	pixel_y = -26
 	},
-/obj/structure/table/glass,
-/obj/item/reagent_containers/glass/rag{
-	pixel_y = 4;
-	pixel_x = -3
-	},
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line,
+/obj/structure/table/glass,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "atM" = (
@@ -6666,7 +6647,7 @@
 /obj/effect/turf_decal/siding/wood/corner/walnut{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "atU" = (
 /obj/machinery/light/dim/directional/west,
@@ -7275,16 +7256,19 @@
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/corner{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/disposalpipe/segment{
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
-	dir = 1
+/obj/structure/disposalpipe/segment{
+	dir = 10
 	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "avN" = (
@@ -8003,7 +7987,7 @@
 /turf/open/floor/plating,
 /area/outpost/maintenance/central)
 "axI" = (
-/obj/item/candle,
+/obj/item/flashlight/flare/candle,
 /obj/effect/decal/cleanable/ash,
 /turf/open/floor/plating/asteroid,
 /area/outpost/external)
@@ -8117,7 +8101,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "axV" = (
 /obj/machinery/shower{
@@ -8163,11 +8147,17 @@
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line{
 	dir = 8
 	},
-/obj/machinery/airalarm/directional/north,
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/corner{
 	dir = 4
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = 14
+	},
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "ayf" = (
@@ -8958,7 +8948,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aAg" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -11121,7 +11111,7 @@
 /area/outpost/maintenance/central)
 "aGB" = (
 /obj/effect/decal/cleanable/glass,
-/obj/item/candle,
+/obj/item/flashlight/flare/candle,
 /turf/open/floor/plating/asteroid,
 /area/outpost/external)
 "aGD" = (
@@ -11285,14 +11275,11 @@
 /area/outpost/crew/bar)
 "aGZ" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/full,
-/obj/machinery/power/apc/auto_name/directional/north,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line{
 	dir = 5
 	},
 /obj/structure/extinguisher_cabinet/directional/east,
+/obj/machinery/vending/outpost_pharmacy,
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "aHa" = (
@@ -11405,7 +11392,7 @@
 	dir = 8
 	},
 /obj/machinery/camera/directional/east,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aHt" = (
 /obj/effect/turf_decal/industrial/warning{
@@ -11494,7 +11481,7 @@
 	pixel_y = 13
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aHI" = (
 /obj/structure/cable/yellow{
@@ -11858,15 +11845,15 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aIB" = (
 /obj/effect/turf_decal/corner/transparent/white/border,
-/obj/structure/bed/roller,
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line,
 /obj/item/radio/intercom/directional/south,
 /obj/machinery/light/dim/directional/west,
+/obj/machinery/autodoc,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "aIC" = (
@@ -12210,13 +12197,13 @@
 /area/outpost/medical)
 "aJr" = (
 /obj/effect/turf_decal/corner/transparent/white/border,
-/obj/structure/bed/roller,
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/corner{
 	dir = 4
 	},
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
 /obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line,
-/obj/machinery/camera/autoname/directional/east,
+/obj/machinery/autodoc,
+/obj/machinery/camera/autoname/directional/south,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "aJv" = (
@@ -12406,7 +12393,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aJX" = (
 /obj/structure/sink/kitchen{
@@ -12460,7 +12447,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 9
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aKg" = (
 /obj/structure/cable/yellow{
@@ -12529,7 +12516,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aKr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13889,7 +13876,7 @@
 /turf/open/floor/plating/rust,
 /area/outpost/maintenance/fore)
 "aOo" = (
-/obj/item/candle,
+/obj/item/flashlight/flare/candle,
 /turf/open/floor/plating/asteroid,
 /area/outpost/external)
 "aOs" = (
@@ -13985,7 +13972,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen/entertainment/wall/beige/directional/east,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aOC" = (
 /obj/structure/cable/yellow{
@@ -14538,7 +14525,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aQv" = (
 /obj/structure/fluff/hedge/opaque,
@@ -15213,7 +15200,7 @@
 /area/outpost/crew/canteen)
 "aSk" = (
 /obj/machinery/camera/autoname/directional/east,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aSl" = (
 /turf/open/floor/wood/walnut,
@@ -15591,7 +15578,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aTs" = (
 /obj/effect/turf_decal/corner/transparent/beige/full,
@@ -15917,7 +15904,7 @@
 /obj/structure/chair/comfy/orange/directional/south,
 /obj/machinery/airalarm/directional/north,
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aUu" = (
 /obj/effect/turf_decal/corner/opaque/bottlegreen{
@@ -16074,7 +16061,7 @@
 /obj/effect/turf_decal/corner/opaque/bottlegreen,
 /obj/effect/turf_decal/corner/transparent/lightgrey,
 /obj/structure/table/reinforced,
-/obj/item/ammo_box/magazine/skm_762_40/drum{
+/obj/item/ammo_box/magazine/fa2_762_40/drum{
 	pixel_y = 10;
 	pixel_x = -2
 	},
@@ -16495,7 +16482,7 @@
 /obj/structure/chair/comfy/orange/directional/south,
 /obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aVX" = (
 /obj/structure/reagent_dispensers/beerkeg,
@@ -17263,6 +17250,7 @@
 	},
 /obj/structure/chair/bench/blue/directional/south,
 /obj/machinery/newscaster/directional/north,
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "aYn" = (
@@ -17330,7 +17318,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aYC" = (
 /obj/effect/spawner/random/trash/decal,
@@ -17786,7 +17774,7 @@
 /obj/effect/turf_decal/siding/wood/corner/walnut{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/outpost/crew/bar)
 "aZR" = (
 /obj/structure/chair/bench/olive/directional/west,
@@ -17924,6 +17912,16 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/dark,
 /area/outpost/hallway/fore)
+"eAJ" = (
+/obj/effect/turf_decal/trimline/transparent/solgovblue/filled/warning{
+	dir = 1
+	},
+/obj/effect/turf_decal/corner/transparent/lightgrey/mono,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/plasteel/mono/white,
+/area/outpost/medical)
 "eCH" = (
 /obj/effect/turf_decal/industrial/warning,
 /turf/open/floor/plasteel/tech/techmaint,
@@ -18140,6 +18138,26 @@
 /obj/structure/window/reinforced/fulltile/indestructible,
 /turf/open/floor/plating,
 /area/outpost/maintenance/port)
+"nwa" = (
+/obj/effect/turf_decal/corner/transparent/lightgrey/full,
+/obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/transparent/solgovblue/filled/line,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 1
+	},
+/turf/open/floor/plasteel/white,
+/area/outpost/medical)
 "nTs" = (
 /obj/effect/turf_decal/trimline/transparent/green/filled/line{
 	dir = 4
@@ -18264,6 +18282,9 @@
 /obj/effect/decal/cleanable/confetti,
 /turf/open/floor/plating,
 /area/outpost/maintenance/port)
+"qPo" = (
+/turf/closed/indestructible/edge,
+/area/space)
 "qVi" = (
 /obj/item/reagent_containers/syringe{
 	pixel_y = -4;
@@ -18461,129 +18482,130 @@
 /area/outpost/hallway/fore)
 
 (1,1,1) = {"
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
 "}
 (2,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -18703,10 +18725,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (3,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -18826,10 +18848,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (4,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -18949,10 +18971,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (5,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19072,10 +19094,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (6,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19195,10 +19217,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (7,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19318,10 +19340,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (8,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19441,10 +19463,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (9,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19564,10 +19586,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (10,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19687,10 +19709,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (11,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19810,10 +19832,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (12,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -19933,10 +19955,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (13,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -20056,10 +20078,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (14,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -20179,10 +20201,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (15,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -20302,10 +20324,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (16,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -20425,10 +20447,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (17,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -20548,11 +20570,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (18,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -20672,10 +20693,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (19,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -20795,10 +20816,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (20,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -20918,10 +20939,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (21,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21041,10 +21062,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (22,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21164,10 +21185,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (23,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21287,10 +21308,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (24,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21410,10 +21431,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (25,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21533,10 +21554,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (26,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21656,10 +21677,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (27,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21779,10 +21800,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (28,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -21902,10 +21923,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (29,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22025,10 +22046,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (30,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22148,10 +22169,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (31,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22271,10 +22292,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (32,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22394,10 +22415,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (33,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22517,10 +22538,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (34,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22640,10 +22661,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (35,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22763,10 +22784,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (36,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -22886,10 +22907,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (37,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23009,10 +23030,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (38,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23132,10 +23153,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (39,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23255,10 +23276,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (40,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23378,10 +23399,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (41,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23501,10 +23522,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (42,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23624,10 +23645,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (43,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23747,10 +23768,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (44,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23870,10 +23891,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (45,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -23993,10 +24014,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (46,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24116,10 +24137,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (47,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24239,10 +24260,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (48,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24362,10 +24383,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (49,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24485,10 +24506,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (50,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24608,10 +24629,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (51,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24731,10 +24752,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (52,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24854,10 +24875,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (53,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -24977,10 +24998,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (54,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25100,10 +25121,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (55,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25171,8 +25192,8 @@ aQz
 agq
 afv
 aVR
-ayF
-aPV
+nwa
+eAJ
 atL
 aif
 aYJ
@@ -25223,10 +25244,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (56,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25346,10 +25367,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (57,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25419,7 +25440,7 @@ abk
 aye
 avM
 aoV
-aqv
+aif
 aif
 apy
 aQr
@@ -25469,10 +25490,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (58,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25542,7 +25563,7 @@ abk
 aGZ
 ary
 aaQ
-aqv
+aif
 abk
 abk
 aGp
@@ -25592,10 +25613,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (59,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25715,10 +25736,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (60,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25838,10 +25859,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (61,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -25961,10 +25982,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (62,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26084,10 +26105,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (63,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26207,10 +26228,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (64,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26330,10 +26351,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (65,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26453,10 +26474,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (66,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26576,10 +26597,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (67,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26699,10 +26720,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (68,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26822,10 +26843,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (69,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -26945,10 +26966,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (70,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27068,10 +27089,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (71,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27191,10 +27212,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (72,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27314,10 +27335,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (73,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27437,10 +27458,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (74,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27560,10 +27581,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (75,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27683,10 +27704,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (76,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27806,10 +27827,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (77,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -27929,10 +27950,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (78,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28052,10 +28073,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (79,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28175,10 +28196,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (80,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28298,10 +28319,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (81,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28421,10 +28442,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (82,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28544,10 +28565,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (83,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28667,10 +28688,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (84,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28790,10 +28811,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (85,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -28913,10 +28934,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (86,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29036,10 +29057,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (87,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29159,10 +29180,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (88,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29282,10 +29303,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (89,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29405,10 +29426,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (90,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29528,10 +29549,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (91,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29651,10 +29672,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (92,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29774,10 +29795,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (93,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -29897,10 +29918,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (94,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30020,10 +30041,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (95,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30143,10 +30164,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (96,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30266,10 +30287,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (97,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30389,10 +30410,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (98,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30512,10 +30533,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (99,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30635,10 +30656,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (100,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30758,10 +30779,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (101,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -30881,10 +30902,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (102,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31004,10 +31025,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (103,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31127,10 +31148,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (104,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31250,10 +31271,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (105,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31373,10 +31394,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (106,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31496,10 +31517,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (107,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31619,10 +31640,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (108,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31742,10 +31763,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (109,1,1) = {"
-amC
+qPo
 amC
 amC
 amC
@@ -31865,9 +31886,10 @@ amC
 amC
 amC
 amC
-amC
+qPo
 "}
 (110,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -31987,10 +32009,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (111,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32110,10 +32132,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (112,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32233,10 +32255,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (113,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32356,10 +32378,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (114,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32479,10 +32501,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (115,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32602,10 +32624,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (116,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32725,10 +32747,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (117,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32848,10 +32870,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (118,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -32971,10 +32993,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (119,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -33094,10 +33116,10 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (120,1,1) = {"
+qPo
 amC
 amC
 amC
@@ -33217,129 +33239,128 @@ amC
 amC
 amC
 amC
-amC
-amC
+qPo
 "}
 (121,1,1) = {"
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
-amC
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
+qPo
 "}

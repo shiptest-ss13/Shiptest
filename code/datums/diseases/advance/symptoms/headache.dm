@@ -47,16 +47,23 @@ BONUS
 		symptom_delay_max = 60
 		power = 3
 
-/datum/symptom/headache/Activate(datum/disease/advance/A)
+/datum/symptom/headache/Activate(datum/disease/advance/advanced_disease)
 	if(!..())
 		return
-	var/mob/living/M = A.affected_mob
+	var/mob/living/carbon/affected_mob = advanced_disease.affected_mob
 	if(power < 2)
-		if(prob(base_message_chance) || A.stage >=4)
-			to_chat(M, span_warning("[pick("Your head hurts.", "Your head pounds.")]"))
-	if(power >= 2 && A.stage >= 4)
-		to_chat(M, span_warning("[pick("Your head hurts a lot.", "Your head pounds incessantly.")]"))
-		M.adjustStaminaLoss(25)
-	if(power >= 3 && A.stage >= 5)
-		to_chat(M, span_userdanger("[pick("Your head hurts!", "You feel a burning knife inside your brain!", "A wave of pain fills your head!")]"))
-		M.Stun(35)
+		if(prob(base_message_chance) || advanced_disease.stage >=4)
+			to_chat(affected_mob, span_warning("[pick("Your head hurts.", "Your head pounds.")]"))
+	if(power >= 2 && advanced_disease.stage >= 4)
+		to_chat(affected_mob, span_warning("[pick("Your head hurts a lot.", "Your head pounds incessantly.")]"))
+		affected_mob.adjustStaminaLoss(25)
+	if(power >= 3 && advanced_disease.stage >= 5)
+		to_chat(affected_mob, span_userdanger("[pick("Your head hurts!", "You feel a burning knife inside your brain!", "A wave of pain fills your head!")]"))
+		affected_mob.Stun(35)
+	switch(advanced_disease.stage)
+		if(4)
+			affected_mob.sharp_pain(BODY_ZONE_HEAD, 3 * power)
+			affected_mob.flash_pain_overlay(1)
+		if(5)
+			affected_mob.sharp_pain(BODY_ZONE_HEAD, 5 * power)
+			affected_mob.flash_pain_overlay(2)

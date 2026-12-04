@@ -958,7 +958,7 @@
 	if(!istype(M))
 		return
 	if(method == TOUCH || method == INHALE)
-		M.adjustFireLoss(2, FALSE) // burns,
+		M.adjustFireLoss(2) // burns,
 		M.adjust_fire_stacks((reac_volume / 10))
 	..()
 
@@ -1760,8 +1760,8 @@
 
 /datum/reagent/nitrous_oxide/on_mob_metabolize(mob/living/carbon/user)
 	. = ..()
-	RegisterSignal(user, SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT), .proc/apply_anesthetic)
-	RegisterSignal(user, SIGNAL_REMOVETRAIT(TRAIT_KNOCKEDOUT), .proc/remove_anesthetic)
+	RegisterSignal(user, SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT), PROC_REF(apply_anesthetic))
+	RegisterSignal(user, SIGNAL_REMOVETRAIT(TRAIT_KNOCKEDOUT), PROC_REF(remove_anesthetic))
 	if(HAS_TRAIT(user, TRAIT_KNOCKEDOUT))
 		apply_anesthetic(user)
 

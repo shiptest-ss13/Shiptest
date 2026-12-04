@@ -68,6 +68,16 @@
 	stock = 4
 	availability_prob = 0
 
+/datum/blackmarket_item/ammo/swiss_cheese
+	name = "\"Swiss Cheese\" 4.73 Caseless Magazine"
+	desc = "A 45 round magazine for the \"Swiss Cheese\" Assault Rifle."
+	item = /obj/item/ammo_box/magazine/swiss
+
+	cost_min = 300
+	cost_max = 500
+	stock = 4
+	availability_prob = 0
+
 /datum/blackmarket_item/ammo/cm23_mag
 	name = "CM-23 Magazines"
 	desc = "10 round 10mm magazines for use in the CM-23 pistol."
@@ -133,16 +143,6 @@
 	stock_max = 4
 	availability_prob = 0
 
-/datum/blackmarket_item/ammo/pistole_c_mag
-	name = "5.56 Caseless Magazine"
-	desc = "A 12 round magazine for the Pistole Cheese."
-	item = /obj/item/ammo_box/magazine/pistol556mm
-
-	cost_min = 75
-	cost_max = 250
-	stock_max = 6
-	availability_prob = 0
-
 /datum/blackmarket_item/ammo/proto_gauss_mag
 	name = "Prototype Gauss Rifle Magazine"
 	desc = "A 25 round ferromagnetic pellet magazine for the prototype gauss rifle. Choking hazard, keep pellets away from children under the age of 5."
@@ -155,9 +155,9 @@
 	availability_prob = 0
 
 /datum/blackmarket_item/ammo/carbine_mag
-	name = "SKM-24v Magazine"
-	desc = "A 30 round magazine of 4.6x30mm for the SKM-24v. A hermit classic."
-	item = /obj/item/ammo_box/magazine/skm_46_30
+	name = "FA2-v Magazine"
+	desc = "A 30 round magazine of 4.6x30mm for the FA2-v. A hermit classic."
+	item = /obj/item/ammo_box/magazine/fa2_46_30
 
 	cost_min = 200
 	cost_max = 500
@@ -165,22 +165,22 @@
 	stock_max = 5
 	availability_prob = 40
 
-/datum/blackmarket_item/ammo/skm_extended
-	name = "Extended SKM Magazine"
-	desc = "An extended 40 round 7.62x40mm CLIP magazine for the SKM family of assault rifles. Extra curves mean extra ammo."
-	item = /obj/item/ammo_box/magazine/skm_762_40/extended
+/datum/blackmarket_item/ammo/fa2_extended
+	name = "Extended FA2 Magazine"
+	desc = "An extended 40 round 7.62x40mm CLIP magazine for the FA2 family of assault rifles. Extra curves mean extra ammo."
+	item = /obj/item/ammo_box/magazine/fa2_762_40/extended
 
 	cost_min = 900
 	cost_max = 2500
 	stock_max = 4
 	availability_prob = 40
 
-/datum/blackmarket_item/ammo/skm_drum
-	name = "SKM Drum Magazine"
+/datum/blackmarket_item/ammo/fa2_drum
+	name = "FA2 Drum Magazine"
 	desc = "Do you have too much ammo on your hands? Do you have someone you really hate? \
 	Do you want them to be absolutely suppressed for the next 15 seconds? \
-	This 75 round 7.62x40mm CLIP drum magazine is perfect for you! (SKM not included.)"
-	item = /obj/item/ammo_box/magazine/skm_762_40/drum
+	This 75 round 7.62x40mm CLIP drum magazine is perfect for you! (FA2 not included.)"
+	item = /obj/item/ammo_box/magazine/fa2_762_40/drum
 
 	cost_min = 1500
 	cost_max = 3500
@@ -331,7 +331,7 @@
 
 /datum/blackmarket_item/ammo/pounder_mag
 	name = "Pounder Pan Magazine"
-	desc = "A 50 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
+	desc = "A 100 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
 	item = /obj/item/ammo_box/magazine/c22lr_pounder_pan
 
 	cost_min = 150
@@ -455,6 +455,15 @@
 	stock_max = 6
 	availability_prob = 0
 
+/datum/blackmarket_item/ammo/flechette
+	name = "Ferromagnetic flechettes"
+	desc = "40 bundles of ferromagnetic flechettes."
+	item = /obj/item/storage/box/ammo/flechette
+	cost_min = 400
+	cost_max = 600
+	stock_min = 3
+	stock_max = 6
+	availability_prob = 0
 
 /datum/blackmarket_item/ammo/a4gflashbang
 	name = "4-Gauge Flashbang Shells"

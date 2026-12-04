@@ -264,6 +264,9 @@
 	owner.adjustBruteLoss(-10, FALSE)
 	owner.adjustFireLoss(-5, FALSE)
 	owner.adjustOxyLoss(-10)
+	if(iscarbon(owner))
+		var/mob/living/carbon/carbon_owner = owner
+		carbon_owner.cause_pain(BODY_ZONES_ALL, -1.5)
 
 /atom/movable/screen/alert/status_effect/fleshmend
 	name = "Fleshmend"

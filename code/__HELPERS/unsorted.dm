@@ -633,7 +633,7 @@ GLOBAL_LIST_INIT(WALLITEMS, typecacheof(list(
 	/obj/machinery/status_display, /obj/machinery/requests_console, /obj/machinery/light_switch, /obj/structure/sign,
 	/obj/machinery/newscaster, /obj/machinery/firealarm, /obj/structure/noticeboard, /obj/machinery/button,
 	/obj/machinery/computer/security/telescreen, /obj/machinery/embedded_controller/radio/simple_vent_controller,
-	/obj/item/storage/secure/safe, /obj/machinery/door_timer, /obj/machinery/flasher, /obj/machinery/keycard_auth,
+	/obj/item/storage/secure/safe, /obj/machinery/door_timer, /obj/machinery/flasher,
 	/obj/structure/mirror, /obj/structure/cabinet, /obj/machinery/computer/security/telescreen/entertainment,
 	/obj/structure/sign/picture_frame, /obj/machinery/turretid
 	)))
@@ -1476,10 +1476,10 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 		return WEST
 	return 0
 
-/proc/flame_radius(turf/epicenter, radius = 1, power = 5, fire_color = "red")
+/proc/flame_radius(turf/epicenter, radius = 1, power = 5, fire_color = "red", type = "circle")
 	if(!isturf(epicenter))
 		CRASH("flame_radius used without a valid turf parameter")
 	radius = clamp(radius, 1, 50) //Sanitize inputs
 
-	for(var/turf/turf_to_flame as anything in filled_turfs(epicenter, radius, "circle"))
+	for(var/turf/turf_to_flame as anything in filled_turfs(epicenter, radius, type))
 		turf_to_flame.ignite_turf(power, fire_color)

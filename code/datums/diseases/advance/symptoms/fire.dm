@@ -48,24 +48,28 @@ Bonus
 	if(A.properties["transmittable"] >= 8) //burning skin spreads the virus through smoke
 		infective = TRUE
 
-/datum/symptom/fire/Activate(datum/disease/advance/A)
+/datum/symptom/fire/Activate(datum/disease/advance/advanced_disease)
 	if(!..())
 		return
-	var/mob/living/M = A.affected_mob
-	switch(A.stage)
+	var/mob/living/carbon/affected_mob = advanced_disease.affected_mob
+	switch(advanced_disease.stage)
 		if(3)
 			if(prob(base_message_chance) && !suppress_warning)
-				to_chat(M, span_warning("[pick("You feel hot.", "You hear a crackling noise.", "You smell smoke.")]"))
+				to_chat(affected_mob, span_warning("[pick("You feel hot.", "You hear a crackling noise.", "You smell smoke.")]"))
 		if(4)
-			Firestacks_stage_4(M, A)
-			M.ignite_mob()
-			to_chat(M, span_userdanger("Your skin bursts into flames!"))
-			M.emote("scream")
+			Firestacks_stage_4(affected_mob, advanced_disease)
+			affected_mob.ignite_mob()
+			to_chat(affected_mob, span_userdanger("Your skin bursts into flames!"))
+			affected_mob.emote("scream")
+			affected_mob.cause_typed_pain(BODY_ZONES_ALL, 5, BURN)
+			affected_mob.flash_pain_overlay(1)
 		if(5)
-			Firestacks_stage_5(M, A)
-			M.ignite_mob()
-			to_chat(M, span_userdanger("Your skin erupts into an inferno!"))
-			M.emote("scream")
+			Firestacks_stage_5(affected_mob, advanced_disease)
+			affected_mob.ignite_mob()
+			to_chat(affected_mob, span_userdanger("Your skin erupts into an inferno!"))
+			affected_mob.emote("scream")
+			affected_mob.cause_typed_pain(BODY_ZONES_ALL, 10, BURN)
+			affected_mob.flash_pain_overlay(2)
 
 /datum/symptom/fire/proc/Firestacks_stage_4(mob/living/M, datum/disease/advance/A)
 	M.adjust_fire_stacks(1 * power)

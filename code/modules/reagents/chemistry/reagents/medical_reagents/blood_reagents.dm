@@ -12,7 +12,7 @@
 	metabolization_rate = 0.25 * REAGENTS_METABOLISM
 	overdose_threshold = 20
 	/// The bloodiest wound that the patient has will have its blood_flow reduced by this much each second
-	var/clot_rate = 0.15
+	var/clot_rate = 0.05
 	/// While this reagent is in our bloodstream, we reduce all bleeding by this factor
 	var/passive_bleed_modifier = 0.7
 	/// For tracking when we tell the person we're no longer bleeding

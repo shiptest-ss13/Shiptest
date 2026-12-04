@@ -422,6 +422,17 @@
 	lefthand_file = 'icons/obj/drinks/bottle_lefthand.dmi'
 	righthand_file = 'icons/obj/drinks/bottle_righthand.dmi'
 
+// Holding a beer to your busted arm, now that's classic
+/obj/item/reagent_containers/food/drinks/beer/Initialize(mapload)
+	. = ..()
+	for(var/datum/reagent/consumable/ethanol/beer/contained_beer in reagents.reagent_list)
+		if(contained_beer.volume > 1)
+			AddElement(/datum/element/temperature_pack, \
+				pain_heal_rate = 0.3, \
+				pain_modifier_on_limb = 0.9, \
+				temperature_change = -2)
+			break
+
 /obj/item/reagent_containers/food/drinks/ale
 	name = "RHIMBASA TAP"
 	desc = "An ale that is brewed on Reh'himl, named after the planet that shields it from their sun. Telh'aim Pale Ales are shortened to TAP, with most breweries reducing their names to acronyms alongside it."
@@ -502,7 +513,7 @@
 				icon_state = "pineapplebox"
 				name = "pineapple juice box"
 				desc = "Sweet, tart pineapple juice."
-				foodtype = FRUIT | PINEAPPLE
+				foodtype = FRUIT
 			if(/datum/reagent/consumable/milk/chocolate_milk)
 				icon_state = "chocolatebox"
 				name = "carton of chocolate milk"
@@ -512,7 +523,7 @@
 				icon_state = "nog2"
 				name = "carton of eggnog"
 				desc = "A carton of eggnog, a drink of choice for celebrating Winter Solstice."
-				foodtype = MEAT
+				foodtype = EGG
 	else
 		icon_state = "juicebox"
 		name = "small carton"
@@ -571,7 +582,7 @@
 	desc = "A metal shaker to mix drinks in."
 	icon = 'icons/obj/drinks/flask.dmi'
 	icon_state = "shaker"
-	custom_materials = list(/datum/material/iron=1500)
+	custom_materials = list(/datum/material/iron=50)
 	amount_per_transfer_from_this = 10
 	volume = 100
 	isGlass = FALSE

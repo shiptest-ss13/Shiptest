@@ -107,6 +107,13 @@
 	contains = list(/obj/item/storage/pouch/grenade)
 	crate_name = "pouch crate"
 
+/datum/supply_pack/sec_supply/pouch_flare
+	name = "Flare Pouch Crate"
+	desc = "Contains a pouch designed to hold flares, both lighting and signalling."
+	cost = 100
+	contains = list(/obj/item/storage/pouch/flare)
+	crate_name = "pouch crate"
+
 /datum/supply_pack/sec_supply/pouch_squad
 	name = "Communications & Command Pouch Crate"
 	desc = "Contains a medium command pouch for holding various items often used by commanders everywhere."
@@ -160,36 +167,6 @@
 	contains = list(/obj/item/storage/belt/sabre/solgov)
 	crate_name = "solarian ceremonial sabre crate"
 	faction = /datum/faction/solgov
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_sabre
-	name = "SUNS Dueling Sabre Crate"
-	desc = "Contains a single dueling sabre, intended for resolving conflicts among students."
-	cost = 750
-	contains = list(/obj/item/storage/belt/sabre/suns)
-	crate_name = "student's sabre crate"
-	faction = /datum/faction/suns
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_cmo_sabre
-	name = "SUNS Cane Sabre Crate"
-	desc = "Contains a blade sheathed in a cane. "
-	cost = 800
-	contains = list(/obj/item/storage/belt/sabre/suns/cmo)
-	crate_name = "student's sabre crate"
-	faction = /datum/faction/suns
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_telescopic_sabre
-	name = "SUNS Telescopic Sabre Crate"
-	desc = "Contains a finely crafted telescopic sabre, ideal for those with discerning tastes"
-	cost = 600
-	contains = list(/obj/item/melee/sword/sabre/suns/telescopic)
-	crate_name = "telescopic sabre crate"
-	faction = /datum/faction/suns
 	faction_discount = 0
 	faction_locked = TRUE
 
@@ -307,12 +284,6 @@
 	contains = list(/obj/item/grenade/stingbang)
 	crate_name = "stingbang grenade pack crate"
 
-/datum/supply_pack/sec_supply/baton
-	name = "Stun Baton Crate"
-	desc = "Arm your vessel security with a stun baton. Batteries included."
-	cost = 2500
-	contains = list(/obj/item/melee/baton/loaded)
-	crate_name = "stun baton crate"
 /*
 		Factional
 */

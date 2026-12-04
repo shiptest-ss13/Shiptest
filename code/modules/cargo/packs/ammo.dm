@@ -137,7 +137,7 @@
 
 /datum/supply_pack/ammo/c46x30mm_boxcrate
 	name = "4.6x30mm Ammo Box Crate"
-	desc = "Contains an 80-round 4.6x30mm ammo box for PDWs such as the Resolution and the SKM-24v."
+	desc = "Contains an 80-round 4.6x30mm ammo box for PDWs such as the Resolution."
 	contains = list(/obj/item/storage/box/ammo/c46x30mm)
 	cost = 295 //5.4 ammo efficiency at 20 damage
 
@@ -260,7 +260,7 @@
 
 /datum/supply_pack/ammo/a762_ammo_box
 	name = "7.62x40mm CLIP Ammo Box Crate"
-	desc = "Contains one 60-round 7.62x40mm CLIP ammo box for various rifles, such as the SKM-24."
+	desc = "Contains one 60-round 7.62x40mm CLIP ammo box for various rifles, such as the FA2."
 	contains = list(/obj/item/storage/box/ammo/a762_40)
 	cost = 360 //5 ammo efficiency at 30 damage
 
@@ -296,30 +296,30 @@
 	contains = list(/obj/item/storage/box/ammo/a556_42/hp)
 	cost = 375
 
-/* 5.56 caseless */
+/* 6mm caseless */
 
-/datum/supply_pack/ammo/c556mmHITP_ammo_box
-	name = "5.56 Caseless Ammo Box Crate"
-	desc = "Contains a 48-round 5.56mm caseless box for SolGov sidearms like the Pistole C."
-	contains = list(/obj/item/storage/box/ammo/c556mm)
+/datum/supply_pack/ammo/c6mmHITP_ammo_box
+	name = "6mm Caseless Ammo Box Crate"
+	desc = "Contains a 48-round 6mm caseless box for SolGov sidearms like the Pistole C."
+	contains = list(/obj/item/storage/box/ammo/c6mm)
 	cost = 165 //5.7 ammo efficiency at 20 damage
 
-/datum/supply_pack/ammo/c556mmHITPap_ammo_box
-	name = "5.56 Caseless AP Ammo Box Crate"
-	desc = "Contains a 48-round 5.56mm caseless ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c556mm_ap)
+/datum/supply_pack/ammo/c6mmHITPap_ammo_box
+	name = "6mm Caseless AP Ammo Box Crate"
+	desc = "Contains a 48-round 6mm caseless ammo box loaded with armor-piercing ammo."
+	contains = list(/obj/item/storage/box/ammo/c6mm_ap)
 	cost = 205
 
-/datum/supply_pack/ammo/c556mmhitphp_ammo_box
-	name = "5.56 Caseless HP Ammo Box Crate"
-	desc = "Contains a 48-round 5.56mm caseless ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c556mm_hp)
+/datum/supply_pack/ammo/c6mmhitphp_ammo_box
+	name = "6mm Caseless HP Ammo Box Crate"
+	desc = "Contains a 48-round 6mm caseless ammo box loaded with hollow-point ammo, great against unarmored targets."
+	contains = list(/obj/item/storage/box/ammo/c6mm_hp)
 	cost = 205
 
-/datum/supply_pack/ammo/c556HITPrubber_ammo_box
-	name = "5.56 Caseless Rubber Ammo Box Crate"
-	desc = "Contains a 48-round 5.56mm caseless ammo box loaded with less-than-lethal rubber rounds."
-	contains = list(/obj/item/storage/box/ammo/c556mm_rubber)
+/datum/supply_pack/ammo/c6HITPrubber_ammo_box
+	name = "6mm Caseless Rubber Ammo Box Crate"
+	desc = "Contains a 48-round 6mm caseless ammo box loaded with less-than-lethal rubber rounds."
+	contains = list(/obj/item/storage/box/ammo/c6mm_rubber)
 	cost = 165
 
 /* .299 */
@@ -370,7 +370,7 @@
 
 /datum/supply_pack/ammo/a308_ammo_box
 	name = ".308 Ammo Box Crate"
-	desc = "Contains a 30-round .308 ammo box for DMRs such as the SsG-04 and CM-F4."
+	desc = "Contains a 30-round .308 ammo box for DMRs such as the CM-F4 and Invictus."
 	contains = list(/obj/item/storage/box/ammo/a308)
 	cost = 185 //4.8 ammo efficiency at 30 damage //TTD 35 damage 215 cr DMR buff
 
@@ -404,9 +404,16 @@
 
 /datum/supply_pack/ammo/a858
 	name = "8x58mm Ammo Box Crate"
-	desc = "Contains a 20-round 8x58mm ammo box for Solarian-manufactured sniper rifles, such as the SSG-669C."
+	desc = "Contains a 20-round 8x58mm ammo box for Solarian-manufactured sniper rifles, such as the Jura."
 	contains = list(/obj/item/storage/box/ammo/a858)
 	cost = 200 //4 ammo efficiency at 40 damage //TTD 225
+
+/* 4.73x33mm caseless */
+/datum/supply_pack/ammo/sweese
+	name = "4.73x33mm Caseless Ammo Box Crate"
+	desc = "Contains a 60-round 4.73x33mm caseless ammo box for those lucky enough to have antique Solarian weapons that fire such a round."
+	contains = list(/obj/item/storage/box/ammo/c47x33mm)
+	cost = 350
 
 /* .50 BMG */
 
@@ -449,15 +456,17 @@
 
 /datum/supply_pack/ammo/ferrolanceboxcrate
 	name = "Ferromagnetic Lance Box Crate"
-	desc = "Contains a 60-round ferromagnetic lance ammo box for high-powered gauss guns such as the GAR assault rifle."
+	desc = "Contains a 60-round ferromagnetic lance ammo box for high-powered gauss guns such as the Lucerne carbine."
 	contains = list(/obj/item/storage/box/ammo/ferrolance)
 	cost = 300 //5 ammo efficiency at 30 damage - I don't know how this formula works so I just eyeballed it to be on par with 556CLIP
 
 /datum/supply_pack/ammo/ferrolanceboxcrate_hc
 	name = "High Conductivity Lance Box Crate"
-	desc = "Contains a 60-round ferromagnetic lance ammo box. These are highly conductive, greatly improving bullet speed and penetration while notably reducing damage."
+	desc = "Contains a 60-round ferromagnetic lance ammo box for high-powered gauss guns such as the Lucerne carbine. These are highly conductive, greatly improving bullet speed and penetration while notably reducing damage."
 	contains = list(/obj/item/storage/box/ammo/ferrolance/hc)
 	cost = 380
+
+/* ferro rods */
 
 /datum/supply_pack/ammo/ferrorodboxcrate
 	name = "Ferromagnetic Rod Box Crate"
@@ -465,25 +474,59 @@
 	contains = list(/obj/item/storage/box/ammo/ferrorods)
 	cost = 500
 
-/* ferro lances */
+/* ferro flechettes */
+
+/datum/supply_pack/ammo/flechette
+	name = "Ferromagnetic Flechette Box Crate"
+	desc = "Contains 40 bundles of ferromagnetic flechettes for gauss scatterguns such as the Bielersee."
+	contains = list(/obj/item/storage/box/ammo/flechette)
+	cost = 400 // bit over buckshot
+
+/datum/supply_pack/ammo/hcflechette
+	name = "High Conductivity Flechette Box Crate"
+	desc = "Contains 40 bundles of high conductivity flechettes for gauss scatterguns such as the Bielersee."
+	contains = list(/obj/item/storage/box/ammo/flechette/hc)
+	cost = 480
+
+/* cybersun gauss darts */
 
 /datum/supply_pack/ammo/c215
-	name = "Rectifier Magazine Box Crate"
-	desc = "Contains a 4 30-round box magazines for the SG27 Rectifier."
+	name = "2x15mm Short Magazine Box Crate"
+	desc = "Contains a 4 30-round box magazines for the SG27 Rectifier and SG11 Amend."
 	contains = list(/obj/item/storage/box/ammo/c215)
 	cost = 200
 
 /datum/supply_pack/ammo/c215_big
-	name = "Convergence Magazine Box Crate"
-	desc = "Contains a 4 60 round box magazines for the SG49 Convergence."
+	name = "2x15mm Magazine Box Crate"
+	desc = "Contains a 4 60 round box magazines for the SG49 Convergence and SG48 Divergence."
 	contains = list(/obj/item/storage/box/ammo/c215/long)
 	cost = 400
 
 /datum/supply_pack/ammo/c320
-	name = "Vector Magazine Box Crate"
-	desc = "Contains 4 40 round box magazines for the SG95 Vector"
+	name = "3x20mm Magazine Box Crate"
+	desc = "Contains 4 40 round box magazines for the SG95 Vector and SG90 Director"
 	contains = list(/obj/item/storage/box/ammo/c320)
 	cost = 600
+
+/datum/supply_pack/ammo/c215/shock
+	name = "2x15mm Short Shock Magazine Box Crate"
+	desc = "Contains a 4 30-round box shock magazines for the SG27 and SG11. Ideal for nonlethal takedowns."
+	contains = list(/obj/item/storage/box/ammo/c215/shock)
+	cost = 200
+
+/datum/supply_pack/ammo/c215_big/shock
+	name = "2x15mm Shock Magazine Box Crate"
+	desc = "Contains a 4 60 round box shock magazines for the SG49 and SG48. Ideal for nonlethal takedowns."
+	contains = list(/obj/item/storage/box/ammo/c215/long/shock)
+	cost = 400
+
+/datum/supply_pack/ammo/c320/shock
+	name = "3x20mm Shock Magazine Box Crate"
+	desc = "Contains 4 40 round box shock magazines for the SG95 and SG90. Ideal for nonlethal takedowns."
+	contains = list(/obj/item/storage/box/ammo/c320/shock)
+	cost = 600
+
+/* Arrows I guess */
 
 /datum/supply_pack/ammo/arrow
 	name = "Arrow Crate"
