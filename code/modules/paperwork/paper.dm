@@ -67,7 +67,7 @@
 	update_appearance()
 
 /obj/item/paper/proc/papercut(mob/living/eater, mob/living/feeder)
-	if(prob(40) == 1) //2.5% chance for it to happen
+	if(prob(2.5)) //2.5% chance for it to happen
 		eater.apply_damage(1, BRUTE, BODY_ZONE_HEAD)
 		to_chat(eater, span_warning("Ouch! That paper just cut me..."))
 
