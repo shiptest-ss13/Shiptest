@@ -3152,7 +3152,7 @@
 	},
 /obj/machinery/door/airlock/public/glass{
 	dir = 4;
-	name = "Main Hall"
+	name = "Smoking Lounge"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
@@ -3186,7 +3186,9 @@
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/crew/canteen)
 "rW" = (
-/obj/structure/chair/comfy/shuttle,
+/obj/structure/chair/comfy/shuttle{
+	name = "Communications"
+	},
 /obj/effect/turf_decal/corner/opaque/vired{
 	dir = 8
 	},
@@ -4672,7 +4674,8 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock{
-	dir = 4
+	dir = 4;
+	name = "Laundry"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
@@ -8692,8 +8695,8 @@
 /area/ship/security/armory)
 "Zv" = (
 /obj/structure/chair/comfy/shuttle{
-	name = "Operations";
-	dir = 1
+	dir = 1;
+	name = "Requisitions"
 	},
 /obj/effect/turf_decal/corner/opaque/vired{
 	dir = 1
