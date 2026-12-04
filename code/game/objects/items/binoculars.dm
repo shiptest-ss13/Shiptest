@@ -10,4 +10,4 @@
 /obj/item/binoculars/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/two_handed, force_unwielded = 8, force_wielded = 12)
-	AddComponent(/datum/component/zoom, require_two_handed = TRUE, zoom_out_radius = 5.5, zoom_out_offset = 10, zoomed_item_state = "binoculars_wielded")
+	AddComponent(/datum/component/zoom/standalone, require_two_handed = TRUE, zoom_out_radius = 5.5, zoom_out_offset = 10, zoomed_item_state = "binoculars_wielded")
