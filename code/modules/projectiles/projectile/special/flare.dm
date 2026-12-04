@@ -63,6 +63,10 @@
 /obj/effect/temp_visual/signal_flare/Initialize(mapload)
 	. = ..()
 	var/turf/our_turf = get_turf(src)
+	var/area/our_area = get_area(our_turf)
+	if(!our_area.outdoors)
+		//hit the ceiling
+		return INITIALIZE_HINT_QDEL
 	particles = new /particles/smoke/turf_fire
 	playsound(our_turf,'sound/weapons/gun/general/rocket_launch.ogg',100, 1, 6)
 	animate(src, time = duration/2, pixel_z = 150)
