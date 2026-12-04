@@ -102,3 +102,34 @@
 			L+= path
 		return L
 
+/proc/init_all_sprite_accessories()
+	for(var/datum/sprite_accessory/cur_accessory_path as anything in subtypesof(/datum/sprite_accessory))
+		//Likely a parent type if it has no name
+		if(!cur_accessory_path::name)
+			continue
+		//if locked is TRUE, it means the accessory should not be in the setup menu
+		if(cur_accessory_path::locked)
+			continue
+		//Broken or unset
+		if(!cur_accessory_path::feature_id)
+			stack_trace("[cur_accessory_path::name] ([cur_accessory_path]) has no feature_id set. Probably fix this.")
+			continue
+		if(!GLOB.mutant_bodypart_list[cur_accessory_path.feature_id])
+			//creates a new assoc val with the list
+			GLOB.mutant_bodypart_list[cur_accessory_path.feature_id] = list()
+
+		// the list in the glob that's the one we used
+		var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_accessory_path.feature_id]
+
+		// a lot of legacy code relies on this global list being initalized instead of just a path
+		// hence i'm keeping the behavior here
+		var/datum/sprite_accessory/new_accessory = new cur_accessory_path()
+
+		// if no icon state, we assume it's like a 'none' option, basically selecting nothing.
+		if(new_accessory.icon_state)
+			our_bodypart_list[new_accessory.name] = new_accessory
+		else
+			our_bodypart_list += new_accessory.name
+
+
+/proc/handle_sprite_accessory()

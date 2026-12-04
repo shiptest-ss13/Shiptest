@@ -51,23 +51,56 @@
 	return L
 
 /datum/sprite_accessory
-	var/icon							//the icon file the accessory is located in
-	var/icon_state						//the icon_state of the accessory
-	var/name							//the preview name of the accessory
-	var/gender = NEUTER					//Determines if the accessory will be skipped or included in random hair generations
-	var/gender_specific					//Something that can be worn by either gender, but looks different on each
-	var/use_static						//determines if the accessory will be skipped by color preferences
-	var/color_src = MUTCOLORS			//Currently only used by mutantparts so don't worry about hair and stuff. This is the source that this accessory will get its color from. Default is MUTCOLOR, but can also be HAIR, FACEHAIR, EYECOLOR and 0 if none.
 
-	var/primary_color_overlay			//Decides if this sprite has a overlay using primar in use.
-	var/secondary_color_overlay					//Decides if this sprite has a secondary color in use.
+	/// The icon file the accessory is located in
+	var/icon
+	/// The icon_state of this accessory
+	var/icon_state
+	/// Preview name, what shows up in the charcter setup menu list
+	var/name
+	/// Determines if the accessory will be skipped or included in random hair generations
+	var/gender = NEUTER
+	///TODO: remove Does this look different depending on gender?
+	var/gender_specific
+
+	/// (UNDERWEAR ONLY) If true, ignores color preferences for this article of underwear, used for pre-colored sprites
+	// TODO: not really a todo, can't underwear just use the same color_src system...?
+	var/use_static
+
+	/// This is the species feature that this accessory will get its color from.
+	// Can be MUTCOLORS, MUTCOLORS_SECONDARY, SKINCOLORS, NECKFLUFFCOLORS, WINGCOLORS, ANTENNAECOLORS, MARKINGCOLORS,
+	// BODYFLUFFCOLORS, HAIR, FACEHAIR, and EYECOLOR
+	var/color_src = MUTCOLORS
+
+	/// Decides if this sprite has a overlay that uses the primary mutant color. This is seperate from color_src, so this allows for bicolored parts.
+	var/primary_color_overlay
+	/// Decides if this sprite has a overlay that uses the secondary mutant color. This is seperate from color_src, so this allows for bicolored parts.
+	var/secondary_color_overlay
 
 	var/locked = FALSE					//Is this part locked from roundstart selection? Used for parts that apply effects
-	var/center = FALSE					//Should we center the sprite?
-	var/limbs_id						//The limbs id supplied for full-body replacing features.
-	var/image_alpha = 255				//The alpha for the accessory to use.
+
+	/// Our text id for our feature, eg 'moth_markings'. If set, it appears in the category with any species that has the category set in mutant_bodyparts,
+	// Or if the 'have_all_features' var is set, which should be only usable for testing (or bus, go figure)
+	var/feature_id
+	/// Name of the feature. Shows up in Character Setup's header
+	var/feature_name
+
+	///The limbs id supplied for full-body replacing features. TODO: unused? remove
+	var/limbs_id
+
+	/// The alpha/transparency this accessory uses. It's reccomended you should bake transparency into the sprite itself instead
+	var/image_alpha = 255
+
+	/// Should we center the sprite? if TRUE, see below
+	var/center = FALSE
+	/// If wider than 32, the game will adjust the sprite to center it on bigger sprite resolutions, used for things like long wings
 	var/dimension_x = 32
+	/// If wider than 32, the game will adjust the sprite to center it on bigger sprite resolutions, used for things like tall ears
 	var/dimension_y = 32
-	var/body_zone = BODY_ZONE_CHEST		//The body zone this accessory affects
-	var/synthetic_icon_state			//The icon_state to use when the bodypart it's attached to is synthetic
-	var/synthetic_color_src				//The color src to use instead of the normal src when synthetic, leave blank to use the normal src
+
+	/// The body part this accessory 'belongs' to. This appears to be only used for synthetic versions of tails, though truthfully, prosthetic tails should be a thing
+	var/body_zone = BODY_ZONE_CHEST
+	/// The icon_state to use when the bodypart it's attached to is synthetic
+	var/synthetic_icon_state
+	/// The color src to use instead of the normal src when synthetic. If unset, synthetic part inherits color_src instead.
+	var/synthetic_color_src

@@ -101,7 +101,7 @@
 #define TR_KEEPSTAMINADAMAGE (1<<11)
 #define TR_KEEPAI (1<<12)
 
-//species traits for mutantraces
+// Defines for species_traits
 #define MUTCOLORS 1
 #define HAIR 2
 #define FACEHAIR 3
@@ -224,3 +224,31 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 	ORGAN_SLOT_XENO_ACIDGLAND,
 	ORGAN_SLOT_XENO_NEUROTOXINGLAND,
 	ORGAN_SLOT_XENO_EGGSAC,))
+
+
+//species feature defines, used to replace the mass of text features everywhere
+#define SPECIES_FEATURE_MOTH_HEAD "moth_head"
+#define SPECIES_FEATURE_FACE_MARKINGS "face_markings"
+#define SPECIES_FEATURE_HORNS "horns"
+#define SPECIES_FEATURE_FRILLS "frills"
+#define SPECIES_FEATURE_SPINES "spines"
+#define SPECIES_FEATURE_BODY_MARKINGS "body_markings"
+#define SPECIES_FEATURE_MOTH_WINGS "moth_wings"
+#define SPECIES_FEATURE_MOTH_FLUFF "moth_fluff"
+#define SPECIES_FEATURE_MOTH_MARKINGS "moth_markings"
+#define SPECIES_FEATURE_MOTH_ANTENNAE "moth_antennae"
+#define SPECIES_FEATURE_SPIDER_LEGS "spider_legs"
+#define SPECIES_FEATURE_SPIDER_SPINNERET "spider_spinneret"
+#define SPECIES_FEATURE_IPC_SCREEN "ipc_screen"
+#define SPECIES_FEATURE_IPC_ANTENNA "ipc_antenna"
+#define SPECIES_FEATURE_IPC_CHASSIS "ipc_chassis"
+#define SPECIES_FEATURE_IPC_BRAIN "ipc_brain"
+#define SPECIES_FEATURE_KEPORI_FEATHERS "kepori_feathers"
+#define SPECIES_FEATURE_KEPORI_HEAD_FEATHERS "kepori_head_feathers"
+#define SPECIES_FEATURE_KEPORI_BODY_FEATHERS "kepori_body_feathers"
+#define SPECIES_FEATURE_KEPORI_TAIL_FEATHERS "kepori_tail_feathers"
+#define SPECIES_FEATURE_VOX_HEAD_QUILLS "vox_head_quills"
+#define SPECIES_FEATURE_VOX_NECK_QUILLS "vox_neck_quills"
+#define SPECIES_FEATURE_EARS "ears"
+#define SPECIES_FEATURE_ELZU_HORNS "elzu_horns"
+#define SPECIES_FEATURE_WINGS "wings"
