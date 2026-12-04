@@ -66,6 +66,7 @@
 	var/area/our_area = get_area(our_turf)
 	if(!our_area.outdoors)
 		//hit the ceiling
+		playsound(src.loc, 'sound/effects/clang.ogg', 50, FALSE, FALSE)
 		return INITIALIZE_HINT_QDEL
 	particles = new /particles/smoke/turf_fire
 	playsound(our_turf,'sound/weapons/gun/general/rocket_launch.ogg',100, 1, 6)
