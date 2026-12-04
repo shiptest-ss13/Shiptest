@@ -111,7 +111,7 @@
 				return "Hazardous front imminent, find shelter immediately."
 			else
 				return "No risk expected from incoming weather front."
-	return "Error in meteorological calculation. Please report this deviation to a trained programmer."
+	return "Error in meteorological calculation. Please report this deviation to a trained programmer." // ruh roh
 
 /datum/component/weather_announcer/proc/time_till_storm()
 	var/datum/weather_controller/local_weather_controller = SSmapping.get_map_zone_weather_controller(parent)
