@@ -2,27 +2,27 @@
 /datum/reagent/medicine/painkiller
 	name = "prescription painkiller"
 
-/datum/reagent/medicine/painkiller/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
 
 	// Painkillers make you numb.
 	if(current_cycle >= 5)
 		switch(pain_modifier)
 			if(0 to 0.45)
-				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_heavy, name)
+				SEND_SIGNAL(metabolizer, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_heavy, name)
 			if(0.45 to 0.55)
-				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_medium, name)
+				SEND_SIGNAL(metabolizer, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_medium, name)
 			else
-				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_light, name)
+				SEND_SIGNAL(metabolizer, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_light, name)
 
 	// However, drinking with painkillers is toxic.
 	var/highest_boozepwr = 0
-	for(var/datum/reagent/consumable/ethanol/alcohol in M.reagents.reagent_list)
+	for(var/datum/reagent/consumable/ethanol/alcohol in metabolizer.reagents.reagent_list)
 		if(alcohol.boozepwr > highest_boozepwr)
 			highest_boozepwr = alcohol.boozepwr
 
 	if(highest_boozepwr > 0)
-		M.apply_damage(round(highest_boozepwr / 33, 0.5) * REM * seconds_per_tick, TOX)
+		metabolizer.apply_damage(round(highest_boozepwr / 33, 0.5) * REM * seconds_per_tick, TOX)
 		. = TRUE
 
 // A subtype of painkillers that will heal pain better
@@ -37,12 +37,12 @@
 	/// What type of wound are we looking for? If our bodypart has this wound, it will be 1.5x more effective
 	var/wound_type_to_look_for
 
-/datum/reagent/medicine/painkiller/specialized/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/specialized/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
-	if(!M.pain_controller)
+	if(!metabolizer.pain_controller)
 		return
 
-	for(var/obj/item/bodypart/part as anything in M.bodyparts)
+	for(var/obj/item/bodypart/part as anything in metabolizer.bodyparts)
 		if(part.bodytype & BODYPART_ROBOTIC)
 			continue
 
@@ -52,7 +52,7 @@
 		if(wound_type_to_look_for && (locate(wound_type_to_look_for) in part.wounds))
 			final_pain_heal_amount *= 1.5
 
-		M.cause_pain(part.body_zone, final_pain_heal_amount)
+		metabolizer.cause_pain(part.body_zone, final_pain_heal_amount)
 
 // Sydrin. The more intense over the counter painkiller. Mostly targets the chest and limbs.
 // Use healing chest and limb pain primarily.
@@ -65,38 +65,38 @@
 	overdose_threshold = 25
 	pain_modifier = 0.8
 
-/datum/reagent/medicine/painkiller/sydrin/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/sydrin/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// Not good at headaches, but very good at treating everything else.
-	M.adjustBruteLoss(-0.1 * REM * seconds_per_tick, FALSE)
-	M.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustBruteLoss(-0.1 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
 	// Numbers seem low, but our metabolism is very slow
-	M.cause_pain(BODY_ZONE_HEAD, -0.08 * REM * seconds_per_tick)
-	M.cause_pain(BODY_ZONES_LIMBS, -0.04 * REM * seconds_per_tick)
-	M.cause_pain(BODY_ZONE_CHEST, -0.02 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONE_HEAD, -0.08 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONES_LIMBS, -0.04 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONE_CHEST, -0.02 * REM * seconds_per_tick)
 	// Okay at fevers.
-	M.adjust_bodytemperature(-15 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, M.get_body_temp_normal())
-	if(M.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(33, seconds_per_tick))
-		M.adjust_disgust(1.5 * REM * seconds_per_tick)
+	metabolizer.adjust_bodytemperature(-15 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
+	if(metabolizer.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(33, seconds_per_tick))
+		metabolizer.adjust_disgust(1.5 * REM * seconds_per_tick)
 
 	..()
 	return TRUE
 
-/datum/reagent/medicine/painkiller/sydrin/overdose_process(mob/living/carbon/M, seconds_per_tick, times_fired)
-	if(!istype(M))
+/datum/reagent/medicine/painkiller/sydrin/overdose_process(mob/living/carbon/overdoser, seconds_per_tick, times_fired)
+	if(!istype(overdoser))
 		return
 
 	// On overdose, heat up the body...
-	M.adjust_bodytemperature(30 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick)
+	overdoser.adjust_bodytemperature(30 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick)
 	// Causes sickness...
-	M.apply_damage(1 * REM * seconds_per_tick, TOX)
-	if(M.disgust < 100 && SPT_PROB(75, seconds_per_tick))
-		M.adjust_disgust(3 * REM * seconds_per_tick)
+	overdoser.apply_damage(1 * REM * seconds_per_tick, TOX)
+	if(overdoser.disgust < 100 && SPT_PROB(75, seconds_per_tick))
+		overdoser.adjust_disgust(3 * REM * seconds_per_tick)
 	// ...Hallucinations after a while...
 	if(current_cycle >= 15 && SPT_PROB(50, seconds_per_tick))
-		M.hallucination = clamp(M.hallucination + 3 * REM * seconds_per_tick, 0, 20)
+		overdoser.hallucination = clamp(overdoser.hallucination + 3 * REM * seconds_per_tick, 0, 20)
 	// ...Dizziness after a longer while...
 	if(current_cycle >= 20 && SPT_PROB(25, seconds_per_tick))
-		M.set_timed_status_effect(10 SECONDS * REM, /datum/status_effect/dizziness, only_if_higher = TRUE)
+		overdoser.set_timed_status_effect(10 SECONDS * REM, /datum/status_effect/dizziness, only_if_higher = TRUE)
 
 	// ...And finally, confusion
 	//if(current_cycle >= 25 && SPT_PROB(15, seconds_per_tick))
@@ -117,31 +117,31 @@
 	overdose_threshold = 25
 	pain_modifier = 0.6
 
-/datum/reagent/medicine/painkiller/paracetamol/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/paracetamol/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// Good general painkiller.
 	// Numbers seem lowish, but our metabolism is very slow
-	M.adjustBruteLoss(-0.05 * REM * seconds_per_tick, FALSE)
-	M.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
-	M.adjustToxLoss(-0.05 * REM * seconds_per_tick, FALSE)
-	M.cause_pain(BODY_ZONES_ALL, -0.05 * REM * seconds_per_tick)
+	metabolizer.adjustBruteLoss(-0.05 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustToxLoss(-0.05 * REM * seconds_per_tick, FALSE)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.05 * REM * seconds_per_tick)
 	// Not very good at treating fevers.
-	M.adjust_bodytemperature(-10 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, M.get_body_temp_normal())
+	metabolizer.adjust_bodytemperature(-10 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
 	// Causes liver damage - higher dosages causes more liver damage.
-	M.adjustOrganLoss(ORGAN_SLOT_LIVER, volume / 30 * REM * seconds_per_tick)
-	if(M.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(45, seconds_per_tick))
-		M.adjust_disgust(1.2 * REM * seconds_per_tick)
+	metabolizer.adjustOrganLoss(ORGAN_SLOT_LIVER, volume / 30 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(45, seconds_per_tick))
+		metabolizer.adjust_disgust(1.2 * REM * seconds_per_tick)
 
 	..()
 	return TRUE
 
-/datum/reagent/medicine/painkiller/paracetamol/overdose_process(mob/living/carbon/M, seconds_per_tick, times_fired)
-	if(!istype(M))
+/datum/reagent/medicine/painkiller/paracetamol/overdose_process(mob/living/carbon/overdoser, seconds_per_tick, times_fired)
+	if(!istype(overdoser))
 		return
 
 	// On overdose, cause sickness and liver damage.
-	M.adjustOrganLoss(ORGAN_SLOT_LIVER, 2 * REM * seconds_per_tick)
-	if(M.disgust < 100 && SPT_PROB(75, seconds_per_tick))
-		M.adjust_disgust(3 * REM * seconds_per_tick)
+	overdoser.adjustOrganLoss(ORGAN_SLOT_LIVER, 2 * REM * seconds_per_tick)
+	if(overdoser.disgust < 100 && SPT_PROB(75, seconds_per_tick))
+		overdoser.adjust_disgust(3 * REM * seconds_per_tick)
 
 	return ..()
 
@@ -157,15 +157,15 @@
 	pain_modifier = 0.75
 	harmful = TRUE
 
-/datum/reagent/medicine/painkiller/aspirin_para_coffee/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/aspirin_para_coffee/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// Heals all pain a bit if in low dosage.
 	if(volume <= 10)
 		// Number looks high, compared to other painkillers,
 		// but we have a comparatively much higher metabolism than them.
-		M.cause_pain(BODY_ZONES_ALL, -0.8 * REM * seconds_per_tick)
+		metabolizer.cause_pain(BODY_ZONES_ALL, -0.8 * REM * seconds_per_tick)
 	// Mildly toxic in higher dosages.
 	else if(SPT_PROB(volume * 3, seconds_per_tick))
-		M.apply_damage(3 * REM * seconds_per_tick, TOX)
+		metabolizer.apply_damage(3 * REM * seconds_per_tick, TOX)
 		. = TRUE
 
 	..()
@@ -186,30 +186,30 @@
 	overdose_threshold = 35
 	pain_modifier = 0.7
 
-/datum/reagent/medicine/painkiller/tramal/on_mob_metabolize(mob/living/L)
+/datum/reagent/medicine/painkiller/tramal/on_mob_metabolize(mob/living/metabolizer)
 	..()
 
-/datum/reagent/medicine/painkiller/tramal/on_mob_end_metabolize(mob/living/L)
-	REMOVE_TRAIT(L, TRAIT_PINPOINT_EYES, type)
+/datum/reagent/medicine/painkiller/tramal/on_mob_end_metabolize(mob/living/metabolizer)
+	REMOVE_TRAIT(metabolizer, TRAIT_PINPOINT_EYES, type)
 	..()
 
-/datum/reagent/medicine/painkiller/tramal/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
-	M.cause_pain(BODY_ZONES_ALL, -0.1)
+/datum/reagent/medicine/painkiller/tramal/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.1)
 	switch(current_cycle)
 		if(375)
-			to_chat(M, span_warning("You feel drowsy..."))
+			to_chat(metabolizer, span_warning("You feel drowsy..."))
 		if(376 to INFINITY)
-			M.drowsyness += 0.5 * seconds_per_tick
+			metabolizer.drowsyness += 0.5 * seconds_per_tick
 	..()
 
-/datum/reagent/medicine/painkiller/tramal/overdose_start(mob/living/M)
+/datum/reagent/medicine/painkiller/tramal/overdose_start(mob/living/overdoser)
 	. = ..()
-	ADD_TRAIT(M, TRAIT_PINPOINT_EYES, type)
+	ADD_TRAIT(overdoser, TRAIT_PINPOINT_EYES, type)
 
-/datum/reagent/medicine/tramal/overdose_process(mob/living/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/tramal/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
 	if(SPT_PROB(17, seconds_per_tick))
-		M.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_JITTER, only_if_higher = TRUE)
-		M.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_DIZZY, only_if_higher = TRUE)
+		overdoser.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_JITTER, only_if_higher = TRUE)
+		overdoser.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_DIZZY, only_if_higher = TRUE)
 	..()
 
 /datum/reagent/medicine/painkiller/morphine
@@ -225,62 +225,62 @@
 	//morphine is the middle of the road painkiller for us
 	pain_modifier = 0.5
 
-/datum/reagent/medicine/painkiller/morphine/on_mob_metabolize(mob/living/L)
+/datum/reagent/medicine/painkiller/morphine/on_mob_metabolize(mob/living/metabolizer)
 	..()
-	L.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
-	if(ishuman(L))
-		var/mob/living/carbon/human/drugged = L
+	metabolizer.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/drugged = metabolizer
 		drugged.physiology.damage_resistance += 5
 		drugged.impact_effect /= 2
 
-/datum/reagent/medicine/painkiller/morphine/on_mob_end_metabolize(mob/living/L)
-	REMOVE_TRAIT(L, TRAIT_PINPOINT_EYES, type)
-	L.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
-	if(ishuman(L))
-		var/mob/living/carbon/human/drugged = L
+/datum/reagent/medicine/painkiller/morphine/on_mob_end_metabolize(mob/living/metabolizer)
+	REMOVE_TRAIT(metabolizer, TRAIT_PINPOINT_EYES, type)
+	metabolizer.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/drugged = metabolizer
 		drugged.physiology.damage_resistance -= 5
 		drugged.impact_effect *= 2
 	..()
 
-/datum/reagent/medicine/painkiller/morphine/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/morphine/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// Morphine heals a very tiny bit
-	M.adjustBruteLoss(-0.2 * REM * seconds_per_tick, FALSE)
-	M.adjustFireLoss(-0.1 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustBruteLoss(-0.2 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustFireLoss(-0.1 * REM * seconds_per_tick, FALSE)
 	// Morphine heals pain, dur
-	M.cause_pain(BODY_ZONES_ALL, -0.3)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.3)
 	//morphine causes a bit of disgust
-	if(M.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(25, seconds_per_tick))
-		M.adjust_disgust(2 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(25, seconds_per_tick))
+		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
 
 	switch(current_cycle)
 		if(24) //5~ u
-			to_chat(M, span_warning("You start to feel tired..."))
-			M.set_eye_blur_if_lower(2 SECONDS) //clue them in
+			to_chat(metabolizer, span_warning("You start to feel tired..."))
+			metabolizer.set_eye_blur_if_lower(2 SECONDS) //clue them in
 			if(prob(50))
-				M.emote("yawn")
+				metabolizer.emote("yawn")
 
 		if(30 to 45) // 5u to 7.5u
-			if(M.drowsyness <= 3 && SPT_PROB(33, seconds_per_tick))
-				M.adjust_drowsiness(1 * REM * seconds_per_tick)
+			if(metabolizer.drowsyness <= 3 && SPT_PROB(33, seconds_per_tick))
+				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 
 		if(46 to 60) // 7.5u to 10u
-			if(M.drowsyness <= 6 && SPT_PROB(66, seconds_per_tick))
-				M.adjust_drowsiness(1 * REM * seconds_per_tick)
+			if(metabolizer.drowsyness <= 6 && SPT_PROB(66, seconds_per_tick))
+				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 
 		if(60 to INFINITY) //10u onward
-			if(M.drowsyness <= 9)
-				M.adjust_drowsiness(1 * REM * seconds_per_tick)
-			M.Sleeping(4 SECONDS * REM * seconds_per_tick)
+			if(metabolizer.drowsyness <= 9)
+				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
+			metabolizer.Sleeping(4 SECONDS * REM * seconds_per_tick)
 
-/datum/reagent/medicine/painkiller/morphine/overdose_start(mob/living/M)
+/datum/reagent/medicine/painkiller/morphine/overdose_start(mob/living/overdoser)
 	. = ..()
-	ADD_TRAIT(M, TRAIT_PINPOINT_EYES, type)
+	ADD_TRAIT(overdoser, TRAIT_PINPOINT_EYES, type)
 
-/datum/reagent/medicine/painkiller/morphine/overdose_process(mob/living/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/morphine/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
 	if(SPT_PROB(17, seconds_per_tick))
-		M.drop_all_held_items()
-		M.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_JITTER, only_if_higher = TRUE)
-		M.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_DIZZY, only_if_higher = TRUE)
+		overdoser.drop_all_held_items()
+		overdoser.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_JITTER, only_if_higher = TRUE)
+		overdoser.set_timed_status_effect(4 SECONDS * REM, STATUS_EFFECT_DIZZY, only_if_higher = TRUE)
 	..()
 
 /datum/reagent/medicine/painkiller/dimorlin
@@ -292,53 +292,53 @@
 	overdose_threshold = 15
 	pain_modifier = 0.2
 
-/datum/reagent/medicine/painkiller/dimorlin/on_mob_metabolize(mob/living/L)
+/datum/reagent/medicine/painkiller/dimorlin/on_mob_metabolize(mob/living/metabolizer)
 	..()
-	if(iscarbon(L))
-		var/mob/living/carbon/C = L
-		C.set_screwyhud(SCREWYHUD_HEALTHY)
-	L.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
-	if(ishuman(L))
-		var/mob/living/carbon/human/drugged = L
+	if(iscarbon(metabolizer))
+		var/mob/living/carbon/carbon_mob = metabolizer
+		carbon_mob.set_screwyhud(SCREWYHUD_HEALTHY)
+	metabolizer.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/drugged = metabolizer
 		drugged.physiology.damage_resistance += 15
 		drugged.impact_effect /= 4
 
-/datum/reagent/medicine/painkiller/dimorlin/on_mob_end_metabolize(mob/living/L)
-	REMOVE_TRAIT(L, TRAIT_PINPOINT_EYES, type)
-	if(iscarbon(L))
-		var/mob/living/carbon/C = L
-		C.set_screwyhud(SCREWYHUD_NONE)
-	L.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
-	if(ishuman(L))
-		var/mob/living/carbon/human/drugged = L
+/datum/reagent/medicine/painkiller/dimorlin/on_mob_end_metabolize(mob/living/metabolizer)
+	REMOVE_TRAIT(metabolizer, TRAIT_PINPOINT_EYES, type)
+	if(iscarbon(metabolizer))
+		var/mob/living/carbon/carbon_mob = metabolizer
+		carbon_mob.set_screwyhud(SCREWYHUD_NONE)
+	metabolizer.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/drugged = metabolizer
 		drugged.physiology.damage_resistance -= 15
 		drugged.impact_effect *= 4
 	..()
 
-/datum/reagent/medicine/painkiller/dimorlin/on_mob_life(mob/living/carbon/C, seconds_per_tick, times_fired)
-	C.adjustBruteLoss(-0.3 * REM * seconds_per_tick, FALSE)
-	C.adjustFireLoss(-0.2 * REM * seconds_per_tick, FALSE)
-	C.cause_pain(BODY_ZONES_ALL, -0.6 * REM * seconds_per_tick)
+/datum/reagent/medicine/painkiller/dimorlin/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+	metabolizer.adjustBruteLoss(-0.3 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustFireLoss(-0.2 * REM * seconds_per_tick, FALSE)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.6 * REM * seconds_per_tick)
 
 	//idk bout this yet
-	C.set_drugginess(10 * REM * seconds_per_tick)
-	if(C.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(40, seconds_per_tick))
-		C.adjust_disgust(2 * REM * seconds_per_tick)
+	metabolizer.set_drugginess(10 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(40, seconds_per_tick))
+		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
 	if(SPT_PROB(33, seconds_per_tick))
-		C.adjust_dizzy_up_to(1 * REM * seconds_per_tick, 5 SECONDS)
+		metabolizer.adjust_dizzy_up_to(1 * REM * seconds_per_tick, 5 SECONDS)
 
 	..()
 
-/datum/reagent/medicine/painkiller/dimorlin/overdose_start(mob/living/M)
+/datum/reagent/medicine/painkiller/dimorlin/overdose_start(mob/living/overdoser)
 	. = ..()
-	ADD_TRAIT(M, TRAIT_PINPOINT_EYES, type)
+	ADD_TRAIT(overdoser, TRAIT_PINPOINT_EYES, type)
 
-/datum/reagent/medicine/painkiller/dimorlin/overdose_process(mob/living/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/dimorlin/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
 	. = ..()
-	if(!ishuman(M))
+	if(!ishuman(overdoser))
 		return
 
-	var/mob/living/carbon/human/human_mob = M
+	var/mob/living/carbon/human/human_mob = overdoser
 	if(SPT_PROB(12, seconds_per_tick))
 		var/can_heart_fail = (!human_mob.undergoing_cardiac_arrest() && human_mob.can_heartattack())
 		var/picked_option = rand(1, (can_heart_fail ? 6 : 3))
@@ -376,41 +376,40 @@
 	metabolization_rate = 0.4 * REAGENTS_METABOLISM
 	pain_modifier = 0.66
 
-/datum/reagent/medicine/mine_salve/on_mob_life(mob/living/carbon/C, seconds_per_tick, times_fired)
-	C.set_screwyhud(SCREWYHUD_HEALTHY)
-	C.adjustBruteLoss(-0.125 * REM * seconds_per_tick, 0)
-	C.adjustFireLoss(-0.125 * REM * seconds_per_tick, 0)
+/datum/reagent/medicine/mine_salve/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+	metabolizer.set_screwyhud(SCREWYHUD_HEALTHY)
+	metabolizer.adjustBruteLoss(-0.125 * REM * seconds_per_tick, 0)
+	metabolizer.adjustFireLoss(-0.125 * REM * seconds_per_tick, 0)
 	..()
 	return TRUE
 
-/datum/reagent/medicine/mine_salve/expose_mob(mob/living/M, method=TOUCH, reac_volume, show_message = 1)
-	if(iscarbon(M) && M.stat != DEAD)
+/datum/reagent/medicine/mine_salve/expose_mob(mob/living/exposed_mob, method=TOUCH, reac_volume, show_message = 1)
+	if(iscarbon(exposed_mob) && exposed_mob.stat != DEAD)
 		if(method in list(INGEST, VAPOR, INJECT))
-			M.adjust_nutrition(-5)
+			exposed_mob.adjust_nutrition(-5)
 			if(show_message)
-				to_chat(M, span_warning("Your stomach feels empty and cramps!"))
+				to_chat(exposed_mob, span_warning("Your stomach feels empty and cramps!"))
 		else
-			var/mob/living/carbon/C = M
-			for(var/s in C.surgeries)
-				var/datum/surgery/S = s
-				S.speed_modifier = max(0.1, S.speed_modifier)
+			var/mob/living/carbon/carbon_mob = exposed_mob
+			for(var/datum/surgery/surgery as anything in carbon_mob.surgeries)
+				surgery.speed_modifier = max(0.1, surgery.speed_modifier)
 
 			if(show_message)
-				to_chat(M, span_danger("You feel your wounds fade away to nothing!") )
+				to_chat(exposed_mob, span_danger("You feel your wounds fade away to nothing!") )
 	..()
 
-/datum/reagent/medicine/mine_salve/on_mob_metabolize(mob/living/L)
+/datum/reagent/medicine/mine_salve/on_mob_metabolize(mob/living/metabolizer)
 	..()
-	ADD_TRAIT(L, TRAIT_ANALGESIA, type)
-	if(iscarbon(L))
-		var/mob/living/carbon/C = L
-		C.set_screwyhud(SCREWYHUD_HEALTHY)
+	ADD_TRAIT(metabolizer, TRAIT_ANALGESIA, type)
+	if(iscarbon(metabolizer))
+		var/mob/living/carbon/carbon_mob = metabolizer
+		carbon_mob.set_screwyhud(SCREWYHUD_HEALTHY)
 
-/datum/reagent/medicine/mine_salve/on_mob_end_metabolize(mob/living/M)
-	if(iscarbon(M))
-		var/mob/living/carbon/N = M
-		REMOVE_TRAIT(N, TRAIT_ANALGESIA, type)
-		N.set_screwyhud(SCREWYHUD_NONE)
+/datum/reagent/medicine/mine_salve/on_mob_end_metabolize(mob/living/metabolizer)
+	if(iscarbon(metabolizer))
+		var/mob/living/carbon/carbon_mob = metabolizer
+		REMOVE_TRAIT(carbon_mob, TRAIT_ANALGESIA, type)
+		carbon_mob.set_screwyhud(SCREWYHUD_NONE)
 	..()
 
 #warn reflavor both of these.
@@ -426,10 +425,10 @@
 	pain_type_to_look_for = BRUTE
 	wound_type_to_look_for = /datum/wound/blunt
 
-/datum/reagent/medicine/painkiller/specialized/ibaltifen/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/specialized/ibaltifen/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// a bit of libital influence
-	M.adjustOrganLoss(ORGAN_SLOT_LIVER, 0.5 * REM * seconds_per_tick)
-	M.adjustBruteLoss(-0.33 * REM * seconds_per_tick)
+	metabolizer.adjustOrganLoss(ORGAN_SLOT_LIVER, 0.5 * REM * seconds_per_tick)
+	metabolizer.adjustBruteLoss(-0.33 * REM * seconds_per_tick)
 	..()
 	return TRUE
 
@@ -445,10 +444,10 @@
 	pain_type_to_look_for = BURN
 	wound_type_to_look_for = /datum/wound/burn
 
-/datum/reagent/medicine/painkiller/specialized/anurifen/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/specialized/anurifen/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// a bit of aiuri influence
-	M.adjustOrganLoss(ORGAN_SLOT_EYES, 0.4 * REM * seconds_per_tick)
-	M.adjustFireLoss(-0.25 * REM * seconds_per_tick)
+	metabolizer.adjustOrganLoss(ORGAN_SLOT_EYES, 0.4 * REM * seconds_per_tick)
+	metabolizer.adjustFireLoss(-0.25 * REM * seconds_per_tick)
 	..()
 	return TRUE
 
@@ -461,38 +460,38 @@
 	metabolization_rate = 0.1
 	pain_modifier = 0.1
 
-/datum/reagent/medicine/carfencadrizine/on_mob_metabolize(mob/living/L)
+/datum/reagent/medicine/carfencadrizine/on_mob_metabolize(mob/living/metabolizer)
 	. = ..()
-	ADD_TRAIT(L, TRAIT_HARDLY_WOUNDED, /datum/reagent/medicine/carfencadrizine)
-	ADD_TRAIT(L, TRAIT_PINPOINT_EYES, type)
-	ADD_TRAIT(L, TRAIT_NOSOFTCRIT, type)
-	ADD_TRAIT(L, TRAIT_NOHARDCRIT, type)
+	ADD_TRAIT(metabolizer, TRAIT_HARDLY_WOUNDED, /datum/reagent/medicine/carfencadrizine)
+	ADD_TRAIT(metabolizer, TRAIT_PINPOINT_EYES, type)
+	ADD_TRAIT(metabolizer, TRAIT_NOSOFTCRIT, type)
+	ADD_TRAIT(metabolizer, TRAIT_NOHARDCRIT, type)
 
-/datum/reagent/medicine/carfencadrizine/on_mob_end_metabolize(mob/living/L)
+/datum/reagent/medicine/carfencadrizine/on_mob_end_metabolize(mob/living/metabolizer)
 	. = ..()
-	REMOVE_TRAIT(L, TRAIT_HARDLY_WOUNDED, /datum/reagent/medicine/carfencadrizine)
-	REMOVE_TRAIT(L, TRAIT_PINPOINT_EYES, type)
-	REMOVE_TRAIT(L, TRAIT_NOSOFTCRIT, type)
-	REMOVE_TRAIT(L, TRAIT_NOHARDCRIT, type)
+	REMOVE_TRAIT(metabolizer, TRAIT_HARDLY_WOUNDED, /datum/reagent/medicine/carfencadrizine)
+	REMOVE_TRAIT(metabolizer, TRAIT_PINPOINT_EYES, type)
+	REMOVE_TRAIT(metabolizer, TRAIT_NOSOFTCRIT, type)
+	REMOVE_TRAIT(metabolizer, TRAIT_NOHARDCRIT, type)
 
-/datum/reagent/medicine/carfencadrizine/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/carfencadrizine/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	if(current_cycle >= 3)
-		SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_heavy, name)
+		SEND_SIGNAL(metabolizer, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_heavy, name)
 
-	if(M.health <= M.crit_threshold)
+	if(metabolizer.health <= metabolizer.crit_threshold)
 		if(SPT_PROB(10, seconds_per_tick))
-			M.adjustOrganLoss(ORGAN_SLOT_HEART, 2 * seconds_per_tick)
+			metabolizer.adjustOrganLoss(ORGAN_SLOT_HEART, 2 * seconds_per_tick)
 		if(SPT_PROB(20, seconds_per_tick))
-			M.playsound_local(get_turf(M), 'sound/health/slowbeat2.ogg', 40,0, channel = CHANNEL_HEARTBEAT, use_reverb = FALSE)
+			metabolizer.playsound_local(get_turf(metabolizer), 'sound/health/slowbeat2.ogg', 40,0, channel = CHANNEL_HEARTBEAT, use_reverb = FALSE)
 	..()
 
-/datum/reagent/medicine/carfencadrizine/overdose_process(mob/living/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/carfencadrizine/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
 	if(SPT_PROB(33, seconds_per_tick))
-		M.losebreath++
-		M.adjustOxyLoss(4, 0)
+		overdoser.losebreath++
+		overdoser.adjustOxyLoss(4, 0)
 	if(SPT_PROB(20, seconds_per_tick))
-		M.AdjustUnconscious(20)
+		overdoser.AdjustUnconscious(20)
 	if(SPT_PROB(10, seconds_per_tick))
-		M.adjustOrganLoss(ORGAN_SLOT_EYES, 1.5 * seconds_per_tick)
-		M.adjustOrganLoss(ORGAN_SLOT_LUNGS, 3.5 * seconds_per_tick)
+		overdoser.adjustOrganLoss(ORGAN_SLOT_EYES, 1.5 * seconds_per_tick)
+		overdoser.adjustOrganLoss(ORGAN_SLOT_LUNGS, 3.5 * seconds_per_tick)
 	..()

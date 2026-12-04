@@ -174,7 +174,7 @@
 	custom_price = 100
 	volume = 30
 	amount_per_transfer_from_this = 30
-	list_reagents = list(/datum/reagent/drug/cinesia = 5, /datum/reagent/medicine/tramal = 5, /datum/reagent/medicine/indomide = 10, /datum/reagent/medicine/alvitane = 10)
+	list_reagents = list(/datum/reagent/drug/cinesia = 5, /datum/reagent/medicine/painkiller/tramal = 5, /datum/reagent/medicine/indomide = 10, /datum/reagent/medicine/alvitane = 10)
 
 /obj/item/reagent_containers/hypospray/medipen/stimpack/crisis
 	name = "crisis stimpack"

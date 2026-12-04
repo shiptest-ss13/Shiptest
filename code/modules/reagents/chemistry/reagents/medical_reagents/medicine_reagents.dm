@@ -101,21 +101,21 @@
 	var/overdose_bleed_modifier = 0.3
 	var/brute_damage_modifier = 1.5
 
-/datum/reagent/medicine/hadrakine/expose_mob(mob/living/carbon/M, method=TOUCH, reac_volume, show_message = 1)
-	if(iscarbon(M) && M.stat != DEAD)
+/datum/reagent/medicine/hadrakine/expose_mob(mob/living/carbon/exposed_mob, method=TOUCH, reac_volume, show_message = 1)
+	if(iscarbon(exposed_mob) && exposed_mob.stat != DEAD)
 		if(method in list(INGEST, VAPOR, INJECT))
-			M.adjustToxLoss(0.5*reac_volume)
+			exposed_mob.adjustToxLoss(0.5*reac_volume)
 			if(show_message)
-				to_chat(M, span_warning("You don't feel so good..."))
-		else if(M.getBruteLoss())
-			M.adjustBruteLoss(-reac_volume)
-			var/pain_points = M.adjustStaminaLoss(reac_volume*4)
-			M.sharp_pain(M.zone_selected, pain_points, BRUTE, reac_volume*2 SECONDS)
-			if(show_message && !HAS_TRAIT(M, TRAIT_ANALGESIA))
-				to_chat(M, span_danger("You feel your bruises healing! It stings like hell!"))
-				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)
+				to_chat(exposed_mob, span_warning("You don't feel so good..."))
+		else if(exposed_mob.getBruteLoss())
+			exposed_mob.adjustBruteLoss(-reac_volume)
+			var/pain_points = exposed_mob.adjustStaminaLoss(reac_volume*4)
+			exposed_mob.sharp_pain(exposed_mob.zone_selected, pain_points, BRUTE, reac_volume*2 SECONDS)
+			if(show_message && !HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
+				to_chat(exposed_mob, span_danger("You feel your bruises healing! It stings like hell!"))
+				SEND_SIGNAL(exposed_mob, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)
 			else
-				to_chat(M, span_notice("You feel your bruises throbbing."))
+				to_chat(exposed_mob, span_notice("You feel your bruises throbbing."))
 	..()
 
 
@@ -168,14 +168,14 @@
 	color = "#725cfd"
 	overdose_threshold = 20
 
-/datum/reagent/medicine/silfrine/expose_mob(mob/living/carbon/M, method=TOUCH, reac_volume, show_message = 1)
-	if(iscarbon(M) && M.stat != DEAD)
-		var/mob/living/carbon/paper_cut_victim = M
+/datum/reagent/medicine/silfrine/expose_mob(mob/living/carbon/exposed_mob, method=TOUCH, reac_volume, show_message = 1)
+	if(iscarbon(exposed_mob) && exposed_mob.stat != DEAD)
+		var/mob/living/carbon/paper_cut_victim = exposed_mob
 		if(method in list(INGEST, INJECT, PATCH))
-			if(!HAS_TRAIT(M, TRAIT_ANALGESIA))
-				to_chat(M, span_boldwarning("Your body ignites in pain as nerves are rapidly reformed, and flesh is freshly knit!"))
-				M.sharp_pain(BODY_ZONES_ALL, reac_volume, BRUTE, reac_volume*6 SECONDS)
-				M.adjustStaminaLoss(reac_volume*4)
+			if(!HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
+				to_chat(exposed_mob, span_boldwarning("Your body ignites in pain as nerves are rapidly reformed, and flesh is freshly knit!"))
+				exposed_mob.sharp_pain(BODY_ZONES_ALL, reac_volume, BRUTE, reac_volume*6 SECONDS)
+				exposed_mob.adjustStaminaLoss(reac_volume*4)
 			for(var/owie in paper_cut_victim.all_wounds)
 				var/datum/wound/paper_cut = owie
 				paper_cut.on_silfrine(reac_volume)
@@ -205,17 +205,17 @@
 		var/mob/living/carbon/idiot = M
 		idiot.sharp_pain(BODY_ZONES_ALL, 100, BRUTE, 60 SECONDS)
 
-/datum/reagent/medicine/silfrine/overdose_process(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/silfrine/overdose_process(mob/living/carbon/overdoser, seconds_per_tick, times_fired)
 	if(SPT_PROB(5, seconds_per_tick))
-		if(!HAS_TRAIT(M, TRAIT_ANALGESIA))
-			to_chat(M, span_danger("You feel your flesh twisting as it tries to grow around non-existent wounds!"))
+		if(!HAS_TRAIT(overdoser, TRAIT_ANALGESIA))
+			to_chat(overdoser, span_danger("You feel your flesh twisting as it tries to grow around non-existent wounds!"))
 		else
-			to_chat(M, span_danger("You feel points of pressure all across your body starting to throb uncomfortably."))
-		M.sharp_pain(pick(BODY_ZONES_ALL), 40, BRUTE)
-		M.adjustStaminaLoss(20 * REM, 0)
-		M.adjustBruteLoss(2.5 * REM, 0)
+			to_chat(overdoser, span_danger("You feel points of pressure all across your body starting to throb uncomfortably."))
+		overdoser.sharp_pain(pick(BODY_ZONES_ALL), 40, BRUTE)
+		overdoser.adjustStaminaLoss(20 * REM, 0)
+		overdoser.adjustBruteLoss(2.5 * REM, 0)
 	if(SPT_PROB(12.5, seconds_per_tick))
-		M.losebreath++
+		overdoser.losebreath++
 	..()
 	. = 1
 
@@ -254,18 +254,18 @@
 	..()
 	. = 1
 
-/datum/reagent/medicine/alvitane/expose_mob(mob/living/carbon/M, method=TOUCH, reac_volume, show_message = 1)
-	M.adjustFireLoss(-reac_volume/2)
-	M.cause_typed_pain(BODY_ZONE_CHEST, reac_volume/2, BURN)
-	if(iscarbon(M) && M.stat != DEAD)
-		var/mob/living/carbon/burn_ward_attendee = M
+/datum/reagent/medicine/alvitane/expose_mob(mob/living/carbon/exposed_mob, method=TOUCH, reac_volume, show_message = 1)
+	exposed_mob.adjustFireLoss(-reac_volume/2)
+	exposed_mob.cause_typed_pain(BODY_ZONE_CHEST, reac_volume/2, BURN)
+	if(iscarbon(exposed_mob) && exposed_mob.stat != DEAD)
+		var/mob/living/carbon/burn_ward_attendee = exposed_mob
 		for(var/owie in burn_ward_attendee.all_wounds)
 			var/datum/wound/burn = owie
 			burn.on_tane(reac_volume/4)
-	if(show_message && !HAS_TRAIT(M, TRAIT_ANALGESIA))
-		SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)
+	if(show_message && !HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
+		SEND_SIGNAL(exposed_mob, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)
 	else
-		to_chat(M, span_notice("You feel your burns twisting."))
+		to_chat(exposed_mob, span_notice("You feel your burns twisting."))
 	..()
 
 /datum/reagent/medicine/alvitane/on_mob_end_metabolize(mob/living/L)

@@ -63,11 +63,11 @@
 	color = "#98ffee"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 
-/datum/reagent/medicine/dimenhydrinate/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/dimenhydrinate/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
-	M.adjust_disgust(-8 * REM * seconds_per_tick)
-	if(M.nutrition > NUTRITION_LEVEL_FULL - 25) // Boosts hunger to a bit, assuming you've been vomiting
-		M.adjust_nutrition(2 * HUNGER_FACTOR * REM * seconds_per_tick)
+	metabolizer.adjust_disgust(-8 * REM * seconds_per_tick)
+	if(metabolizer.nutrition > NUTRITION_LEVEL_FULL - 25) // Boosts hunger to a bit, assuming you've been vomiting
+		metabolizer.adjust_nutrition(2 * HUNGER_FACTOR * REM * seconds_per_tick)
 
 // Good against nausea, easier to make than Dimenhydrinate
 /datum/reagent/medicine/ondansetron
@@ -77,13 +77,13 @@
 	color = "#74d3ff"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 
-/datum/reagent/medicine/ondansetron/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/ondansetron/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
 	if(SPT_PROB(8, seconds_per_tick))
-		M.drowsyness++
-	if(SPT_PROB(15, seconds_per_tick) && M.get_bodypart_pain(BODY_ZONE_HEAD) <= PAIN_HEAD_MAX / 4)
-		M.cause_pain(BODY_ZONE_HEAD, 4)
-	M.adjust_disgust(-10 * REM * seconds_per_tick)
+		metabolizer.drowsyness++
+	if(SPT_PROB(15, seconds_per_tick) && metabolizer.get_bodypart_pain(BODY_ZONE_HEAD) <= PAIN_HEAD_MAX / 4)
+		metabolizer.cause_pain(BODY_ZONE_HEAD, 4)
+	metabolizer.adjust_disgust(-10 * REM * seconds_per_tick)
 
 /datum/reagent/medicine/haloperidol
 	name = "Haloperidol"

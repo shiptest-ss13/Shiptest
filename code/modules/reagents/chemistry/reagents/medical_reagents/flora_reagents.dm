@@ -205,6 +205,6 @@
 	name = "Sydric Sap"
 	description = "The sap of the Kalixcian Synd tree is a natural painkiller, and frequently processed into the compound syndrin."
 
-/datum/reagent/medicine/syndric_sap/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
+/datum/reagent/medicine/syndric_sap/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
-	M.cause_pain(BODY_ZONES_ALL, -0.02 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.02 * REM * seconds_per_tick)

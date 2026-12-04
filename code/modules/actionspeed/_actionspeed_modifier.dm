@@ -147,9 +147,9 @@ GLOBAL_LIST_EMPTY(actionspeed_modification_cache)
 	. = 0
 	var/list/conflict_tracker = list()
 	for(var/key in get_actionspeed_modifiers())
-		var/datum/actionspeed_modifier/M = actionspeed_modification[key]
-		var/conflict = M.conflicts_with
-		var/amt = M.multiplicative_slowdown
+		var/datum/actionspeed_modifier/modifier = actionspeed_modification[key]
+		var/conflict = modifier.conflicts_with
+		var/amt = modifier.multiplicative_slowdown
 		if(conflict)
 			// Conflicting modifiers prioritize the larger slowdown or the larger speedup
 			// We purposefuly don't handle mixing speedups and slowdowns on the same id
