@@ -28,6 +28,12 @@
 	if(!isnull(zoom_out_offset))
 		src.zoom_out_offset = zoom_out_offset
 
+/datum/component/zoom/proc/toggle_zoom(mob/user)
+	if(!current_mob_zoomed)
+		do_zoom(user)
+	else
+		do_unzoom(current_mob_zoomed)
+
 /datum/component/zoom/proc/do_zoom(mob/user)
 	current_mob_zoomed = user
 	user.client.view_size.zoomOut(zoom_out_radius, zoom_out_offset, user.dir)
@@ -38,7 +44,7 @@
 
 
 
-// subtype for standalone items that can zoom in on their own. like binoculars and detached scopes
+// subtype for standalone items that can zoom in on their own. like binoculars and detached scopes. you probably shouldn't call these procs manually.
 
 /datum/component/zoom/standalone
 	var/require_two_handed = FALSE /// Does this item need to be held in both hands to zoom? HEY IF THIS IS TRUE YOU BETTER ADD /datum/component/two_handed FIRST!!
