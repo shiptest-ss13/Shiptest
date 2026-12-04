@@ -168,7 +168,7 @@
 	supports_variations = DIGITIGRADE_VARIATION_NO_NEW_ICON | VOX_VARIATION
 	greyscale_colors = list(list(15, 17), list(14, 12), list(15, 9))
 	roll_down = FALSE
-// bullshit commit that does nothing
+
 /obj/item/clothing/under/rank/medical/gown/green
 	desc = "A mint green gown that allows medics to save time."
 	icon_state = "gowngreen"
