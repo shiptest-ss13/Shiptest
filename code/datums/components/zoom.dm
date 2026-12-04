@@ -1,6 +1,5 @@
 // basic zoom component for implementing zooming behavior, see /standalone subtype below for the kind you can attach to items and have it work immediately
-
-/datum/component/zoom
+// fuck
 	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
 
 	var/stay_zoomed_while_moving = FALSE /// Is the user allowed to stay zoomed in while moving?
