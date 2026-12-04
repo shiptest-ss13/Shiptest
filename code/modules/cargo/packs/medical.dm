@@ -83,8 +83,6 @@
 		/obj/item/reagent_containers/glass/bottle/tramal,
 		/obj/item/reagent_containers/glass/bottle/tramal,
 	)
-	faction = /datum/faction/suns
-	faction_discount = 25
 
 /datum/supply_pack/medical/painkillers/fill(obj/structure/closet/crate/cargo_crate)
 	. = ..()
@@ -120,7 +118,6 @@
 					/obj/item/reagent_containers/medigel/sterilizine,
 					/obj/item/roller)
 	crate_name = "surgical supplies crate"
-	faction = /datum/faction/suns
 
 /datum/supply_pack/medical/surgery/cybersun
 	name = "Advanced Surgical Supplies Crate"
@@ -183,8 +180,6 @@
 	contains = list(/obj/item/clothing/mask/breath/medical,
 					/obj/item/tank/internals/anesthetic)
 	crate_name = "anesthetics crate"
-	faction = /datum/faction/suns
-	faction_discount = 25
 
 /*
 		Bundles and supplies
@@ -207,8 +202,6 @@
 					/obj/item/reagent_containers/blood/synthetic)
 	crate_name = "blood freezer"
 	crate_type = /obj/structure/closet/crate/freezer
-	faction = /datum/faction/suns
-	faction_discount = 25
 
 /datum/supply_pack/medical/rezadone_bottle
 	name = "Rezadone Bottle Crate"
@@ -268,6 +261,12 @@
 	desc = "Contains a pack of epinephrine autoinjectors, for refilling medical kits, or simply building up a stock."
 	cost = 300
 	contains = list(/obj/item/storage/medpack/epipens)
+
+/datum/supply_pack/medical/blood_loss
+	name = "hypovolemic-response Autoinjector Pack"
+	desc = "Contains a pack of four hypovolemic-response autoinjectors for use in medical emergencies. Produced by Matahari Pharmaceuticals."
+	cost = 300
+	contains = list(/obj/item/storage/medpack/blood_loss)
 
 /datum/supply_pack/medical/crisis
 	name = "Crisis Stimpacks"
