@@ -2301,7 +2301,8 @@
 /area/ship/hallway/central)
 "mt" = (
 /obj/structure/guncloset{
-	anchored = 1
+	anchored = 1;
+	name = "ballistics locker"
 	},
 /obj/item/gun/ballistic/automatic/smg/resolution/no_mag{
 	pixel_x = -9;
@@ -2344,7 +2345,8 @@
 /area/ship/engineering/electrical)
 "mI" = (
 /obj/structure/guncloset{
-	anchored = 1
+	anchored = 1;
+	name = "energy locker"
 	},
 /obj/item/gun/energy/sharplite/surge{
 	pixel_x = -5;
@@ -3338,7 +3340,8 @@
 /obj/structure/closet/secure_closet/armory1{
 	anchored = 1;
 	populate = 0;
-	name = "armory gear locker"
+	name = "armor locker";
+	req_access = list(1)
 	},
 /obj/item/shield/tele{
 	pixel_y = 7;
@@ -3945,7 +3948,7 @@
 /obj/structure/closet/secure_closet/armory1{
 	anchored = 1;
 	populate = 0;
-	name = "armory gear locker";
+	name = "gear locker";
 	req_access = list(1)
 	},
 /obj/item/clothing/mask/gas/vigilitas{
@@ -6967,7 +6970,8 @@
 /obj/structure/closet/secure_closet/armory1{
 	anchored = 1;
 	populate = 0;
-	name = "armory gear locker"
+	name = "equipment locker";
+	req_access = list(1)
 	},
 /obj/item/melee/knife/survival{
 	pixel_x = -5;
