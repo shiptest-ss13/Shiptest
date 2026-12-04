@@ -105,12 +105,12 @@
 			if(is_weather_dangerous)
 				return "Hazardous weather front incoming, begin to seek shelter."
 			else
-				return "No risk expected from incoming weather front."
+				return "Weather front incoming, no risk expected."
 		if(WEATHER_ALERT_IMMINENT_OR_ACTIVE)
 			if(is_weather_dangerous)
 				return "Hazardous front imminent, find shelter immediately."
 			else
-				return "No risk expected from incoming weather front."
+				return "Weather front imminent, no risk expected."
 	return "Error in meteorological calculation. Please report this deviation to a trained programmer."
 
 /datum/component/weather_announcer/proc/time_till_storm()
