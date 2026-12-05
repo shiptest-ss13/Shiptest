@@ -13,7 +13,7 @@
 	if(istype(carbon_holder))
 		carbon_holder.set_pain_mod(PAIN_MOD_QUIRK, 1.2)
 	ADD_TRAIT(quirk_holder, TRAIT_EXTRA_PAIN, ROUNDSTART_TRAIT)
-	RegisterSignal(quirk_holder, list(COMSIG_LIVING_GET_PULLED, COMSIG_CARBON_HUGGED), PROC_REF(cause_body_pain))
+	RegisterSignals(quirk_holder, list(COMSIG_LIVING_GET_PULLED, COMSIG_CARBON_HUGGED), PROC_REF(cause_body_pain))
 	RegisterSignal(quirk_holder, COMSIG_CARBON_HEADPAT, PROC_REF(cause_head_pain))
 
 /datum/quirk/allodynia/remove()

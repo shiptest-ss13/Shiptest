@@ -31,7 +31,7 @@
 	if(!human_owner.pain_controller)
 		return FALSE
 
-	RegisterSignal(human_owner, list(COMSIG_LIVING_EXTINGUISHED, COMSIG_LIVING_POST_FULLY_HEAL), PROC_REF(remove_on_signal))
+	RegisterSignals(human_owner, list(COMSIG_LIVING_EXTINGUISHED, COMSIG_LIVING_POST_FULLY_HEAL), PROC_REF(remove_on_signal))
 	human_owner.pain_controller.adjust_bodypart_pain(BODY_ZONES_ALL, pain_amount, BURN)
 	return TRUE
 

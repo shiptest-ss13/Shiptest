@@ -131,7 +131,7 @@
 		tick_interval = -1
 	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_SLEEPIMMUNE), PROC_REF(on_owner_insomniac))
 	RegisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_SLEEPIMMUNE), PROC_REF(on_owner_sleepy))
-	RegisterSignal(owner, list(
+	RegisterSignals(owner, list(
 		SIGNAL_ADDTRAIT(TRAIT_ON_ANESTHETIC),
 		SIGNAL_REMOVETRAIT(TRAIT_ON_ANESTHETIC),
 		COMSIG_MOVABLE_MOVED,
