@@ -285,6 +285,21 @@
 	. = ..()
 	if(zoomed && user.get_active_held_item() != src)
 		zoom(user, user.dir, FALSE) //we can only stay zoomed in if it's in our hands	//yeah and we only unzoom if we're actually zoomed using the gun!!
+	update_dual_wield_slowdown(user)
+
+// dual wielding uses the highest wield slowdown of the held guns
+/obj/item/gun/proc/update_dual_wield_slowdown(mob/living/user)
+	if(!istype(user))
+		return
+	var/held_gun_count = 0
+	var/highest_slowdown = 0
+	for(var/obj/item/gun/held_gun in user.held_items)
+		held_gun_count++
+		highest_slowdown = max(highest_slowdown, held_gun.wield_slowdown)
+	if(held_gun_count >= 2)
+		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/gun_dual_wield, multiplicative_slowdown = highest_slowdown)
+	else
+		user.remove_movespeed_modifier(/datum/movespeed_modifier/gun_dual_wield)
 
 /obj/item/gun/attack(mob/M as mob, mob/user)
 	if(user.a_intent == INTENT_DISARM || !actually_shoots) //lets you beat up someone without shooting them
@@ -665,6 +680,7 @@
 	update_appearance()
 	if(zoomed)
 		zoom(user, user.dir)
+	update_dual_wield_slowdown(user)
 
 /obj/item/gun/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
@@ -872,7 +888,7 @@
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "sniper_zoom"
 
-/datum/action/toggle_scope_zoom/Trigger()
+/datum/action/toggle_scope_zoom/Trigger(trigger_flags)
 	if(!istype(target, /obj/item/gun) || !..())
 		return
 
@@ -955,7 +971,7 @@
 			if(gun_firemodes[i] == FIREMODE_AIMED)
 				SEND_SIGNAL(src, COMSIG_GUN_ENABLE_AIMEDFIRE)
 			if(our_action)
-				our_action.UpdateButtonIcon()
+				our_action.UpdateButtons()
 			return
 
 	firemode_index = 1
@@ -997,9 +1013,9 @@
 	playsound(user, 'sound/weapons/gun/general/selector.ogg', 100, TRUE)
 	update_appearance()
 	for(var/datum/action/current_action as anything in actions)
-		current_action.UpdateButtonIcon()
+		current_action.UpdateButtons()
 
-/datum/action/item_action/toggle_firemode/UpdateButtonIcon(status_only = FALSE, force = FALSE)
+/datum/action/item_action/toggle_firemode/UpdateButtons(status_only = FALSE, force = FALSE)
 	var/obj/item/gun/our_gun = target
 
 	var/current_firemode = our_gun.gun_firemodes[our_gun.firemode_index]
