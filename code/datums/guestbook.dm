@@ -59,7 +59,9 @@
 		return FALSE
 	if(!visibility_checks(user, guest, silent))
 		return FALSE
-	var/given_name = input(user, "What name do you want to give to [guest]?", "Guestbook Name", guest.get_visible_name())
+	var/face_name = guest.get_face_name("guestbook slightly fucked, call coder") // shouldn't ever happen as visibility_checks() returns false if you can't see their face
+	var/default_input = LAZYACCESS(known_names, face_name) || guest.get_visible_name()
+	var/given_name = input(user, "What name do you want to give to [guest]?", "Guestbook Name", replacetext(default_input, "\improper", "")) // lol inputs can't handle macros
 	if(!given_name)
 		if(!silent)
 			to_chat(user, span_warning("Nevermind."))
@@ -71,7 +73,6 @@
 		return FALSE
 	if(!visibility_checks(user, guest, silent))
 		return FALSE
-	var/face_name = guest.get_face_name("ForgetMeNot")
 	if(LAZYACCESS(known_names, face_name))
 		if(!rename_guest(user, guest, face_name, given_name, silent))
 			return FALSE
