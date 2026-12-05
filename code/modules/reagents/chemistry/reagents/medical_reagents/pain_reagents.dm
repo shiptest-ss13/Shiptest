@@ -42,8 +42,9 @@
 	if(!metabolizer.pain_controller)
 		return
 
-	for(var/obj/item/bodypart/part as anything in metabolizer.bodyparts)
-		if(part.bodytype & BODYPART_ROBOTIC)
+	for(var/zone in metabolizer.bodyparts)
+		var/obj/item/bodypart/part = metabolizer.bodyparts[zone]
+		if(!part || (part.bodytype & BODYPART_ROBOTIC))
 			continue
 
 		var/final_pain_heal_amount = -1 * pain_heal_amount * REM * seconds_per_tick

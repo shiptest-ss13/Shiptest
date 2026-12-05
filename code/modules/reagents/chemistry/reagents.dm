@@ -151,7 +151,7 @@ GLOBAL_LIST_INIT(name2reagent, build_name2reagent())
 /datum/reagent/proc/on_mob_end_metabolize(mob/living/carbon/user)
 	if(!isnull(pain_modifier) && istype(user))
 		user.unset_pain_mod("[PAIN_MOD_CHEMS]-[name]")
-		if(user.pain_controller.pain_modifier > 0.5)
+		if(user.pain_controller?.pain_modifier > 0.5)
 			user.clear_alert("numbed")
 	return
 
