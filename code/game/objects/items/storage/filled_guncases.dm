@@ -578,6 +578,12 @@
 	gun_type = /obj/item/gun/ballistic/automatic/smg/pounder
 	mag_type = /obj/item/ammo_box/magazine/c22lr_pounder_pan
 
+/* none */
+/obj/item/storage/guncase/pistol/flare_gun
+	gun_type = /obj/item/gun/ballistic/flare_gun
+	mag_type = null
+	mag_count = 0
+
 /* underbarrel guns */
 
 /obj/item/storage/guncase/underbarrel_shotgun
@@ -590,7 +596,7 @@
 	gun_type = /obj/item/attachment/gun/flamethrower
 
 /obj/item/storage/guncase/underbarrel_flare
-	gun_type = /obj/item/attachment/gun/flare
+	gun_type = /obj/item/attachment/gun/ballistic/flare
 
 /obj/item/storage/guncase/underbarrel_hognose
 	gun_type = /obj/item/attachment/gun/ballistic/hognose
@@ -661,3 +667,4 @@
 	gun_type = /obj/item/gun/energy/cybersun/anode
 	mag_type = /obj/item/stock_parts/cell/gun/cybersun
 	mag_count = 2
+
