@@ -276,58 +276,33 @@
 	else
 		return ..()
 
-// handle machine interaction
-
-/obj/machinery/disposal/bin/ui_state(mob/user)
-	return GLOB.notcontained_state
-
-/obj/machinery/disposal/bin/ui_interact(mob/user, datum/tgui/ui)
-	if(machine_stat & BROKEN)
-		return
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "DisposalUnit", name)
-		ui.open()
-
-/obj/machinery/disposal/bin/ui_data(mob/user)
-	var/list/data = list()
-	data["flush"] = flush
-	data["full_pressure"] = full_pressure
-	data["pressure_charging"] = pressure_charging
-	data["panel_open"] = panel_open
-	data["per"] = CLAMP01(air_contents.return_pressure() / (SEND_PRESSURE))
-	data["isai"] = isAI(user)
-	return data
-
-/obj/machinery/disposal/bin/ui_act(action, params)
+/obj/machinery/disposal/bin/examine(mob/examiner)
 	. = ..()
-	if(.)
-		return
+	. += span_notice("You could <b>left click</b> this to pull the flush handle, <b>right click</b> this to eject the contents, or <b>alt click</b> this to toggle repressurization.")
+	. += span_notice("The flush handle is currently <b>[flush ? "" : "not "]pulled</b>.")
+	. += span_notice("The automatic pressurization light is currently <b>[pressure_charging ? "ON" : "OFF"]</b>.")
+	. += span_notice("The pressure gauge reads: <b>[round((air_contents.return_pressure() / (SEND_PRESSURE)) * 100, 1)]%</b>")
 
-	switch(action)
-		if("handle-0")
-			flush = FALSE
-			update_appearance()
-			. = TRUE
-		if("handle-1")
-			if(!panel_open)
-				flush = TRUE
-				update_appearance()
-			. = TRUE
-		if("pump-0")
-			if(pressure_charging)
-				pressure_charging = FALSE
-				update_appearance()
-			. = TRUE
-		if("pump-1")
-			if(!pressure_charging)
-				pressure_charging = TRUE
-				update_appearance()
-			. = TRUE
-		if("eject")
-			eject()
-			. = TRUE
+/obj/machinery/disposal/bin/attack_hand(mob/user)
+	. = ..()
+	flush = !flush
+	to_chat(user, span_notice("You pull the flush handle [flush ? "down" : "up"]."))
+	playsound(src, flush ? 'sound/machines/switch3.ogg' : 'sound/machines/button2.ogg', 50, FALSE)
 
+/obj/machinery/disposal/bin/AltClick(mob/user)
+	pressure_charging = !pressure_charging
+	to_chat(user, span_notice("You toggle automatic pressurization [pressure_charging ? "ON" : "OFF"]."))
+	playsound(src, 'sound/machines/button4.ogg', 50, FALSE)
+
+/obj/machinery/disposal/bin/attack_hand_secondary(mob/user, list/modifiers)
+	. = ..()
+	if(flush)
+		to_chat(user, span_notice("You can't eject from this while it's flushing!"))
+	else
+		eject()
+		to_chat(user, span_notice("You push [src]'s eject button."))
+		playsound(src, 'sound/machines/pda_button1.ogg', 50, FALSE)
+	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/machinery/disposal/bin/hitby(atom/movable/AM, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	if(isitem(AM) && AM.CanEnterDisposals())
