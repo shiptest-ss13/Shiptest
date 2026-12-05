@@ -100,7 +100,6 @@
 		/datum/reagent/consumable/eggyolk = 2,
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 	)
-	bite_consumption = 1
 	tastes = list("egg" = 4, "salt" = 1, "pepper" = 1)
 	foodtypes = EGG | BREAKFAST
 
@@ -110,7 +109,6 @@
 	icon = 'icons/obj/food/egg.dmi'
 	icon_state = "rawegg"
 	food_reagents = list() //Receives all reagents from its whole egg counterpart
-	bite_consumption = 1
 	tastes = list("raw egg" = 6, "sliminess" = 1)
 	eatverbs = list("gulp")
 	foodtypes = EGG | RAW
@@ -142,7 +140,6 @@
 		/datum/reagent/consumable/nutriment/protein = 10,
 		/datum/reagent/consumable/nutriment/vitamin = 3
 	)
-	bite_consumption = 1
 	w_class = WEIGHT_CLASS_SMALL
 	tastes = list("egg" = 1, "cheese" = 1)
 	foodtypes = EGG | BREAKFAST | DAIRY //yeah, I say this just about reaches the threshold of dairy foodgroup
