@@ -298,6 +298,24 @@ Behavior that's still missing from this component that original food items had t
 		return FALSE
 	return TRUE
 
+///Checks if a mob is currently eating this food
+/datum/component/edible/proc/isBeingEatenBy(mob/living/feeder)
+	if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
+///Checks if a mob is currently force-feeding this food
+/datum/component/edible/proc/isBeingForceFedBy(mob/living/feeder)
+	if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_FORCEFEED) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
+///Checks if a mob is currently eating or force-feeding this food
+/datum/component/edible/proc/isBeingFedBy(mob/living/feeder)
+	if((DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) || DOING_INTERACTION(feeder, DOAFTER_SOURCE_FORCEFEED)) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
 /// Normal time to forcefeed someone something
 #define EAT_TIME_FORCE_FEED (3 SECONDS)
 
@@ -311,7 +329,7 @@ Behavior that's still missing from this component that original food items had t
 
 	var/atom/owner = parent
 
-	if(feeder.a_intent == INTENT_HARM && is_first_bite) // so you can use harm intent to look around while eating
+	if(feeder.a_intent == INTENT_HARM && is_first_bite && !isBeingFedBy(feeder)) // so you can use harm intent to look around while eating, but not smack people with things you're eating/force-feeding
 		return
 
 	. = COMPONENT_CANCEL_ATTACK_CHAIN //Point of no return I suppose
@@ -326,6 +344,9 @@ Behavior that's still missing from this component that original food items had t
 	var/time_to_eat = (eater == feeder) ? eat_time : EAT_TIME_FORCE_FEED
 
 	if(eater == feeder)//If you're eating it yourself.
+		if(isBeingForceFedBy(feeder))
+			to_chat(feeder, span_warning("You can't eat [parent], you're already shoving it in someone's mouth!"))
+			return
 		if(eat_time && !do_after(feeder, time_to_eat, eater, timed_action_flags = food_flags & FOOD_FINGER_FOOD ? IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE : NONE, interaction_key = DOAFTER_SOURCE_EATING)) //Gotta pass the minimal eat time
 			return
 		if(IsFoodGone(owner, feeder))
@@ -355,8 +376,11 @@ Behavior that's still missing from this component that original food items had t
 		if(isbrain(eater))
 			to_chat(feeder, span_warning("[eater] doesn't seem to have a mouth!"))
 			return
-		if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) && feeder.get_active_held_item() == parent)
+		if(isBeingEatenBy(feeder))
 			to_chat(feeder, span_warning("You can't feed [eater] [parent], you're already eating it!"))
+			return
+		if(isBeingForceFedBy(feeder))
+			to_chat(feeder, span_warning("You can't feed [eater] [parent], you're already shoving it in someone's mouth!"))
 			return
 		if(fullness <= (600 * (1 + eater.overeatduration / (2000 SECONDS))))
 			eater.visible_message(
@@ -373,7 +397,7 @@ Behavior that's still missing from this component that original food items had t
 			if(eater.is_blind())
 				to_chat(eater, span_userdanger("You're too full to eat what's being fed to you!"))
 			return
-		if(!do_after(feeder, delay = time_to_eat, target = eater)) //Wait 3 seconds before you can feed
+		if(!do_after(feeder, delay = time_to_eat, target = eater, interaction_key = DOAFTER_SOURCE_FORCEFEED)) //Wait 3 seconds before you can feed
 			return
 		if(IsFoodGone(owner, feeder))
 			return
