@@ -165,6 +165,7 @@
 	desc = "A light white gown that allows easy access to any patient who wears this."
 	icon_state = "gownwhite"
 	item_state = "gownwhite"
+	body_parts_covered = NONE // so you can do surgery through them. due to under/Initialize() this makes it use the skirt as a grayscale fallback but thats fine imo
 	supports_variations = DIGITIGRADE_VARIATION_NO_NEW_ICON | VOX_VARIATION
 	roll_down = FALSE
 
