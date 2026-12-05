@@ -7,6 +7,8 @@
 /mob/living/carbon/human/Initialize()
 	. = ..()
 	pain_controller = new(src)
+	if(QDELETED(pain_controller))
+		pain_controller = null
 
 /mob/living/carbon/human/Destroy()
 	QDEL_NULL(pain_controller)
