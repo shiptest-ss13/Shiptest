@@ -1,0 +1,40 @@
+{
+	"$schema": "https://raw.githubusercontent.com/shiptest-ss13/Shiptest/master/_maps/ship_config_schema.json",
+	"map_name": "Maunderer-class Pathfinder",
+	"faction": "/datum/faction/srm",
+	"prefix": "SRSV",
+	"manufacturer": "Ihejirika Civ. Manufacturing",
+	"namelists": [
+		"SAINT-ROUMAIN",
+		"BEASTS"
+	],
+	"map_short_name": "Maunderer-class",
+	"map_path": "_maps/shuttles/roumain/srm_maunderer.dmm",
+	"description": "The Maunderer was designed and commissioned by the Hunter-Colligne Lys Tancktink in response to the growing success of larger vessels in the Militia. Citing a belief that a smaller vessel, with less amenities, would be more in line with the Roumanist tradition than what she described as a 'sedentary, overreliant vessel.' The Maunderer is a small, simple craft with the barest minimum of facilities for a Roumanist living a nomadic lifestyle, and the hull has become quite popular with Montagnes and Collignes learning the ropes of command, along with those less traditional elements of the Milita.",
+	"tags": [
+		"Combat",
+		"Generalist"
+	],
+	"map_id": "srm_maunderer",
+	"limit": 2,
+	"job_slots": {
+		"Hunter Montagne": {
+			"outfit": "/datum/outfit/job/roumain/captain",
+			"officer": true,
+			"slots": 1
+		},
+		"Machinist": {
+			"outfit": "/datum/outfit/job/roumain/engineer",
+			"slots": 1
+		},
+		"Hunter": {
+			"outfit": "/datum/outfit/job/roumain/security",
+			"slots": 1
+		},
+		"Shadow": {
+			"outfit": "/datum/outfit/job/roumain/assistant",
+			"slots": 1
+		}
+	},
+	"enabled": true
+}
