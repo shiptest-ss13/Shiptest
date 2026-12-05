@@ -355,6 +355,9 @@ Behavior that's still missing from this component that original food items had t
 		if(isbrain(eater))
 			to_chat(feeder, span_warning("[eater] doesn't seem to have a mouth!"))
 			return
+		if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) && feeder.get_active_held_item() == parent)
+			to_chat(feeder, span_warning("You can't feed [eater] [parent], you're already eating it!"))
+			return
 		if(fullness <= (600 * (1 + eater.overeatduration / (2000 SECONDS))))
 			eater.visible_message(
 				span_danger("[feeder] attempts to feed [eater] [parent]."), \
