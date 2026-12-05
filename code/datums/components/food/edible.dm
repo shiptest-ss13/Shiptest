@@ -320,7 +320,7 @@ Behavior that's still missing from this component that original food items had t
 #define EAT_TIME_FORCE_FEED (3 SECONDS)
 
 ///All the checks for the act of eating itself and
-/datum/component/edible/proc/TryToEat(mob/living/eater, mob/living/feeder, is_first_bite = TRUE)
+/datum/component/edible/proc/TryToEat(mob/living/eater, mob/living/feeder, called_by_eating_loop = FALSE)
 
 	set waitfor = FALSE // We might end up sleeping here, so we don't want to hold up anything
 
@@ -329,10 +329,13 @@ Behavior that's still missing from this component that original food items had t
 
 	var/atom/owner = parent
 
-	if(feeder.a_intent == INTENT_HARM && is_first_bite && !isBeingFedBy(feeder)) // so you can use harm intent to look around while eating, but not smack people with things you're eating/force-feeding
+	if(!called_by_eating_loop && feeder.a_intent == INTENT_HARM && !isBeingFedBy(feeder)) // so you can use harm intent to look around while eating, but still smack people with food if it's not being eaten
 		return
 
 	. = COMPONENT_CANCEL_ATTACK_CHAIN //Point of no return I suppose
+
+	if(!called_by_eating_loop && feeder.a_intent == INTENT_HARM && isBeingFedBy(feeder)) // dont smack people with things we're eating or feeding to someone
+		return
 
 	if(IsFoodGone(owner, feeder))
 		return
@@ -413,7 +416,7 @@ Behavior that's still missing from this component that original food items had t
 
 	//If we're not force-feeding, try take another bite
 	if(eater == feeder && eat_time)
-		INVOKE_ASYNC(src, PROC_REF(TryToEat), eater, feeder, FALSE)
+		INVOKE_ASYNC(src, PROC_REF(TryToEat), eater, feeder, TRUE)
 
 #undef EAT_TIME_FORCE_FEED
 
