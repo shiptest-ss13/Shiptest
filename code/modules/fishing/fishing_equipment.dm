@@ -26,7 +26,7 @@
 
 /obj/item/fishing_line/bouncy
 	name = "flexible fishing line reel"
-	desc = "A reel of flexible fishing line with a high tensile strength. Resistant to breaking. "
+	desc = "A reel of flexible fishing line with high tensile strength. Resistant to breaking. "
 	icon_state = "reel_red"
 	fishing_line_traits = FISHING_LINE_BOUNCY
 	line_color = "#99313f"
