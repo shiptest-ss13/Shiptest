@@ -40,7 +40,8 @@
 				update_stamina() //needs to go before updatehealth to remove stamcrit
 				updatehealth()
 
-		if(stat != DEAD)
+			handle_passive_healing(seconds_per_tick, times_fired)
+
 			handle_brain_damage(seconds_per_tick, times_fired)
 
 		//someone please refactor this into a status effect so i can kill myself
@@ -380,6 +381,29 @@
 	if(radiation > RAD_MOB_SAFE)
 		adjustToxLoss(log(radiation-RAD_MOB_SAFE)*RAD_TOX_COEFFICIENT)
 
+/mob/living/carbon/proc/handle_passive_healing(seconds_per_tick, times_fired)
+	var/passive_heal_chance_per_second = nutrition > NUTRITION_LEVEL_STARVING ? ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL : ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING
+
+	if(!SPT_PROB(passive_heal_chance_per_second, seconds_per_tick))
+		return
+
+	var/list/damaged_organic_parts = get_damaged_bodyparts(TRUE, TRUE, FALSE, BODYTYPE_ORGANIC)
+
+	if(!damaged_organic_parts.len)
+		return
+
+	var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
+	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
+
+	if(limb.brute_dam && limb.burn_dam)
+		if(prob(50))
+			. = limb.heal_damage(brute = passive_heal_amount)
+		else
+			. = limb.heal_damage(burn = passive_heal_amount)
+	else if(limb.brute_dam)
+		. = limb.heal_damage(brute = passive_heal_amount)
+	else if(limb.burn_dam)
+		. = limb.heal_damage(burn = passive_heal_amount)
 
 /*
 Alcohol Poisoning Chart
