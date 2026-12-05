@@ -17,7 +17,7 @@
 		if(HAS_TRAIT(L, TRAIT_PROSOPAGNOSIA))
 			obscure_name = TRUE
 
-	. = list(span_info("This is <EM>[name]</EM>!"))
+	. = list(span_info("This is \the <EM>[name]</EM>!"))
 
 	if(user != src)
 		if(!obscure_name && !skipface)
