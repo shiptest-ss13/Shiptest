@@ -52,6 +52,8 @@
 
 	register_pain_signals()
 	base_pain_decay = natural_pain_decay
+	if(HAS_TRAIT(parent, TRAIT_ANALGESIA))
+		on_analgesia_gained(parent)
 
 	if(new_parent.stat != DEAD)
 		START_PROCESSING(SSpain, src)
@@ -81,6 +83,8 @@
 	RegisterSignal(parent, COMSIG_LIVING_POST_FULLY_HEAL, PROC_REF(remove_all_pain))
 	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(add_damage_pain))
 	RegisterSignal(parent, COMSIG_MOB_STATCHANGE, PROC_REF(on_parent_statchance))
+	RegisterSignal(parent, SIGNAL_ADDTRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_gained))
+	RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_lost))
 	RegisterSignal(parent, list(COMSIG_LIVING_SET_BODY_POSITION, COMSIG_LIVING_SET_BUCKLED), PROC_REF(check_lying_pain_modifier))
 
 	if(ishuman(parent))
@@ -102,6 +106,8 @@
 		COMSIG_LIVING_SET_BUCKLED,
 		COMSIG_MOB_APPLY_DAMAGE,
 		COMSIG_MOB_STATCHANGE,
+		SIGNAL_ADDTRAIT(TRAIT_ANALGESIA),
+		SIGNAL_REMOVETRAIT(TRAIT_ANALGESIA),
 	))
 
 /**
@@ -506,7 +512,11 @@
 			continue
 
 		if(SPT_PROB(checked_bodypart.get_modified_pain() / 8, seconds_per_tick))
-			if(checked_bodypart.pain_feedback(seconds_per_tick, COOLDOWN_FINISHED(src, time_since_last_pain_loss)))
+			if(HAS_TRAIT(parent, TRAIT_ANALGESIA))
+				// analgesiacs only get vague symptoms
+				to_chat(parent, span_warning(pick("Something feels wrong.", "Your body feels strangely heavy.", "You feel off, but you can't tell where.")))
+				COOLDOWN_START(src, time_since_last_pain_message, 20 SECONDS)
+			else if(checked_bodypart.pain_feedback(seconds_per_tick, COOLDOWN_FINISHED(src, time_since_last_pain_loss)))
 				COOLDOWN_START(src, time_since_last_pain_message, 4 SECONDS)
 
 	if(!parent.has_status_effect(/datum/status_effect/determined))
@@ -597,7 +607,7 @@
 		parent.stuttering += 4
 
 	else if(SPT_PROB(3, seconds_per_tick))
-		to_chat(parent, span_danger(pick("Everything aches.", "Everything feels sore.")))
+		pain_message(span_danger(pick("Everything aches.", "Everything feels sore.")), span_warning("You feel a little off."))
 		if(parent.staminaloss < 5)
 			parent.apply_damage(10, STAMINA)
 
@@ -615,7 +625,7 @@
 		parent.stuttering += 6
 
 	else if(SPT_PROB(3, seconds_per_tick))
-		to_chat(parent, span_bolddanger(pick("Everything hurts.", "Everything feels very sore.", "It hurts.")))
+		pain_message(span_bolddanger(pick("Everything hurts.", "Everything feels very sore.", "It hurts.")), span_warning(pick("Something is wrong with your body.", "You feel unwell.")))
 		do_pain_emote("scream", 5 SECONDS)
 		if(parent.staminaloss < 30)
 			parent.apply_damage(10, STAMINA)
@@ -646,7 +656,7 @@
 	else if(SPT_PROB(3, seconds_per_tick))
 		var/obj/item/held_item = parent.get_active_held_item()
 		if(held_item && parent.dropItemToGround(held_item))
-			to_chat(parent, span_danger("Your fumble though the pain and drop [held_item]!"))
+			pain_message(span_danger("You fumble through the pain and drop [held_item]!"), span_danger("Your grip fails and you drop [held_item]!"))
 			parent.visible_message(span_warning("[parent] fumbles around and drops [held_item]!"), ignored_mobs = parent)
 			do_pain_emote("gasp")
 
@@ -658,7 +668,7 @@
 		parent.stuttering += 8
 
 	else if(SPT_PROB(3, seconds_per_tick))
-		to_chat(parent, span_userdanger(pick("Stop the pain!", "Everything hurts!")))
+		pain_message(span_userdanger(pick("Stop the pain!", "Everything hurts!")), span_danger(pick("Something is very wrong with your body!", "Your body isn't responding properly!")))
 		do_pain_emote("scream", 5 SECONDS)
 		if(parent.staminaloss < 50)
 			parent.apply_damage(10, STAMINA)
@@ -695,7 +705,7 @@
 	else if(SPT_PROB(8, seconds_per_tick))
 		var/obj/item/held_item = parent.get_active_held_item()
 		if(held_item && parent.dropItemToGround(held_item))
-			to_chat(parent, span_danger("Your fumble though the pain and drop [held_item]!"))
+			pain_message(span_danger("You fumble through the pain and drop [held_item]!"), span_danger("Your grip fails and you drop [held_item]!"))
 			parent.visible_message(span_warning("[parent] fumbles around and drops [held_item]!"), ignored_mobs = parent)
 			parent.emote("gasp")
 
@@ -731,6 +741,10 @@
 			parent.add_actionspeed_modifier(/datum/actionspeed_modifier/pain/crippling)
 			SEND_SIGNAL(parent, COMSIG_ADD_MOOD_EVENT, "pain", /datum/mood_event/crippling_pain)
 
+	// no pain mood for analgesiacs
+	if(HAS_TRAIT(parent, TRAIT_ANALGESIA))
+		SEND_SIGNAL(parent, COMSIG_CLEAR_MOOD_EVENT, "pain")
+
 /**
  * Clears all pain related attributes
  */
@@ -758,6 +772,9 @@
 	if(parent.stat >= UNCONSCIOUS)
 		return FALSE
 
+	if(HAS_TRAIT(parent, TRAIT_ANALGESIA))
+		return FALSE
+
 	INVOKE_ASYNC(parent, TYPE_PROC_REF(/mob, emote), emote)
 	COOLDOWN_START(src, time_since_last_pain_message, cooldown)
 	return TRUE
@@ -778,6 +795,23 @@
 		max_total_pain += adjusted_bodypart.max_pain
 
 	return 100 * total_pain / max_total_pain
+
+// reduced pain but very nonspecific, and physical effects are still real
+/datum/pain/proc/on_analgesia_gained(datum/source)
+	SIGNAL_HANDLER
+
+	set_pain_modifier(PAIN_MOD_ANALGESIA, 0.8)
+	apply_pain_attributes()
+
+/datum/pain/proc/on_analgesia_lost(datum/source)
+	SIGNAL_HANDLER
+
+	unset_pain_modifier(PAIN_MOD_ANALGESIA)
+	apply_pain_attributes()
+
+// analgesiacs get a numb variant instead
+/datum/pain/proc/pain_message(message, numb_message)
+	to_chat(parent, HAS_TRAIT(parent, TRAIT_ANALGESIA) ? numb_message : message)
 
 /**
  * Returns a disease datum (Truthy value) if we are undergoing shock.

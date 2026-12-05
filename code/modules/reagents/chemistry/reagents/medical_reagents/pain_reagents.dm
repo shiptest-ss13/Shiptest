@@ -58,7 +58,7 @@
 // Use healing chest and limb pain primarily.
 /datum/reagent/medicine/painkiller/sydrin
 	name = "Sydrin"
-	description = "A medication that combats pain and fever. Can cause mild nausea. Overdosing is toxic, and causes high body temperature, sickness, hallucinations, dizziness, and confusion."
+	description = "A medication that combats pain and fever. Can cause mild nausea. Overdosing is toxic."
 	reagent_state = LIQUID
 	color = "#321652"
 	metabolization_rate = 0.25 * REAGENTS_METABOLISM
@@ -105,12 +105,11 @@
 	..()
 	return TRUE
 
-#warn shipfluff
 // Paracetamol. Okay at headaches, okay at everything else, bad at fevers, less disgust.
 // Use for general healing every type of pain.
 /datum/reagent/medicine/painkiller/paracetamol
 	name = "Paracetamol"
-	description = "A painkiller that combats mind to moderate pain, headaches, and low fever. Causes mild nausea. Overdosing causes liver damage, sickness, and can be lethal."
+	description = "A cheap, widely produced analgesic. Treats mild to moderate pain of all kinds and slightly lowers fever. Can cause mild nausea. Overdose damages the liver."
 	reagent_state = LIQUID
 	color = "#fcaeff"
 	metabolization_rate = 0.25 * REAGENTS_METABOLISM
@@ -145,19 +144,18 @@
 
 	return ..()
 
-#warn shipfluff
-// Combination drug of other painkillers. It's a real thing. Less side effects, heals pain generally, mildly toxic in high doses.
-// Upgrade to paracetamol and aspirin if you go through the effort to get coffee.
-/datum/reagent/medicine/painkiller/aspirin_para_coffee
-	name = "syndrin/paracetamol/caffeine"
-	description = "A combination drug that effectively treats moderate pain with low side effects when used in low dosage. Toxic in higher dosages."
+// Sydrin, paracetamol and caffeine. Heals pain generally in low doses, mildly toxic in high doses.
+// Upgrade to sydrin and paracetamol if you go through the effort to get coffee.
+/datum/reagent/medicine/painkiller/sydrin_compound
+	name = "Sydrin Compound"
+	description = "A blend of sydrin, paracetamol and caffeine. Acts quickly against moderate pain in small doses, but is toxic in larger ones."
 	reagent_state = LIQUID
 	color = "#e695ff"
 	metabolization_rate = REAGENTS_METABOLISM
 	pain_modifier = 0.75
 	harmful = TRUE
 
-/datum/reagent/medicine/painkiller/aspirin_para_coffee/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+/datum/reagent/medicine/painkiller/sydrin_compound/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	// Heals all pain a bit if in low dosage.
 	if(volume <= 10)
 		// Number looks high, compared to other painkillers,
@@ -171,7 +169,7 @@
 	..()
 
 /* The opioids:
-** Tramal - low power and lasts over a long period of time. Space Ibuprofen
+** Tramal - low power and lasts over a long period of time.
 ** Morphine - Medium intensity and less duration. Makes you sleepy.
 ** Dimorlin - high intensity low duration. Analgesia
 ** Miner's Salve - High damn intensity
@@ -412,12 +410,10 @@
 		carbon_mob.set_screwyhud(SCREWYHUD_NONE)
 	..()
 
-#warn reflavor both of these.
-// Libital, but helps pain: ib-alti-fen
-// Heals lots of pain for bruise pain, otherwise lower
-/datum/reagent/medicine/painkiller/specialized/ibaltifen
-	name = "Ibaltifen"
-	description = "A painkiller designed to combat pain caused by broken limbs and bruises."
+// Heals lots of pain for bruise pain, otherwise lower. Boosted against blunt wounds.
+/datum/reagent/medicine/painkiller/specialized/indoverin
+	name = "Indoverin"
+	description = "A targeted analgesic refined from the same Kalixcian cave fungus as indomide. Strongly relieves pain from bruises and broken bones, and slowly heals bruising, but is far weaker against other pain. Mildly taxing on the liver."
 	reagent_state = LIQUID
 	color = "#feffae"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
@@ -425,18 +421,16 @@
 	pain_type_to_look_for = BRUTE
 	wound_type_to_look_for = /datum/wound/blunt
 
-/datum/reagent/medicine/painkiller/specialized/ibaltifen/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
-	// a bit of libital influence
+/datum/reagent/medicine/painkiller/specialized/indoverin/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	metabolizer.adjustOrganLoss(ORGAN_SLOT_LIVER, 0.5 * REM * seconds_per_tick)
 	metabolizer.adjustBruteLoss(-0.33 * REM * seconds_per_tick)
 	..()
 	return TRUE
 
-// Aiuri, but helps pain: an-uri-fen
-// Heals lots of pain for burn pain, otherwise lower
-/datum/reagent/medicine/painkiller/specialized/anurifen
-	name = "Anurifen"
-	description = "A painkiller designed to combat pain caused by burns."
+// Heals lots of pain for burn pain, otherwise lower. Boosted against burn wounds.
+/datum/reagent/medicine/painkiller/specialized/quardacaine
+	name = "Quardacaine"
+	description = "A Shoal-developed burn analgesic, synthesised alongside quardexane in its research labs. Strongly relieves pain from burns and slowly heals them, but is far weaker against other pain. Prolonged use irritates the eyes."
 	reagent_state = LIQUID
 	color = "#c4aeff"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
@@ -444,14 +438,12 @@
 	pain_type_to_look_for = BURN
 	wound_type_to_look_for = /datum/wound/burn
 
-/datum/reagent/medicine/painkiller/specialized/anurifen/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
-	// a bit of aiuri influence
+/datum/reagent/medicine/painkiller/specialized/quardacaine/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	metabolizer.adjustOrganLoss(ORGAN_SLOT_EYES, 0.4 * REM * seconds_per_tick)
 	metabolizer.adjustFireLoss(-0.25 * REM * seconds_per_tick)
 	..()
 	return TRUE
 
-#warn maybe write a better overdose for da carf
 /datum/reagent/medicine/carfencadrizine
 	name = "Carfencadrizine"
 	description = "A highly potent synthetic painkiller held in a suspension of stimulating agents. Allows people to keep moving long beyond when they should stop."
@@ -485,13 +477,25 @@
 			metabolizer.playsound_local(get_turf(metabolizer), 'sound/health/slowbeat2.ogg', 40,0, channel = CHANNEL_HEARTBEAT, use_reverb = FALSE)
 	..()
 
-/datum/reagent/medicine/carfencadrizine/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
+/datum/reagent/medicine/carfencadrizine/overdose_process(mob/living/carbon/overdoser, seconds_per_tick, times_fired)
+	if(!iscarbon(overdoser))
+		return ..()
+
 	if(SPT_PROB(33, seconds_per_tick))
 		overdoser.losebreath++
 		overdoser.adjustOxyLoss(4, 0)
-	if(SPT_PROB(20, seconds_per_tick))
-		overdoser.AdjustUnconscious(20)
-	if(SPT_PROB(10, seconds_per_tick))
-		overdoser.adjustOrganLoss(ORGAN_SLOT_EYES, 1.5 * seconds_per_tick)
-		overdoser.adjustOrganLoss(ORGAN_SLOT_LUNGS, 3.5 * seconds_per_tick)
+
+	var/in_crit = overdoser.health <= overdoser.crit_threshold
+	var/heart_strain = in_crit ? 3 : 1
+	overdoser.adjustOrganLoss(ORGAN_SLOT_HEART, 0.5 * heart_strain * REM * seconds_per_tick)
+	if(SPT_PROB(5 * heart_strain, seconds_per_tick))
+		to_chat(overdoser, span_danger(pick("Your heart is pounding out of your chest!", "Your chest feels painfully tight.", "Your heartbeat stutters.")))
+		overdoser.playsound_local(get_turf(overdoser), 'sound/health/fastbeat2.ogg', 40, FALSE, channel = CHANNEL_HEARTBEAT, use_reverb = FALSE)
+
+	// A badly damaged heart can give out entirely once the user is in crit.
+	var/obj/item/organ/heart/heart = overdoser.getorganslot(ORGAN_SLOT_HEART)
+	if(in_crit && heart && heart.damage >= heart.high_threshold && SPT_PROB(10, seconds_per_tick) && overdoser.can_heartattack())
+		to_chat(overdoser, span_userdanger("Your heart stops!"))
+		overdoser.visible_message(span_danger("[overdoser] grabs at [overdoser.p_their()] chest and collapses!"), ignored_mobs = overdoser)
+		overdoser.set_heartattack(TRUE)
 	..()

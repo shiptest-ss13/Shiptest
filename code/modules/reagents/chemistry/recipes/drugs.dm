@@ -79,3 +79,11 @@
 	required_reagents = list(/datum/reagent/wittel = 1, /datum/reagent/medicine/hadrakine = 2)
 	mix_message = "The smell of solarian apples starts to drift off of the solution!"
 	required_temp = 621
+
+// what hte fuck man do i look like i know chemistry
+/datum/chemical_reaction/golem
+	results = list(/datum/reagent/drug/golem = 3)
+	required_reagents = list(/datum/reagent/medicine/painkiller/dimorlin = 1, /datum/reagent/toxin/carpotoxin = 1, /datum/reagent/silicon = 1)
+	mix_message = "The mixture thickens into a dull orange sludge!"
+	required_temp = 200
+	is_cold_recipe = TRUE

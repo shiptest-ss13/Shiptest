@@ -201,10 +201,10 @@
 		M.vomit()
 	..()
 
-/datum/reagent/medicine/syndric_sap
+/datum/reagent/medicine/sydric_sap
 	name = "Sydric Sap"
-	description = "The sap of the Kalixcian Synd tree is a natural painkiller, and frequently processed into the compound syndrin."
+	description = "The sap of the Kalixcian Syd tree is a natural painkiller, and frequently processed into the compound sydrin."
 
-/datum/reagent/medicine/syndric_sap/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+/datum/reagent/medicine/sydric_sap/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	. = ..()
 	metabolizer.cause_pain(BODY_ZONES_ALL, -0.02 * REM * seconds_per_tick)

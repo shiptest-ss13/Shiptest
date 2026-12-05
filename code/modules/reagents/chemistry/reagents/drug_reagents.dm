@@ -619,12 +619,9 @@
 	metabolizer.set_timed_status_effect(180 SECONDS, /datum/status_effect/accelerando/fatal)
 	metabolizer.apply_status_effect(/datum/status_effect/rewind/fatal, 180 SECONDS)
 
-
-#warn fluff + recipe + effects (analgesia, way harder to kill)
-#warn 2 injectors, golem (focused on this), assault pack (golem + shoalmix)
 /datum/reagent/drug/golem
 	name = "Golem"
-	description = "A potent analgesiac originally discovered in a deep sea Ryuunusukan fish. Effectively nulls errant nerve signals, extremely uncomfortable, yet great for combat."
+	description = "A potent analgesic originally discovered in a deep sea Ryuunosukan fish. Effectively nulls errant nerve signals, extremely uncomfortable, yet great for combat."
 	reagent_state = LIQUID
 	color = "#bd6c0f"
 	overdose_threshold = 16
@@ -632,34 +629,46 @@
 	taste_description = "wet clay"
 	pain_modifier = 0.05
 
-/datum/reagent/drug/golem/on_mob_metabolize(mob/living/L)
+/datum/reagent/drug/golem/on_mob_metabolize(mob/living/metabolizer)
 	..()
-	SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_bad, name)
+	SEND_SIGNAL(metabolizer, COMSIG_ADD_MOOD_EVENT, "numb", /datum/mood_event/narcotic_bad, name)
+	ADD_TRAIT(metabolizer, TRAIT_ANALGESIA, type)
+	ADD_TRAIT(metabolizer, TRAIT_NOSOFTCRIT, type)
 
-	//color the world grey
+	metabolizer.add_movespeed_modifier(/datum/movespeed_modifier/reagent/golem)
+	metabolizer.add_actionspeed_modifier(/datum/actionspeed_modifier/drugs/golem)
 
-	L.add_movespeed_modifier(/datum/movespeed_modifier/reagent/golem)
-	L.add_actionspeed_modifier(/datum/actionspeed_modifier/drugs/golem)
-
-	if(ishuman(L))
-		var/mob/living/carbon/human/fentenstein = L
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/fentenstein = metabolizer
 		fentenstein.physiology.damage_resistance += 20
 		fentenstein.recoil_effect *= 0.6
 		fentenstein.impact_effect /= 2
 
-/datum/reagent/drug/golem/on_mob_end_metabolize(mob/living/L)
+/datum/reagent/drug/golem/on_mob_end_metabolize(mob/living/metabolizer)
 	..()
+	REMOVE_TRAIT(metabolizer, TRAIT_ANALGESIA, type)
+	REMOVE_TRAIT(metabolizer, TRAIT_NOSOFTCRIT, type)
 
-	L.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/golem)
-	L.remove_actionspeed_modifier(/datum/actionspeed_modifier/drugs/golem)
+	metabolizer.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/golem)
+	metabolizer.remove_actionspeed_modifier(/datum/actionspeed_modifier/drugs/golem)
 
-	if(ishuman(L))
-		var/mob/living/carbon/human/fentenstein = L
+	if(ishuman(metabolizer))
+		var/mob/living/carbon/human/fentenstein = metabolizer
 		fentenstein.physiology.damage_resistance -= 20
 		fentenstein.recoil_effect /= 0.6
 		fentenstein.impact_effect *= 2
 
 /datum/reagent/drug/golem/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	..()
-	//some stamina damage
-	//
+	metabolizer.adjustStaminaLoss(4 * seconds_per_tick, 0)
+	metabolizer.set_timed_status_effect(6 SECONDS * REM, STATUS_EFFECT_JITTER, only_if_higher = TRUE)
+
+/datum/reagent/drug/golem/overdose_process(mob/living/carbon/overdoser, seconds_per_tick, times_fired)
+	// lose control!!!
+	overdoser.adjustStaminaLoss(10 * REM * seconds_per_tick, 0)
+	if(SPT_PROB(20, seconds_per_tick))
+		overdoser.losebreath++
+	if(SPT_PROB(10, seconds_per_tick))
+		to_chat(overdoser, span_danger(pick("Your limbs won't respond!", "Your body feels like stone.", "You can't feel your own heartbeat.")))
+		overdoser.Paralyze(2 SECONDS)
+	..()

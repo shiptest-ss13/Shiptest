@@ -458,6 +458,26 @@
 	base_icon_state = "combat_hypo"
 	item_state = "combat_hypo"
 
+/obj/item/reagent_containers/hypospray/medipen/golem
+	name = "golem injector"
+	desc = "An injector filled with golem, a potent Ryuunosukan combat analgesic."
+	list_reagents = list(/datum/reagent/drug/golem = 15)
+	volume = 15
+	amount_per_transfer_from_this = 15
+	icon_state = "syndipen"
+	base_icon_state = "syndipen"
+	item_state = "syndipen"
+
+/obj/item/reagent_containers/hypospray/medipen/hullpiercer
+	name = "\improper Hullpiercer Special"
+	desc = "A combat stimulant pack loaded with a cocktail of Ryuunosukan and Shoal combat enhancing drugs."
+	list_reagents = list(/datum/reagent/drug/golem = 15, /datum/reagent/drug/combat_drug = 10)
+	volume = 25
+	amount_per_transfer_from_this = 25
+	icon_state = "gorillapen"
+	base_icon_state = "gorillapen"
+	item_state = "gorillapen"
+
 /obj/item/reagent_containers/hypospray/medipen/placebatol
 	name = "prescription medipen"
 	desc = "An injector filled with some prescribed substance."

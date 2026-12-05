@@ -43,7 +43,10 @@
 			max_stamina_damage = base_max_stamina_damage / 2
 		if(65 to INFINITY)
 			if(can_be_disabled && !HAS_TRAIT_FROM(src, TRAIT_PARALYSIS, PAIN_LIMB_PARALYSIS))
-				to_chat(owner, span_userdanger("Your [parse_zone(body_zone)] goes numb from the pain!"))
+				if(HAS_TRAIT(owner, TRAIT_ANALGESIA))
+					to_chat(owner, span_userdanger("Your [parse_zone(body_zone)] goes limp!"))
+				else
+					to_chat(owner, span_userdanger("Your [parse_zone(body_zone)] goes numb from the pain!"))
 				ADD_TRAIT(src, TRAIT_PARALYSIS, PAIN_LIMB_PARALYSIS)
 				update_disabled()
 
@@ -281,40 +284,46 @@
 	return TRUE
 
 // --- Right Leg ---
-/obj/item/bodypart/r_leg/robot
+/obj/item/bodypart/leg/right/robot
 	pain = PAIN_LIMB_MAX
 	bodypart_pain_modifier = 0.2
 
-/obj/item/bodypart/r_leg/robot/surplus
+/obj/item/bodypart/leg/right/robot/surplus
 	pain = 40
 	bodypart_pain_modifier = 0.8
 
-/obj/item/bodypart/r_leg/processed_pain_effects(delta_time)
+/obj/item/bodypart/leg/right/processed_pain_effects(delta_time)
 	if(!owner || !pain)
 		return FALSE
 
 	if(get_modified_pain() >= 40 && SPT_PROB(5, delta_time))
 		if(owner.apply_status_effect(/datum/status_effect/limp/pain))
-			to_chat(owner, span_danger("Your [parse_zone(body_zone)] hurts to walk on!"))
+			if(HAS_TRAIT(owner, TRAIT_ANALGESIA))
+				to_chat(owner, span_danger("Your [parse_zone(body_zone)] feels unsteady under you."))
+			else
+				to_chat(owner, span_danger("Your [parse_zone(body_zone)] hurts to walk on!"))
 
 	return TRUE
 
 // --- Left Leg ---
-/obj/item/bodypart/l_leg/robot
+/obj/item/bodypart/leg/left/robot
 	pain = PAIN_LIMB_MAX
 	bodypart_pain_modifier = 0.2
 
-/obj/item/bodypart/l_leg/robot/surplus
+/obj/item/bodypart/leg/left/robot/surplus
 	pain = 40
 	bodypart_pain_modifier = 0.8
 
-/obj/item/bodypart/l_leg/processed_pain_effects(delta_time)
+/obj/item/bodypart/leg/left/processed_pain_effects(delta_time)
 	if(!owner || !pain)
 		return FALSE
 
 	if(get_modified_pain() >= 40 && SPT_PROB(5, delta_time))
 		if(owner.apply_status_effect(/datum/status_effect/limp/pain))
-			to_chat(owner, span_danger("Your [parse_zone(body_zone)] hurts to walk on!"))
+			if(HAS_TRAIT(owner, TRAIT_ANALGESIA))
+				to_chat(owner, span_danger("Your [parse_zone(body_zone)] feels unsteady under you."))
+			else
+				to_chat(owner, span_danger("Your [parse_zone(body_zone)] hurts to walk on!"))
 
 	return TRUE
 

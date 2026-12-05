@@ -38,6 +38,7 @@
 #define PAIN_MOD_NEAR_DEATH "near-death"
 #define PAIN_MOD_RECENT_SHOCK "recently-shocked"
 #define PAIN_MOD_QUIRK "quirk"
+#define PAIN_MOD_ANALGESIA "analgesia"
 #define PAIN_MOD_SPECIES "species"
 #define PAIN_MOD_OFF_STATION "off-station-pain-resistance"
 

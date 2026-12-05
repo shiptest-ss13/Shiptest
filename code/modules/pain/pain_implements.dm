@@ -119,8 +119,8 @@
 	list_reagents = list(/datum/reagent/medicine/painkiller/morphine = 5) // Lasts ~1 minute, heals ~10 pain per bodypart (~100 pain)
 	rename_with_volume = TRUE
 
-/obj/item/reagent_containers/pill/oxycodone
-	name = "oxycodone pill"
+/obj/item/reagent_containers/pill/dimorlin
+	name = "dimorlin pill"
 	desc = "Used to treat severe to extreme pain. Rapid acting, may cause delirium. Very addictive."
 	icon_state = "pill12"
 	list_reagents = list(/datum/reagent/medicine/painkiller/dimorlin = 5) // Lasts ~1 minute, heals ~20 pain per bodypart (~200 pain)
@@ -144,15 +144,15 @@
 	for(var/i in 1 to 3)
 		new /obj/item/reagent_containers/pill/morphine/diluted(src)
 	for(var/i in 1 to 2)
-		new /obj/item/reagent_containers/pill/oxycodone(src)
+		new /obj/item/reagent_containers/pill/dimorlin(src)
 
 /// Miner pen.
 /obj/item/reagent_containers/hypospray/medipen/survival/painkiller
 	name = "survival painkiller medipen"
 	desc = "A medipen that contains a dosage of heavy duty painkillers. WARNING: Side effects or addiction may occur with rapid consecutive usage. Do not use in combination with alcohol."
 	icon = 'icons/obj/syringe.dmi'
-	icon_state = "painkiller_stimpen"
-	base_icon_state = "painkiller_stimpen"
+	icon_state = "stimpen"
+	base_icon_state = "stimpen"
 	volume = 15
 	amount_per_transfer_from_this = 15
 	list_reagents = list(/datum/reagent/medicine/painkiller/dimorlin = 7.5, /datum/reagent/medicine/painkiller/morphine = 5, /datum/reagent/medicine/modafinil = 2.5)
@@ -162,29 +162,29 @@
 	name = "emergency painkiller medipen"
 	desc = "A medipen that contains a dosages of moderate painkilling chemicals. Can cause drowsiness. WARNING: Do not use in combination with alcohol."
 	icon = 'icons/obj/syringe.dmi'
-	icon_state = "painkiller"
-	base_icon_state = "painkiller"
+	icon_state = "morphen"
+	base_icon_state = "morphen"
 	volume = 15
 	amount_per_transfer_from_this = 15
-	list_reagents = list(/datum/reagent/medicine/painkiller/paracetamol = 7.5, /datum/reagent/medicine/painkiller/aspirin_para_coffee = 5, /datum/reagent/medicine/painkiller/morphine = 2.5)
+	list_reagents = list(/datum/reagent/medicine/painkiller/paracetamol = 7.5, /datum/reagent/medicine/painkiller/sydrin_compound = 5, /datum/reagent/medicine/painkiller/morphine = 2.5)
 
 /obj/item/reagent_containers/hypospray/medipen/brute_painkiller
-	name = "ibaltifen painkiller medipen"
-	desc = "An autoinjector containing ibaltifen, used to treat pain caused by bruises and broken limbs. WARNING: Do not use in combination with alcohol."
+	name = "indoverin painkiller medipen"
+	desc = "An autoinjector containing indoverin, used to treat pain caused by bruises and broken limbs. WARNING: Do not use in combination with alcohol."
 	icon = 'icons/obj/syringe.dmi'
-	icon_state = "burn_painkiller_pen"
-	base_icon_state = "burn_painkiller_pen"
+	icon_state = "salacid"
+	base_icon_state = "salacid"
 	item_state = "salacid"
-	list_reagents = list(/datum/reagent/medicine/painkiller/specialized/ibaltifen = 10) // ~20-25 pain healing (if brute pain, per limb)
+	list_reagents = list(/datum/reagent/medicine/painkiller/specialized/indoverin = 10) // ~20-25 pain healing (if brute pain, per limb)
 
 /obj/item/reagent_containers/hypospray/medipen/burn_painkiller
-	name = "anurifen painkiller medipen"
-	desc = "An autoinjector containing anurifen, used to treat pain caused by bruises and broken limbs. WARNING: Do not use in combination with alcohol."
+	name = "quardacaine painkiller medipen"
+	desc = "An autoinjector containing quardacaine, used to treat pain caused by burns. WARNING: Do not use in combination with alcohol."
 	icon = 'icons/obj/syringe.dmi'
-	icon_state = "brute_painkiller_pen"
-	base_icon_state = "brute_painkiller_pen"
+	icon_state = "oxapen"
+	base_icon_state = "oxapen"
 	item_state = "oxapen"
-	list_reagents = list(/datum/reagent/medicine/painkiller/specialized/anurifen = 10) // ~20-25 pain healing (if burn pain, per limb)
+	list_reagents = list(/datum/reagent/medicine/painkiller/specialized/quardacaine = 10) // ~20-25 pain healing (if burn pain, per limb)
 
 /*
  * Shock blanket item. Hit someone to cover them with the blanket.

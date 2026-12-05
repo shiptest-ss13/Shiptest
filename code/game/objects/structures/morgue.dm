@@ -263,7 +263,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
 		update_appearance()
 
 		for(var/mob/living/M in conts)
-			if (M.stat != DEAD)
+			if (M.stat != DEAD && !HAS_TRAIT(M, TRAIT_ANALGESIA))
 				M.emote("scream")
 			if(user)
 				log_combat(user, M, "cremated")

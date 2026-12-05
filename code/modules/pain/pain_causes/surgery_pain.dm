@@ -8,13 +8,10 @@
 	/// What type of pain this gives
 	var/pain_type = BRUTE
 
-/datum/surgery_step/brainwash/sleeper_agent
-	pain_amount = 36
-
 /datum/surgery_step/sever_limb
 	pain_amount = 16 // Losing a limb also applies pain to chest
 
-/datum/surgery_step/repair_bone_hairline
+/datum/surgery_step/repair_hairline_fracture
 	pain_amount = 16
 
 /datum/surgery_step/reset_compound_fracture
@@ -58,9 +55,6 @@
 
 /datum/surgery_step/extract_implant
 	pain_amount = 24
-
-/datum/surgery_step/cut_fat
-	pain_amount = 16
 
 /datum/surgery_step/lobectomy
 	surgery_moodlet = /datum/mood_event/surgery/major
@@ -120,11 +114,7 @@
 	pain_overlay_severity = 2
 	pain_amount = 40
 
-/datum/surgery_step/viral_bond
-	pain_amount = 24
-	pain_type = BURN
-
-/datum/surgery_step/wing_reconstruction
+/datum/surgery_step/wing_repair
 	pain_amount = 9
 	pain_type = BURN
 

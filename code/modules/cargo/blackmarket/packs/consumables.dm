@@ -322,6 +322,26 @@
 	availability_prob = 10
 	spawn_weighting = FALSE
 
+/datum/blackmarket_item/consumable/golem
+	name = "Golem Injector"
+	desc = "Picked these up off a Ryuunosukan trawler. Stuff's cooked from some fish that lives way down deep. Can't feel a thing on it, and you'll take a beating like a wall. Don't take two."
+	item = /obj/item/reagent_containers/hypospray/medipen/golem
+	cost_min = 500
+	cost_max = 1200
+	stock_max = 4
+	availability_prob = 20
+	spawn_weighting = FALSE
+
+/datum/blackmarket_item/consumable/hullpiercer
+	name = "Hullpiercer Special"
+	desc = "Golem and shoalmix in one shot. Some boarding crew out past the Shoal swears by these. You won't feel the bullets, and you won't stop moving till they run out. Neither will the other guy, probably."
+	item = /obj/item/reagent_containers/hypospray/medipen/hullpiercer
+	cost_min = 900
+	cost_max = 2000
+	stock_max = 2
+	availability_prob = 10
+	spawn_weighting = FALSE
+
 /datum/blackmarket_item/consumable/mammoth
 	name = "Mammoth Injector"
 	desc = "Found a bunch of kickass injectors hiding under the corpse of a Cliquer. Don't ask bout how they became a corpse Iunno. Doesn't matter. These things boost your strength and keep you going way too damn long..."

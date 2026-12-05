@@ -75,7 +75,7 @@
 	timeout = 3 MINUTES
 
 /datum/mood_event/narcotic_bad
-	description = span_nicegreen("I can't feel anything! This body is a prison!")
+	description = span_warning("I can't feel anything! This body is a prison!")
 	mood_change = -6
 	timeout = 3 MINUTES
 
