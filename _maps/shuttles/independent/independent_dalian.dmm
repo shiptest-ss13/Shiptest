@@ -3757,7 +3757,8 @@
 /obj/machinery/light/small/directional/south,
 /mob/living/simple_animal/hostile/automated/agrav{
 	name = "'Hors dóeuvre' Loitering Party Drone";
-	desc = "An Advanced, Loitering gravity drone modified to serve drinks and party snacks."
+	desc = "An Advanced, Loitering gravity drone modified to serve drinks and party snacks.";
+	stop_automated_movement_when_pulled = 1
 	},
 /turf/open/floor/fancy/hatch/maple,
 /area/ship/crew/ccommons)

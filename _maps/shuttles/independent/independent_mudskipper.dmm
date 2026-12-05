@@ -469,7 +469,8 @@
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/hostile/asteroid/gutlunch/guthen{
 	name = "Kitty";
-	faction = list("neutral")
+	faction = list("neutral");
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/item/reagent_containers/glass/bowl{
 	pixel_y = 19;

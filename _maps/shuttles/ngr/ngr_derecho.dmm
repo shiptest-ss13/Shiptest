@@ -1569,7 +1569,8 @@
 	a_intent = "help";
 	name = "David";
 	desc = "An immature goliath. Someone has managed to, somehow, slip a collar around its neck, with jangling dogtags, too.";
-	pixel_x = 0
+	pixel_x = 0;
+	stop_automated_movement_when_pulled = 1
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew)
