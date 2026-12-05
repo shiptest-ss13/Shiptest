@@ -66,7 +66,7 @@
 
 	held_bodypart.bodypart_pain_modifier *= pain_modifier
 	pressed_item.AddComponent(/datum/component/make_item_slow)
-	RegisterSignals(pressed_item, list(COMSIG_QDELETING, COMSIG_ITEM_DROPPED, COMSIG_TEMPERATURE_PACK_EXPIRED), PROC_REF(stop_effects))
+	RegisterSignals(pressed_item, list(COMSIG_QDELETING, COMSIG_ITEM_DROPPED, COMSIG_TEMPERATURE_PACK_EXPIRED), PROC_REF(on_item_gone))
 	if(holder != owner)
 		RegisterSignal(holder, COMSIG_MOVABLE_MOVED, PROC_REF(check_adjacency))
 	return TRUE
@@ -97,6 +97,11 @@
 
 	if(!in_range(holder, owner))
 		stop_effects(silent = FALSE)
+
+/datum/status_effect/temperature_pack/proc/on_item_gone(datum/source)
+	SIGNAL_HANDLER
+
+	stop_effects(silent = FALSE)
 
 /**
  * Stop the effects of this status effect, deleting it, and sending a message if [silent] is TRUE.

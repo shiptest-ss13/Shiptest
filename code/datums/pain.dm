@@ -85,7 +85,8 @@
 	RegisterSignal(parent, COMSIG_MOB_STATCHANGE, PROC_REF(on_parent_statchance))
 	RegisterSignal(parent, SIGNAL_ADDTRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_gained))
 	RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_lost))
-	RegisterSignals(parent, list(COMSIG_LIVING_SET_BODY_POSITION, COMSIG_LIVING_SET_BUCKLED), PROC_REF(check_lying_pain_modifier))
+	RegisterSignal(parent, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(on_body_position_changed))
+	RegisterSignal(parent, COMSIG_LIVING_SET_BUCKLED, PROC_REF(on_buckled_changed))
 
 	if(ishuman(parent))
 		RegisterSignal(parent, COMSIG_HUMAN_BURNING, PROC_REF(on_burn_tick))
@@ -551,9 +552,17 @@
 /**
  * Whenever we buckle to something or lie down, get a pain bodifier.
  */
-/datum/pain/proc/check_lying_pain_modifier(datum/source, new_buckled)
+/datum/pain/proc/on_body_position_changed(datum/source, new_value, old_value)
 	SIGNAL_HANDLER
 
+	check_lying_pain_modifier(parent.buckled)
+
+/datum/pain/proc/on_buckled_changed(datum/source, new_buckled)
+	SIGNAL_HANDLER
+
+	check_lying_pain_modifier(new_buckled)
+
+/datum/pain/proc/check_lying_pain_modifier(new_buckled)
 	var/buckled_lying_modifier = 1
 	if(parent.body_position == LYING_DOWN)
 		buckled_lying_modifier -= 0.1
