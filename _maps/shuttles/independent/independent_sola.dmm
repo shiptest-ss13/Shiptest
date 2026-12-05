@@ -3882,7 +3882,8 @@
 	gender = "male";
 	weather_immunities = null;
 	desc = "An old wolf with matted, dirty fur and a missing eye, trophies of many won battles and successful hunts. Seems like they're the leader of the pack around here.";
-	a_intent = "help"
+	a_intent = "help";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/carpet/green,
