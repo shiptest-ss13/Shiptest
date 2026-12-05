@@ -290,7 +290,7 @@
 			LAZYADD(bodypart_organs, organ_check) // this way if we don't have any, it'll just return null
 
 	return bodypart_organs
-// bullshit change
+
 //Return TRUE to get whatever mob this is in to update health.
 /obj/item/bodypart/proc/on_life(stam_regen, seconds_per_tick, times_fired)
 	SHOULD_CALL_PARENT(TRUE)
