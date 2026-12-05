@@ -300,7 +300,8 @@
 		. |= BODYPART_LIFE_UPDATE_HEALTH
 
 	if(try_passive_heal && IS_ORGANIC_LIMB(src) && (brute_dam + burn_dam > DAMAGE_PRECISION) && (brute_dam + burn_dam <= 10) && SPT_PROB(passive_heal_chance, seconds_per_tick))
-		heal_damage(ORGANIC_PASSIVE_REGEN_AMOUNT, ORGANIC_PASSIVE_REGEN_AMOUNT, 0, null, FALSE)
+		var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
+		heal_damage(passive_heal_amount, passive_heal_amount, 0, null, FALSE)
 		. |= BODYPART_LIFE_UPDATE_HEALTH
 
 //Applies brute and burn damage to the organ. Returns 1 if the damage-icon states changed at all.
