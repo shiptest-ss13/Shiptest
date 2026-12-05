@@ -317,7 +317,7 @@
 			organic_damage_total += limb.brute_dam + limb.burn_dam
 
 	var/try_passive_heal = (organic_damage_total + getToxLoss() + getOxyLoss() <= 20)
-	var/passive_heal_chance = nutrition > NUTRITION_LEVEL_STARVING ? 5 : 2.5 // ~400 seconds (6:40) to heal 10 damage, 800 (13:20) if you're starving
+	var/passive_heal_chance = nutrition > NUTRITION_LEVEL_STARVING ? ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL : ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING
 
 	for(var/obj/item/bodypart/current_limb in limbs)
 		. |= current_limb.on_life(seconds_per_tick, times_fired, try_passive_heal, passive_heal_chance)
