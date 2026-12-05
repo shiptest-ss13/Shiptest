@@ -5843,7 +5843,9 @@
 /area/outpost/exterior/ocean)
 "oN" = (
 /obj/effect/turf_decal/corner/transparent/blue/diagonal,
-/obj/machinery/vending/outpost_pharmacy,
+/obj/structure/bed/roller{
+	name = "Mr. Stretcher"
+	},
 /turf/open/floor/plasteel/white,
 /area/outpost/medical)
 "oO" = (
@@ -6535,15 +6537,7 @@
 /area/outpost/external)
 "qh" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/structure/rack,
-/obj/item/newspaper{
-	pixel_x = -6;
-	pixel_y = 0
-	},
-/obj/item/newspaper{
-	pixel_x = 7;
-	pixel_y = 0
-	},
+/obj/machinery/vending/outpost_pharmacy,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "qi" = (
@@ -12434,15 +12428,6 @@
 	},
 /turf/open/water/beach/deep/outpost,
 /area/outpost/external)
-"ET" = (
-/obj/effect/turf_decal/corner/transparent/blue/diagonal,
-/obj/structure/table/chem,
-/obj/item/storage/firstaid{
-	pixel_x = 0;
-	pixel_y = 5
-	},
-/turf/open/floor/plasteel/white,
-/area/outpost/medical)
 "EU" = (
 /obj/effect/turf_decal/corner_techfloor_grid{
 	dir = 5
@@ -18259,11 +18244,7 @@
 /area/outpost/crew/bar)
 "SA" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/structure/table/chem,
-/obj/item/stack/medical/gauze/five{
-	pixel_x = 5;
-	pixel_y = 8
-	},
+/obj/machinery/autodoc/dark,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "SB" = (
@@ -20375,9 +20356,7 @@
 /area/outpost/crew/sauna)
 "XS" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/structure/bed/roller{
-	name = "Mr. Stretcher"
-	},
+/obj/machinery/autodoc_vendor,
 /turf/open/floor/plasteel/mono/white,
 /area/outpost/medical)
 "XT" = (
@@ -27342,7 +27321,7 @@ cQ
 GJ
 pL
 rL
-ET
+oN
 tX
 tX
 ub
@@ -27468,7 +27447,7 @@ rL
 rL
 SA
 XS
-XS
+SA
 rL
 FQ
 cT
