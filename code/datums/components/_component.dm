@@ -166,7 +166,7 @@
  *
  * `C`'s type will always be the same of the called component
  */
-/datum/component/proc/InheritComponent(datum/component/C, i_am_original)
+/datum/component/proc/InheritComponent(datum/component/new_component, original_component)
 	return
 
 
