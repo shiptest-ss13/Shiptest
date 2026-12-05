@@ -25,6 +25,8 @@
 		/datum/reagent/consumable/eggyolk = 5,
 		/datum/reagent/consumable/eggwhite = 4,
 	)
+	bite_consumption = 9 // send me a video of you taking 5 bites of a whole raw egg without spilling any and i'll revert this
+	eatverbs = list("gulp")
 	microwaved_type = /obj/item/food/boiledegg
 	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_TINY
@@ -110,7 +112,7 @@
 	food_reagents = list() //Receives all reagents from its whole egg counterpart
 	bite_consumption = 1
 	tastes = list("raw egg" = 6, "sliminess" = 1)
-	eatverbs = list("gulp down")
+	eatverbs = list("gulp")
 	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_SMALL
 
