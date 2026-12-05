@@ -292,11 +292,16 @@
 	return bodypart_organs
 
 //Return TRUE to get whatever mob this is in to update health.
-/obj/item/bodypart/proc/on_life(stam_regen, seconds_per_tick, times_fired)
+/obj/item/bodypart/proc/on_life(seconds_per_tick, times_fired, try_passive_heal, passive_heal_chance)
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(stamina_dam > DAMAGE_PRECISION && owner.stam_regen_start_time <= world.time) //DO NOT update health here, it'll be done in the carbon's life.
 		heal_damage(0, 0, INFINITY, null, FALSE)
+		. |= BODYPART_LIFE_UPDATE_HEALTH
+
+	if(try_passive_heal && IS_ORGANIC_LIMB(src) && (brute_dam + burn_dam > DAMAGE_PRECISION) && (brute_dam + burn_dam <= 10) && SPT_PROB(passive_heal_chance, seconds_per_tick))
+		var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
+		heal_damage(passive_heal_amount, passive_heal_amount, 0, null, FALSE)
 		. |= BODYPART_LIFE_UPDATE_HEALTH
 
 //Applies brute and burn damage to the organ. Returns 1 if the damage-icon states changed at all.
