@@ -666,3 +666,20 @@
 	gun_type = /obj/item/gun/energy/cybersun/anode
 	mag_type = /obj/item/stock_parts/cell/gun/cybersun
 	mag_count = 2
+
+/* Workshop */
+
+/obj/item/storage/guncase/needle
+	gun_type = /obj/item/gun/ballistic/automatic/assault/needle
+	mag_type = /obj/item/ammo_box/magazine/needle
+	mag_count = 2
+
+/obj/item/storage/guncase/thorn
+	gun_type = /obj/item/gun/ballistic/automatic/pistol/thorn
+	mag_type = /obj/item/ammo_box/magazine/thorn
+	mag_count = 2
+
+/obj/item/storage/guncase/nail
+	gun_type = /obj/item/gun/ballistic/automatic/marksman/nail
+	mag_type = /obj/item/ammo_box/magazine/nail
+	mag_count = 2
