@@ -687,10 +687,10 @@
 		pain_message(span_userdanger(pick("Stop the pain!", "Everything hurts!")), span_danger(pick("Something is very wrong with your body!", "Your body isn't responding properly!")))
 		do_pain_emote("scream", 5 SECONDS)
 		if(parent.staminaloss < 50)
-			parent.apply_damage(10, no_animation = TRUE)
+			parent.apply_damage(10, STAMINA, no_animation = TRUE)
 
 	else if(parent.staminaloss <= 75 && SPT_PROB(5, seconds_per_tick))
-		parent.apply_damage(30 * pain_modifier, no_animation = TRUE)
+		parent.apply_damage(30 * pain_modifier, STAMINA, no_animation = TRUE)
 		if(do_pain_emote("gasp"))
 			parent.visible_message(span_warning("[parent] doubles over in pain!"))
 
