@@ -2,7 +2,7 @@
 /datum/quirk/pain_resistance
 	name = "Hypoalgesia"
 	desc = "You're more resistant to pain - Your pain naturally decreases faster and you recieve less overall."
-	value = 8
+	value = 1
 	gain_text = "<span class='notice'>You feel duller.</span>"
 	lose_text = "<span class='danger'>You feel sharper.</span>"
 	medical_record_text = "Patient has Hypoalgesia, and is less susceptible to pain stimuli than most."

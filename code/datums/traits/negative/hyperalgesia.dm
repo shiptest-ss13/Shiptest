@@ -2,7 +2,7 @@
 /datum/quirk/pain_vulnerability
 	name = "Hyperalgesia"
 	desc = "You're less resistant to pain - Your pain naturally decreases slower and you recieve more overall."
-	value = -6
+	value = -1
 	gain_text = "<span class='danger'>You feel sharper.</span>"
 	lose_text = "<span class='notice'>You feel duller.</span>"
 	medical_record_text = "Patient has Hyperalgesia, and is more susceptible to pain stimuli than most."

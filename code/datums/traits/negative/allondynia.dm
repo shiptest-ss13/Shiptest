@@ -2,7 +2,7 @@
 /datum/quirk/allodynia
 	name = "Allodynia"
 	desc = "Your nerves are extremely sensitive - you may recieve pain from things that wouldn't normally be painful, such as hugs."
-	value = -10
+	value = -2
 	gain_text = "<span class='danger'>You feel fragile.</span>"
 	lose_text = "<span class='notice'>You feel less delicate.</span>"
 	medical_record_text = "Patient has Allodynia, and is extremely sensitive to touch, pain, and similar stimuli."

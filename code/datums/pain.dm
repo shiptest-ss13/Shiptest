@@ -10,6 +10,8 @@
 	/// Modifier applied to all [adjust_pain] amounts
 #warn I think we need a proc for medicine that bypasses certain modifiers i.e. analgesia
 	var/pain_modifier = 1
+#warn species_pain_mod is not taken into account by anything and that needs to change if we are going to use it // esp relevant for IPCS.
+#warn IPCs also need some methodology for reducing pain. Maybe a channel inherent to the species? Hold in position for a few sesconds /10?/ and it clears the pain off the most painful bodypart. I would say "use tool" but i think making IPCs more reliant on that sucks
 	/// Lazy Assoc list [id] to [modifier], all our pain modifiers affecting our final mod
 	var/list/pain_mods
 	/// Lazy Assoc list [zones] to [references to bodyparts], all the body parts we're tracking
