@@ -32,7 +32,7 @@
 	if(can_have_cap)
 		if(!cap_icon_state)
 			cap_icon_state = "[src::icon_state]_cap"
-		cap_overlay = mutable_appearance(icon, cap_icon_state, 50 + 0.1) //hardcoded cap layer, because it seems like using the layer variable of the reagent container isn't working
+		cap_overlay = mutable_appearance(icon, cap_icon_state)
 	if(isnum(vol) && vol > 0)
 		volume = vol
 	create_reagents(volume, reagent_flags)
@@ -67,6 +67,22 @@
 		spillable = TRUE
 
 	update_appearance()
+
+/obj/item/reagent_containers/equipped(mob/user, slot, initial)
+	. = ..()
+	if(can_have_cap)
+		cap_overlay.plane = plane
+		cap_overlay.layer = layer // ohoho its not working!! guess i'll just set the layer to 50 on init!! lol
+
+		update_appearance()
+
+/obj/item/reagent_containers/dropped(mob/user, silent)
+	. = ..()
+	if(can_have_cap)
+		cap_overlay.plane = plane
+		cap_overlay.layer = layer
+
+		update_appearance()
 
 /obj/item/reagent_containers/examine(mob/user)
 	. = ..()

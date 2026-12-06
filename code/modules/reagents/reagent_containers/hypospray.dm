@@ -478,7 +478,7 @@
 	desc = "A medipen designed to stabilize and rapidly reverse severe bloodloss."
 	volume = 15
 	amount_per_transfer_from_this = 15
-	list_reagents = list(/datum/reagent/medicine/epinephrine = 5, /datum/reagent/medicine/chitosan = 2.5, /datum/reagent/iron = 3.5, /datum/reagent/medicine/salglu_solution = 4)
+	list_reagents = list(/datum/reagent/medicine/epinephrine = 2.5, /datum/reagent/medicine/chitosan = 5, /datum/reagent/iron = 3.5, /datum/reagent/medicine/salglu_solution = 4)
 
 //A vial-loaded hypospray. Cartridge-based!
 /obj/item/hypospray/mkii
