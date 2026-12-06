@@ -8,15 +8,17 @@
 	/// The parent mob we're tracking.
 	var/mob/living/carbon/parent
 	/// Modifier applied to all [adjust_pain] amounts
+#warn I think we need a proc for medicine that bypasses certain modifiers i.e. analgesia
 	var/pain_modifier = 1
 	/// Lazy Assoc list [id] to [modifier], all our pain modifiers affecting our final mod
 	var/list/pain_mods
 	/// Lazy Assoc list [zones] to [references to bodyparts], all the body parts we're tracking
 	var/list/body_zones
+#warn need to be increased / meds should become more effective
 	/// Natural amount of decay given to each limb per 5 ticks of process, increases over time
-	var/natural_pain_decay = -0.2
+	var/natural_pain_decay = -0.4
 	/// The base amount of pain decay received.
-	var/base_pain_decay = -0.2
+	var/base_pain_decay = -0.4
 	/// Counter to track pain decay. Pain decay is only done once every 5 ticks.
 	var/natural_decay_counter = 0
 	/// Cooldown to track the last time we lost pain.
@@ -612,13 +614,15 @@
  * Effects caused by low pain. (~100-250 pain)
  */
 /datum/pain/proc/low_pain_effects(seconds_per_tick)
-	if(parent.stuttering <= 12 && SPT_PROB(4, seconds_per_tick))
-		parent.stuttering += 4
+#warn remove / decrease stutter @ low pain levels / across the board
+#warn I think we should ask cable to whip up a better stutter / slur effect like they and potato did for the muffled talking PR
+	//if(parent.stuttering <= 12 && SPT_PROB(4, seconds_per_tick))
+		//parent.stuttering += 4
 
-	else if(SPT_PROB(3, seconds_per_tick))
+	if(SPT_PROB(3, seconds_per_tick))
 		pain_message(span_danger(pick("Everything aches.", "Everything feels sore.")), span_warning("You feel a little off."))
 		if(parent.staminaloss < 5)
-			parent.apply_damage(10, STAMINA)
+			parent.apply_damage(10, STAMINA, no_animation = TRUE)
 
 	else if(parent.get_timed_status_effect_duration(STATUS_EFFECT_JITTER) <= 20 && SPT_PROB(2, seconds_per_tick))
 		parent.adjust_timed_status_effect(2 SECONDS, STATUS_EFFECT_JITTER)
@@ -630,17 +634,18 @@
  * Effects caused by medium pain. (~250-400 pain)
  */
 /datum/pain/proc/med_pain_effects(seconds_per_tick)
-	if(parent.stuttering <= 18 && SPT_PROB(4, seconds_per_tick))
-		parent.stuttering += 6
+#warn altered down by 6 / 2
+	if(parent.stuttering <= 12 && SPT_PROB(4, seconds_per_tick))
+		parent.stuttering += 4
 
 	else if(SPT_PROB(3, seconds_per_tick))
 		pain_message(span_bolddanger(pick("Everything hurts.", "Everything feels very sore.", "It hurts.")), span_warning(pick("Something is wrong with your body.", "You feel unwell.")))
 		do_pain_emote("scream", 5 SECONDS)
 		if(parent.staminaloss < 30)
-			parent.apply_damage(10, STAMINA)
+			parent.apply_damage(10, STAMINA, no_animation = TRUE)
 
 	else if(parent.staminaloss <= 60 && SPT_PROB(6, seconds_per_tick))
-		parent.apply_damage(20 * pain_modifier, STAMINA)
+		parent.apply_damage(20 * pain_modifier, STAMINA, no_animation = TRUE)
 		if(do_pain_emote("gasp"))
 			parent.visible_message(span_warning("[parent] doubles over in pain!"))
 
@@ -680,10 +685,10 @@
 		pain_message(span_userdanger(pick("Stop the pain!", "Everything hurts!")), span_danger(pick("Something is very wrong with your body!", "Your body isn't responding properly!")))
 		do_pain_emote("scream", 5 SECONDS)
 		if(parent.staminaloss < 50)
-			parent.apply_damage(10, STAMINA)
+			parent.apply_damage(10, no_animation = TRUE)
 
 	else if(parent.staminaloss <= 75 && SPT_PROB(5, seconds_per_tick))
-		parent.apply_damage(30 * pain_modifier, STAMINA)
+		parent.apply_damage(30 * pain_modifier, no_animation = TRUE)
 		if(do_pain_emote("gasp"))
 			parent.visible_message(span_warning("[parent] doubles over in pain!"))
 
@@ -771,7 +776,8 @@
  *
  * returns TRUE if successful.
  */
-/datum/pain/proc/do_pain_emote(emote, cooldown = 3 SECONDS)
+#warn increased the base cooldown so people feel like it's less spammy
+/datum/pain/proc/do_pain_emote(emote, cooldown = 10 SECONDS)
 	if(!emote)
 		emote = pick(PAIN_EMOTES)
 

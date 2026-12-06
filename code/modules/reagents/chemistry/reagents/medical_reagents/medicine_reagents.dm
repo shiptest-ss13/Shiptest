@@ -109,8 +109,9 @@
 				to_chat(exposed_mob, span_warning("You don't feel so good..."))
 		else if(exposed_mob.getBruteLoss())
 			exposed_mob.adjustBruteLoss(-reac_volume)
-			var/pain_points = exposed_mob.adjustStaminaLoss(reac_volume*4)
-			exposed_mob.sharp_pain(exposed_mob.zone_selected, pain_points, BRUTE, reac_volume*2 SECONDS)
+#warn trying this instead of reduction / removal of stamina damage. Pain causes stamina over time anyways
+			//needs to grab the targetted zone from mf drug user but we probably shouldn't pass that reference through like 18 procs. For now we say "where the exposed mob was aiming" for consistency in self-tending
+			exposed_mob.sharp_pain(exposed_mob.zone_selected, reac_volume, BRUTE, reac_volume*2 SECONDS)
 			if(show_message && !HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
 				to_chat(exposed_mob, span_danger("You feel your bruises healing! It stings like hell!"))
 				SEND_SIGNAL(exposed_mob, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)
@@ -174,8 +175,8 @@
 		if(method in list(INGEST, INJECT, PATCH))
 			if(!HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
 				to_chat(exposed_mob, span_boldwarning("Your body ignites in pain as nerves are rapidly reformed, and flesh is freshly knit!"))
-				exposed_mob.sharp_pain(BODY_ZONES_ALL, reac_volume, BRUTE, reac_volume*6 SECONDS)
-				exposed_mob.adjustStaminaLoss(reac_volume*4)
+#warn removing silfrine stamina to make up for pain
+				exposed_mob.sharp_pain(BODY_ZONES_ALL, reac_volume, BRUTE, reac_volume*2 SECONDS)
 			for(var/owie in paper_cut_victim.all_wounds)
 				var/datum/wound/paper_cut = owie
 				paper_cut.on_silfrine(reac_volume)
@@ -211,7 +212,6 @@
 			to_chat(overdoser, span_danger("You feel your flesh twisting as it tries to grow around non-existent wounds!"))
 		else
 			to_chat(overdoser, span_danger("You feel points of pressure all across your body starting to throb uncomfortably."))
-		overdoser.sharp_pain(pick(BODY_ZONES_ALL), 40, BRUTE)
 		overdoser.adjustStaminaLoss(20 * REM, 0)
 		overdoser.adjustBruteLoss(2.5 * REM, 0)
 	if(SPT_PROB(12.5, seconds_per_tick))
@@ -346,14 +346,14 @@
 	if(current_cycle > 2 && current_cycle <= 6)
 		M.adjustFireLoss(-5 * REM * seconds_per_tick, 0)
 	M.adjustFireLoss(-1 * REM * seconds_per_tick, 0)
-	M.adjustStaminaLoss(0.5 * REM * seconds_per_tick, 0)
 	..()
 	. = 1
 
 /datum/reagent/medicine/ysiltane/expose_mob(mob/living/carbon/M, method=VAPOR, reac_volume)
 	if(method in list(INJECT, INGEST))
 		M.adjustFireLoss(-reac_volume*2)
-		M.adjustStaminaLoss(reac_volume*6)
+#warn needs proper integration idk how I missed it. \\ this might be good enough for now.
+		M.cause_typed_pain(BODY_ZONES_ALL, reac_volume, BURN)
 		if(!HAS_TRAIT(M, TRAIT_ANALGESIA))
 			to_chat(M, span_boldwarning("Your nerves ignite in pain as burns start to rapidly regenerate!"))
 			SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "painful_medicine", /datum/mood_event/painful_medicine)

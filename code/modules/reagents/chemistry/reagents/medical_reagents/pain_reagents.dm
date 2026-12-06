@@ -67,13 +67,14 @@
 	pain_modifier = 0.8
 
 /datum/reagent/medicine/painkiller/sydrin/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+#warn speed up? Trying a simple double 4 now.
 	// Not good at headaches, but very good at treating everything else.
-	metabolizer.adjustBruteLoss(-0.1 * REM * seconds_per_tick, FALSE)
-	metabolizer.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustBruteLoss(-0.2 * REM * seconds_per_tick, FALSE)
+	metabolizer.adjustFireLoss(-0.1 * REM * seconds_per_tick, FALSE)
 	// Numbers seem low, but our metabolism is very slow
-	metabolizer.cause_pain(BODY_ZONE_HEAD, -0.08 * REM * seconds_per_tick)
-	metabolizer.cause_pain(BODY_ZONES_LIMBS, -0.04 * REM * seconds_per_tick)
-	metabolizer.cause_pain(BODY_ZONE_CHEST, -0.02 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONE_HEAD, -0.16 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONES_LIMBS, -0.08 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONE_CHEST, -0.04 * REM * seconds_per_tick)
 	// Okay at fevers.
 	metabolizer.adjust_bodytemperature(-15 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
 	if(metabolizer.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(33, seconds_per_tick))
@@ -123,7 +124,8 @@
 	metabolizer.adjustBruteLoss(-0.05 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustToxLoss(-0.05 * REM * seconds_per_tick, FALSE)
-	metabolizer.cause_pain(BODY_ZONES_ALL, -0.05 * REM * seconds_per_tick)
+#warn changed 3x
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.15 * REM * seconds_per_tick)
 	// Not very good at treating fevers.
 	metabolizer.adjust_bodytemperature(-10 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
 	// Causes liver damage - higher dosages causes more liver damage.
@@ -161,7 +163,8 @@
 	if(volume <= 10)
 		// Number looks high, compared to other painkillers,
 		// but we have a comparatively much higher metabolism than them.
-		metabolizer.cause_pain(BODY_ZONES_ALL, -0.8 * REM * seconds_per_tick)
+#warn trying 1.5x
+		metabolizer.cause_pain(BODY_ZONES_ALL, -1.2 * REM * seconds_per_tick)
 	// Mildly toxic in higher dosages.
 	else if(SPT_PROB(volume * 3, seconds_per_tick))
 		metabolizer.apply_damage(3 * REM * seconds_per_tick, TOX)
@@ -193,7 +196,7 @@
 	..()
 
 /datum/reagent/medicine/painkiller/tramal/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
-	metabolizer.cause_pain(BODY_ZONES_ALL, -0.1)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.2 * REM * seconds_per_tick)
 	switch(current_cycle)
 		if(375)
 			to_chat(metabolizer, span_warning("You feel drowsy..."))
@@ -222,7 +225,7 @@
 	overdose_threshold = 30
 	harmful = TRUE
 	//morphine is the middle of the road painkiller for us
-	pain_modifier = 0.5
+	pain_modifier = 0.4
 
 /datum/reagent/medicine/painkiller/morphine/on_mob_metabolize(mob/living/metabolizer)
 	..()
@@ -246,27 +249,27 @@
 	metabolizer.adjustBruteLoss(-0.2 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustFireLoss(-0.1 * REM * seconds_per_tick, FALSE)
 	// Morphine heals pain, dur
-	metabolizer.cause_pain(BODY_ZONES_ALL, -0.3)
+	metabolizer.cause_pain(BODY_ZONES_ALL, -0.4 * REM * seconds_per_tick)
 	//morphine causes a bit of disgust
 	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(25, seconds_per_tick))
 		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
 
 	switch(current_cycle)
-		if(24) //5~ u
+		if(36) //7.5~ u
 			to_chat(metabolizer, span_warning("You start to feel tired..."))
 			metabolizer.set_eye_blur_if_lower(2 SECONDS) //clue them in
 			if(prob(50))
 				metabolizer.emote("yawn")
 
-		if(30 to 45) // 5u to 7.5u
+		if(60 to 75) // 12.5u to 15u
 			if(metabolizer.drowsyness <= 3 && SPT_PROB(33, seconds_per_tick))
 				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 
-		if(46 to 60) // 7.5u to 10u
+		if(76 to 120) // 15u to 25u
 			if(metabolizer.drowsyness <= 6 && SPT_PROB(66, seconds_per_tick))
 				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 
-		if(60 to INFINITY) //10u onward
+		if(120 to INFINITY) //25u onward
 			if(metabolizer.drowsyness <= 9)
 				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 			metabolizer.Sleeping(4 SECONDS * REM * seconds_per_tick)

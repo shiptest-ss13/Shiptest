@@ -195,6 +195,7 @@
 	)
 
 	var/picked_emote = pick(PAIN_EMOTES)
+#warn What I am noticing is that most attacks here tend to skip pain straight to the second tier & start forcing emotes simply because of how much damage they deal.
 	switch(pain)
 		if(10 to 40)
 			owner.flash_pain_overlay(1)
@@ -235,10 +236,12 @@
 	if(!.)
 		return FALSE
 
+#warn none of this for now. Brain damage is ass.
+/*
 	if(amount > 5)
 		// Large amounts of head pain causes minor brain damage
 		owner.apply_damage(pain / 5, BRAIN)
-
+*/
 	return TRUE
 
 /obj/item/bodypart/head/pain_feedback(delta_time, healing_pain)

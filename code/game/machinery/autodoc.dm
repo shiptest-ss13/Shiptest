@@ -377,6 +377,7 @@
 	if(proc_disk.heal_flags & DO_BRUTE && patient.getBruteLoss(BODYTYPE_ORGANIC) > 0)
 		if(operating)
 			patient.adjustBruteLoss(heal_amount * seconds_per_tick)
+			patient.cause_typed_pain(BODY_ZONES_ALL, -heal_amount * seconds_per_tick, BRUTE)
 		total_damage += patient.getBruteLoss(BODYTYPE_ORGANIC)
 		. = TRUE
 
@@ -384,6 +385,7 @@
 		if(patient.getFireLoss(BODYTYPE_ORGANIC) > 0 || HAS_TRAIT(patient, TRAIT_HUSK))
 			if(operating)
 				patient.adjustFireLoss(heal_amount * seconds_per_tick)
+				patient.cause_typed_pain(BODY_ZONES_ALL, -heal_amount * seconds_per_tick, BURN)
 				if(HAS_TRAIT(patient, TRAIT_HUSK) && patient.getFireLoss() < THRESHOLD_UNHUSK)
 					patient.cure_husk()
 			total_damage += patient.getFireLoss(BODYTYPE_ORGANIC)
@@ -460,6 +462,8 @@
 			patient.emote("gasp")
 			patient.set_timed_status_effect(200 SECONDS, /datum/status_effect/jitter, only_if_higher = TRUE)
 			patient.adjustOxyLoss(30)
+#warn autodoc fixes all pain on revival + heals it during normal tending. Thank you autodoc!
+			patient?.pain_controller.remove_all_pain(src, FALSE)
 			SEND_SIGNAL(occupant, COMSIG_LIVING_MINOR_SHOCK)
 			say("Rescusitation successful.")
 			if (patient.health > HEALTH_THRESHOLD_FULLCRIT)
