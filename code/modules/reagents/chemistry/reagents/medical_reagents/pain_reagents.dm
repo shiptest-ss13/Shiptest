@@ -77,8 +77,8 @@
 	metabolizer.cause_pain(BODY_ZONE_CHEST, -0.04 * REM * seconds_per_tick)
 	// Okay at fevers.
 	metabolizer.adjust_bodytemperature(-15 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
-	if(metabolizer.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(33, seconds_per_tick))
-		metabolizer.adjust_disgust(1.5 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(17, seconds_per_tick))
+		metabolizer.adjust_disgust(0.75 * REM * seconds_per_tick)
 
 	..()
 	return TRUE
@@ -130,8 +130,8 @@
 	metabolizer.adjust_bodytemperature(-10 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
 	// Causes liver damage - higher dosages causes more liver damage.
 	metabolizer.adjustOrganLoss(ORGAN_SLOT_LIVER, volume / 30 * REM * seconds_per_tick)
-	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(45, seconds_per_tick))
-		metabolizer.adjust_disgust(1.2 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(5, seconds_per_tick))
+		metabolizer.adjust_disgust(0.6 * REM * seconds_per_tick)
 
 	..()
 	return TRUE
@@ -251,8 +251,8 @@
 	// Morphine heals pain, dur
 	metabolizer.cause_pain(BODY_ZONES_ALL, -0.4 * REM * seconds_per_tick)
 	//morphine causes a bit of disgust
-	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(25, seconds_per_tick))
-		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_GROSS && SPT_PROB(10, seconds_per_tick))
+		metabolizer.adjust_disgust(1 * REM * seconds_per_tick)
 
 	switch(current_cycle)
 		if(36) //7.5~ u
@@ -322,8 +322,8 @@
 	metabolizer.adjustFireLoss(-0.2 * REM * seconds_per_tick, FALSE)
 	metabolizer.cause_pain(BODY_ZONES_ALL, -0.6 * REM * seconds_per_tick)
 
-	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(40, seconds_per_tick))
-		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
+	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(20, seconds_per_tick))
+		metabolizer.adjust_disgust(1 * REM * seconds_per_tick)
 	if(SPT_PROB(33, seconds_per_tick))
 		metabolizer.adjust_dizzy_up_to(1 * REM * seconds_per_tick, 5 SECONDS)
 
