@@ -196,7 +196,8 @@
 		return FALSE
 
 	LAZYREMOVE(pain_mods, key)
-	return update_pain_modifier()
+	. = update_pain_modifier()
+	apply_pain_attributes()
 
 /**
  * Update our overall pain modifier.
