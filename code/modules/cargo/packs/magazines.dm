@@ -253,7 +253,7 @@
 
 /datum/supply_pack/magazine/cm82_extended_mag
 	name = "Extended CM-82 Magazine Crate"
-	desc = "Contains a 5.56mm magazine for the CM-82 rifle, with a capacity of fourty-five rounds."
+	desc = "Contains a 5.56mm magazine for the CM-82 rifle, with a capacity of sixty rounds."
 	contains = list(/obj/item/ammo_box/magazine/p16/extended/empty)
 	cost = 750
 	faction = /datum/faction/clip
