@@ -1636,7 +1636,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	hit_area = affecting.plaintext_zone
 	var/def_zone = affecting.body_zone
 
-	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, FALSE, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"))
+	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"), span_warning("Your armor was penetrated on your [hit_area]!"))
 	armor_block = min(90,armor_block) //cap damage reduction at 90%
 	var/Iwound_bonus = I.wound_bonus
 
