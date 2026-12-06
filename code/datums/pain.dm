@@ -468,6 +468,9 @@
 /datum/pain/proc/add_wound_pain(mob/living/carbon/source, datum/wound/applied_wound, obj/item/bodypart/wounded_limb)
 	SIGNAL_HANDLER
 
+	if(!wounded_limb)
+		return
+
 	#ifdef TESTING
 	if(print_debug_messages)
 		testing("PAIN DEBUG: [parent] is recieving a wound of level [applied_wound.severity] to the [parse_zone(wounded_limb.body_zone)].")
@@ -485,6 +488,9 @@
  */
 /datum/pain/proc/remove_wound_pain(mob/living/carbon/source, datum/wound/removed_wound, obj/item/bodypart/wounded_limb)
 	SIGNAL_HANDLER
+
+	if(!wounded_limb)
+		return
 
 	adjust_bodypart_min_pain(wounded_limb.body_zone, -removed_wound.severity * 5)
 	adjust_bodypart_pain(wounded_limb.body_zone, -removed_wound.severity * 5)
