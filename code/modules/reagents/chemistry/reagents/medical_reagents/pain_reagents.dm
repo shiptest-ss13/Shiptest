@@ -273,6 +273,7 @@
 			if(metabolizer.drowsyness <= 9)
 				metabolizer.adjust_drowsiness(1 * REM * seconds_per_tick)
 			metabolizer.Sleeping(4 SECONDS * REM * seconds_per_tick)
+	..()
 
 /datum/reagent/medicine/painkiller/morphine/overdose_start(mob/living/overdoser)
 	. = ..()
