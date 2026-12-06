@@ -319,8 +319,6 @@
 	metabolizer.adjustFireLoss(-0.2 * REM * seconds_per_tick, FALSE)
 	metabolizer.cause_pain(BODY_ZONES_ALL, -0.6 * REM * seconds_per_tick)
 
-	//idk bout this yet
-	metabolizer.set_drugginess(10 * REM * seconds_per_tick)
 	if(metabolizer.disgust < DISGUST_LEVEL_VERYGROSS && SPT_PROB(40, seconds_per_tick))
 		metabolizer.adjust_disgust(2 * REM * seconds_per_tick)
 	if(SPT_PROB(33, seconds_per_tick))
