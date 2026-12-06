@@ -473,18 +473,27 @@
 				theircig.light(span_notice("[M] leans towards [src], lighting [p_their()] [theircig.name] with [M.p_their()] own."))
 				return
 
-	if(body_position == LYING_DOWN)
+	if(IsStun() || IsKnockdown() || IsUnconscious() || IsSleeping() || IsParalyzed() || IsImmobilized())
 		if(buckled)
 			to_chat(M, span_warning("You need to unbuckle [src] first to do that!"))
 			return
+
 		M.visible_message(span_notice("[M] shakes [src] trying to get [p_them()] up!"), \
 						null, span_hear("You hear the rustling of clothes."), DEFAULT_MESSAGE_RANGE, list(M, src))
-		to_chat(M, span_notice("You shake [src] trying to pick [p_them()] up!"))
+		to_chat(M, span_notice("You shake [src] trying to get [p_them()] up!"))
 		to_chat(src, span_notice("[M] shakes you to get you up!"))
+
 		if(istype(M.dna.species, /datum/species/moth)) //WS edit - moth dust from hugging
 			mothdust += 10;
 		if(istype(dna.species, /datum/species/moth))
 			M.mothdust += 10; // End WS edit
+
+		AdjustStun(-60)
+		AdjustKnockdown(-60)
+		AdjustUnconscious(-60)
+		AdjustSleeping(-100)
+		AdjustParalyzed(-60)
+		AdjustImmobilized(-60)
 
 	else if(M.zone_selected == BODY_ZONE_PRECISE_MOUTH) // Nose boops!
 		SEND_SIGNAL(src, COMSIG_CARBON_BOOP, M)
@@ -593,13 +602,7 @@
 		else
 			M.visible_message(span_notice("[M] pokes [src]'s leg."), \
 						span_notice("You poke [src]'s leg."))		//WS Edit End
-	AdjustStun(-60)
-	AdjustKnockdown(-60)
-	AdjustUnconscious(-60)
-	AdjustSleeping(-100)
-	AdjustParalyzed(-60)
-	AdjustImmobilized(-60)
-	set_resting(FALSE)
+
 	if(!nosound)
 		playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
 
