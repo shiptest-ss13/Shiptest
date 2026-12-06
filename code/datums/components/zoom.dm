@@ -33,9 +33,9 @@
 	else
 		do_unzoom(current_mob_zoomed)
 
-/datum/component/zoom/proc/do_zoom(mob/user)
+/datum/component/zoom/proc/do_zoom(mob/user, zoom_radius = zoom_out_radius, zoom_offset = zoom_out_offset)
 	current_mob_zoomed = user
-	user.client.view_size.zoomOut(zoom_out_radius, zoom_out_offset, user.dir)
+	user.client.view_size.zoomOut(zoom_radius, zoom_offset, user.dir)
 
 /datum/component/zoom/proc/do_unzoom(mob/user)
 	current_mob_zoomed = null
