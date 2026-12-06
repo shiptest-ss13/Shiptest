@@ -56,7 +56,20 @@
 	pixel_y = base_pixel_y + rand(-8, 8)
 
 	AddComponent(/datum/component/writing, default_raw_text)
+	AddComponent(/datum/component/edible,\
+		initial_reagents = list(/datum/reagent/cellulose = 10),\
+		volume = 10,\
+		eat_time = 3 SECONDS,\
+		tastes = list("chalk" = 10, "blandness" = 10, "ink" = 5),\
+		foodtypes = GROSS,\
+		bite_consumption = 4,\
+		after_eat = CALLBACK(src, PROC_REF(papercut)))
 	update_appearance()
+
+/obj/item/paper/proc/papercut(mob/living/eater, mob/living/feeder)
+	if(prob(2.5)) //2.5% chance for it to happen
+		eater.apply_damage(1, BRUTE, BODY_ZONE_HEAD)
+		to_chat(eater, span_warning("Ouch! That paper just cut me..."))
 
 /obj/item/paper/Destroy()
 	. = ..()
@@ -114,7 +127,7 @@
 	set category = "Object"
 	set src in usr
 
-	if(!usr.can_read(src) || usr.incapacitated(TRUE, TRUE) || isAdminObserver(usr))
+	if(!usr.can_read(src) || usr.is_incapacitated(TRUE, TRUE) || isAdminObserver(usr))
 		return
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr
