@@ -463,7 +463,7 @@
 			patient.set_timed_status_effect(200 SECONDS, /datum/status_effect/jitter, only_if_higher = TRUE)
 			patient.adjustOxyLoss(30)
 #warn autodoc fixes all pain on revival + heals it during normal tending. Thank you autodoc!
-			patient?.pain_controller.remove_all_pain(src, FALSE)
+			patient.pain_controller?.remove_all_pain(src, FALSE)
 			SEND_SIGNAL(occupant, COMSIG_LIVING_MINOR_SHOCK)
 			say("Rescusitation successful.")
 			if (patient.health > HEALTH_THRESHOLD_FULLCRIT)

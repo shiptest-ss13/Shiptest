@@ -100,7 +100,7 @@
 			span_warning("[user] screws up, causing blood to spurt out of [target_human]'s chest profusely!"))
 		give_surgery_pain(target, "Your chest burns; you feel like you're going insane!", target_zone = target_zone)
 		// EXTRA pain for failing
-		target_human.cause_typed_pain(40, target_zone, pain_type)
+		target_human.cause_typed_pain(target_zone, 40, pain_type)
 		target_human.adjustOrganLoss(ORGAN_SLOT_HEART, 30)
 		var/obj/item/bodypart/BP = target_human.get_bodypart(check_zone(surgery.location))
 		BP.generic_bleedstacks += 30

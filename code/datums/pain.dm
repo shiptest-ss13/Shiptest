@@ -10,7 +10,6 @@
 	/// Modifier applied to all [adjust_pain] amounts
 #warn I think we need a proc for medicine that bypasses certain modifiers i.e. analgesia
 	var/pain_modifier = 1
-#warn species_pain_mod is not taken into account by anything and that needs to change if we are going to use it // esp relevant for IPCS.
 #warn IPCs also need some methodology for reducing pain. Maybe a channel inherent to the species? Hold in position for a few sesconds /10?/ and it clears the pain off the most painful bodypart. I would say "use tool" but i think making IPCs more reliant on that sucks
 	/// Lazy Assoc list [id] to [modifier], all our pain modifiers affecting our final mod
 	var/list/pain_mods
@@ -58,6 +57,7 @@
 	base_pain_decay = natural_pain_decay
 	if(HAS_TRAIT(parent, TRAIT_ANALGESIA))
 		on_analgesia_gained(parent)
+	update_species_pain_mod(parent.dna?.species)
 
 	if(new_parent.stat != DEAD)
 		START_PROCESSING(SSpain, src)
@@ -89,6 +89,7 @@
 	RegisterSignal(parent, COMSIG_MOB_STATCHANGE, PROC_REF(on_parent_statchance))
 	RegisterSignal(parent, SIGNAL_ADDTRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_gained))
 	RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_ANALGESIA), PROC_REF(on_analgesia_lost))
+	RegisterSignal(parent, COMSIG_SPECIES_GAIN, PROC_REF(on_species_change))
 	RegisterSignal(parent, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(on_body_position_changed))
 	RegisterSignal(parent, COMSIG_LIVING_SET_BUCKLED, PROC_REF(on_buckled_changed))
 
@@ -113,6 +114,7 @@
 		COMSIG_MOB_STATCHANGE,
 		SIGNAL_ADDTRAIT(TRAIT_ANALGESIA),
 		SIGNAL_REMOVETRAIT(TRAIT_ANALGESIA),
+		COMSIG_SPECIES_GAIN,
 	))
 
 /**
@@ -179,8 +181,8 @@
 			return FALSE
 
 	LAZYSET(pain_mods, key, amount)
+	. = update_pain_modifier()
 	apply_pain_attributes()
-	return update_pain_modifier()
 
 /**
  * Remove a pain modifier and update our overall modifier.
@@ -825,6 +827,17 @@
 
 	unset_pain_modifier(PAIN_MOD_ANALGESIA)
 	apply_pain_attributes()
+
+/datum/pain/proc/on_species_change(datum/source, datum/species/new_species, datum/species/old_species)
+	SIGNAL_HANDLER
+
+	update_species_pain_mod(new_species)
+
+/datum/pain/proc/update_species_pain_mod(datum/species/species)
+	if(species?.species_pain_mod)
+		set_pain_modifier(PAIN_MOD_SPECIES, species.species_pain_mod)
+	else
+		unset_pain_modifier(PAIN_MOD_SPECIES)
 
 // analgesiacs get a numb variant instead
 /datum/pain/proc/pain_message(message, numb_message)
