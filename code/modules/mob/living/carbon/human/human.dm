@@ -1234,14 +1234,14 @@
 	var/skills_space = "" //cobby told me to do this
 	if(HAS_TRAIT(src, TRAIT_QUICKER_CARRY))
 		carrydelay = 10
-		skills_space = "expertly"
+		skills_space = "expertly "
 	else if(HAS_TRAIT(src, TRAIT_QUICK_CARRY))
 		carrydelay = 15
-		skills_space = "quickly"
+		skills_space = "quickly "
 	if(!is_incapacitated(FALSE, TRUE))
-		visible_message(span_notice("[src] starts [skills_space] scooping [target] into their arms.."),
+		visible_message(span_notice("[src] starts [skills_space]scooping [target] into their arms.."),
 		//Joe Medic starts quickly/expertly scooping Grey Tider into their arms..
-		span_notice("[carrydelay < 11 ? "Using your gloves' nanochips, you" : "You"] [skills_space] start to scoop [target] into your arms[carrydelay == 15 ? ", while assisted by the nanochips in your gloves.." : "..."]"))
+		span_notice("[carrydelay < 11 ? "Using your gloves' nanochips, you" : "You"] [skills_space]start to scoop [target] into your arms[carrydelay == 15 ? ", while assisted by the nanochips in your gloves.." : "..."]"))
 		//(Using your gloves' nanochips, you/You) ( /quickly/expertly) start to scoop Grey Tider into your arms(, while assisted by the nanochips in your gloves../...)
 		if(do_after(src, carrydelay, target))
 			//Second check to make sure they're still valid to be carried

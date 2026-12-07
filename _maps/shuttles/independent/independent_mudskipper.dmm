@@ -469,7 +469,8 @@
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/hostile/asteroid/gutlunch/guthen{
 	name = "Kitty";
-	faction = list("neutral")
+	faction = list("neutral");
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/item/reagent_containers/glass/bowl{
 	pixel_y = 19;
@@ -5465,7 +5466,7 @@
 	dir = 1
 	},
 /obj/machinery/camera/autoname/directional/north,
-/obj/structure/closet/secure_closet/armory2{
+/obj/structure/closet/secure_closet/armory{
 	anchored = 1;
 	populate = 0;
 	name = "ammunition locker";

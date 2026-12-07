@@ -538,6 +538,10 @@
 	name = "Twintails (Long)"
 	icon_state = "hair_twintaillong"
 
+/datum/sprite_accessory/hair/twintailslow
+	name = "Twintails (Low)"
+	icon_state = "hair_twintailslow"
+
 /datum/sprite_accessory/hair/twintailsbang
 	name = "Twintail Bangs"
 	icon_state = "hair_twintailbangs"

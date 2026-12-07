@@ -22,10 +22,6 @@
 	pain_overlay_severity = 2
 	pain_amount = 24
 
-/datum/surgery_step/debride
-	pain_amount = 12
-	pain_type = BURN
-
 /datum/surgery_step/handle_cavity
 	pain_amount = 16
 
