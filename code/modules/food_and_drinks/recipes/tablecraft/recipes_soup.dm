@@ -248,7 +248,6 @@
 	name = "Bisque"
 	reqs = list(
 		/datum/reagent/water = 10,
-		/obj/item/reagent_containers/glass/bowl = 1,
 		/obj/item/food/meat/crab = 1,
 		/obj/item/food/boiled_rice = 1
 	)

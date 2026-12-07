@@ -253,7 +253,7 @@
 
 /datum/supply_pack/magazine/cm82_extended_mag
 	name = "Extended CM-82 Magazine Crate"
-	desc = "Contains a 5.56mm magazine for the CM-82 rifle, with a capacity of fourty-five rounds."
+	desc = "Contains a 5.56mm magazine for the CM-82 rifle, with a capacity of sixty rounds."
 	contains = list(/obj/item/ammo_box/magazine/p16/extended/empty)
 	cost = 750
 	faction = /datum/faction/clip
@@ -339,10 +339,10 @@
 	cost = 350
 	faction = /datum/faction/solgov
 
-/datum/supply_pack/magazine/gar_ammo
-	name = "GAR Ferromagnetic Lance Magazine Crate"
-	desc = "Contains a ferromagnetic lance magazine for the GAR rifle, with a capacity of thirty two rounds."
-	contains = list(/obj/item/ammo_box/magazine/gar/empty)
+/datum/supply_pack/magazine/lucerne_ammo
+	name = "Model L Ferromagnetic Lance Magazine Crate"
+	desc = "Contains a ferromagnetic lance magazine for the Model L carbine, with a capacity of thirty two rounds."
+	contains = list(/obj/item/ammo_box/magazine/lucerne/empty)
 	cost = 500
 	faction = /datum/faction/solgov
 
@@ -471,7 +471,7 @@
 	name = "SolCon Weapon Cell Crate"
 	desc = "Contains a Solarian weapon cell, compatible with Solarian gauss weaponry."
 	contains = list(/obj/item/stock_parts/cell/gun/solgov)
-	cost = 500
+	cost = 1000
 	faction = /datum/faction/solgov
 	faction_discount = 0
 	faction_locked = TRUE
@@ -577,3 +577,23 @@
 	cost = 1500
 	faction_discount = 0
 	faction_locked = TRUE
+
+// workshop
+
+/datum/supply_pack/magazine/needle
+	name = "Needle Helical Magazine Crate"
+	desc = "Contains a 5.8x42mm flechette helical magazine, with a 40 round capacity. Hit your target guaranteed."
+	contains = list(/obj/item/ammo_box/magazine/needle/empty)
+	cost = 700
+
+/datum/supply_pack/magazine/thorn
+	name = "Thorn Magazine Crate"
+	desc = "Contains a 5.8x20mm flechette box magazine, with a 20 round capacity. Hit your target guaranteed."
+	contains = list(/obj/item/ammo_box/magazine/thorn/empty)
+	cost = 500
+
+/datum/supply_pack/magazine/nail
+	name = "Nail Magazine Crate"
+	desc = "Contains a 7x55mm flechette box magazine, with a 15 round capacity. Hit your target guaranteed."
+	contains = list(/obj/item/ammo_box/magazine/nail/empty)
+	cost = 400

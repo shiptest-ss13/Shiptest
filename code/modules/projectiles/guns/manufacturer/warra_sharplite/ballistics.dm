@@ -441,12 +441,16 @@ NO_MAG_GUN_HELPER(automatic/smg/resolution/inteq)
 /obj/item/ammo_box/magazine/wt550m9
 	name = "Resolution magazine (4.6x30mm)"
 	desc = "A 30-round magazine for the Resolution personal defense weapon. These rounds do okay damage with average performance against armor."
-	icon_state = "resolution_mag-1"
+	icon_state = "resolution_mag-30"
 	base_icon_state = "resolution_mag"
 	ammo_type = /obj/item/ammo_casing/c46x30mm
 	caliber = "4.6x30mm"
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+
+/obj/item/ammo_box/magazine/wt550m9/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : max(round(ammo_count(), 5), ammo_count() && 5)]"
 
 /obj/item/ammo_box/magazine/wt550m9/empty
 	start_empty = TRUE

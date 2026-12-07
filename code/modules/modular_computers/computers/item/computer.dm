@@ -195,6 +195,19 @@
 		. += "bsod"
 		. += "broken"
 
+// Update overlay layers so they don't get stuck on the UI layer or something
+/obj/item/modular_computer/equipped(mob/user, slot, initial)
+	. = ..()
+	for(var/obj/effect/overlay/vis/overlay as anything in managed_vis_overlays)
+		overlay.plane = plane
+		overlay.layer = layer
+
+// Ditto
+/obj/item/modular_computer/dropped(mob/user, silent)
+	. = ..()
+	for(var/obj/effect/overlay/vis/overlay as anything in managed_vis_overlays)
+		overlay.plane = plane
+		overlay.layer = layer
 
 // On-click handling. Turns on the computer if it's off and opens the GUI.
 /obj/item/modular_computer/interact(mob/user)

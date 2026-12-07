@@ -51,8 +51,23 @@
 	A.attackby(object_to_eat, user)
 	return TRUE //No normal attack
 
+/obj/item/plate/equipped(mob/user, slot, initial)
+	. = ..()
+	for(var/atom/food as anything in vis_contents)
+		food.plane = plane
+		food.layer = layer
+
+
+/obj/item/plate/dropped(mob/user, silent)
+	. = ..()
+	for(var/atom/food as anything in vis_contents)
+		food.plane = plane
+		food.layer = layer
+
 ///This proc adds the food to viscontents and makes sure it can deregister if this changes.
 /obj/item/plate/proc/AddToPlate(obj/item/item_to_plate)
+	item_to_plate.plane = plane // shouldnt need to undo this, as the only way it'll get off the plate is getting picked up, which changes these vars
+	item_to_plate.layer = layer // or breaking the plate, which requires throwing (and therefore dropping) it. @ me if i'm wrong
 	vis_contents += item_to_plate
 	item_to_plate.flags_1 |= IS_ONTOP_1
 	RegisterSignal(item_to_plate, COMSIG_MOVABLE_MOVED, PROC_REF(ItemMoved))
