@@ -127,4 +127,4 @@
 	icon_state = "funnelclover"
 	base_icon_state = "funnelclover"
 	item_state = "funnelclover"
-	unique_reskin = null"
+	unique_reskin = null
