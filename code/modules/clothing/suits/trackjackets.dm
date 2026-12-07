@@ -91,6 +91,7 @@
 		"purple funnel jacket" = "funnelpurple",
 		"pink funnel jacket" = "funnelpink"
 	)
+	supports_variations = KEPORI_VARIATION
 
 /obj/item/clothing/suit/toggle/funnel/white
 	icon_state = "funnelwhite"
