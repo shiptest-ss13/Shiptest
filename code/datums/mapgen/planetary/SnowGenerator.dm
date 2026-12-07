@@ -87,7 +87,7 @@
 
 /datum/biome/snow
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 25
+		/turf/open/floor/plating/asteroid/snow = 25
 	)
 	flora_spawn_list = list(
 		/obj/structure/flora/tree/pine = 4,
@@ -126,7 +126,7 @@
 
 /datum/biome/snow/lush
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 25
+		/turf/open/floor/plating/asteroid/snow = 25
 	)
 	flora_spawn_list = list(
 		/obj/structure/flora/grass/both = 1,
@@ -135,7 +135,7 @@
 
 /datum/biome/snow/thawed
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/icerock/lit = 1
+		/turf/open/floor/plating/asteroid/icerock = 1
 	)
 	flora_spawn_chance = 40
 	flora_spawn_list = list(
@@ -165,7 +165,7 @@
 
 /datum/biome/arctic
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 1
+		/turf/open/floor/plating/asteroid/snow = 1
 	)
 	feature_spawn_chance = 1
 	feature_spawn_list = list(
@@ -199,7 +199,7 @@
 
 /datum/biome/iceberg
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/iceberg/lit = 7,
+		/turf/open/floor/plating/asteroid/iceberg = 7,
 		/turf/closed/mineral/ice = 10
 	)
 	mob_spawn_chance = 2
@@ -331,3 +331,7 @@
 	open_turf_types = list(
 		/turf/open/lava/plasma/ice_moon = 1
 	)
+
+//TODO: REMINDER TO DO THIS MELT SNOW AROUND LAVA
+///datum/map_generator/planet_generator/snow/postgen_check_turf()
+//	return

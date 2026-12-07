@@ -21,8 +21,7 @@
 
 	if(armor >= 100)
 		to_chat(src, span_notice("[absorb_text || "Your armor absorbs the blow!"]"))
-	else if(armour_penetration <= 0)
-		// armor has to be > 0 due to early return, and no armor pen, so blow was softened
+	else if(armor > 0)
 		to_chat(src, span_warning("[soften_text || "Your armor softens the blow!"]"))
 	else
 		// historic present
