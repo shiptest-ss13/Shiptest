@@ -4532,7 +4532,8 @@
 /mob/living/simple_animal/hostile/carp/megacarp{
 	faction = list("neutral","playerSyndicate");
 	environment_smash = 0;
-	desc = "A ferocious, fang bearing creature that resembles a shark. This one has beady, shiny eyes and a slight grin."
+	desc = "A ferocious, fang bearing creature that resembles a shark. This one has beady, shiny eyes and a slight grin.";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/ship/dirt/dark,

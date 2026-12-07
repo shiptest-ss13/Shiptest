@@ -1197,7 +1197,8 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse{
 	faction = list("neutral","New Gorlex Republic");
 	environment_smash = 0;
-	name = "Gideon"
+	name = "Gideon";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/firealarm/directional/south{
 	pixel_x = 6
