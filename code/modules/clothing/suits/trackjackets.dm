@@ -89,8 +89,7 @@
 		"teal funnel jacket" = "funnelteal",
 		"blue funnel jacket" = "funnelblue",
 		"purple funnel jacket" = "funnelpurple",
-		"pink funnel jacket" = "funnelpink",
-		"clover funnel jacket" = "funnelclover",
+		"pink funnel jacket" = "funnelpink"
 	)
 
 /obj/item/clothing/suit/toggle/funnel/white
@@ -122,6 +121,9 @@
 	current_skin = "pink funnel jacket"
 
 /obj/item/clothing/suit/toggle/funnel/clover
-	icon_state = "funnelclover"
-	current_skin = "Clover Corporation funnel jacket"
+	name = "Clover Corporation funnel jacket"
 	desc = "A funnel neck jacket, with Clover Corporation iconography neatly designed on it. Will probably get a beer bottle thrown at you for wearing it at Lanchester."
+	icon_state = "funnelclover"
+	base_icon_state = "funnelclover"
+	item_state = "funnelclover"
+	unique_reskin = null"

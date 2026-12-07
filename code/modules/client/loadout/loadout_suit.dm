@@ -188,6 +188,10 @@
 	display_name = "funnel neck jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/funnel
 
+/datum/gear/suit/jacket/clover
+	display_name = "Clover Corp. funnel neck jacket"
+	path = /obj/item/clothing/suit/toggle/funnel/clover
+
 /datum/gear/suit/jacket/range
 	display_name = "range fleece"
 	path = /obj/item/clothing/suit/toggle/fleece
