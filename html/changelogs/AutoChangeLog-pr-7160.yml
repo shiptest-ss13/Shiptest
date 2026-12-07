@@ -1,0 +1,8 @@
+author: rye-rice, Prodirus
+changes:
+  - {rscadd: Ruins should have somewhat better lighting}
+  - {rscadd: Hangars should now have weather show in them}
+  - {rscadd: 'Planets now have area lighting by default, allowing better performance.'}
+  - {rscadd: Planets can now have varying time of days.}
+  - {rscdel: Planet turfs are no longer all individually lit.}
+delete-after: true
