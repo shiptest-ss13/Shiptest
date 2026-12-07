@@ -184,6 +184,10 @@
 	display_name = "track jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/track
 
+/datum/gear/suit/jacket/funnel
+	display_name = "funnel neck jacket, colorable"
+	path = /obj/item/clothing/suit/toggle/funnel
+
 /datum/gear/suit/jacket/range
 	display_name = "range fleece"
 	path = /obj/item/clothing/suit/toggle/fleece
