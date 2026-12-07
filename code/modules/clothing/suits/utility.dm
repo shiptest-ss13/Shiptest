@@ -35,6 +35,7 @@
 /obj/item/clothing/suit/fire/firefighter
 	icon_state = "firesuit"
 	item_state = "firefighter"
+	supports_variations = DIGITIGRADE_VARIATION
 
 /obj/item/clothing/suit/fire/heavy
 	name = "heavy firesuit"
