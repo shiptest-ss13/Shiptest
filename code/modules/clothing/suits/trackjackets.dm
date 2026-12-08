@@ -31,6 +31,7 @@
 		"purple track jacket" = "tcoatpurple",
 		"pink track jacket" = "tcoatpink"
 	)
+	supports_variations = KEPORI_VARIATION
 
 /obj/item/clothing/suit/toggle/track/white
 	icon_state = "tcoatwhite"
@@ -59,6 +60,14 @@
 /obj/item/clothing/suit/toggle/track/pink
 	icon_state = "tcoatpink"
 	current_skin = "pink track jacket"
+
+/obj/item/clothing/suit/toggle/track/starcity
+	name = "Star City freight jacket"
+	desc = "An unofficial track jacket often found worn by Star City port workers. Tough enough to not get damaged easy, while still comfortable."
+	icon_state = "tcoatstar"
+	base_icon_state = "tcoatstar"
+	item_state = "tcoatstar"
+	unique_reskin = null
 
 /obj/item/clothing/suit/toggle/funnel
 	name = "funnel jacket"
