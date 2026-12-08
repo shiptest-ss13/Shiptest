@@ -347,19 +347,18 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	src.offerer = offerer
 	RegisterSignal(taker, COMSIG_MOVABLE_MOVED, PROC_REF(check_in_range), override = TRUE) //Override to prevent runtimes when people offer a item multiple times
 
-/atom/movable/screen/alert/give/proc/removeAlert()
-	to_chat(owner, span_warning("You moved out of range of [offerer]!"))
-	owner.clear_alert("[offerer]")
+/atom/movable/screen/alert/give/proc/remove_alert()
+	owner.clear_alert("[offerer.tag]")
 
 /atom/movable/screen/alert/give/Click(location, control, params)
 	. = ..()
-	var/mob/living/carbon/C = owner
-	C.take(offerer, receiving)
+	handle_transfer()
 
 /// An overrideable proc used simply to hand over the item when claimed, this is a proc so that high-fives can override them since nothing is actually transferred
 /atom/movable/screen/alert/give/proc/handle_transfer()
 	var/mob/living/carbon/taker = owner
 	taker.take(offerer, receiving)
+	remove_alert()
 
 /// Simply checks if the other person is still in range
 /atom/movable/screen/alert/give/proc/check_in_range(atom/taker)
@@ -367,7 +366,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 	if(!offerer.CanReach(taker))
 		to_chat(owner, span_warning("You moved out of range of [offerer]!"))
-		owner.clear_alert("[offerer]")
+		remove_alert()
 
 /atom/movable/screen/alert/give/highfive/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	. = ..()
