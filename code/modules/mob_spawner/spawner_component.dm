@@ -124,7 +124,9 @@
 						break
 				spot = picked
 			else
-				spot = pick(circleviewturfs(origin, spawn_distance_max))
+				var/list/fallback_spots = circleviewturfs(origin, spawn_distance_max)
+				if(length(fallback_spots))
+					spot = pick(fallback_spots)
 		var/chosen_mob_type = pick_weight(mob_types)
 		var/mob/living/L = new chosen_mob_type(spot)
 		L.flags_1 |= (P.flags_1 & ADMIN_SPAWNED_1)
