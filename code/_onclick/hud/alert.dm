@@ -348,7 +348,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	RegisterSignal(taker, COMSIG_MOVABLE_MOVED, PROC_REF(check_in_range), override = TRUE) //Override to prevent runtimes when people offer a item multiple times
 
 /atom/movable/screen/alert/give/proc/remove_alert()
-	owner.clear_alert("[offerer.tag]")
+	owner.clear_alert("offering_[offerer.tag]")
 
 /atom/movable/screen/alert/give/Click(location, control, params)
 	. = ..()
