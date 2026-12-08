@@ -184,6 +184,10 @@
 	display_name = "track jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/track
 
+/datum/gear/suit/jacket/track
+	display_name = "track jacket, Star City Freight"
+	path = /obj/item/clothing/suit/toggle/track/starcity
+
 /datum/gear/suit/jacket/funnel
 	display_name = "funnel neck jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/funnel
