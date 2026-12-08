@@ -15,21 +15,13 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "bd" = (
-/obj/effect/turf_decal/siding/white/end{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/transparent/grey/half,
-/obj/effect/turf_decal/corner/transparent/grey{
-	dir = 5
-	},
 /obj/structure/cable/orange{
 	icon_state = "2-8"
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 8
+/obj/effect/turf_decal/ihejirika_small/left{
+	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plasteel/mono/dark,
+/turf/open/floor/plating,
 /area/ship/engineering)
 "bu" = (
 /obj/effect/turf_decal/trimline/opaque/bar/filled/line{
@@ -210,9 +202,6 @@
 /obj/effect/turf_decal/corner/transparent/grey/half,
 /obj/effect/turf_decal/corner/transparent/grey{
 	dir = 5
-	},
-/obj/effect/turf_decal/ihejirika_small{
-	dir = 4
 	},
 /obj/machinery/atmospherics/components/binary/pump/on/layer2{
 	name = "Air to Supply";
@@ -638,28 +627,13 @@
 /turf/closed/wall,
 /area/ship/bridge)
 "ld" = (
-/obj/effect/turf_decal/siding/white,
-/obj/effect/turf_decal/siding/white/corner{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/white/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/transparent/grey/half,
-/obj/effect/turf_decal/corner/transparent/grey{
-	dir = 5
-	},
 /obj/structure/cable/orange{
 	icon_state = "1-4"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
+/obj/effect/turf_decal/ihejirika_small{
+	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plasteel/mono/dark,
+/turf/open/floor/plating,
 /area/ship/engineering)
 "lj" = (
 /obj/effect/turf_decal/siding/wood/walnut{
@@ -1615,13 +1589,13 @@
 	dir = 10
 	},
 /obj/machinery/light/small/directional/west,
-/obj/effect/turf_decal/ihejirika_small/left{
-	dir = 4
-	},
 /obj/structure/chair/handrail{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "zI" = (
@@ -1642,8 +1616,6 @@
 /obj/structure/cable/orange{
 	icon_state = "2-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "zO" = (
@@ -1713,10 +1685,10 @@
 	dir = 9
 	},
 /obj/machinery/light/small/directional/west,
-/obj/effect/turf_decal/ihejirika_small/right{
+/obj/structure/chair/handrail{
 	dir = 4
 	},
-/obj/structure/chair/handrail{
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -1824,7 +1796,9 @@
 	icon_state = "2-4"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "Dj" = (
@@ -1979,8 +1953,9 @@
 /obj/structure/cable/orange{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 9
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "HM" = (
@@ -2490,12 +2465,6 @@
 	},
 /area/ship/crew/canteen)
 "Qs" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/white{
-	dir = 4
-	},
 /obj/effect/turf_decal/corner/transparent/grey/half,
 /obj/effect/turf_decal/corner/transparent/grey{
 	dir = 5
@@ -2507,8 +2476,7 @@
 /obj/structure/cable/orange{
 	icon_state = "2-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/effect/turf_decal/siding/white/end,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "QA" = (
@@ -2539,17 +2507,10 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "QQ" = (
-/obj/effect/turf_decal/siding/white/end{
-	dir = 8
+/obj/effect/turf_decal/ihejirika_small/right{
+	dir = 1
 	},
-/obj/effect/turf_decal/corner/transparent/grey/half,
-/obj/effect/turf_decal/corner/transparent/grey{
-	dir = 5
-	},
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
-	},
-/turf/open/floor/plasteel/mono/dark,
+/turf/open/floor/plating,
 /area/ship/engineering)
 "QS" = (
 /obj/effect/turf_decal/siding/wood/walnut{
@@ -3028,9 +2989,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
-	dir = 4
-	},
 /obj/machinery/button/door{
 	dir = 8;
 	pixel_x = 22;
@@ -3043,6 +3001,9 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 9
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering)
 "WO" = (
