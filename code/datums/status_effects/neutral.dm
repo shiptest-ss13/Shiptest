@@ -201,25 +201,32 @@
 	if(give_alert_override)
 		give_alert_type = give_alert_override
 
+	get_candidates()
+
+	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(owner_onmove))
+	RegisterSignals(offered_item, list(COMSIG_QDELETING, COMSIG_ITEM_DROPPED), PROC_REF(dropped_item))
+
+/datum/status_effect/offering/Destroy()
+	clear_candidates()
+	return ..()
+
+/// Register all valid nearby takers
+/datum/status_effect/offering/proc/get_candidates()
 	for(var/mob/living/carbon/possible_taker in orange(1, owner))
 		if(!owner.CanReach(possible_taker) || possible_taker.is_incapacitated() || !possible_taker.can_hold_items())
 			continue
 		register_candidate(possible_taker)
 
-	if(!possible_takers) // no one around
+	if(!possible_takers && !QDELING(src)) // no one around
+		to_chat(owner, span_warning("There's no one nearby. You stop offering [offered_item]."))
 		qdel(src)
-		return
 
-	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(check_owner_in_range))
-	RegisterSignals(offered_item, list(COMSIG_QDELETING, COMSIG_ITEM_DROPPED), PROC_REF(dropped_item))
-	//RegisterSignal(owner, COMSIG_ATOM_EXAMINE_MORE, PROC_REF(check_fake_out))
-
-/datum/status_effect/offering/Destroy()
+/// Unregister all possible takers
+/datum/status_effect/offering/proc/clear_candidates()
 	for(var/i in possible_takers)
 		var/mob/living/carbon/removed_taker = i
 		remove_candidate(removed_taker)
 	LAZYCLEARLIST(possible_takers)
-	return ..()
 
 /// Hook up the specified carbon mob to be offered the item in question, give them the alert and signals and all
 /datum/status_effect/offering/proc/register_candidate(mob/living/carbon/possible_candidate)
@@ -235,8 +242,6 @@
 	removed_candidate.clear_alert("[owner.tag]")
 	LAZYREMOVE(possible_takers, removed_candidate)
 	UnregisterSignal(removed_candidate, COMSIG_MOVABLE_MOVED)
-	if(!possible_takers && !QDELING(src))
-		qdel(src)
 
 /// One of our possible takers moved, see if they left us hanging
 /datum/status_effect/offering/proc/check_taker_in_range(mob/living/carbon/taker)
@@ -246,14 +251,12 @@
 
 	remove_candidate(taker)
 
-/// The offerer moved, see if anyone is out of range now
-/datum/status_effect/offering/proc/check_owner_in_range(mob/living/carbon/source)
+/// The offerer moved, refresh the list
+/datum/status_effect/offering/proc/owner_onmove(mob/living/carbon/source)
 	SIGNAL_HANDLER
 
-	for(var/i in possible_takers)
-		var/mob/living/carbon/checking_taker = i
-		if(!istype(checking_taker) || !owner.CanReach(checking_taker) || checking_taker.is_incapacitated())
-			remove_candidate(checking_taker)
+	clear_candidates()
+	get_candidates()
 
 /// We lost the item, give it up
 /datum/status_effect/offering/proc/dropped_item(obj/item/source)

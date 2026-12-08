@@ -379,6 +379,8 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	if(receiving == offerer.get_active_held_item())
 		receiving.on_offer_taken(offerer, taker)
 		remove_alert()
+		for(var/obj/item/slapper/slap_hand in offerer.held_items)
+			qdel(slap_hand) // we do this here so the slapper doesn't dropdel, qdeling the status effect and alerts, and causing a runtime from multiple qdel's on the same object
 		return
 	too_slow_p1()
 
