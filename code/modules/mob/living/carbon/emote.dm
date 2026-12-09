@@ -679,13 +679,13 @@
 	var/list/mob/living/carbon/carbons
 
 	for(var/mob/living/carbon/carbon in oview(1))
-		if(istype(carbon))
+		if(istype(carbon) && carbon.body_position == LYING_DOWN)
 			LAZYADD(carbons, carbon)
 
 	if(LAZYLEN(carbons) == 1)
 		attack(LAZYACCESS(carbons, 1), offerer) // sin
 	else
-		to_chat(owner, )
+		to_chat(owner, span_warning("You can only lift a single person at a time! Try <b>helping</b> them directly."))
 
 	return TRUE
 
@@ -710,13 +710,7 @@
 /obj/item/help_up_hand/pre_attack(mob/living/carbon/help_target, mob/living/carbon/helper, params)
 	if(!can_help(help_target, helper))
 		return TRUE
-/* do i even need this?
-/obj/item/help_up_hand/pre_attack_secondary(mob/living/carbon/help_target, mob/living/carbon/helper, params)
-	if(!can_help(help_target, helper))
-		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
-	return = SECONDARY_ATTACK_CALL_NORMAL
-*/
 /obj/item/help_up_hand/attack(mob/living/carbon/help_target, mob/living/carbon/helper, params)
 	if(current_alert)
 		current_alert.owner.clear_alert("help_up_[helper.tag]")
