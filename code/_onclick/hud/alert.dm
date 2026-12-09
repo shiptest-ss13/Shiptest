@@ -418,7 +418,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	if(receiving != offerer.get_active_held_item())
 		examine_list += "\t[span_warning("[offerer]'s arm appears tensed up, as if [offerer.p_they()] plan on pulling it back suddenly...")]"
 
-/// Used with the *hand emote to help people up who have fallen.
+/// Used with the *help emote to help people up who have fallen.
 /atom/movable/screen/alert/help_up_hand
 	icon = 'icons/hud/screen_midnight.dmi'
 	icon_state = "help"
