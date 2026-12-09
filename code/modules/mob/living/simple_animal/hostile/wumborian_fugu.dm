@@ -34,8 +34,9 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	armor = list(melee = 20, bullet = 10, laser = 30, energy = 80, bomb = 80, bio = 80, rad = 80, fire = 80, acid = 80, magic = 80)
 	var/wumbo = 0
+	var/datum/armor/deflated_armor 	//armor to restore when we deflate
 	var/inflate_cooldown = 0
-	var/datum/action/innate/fugu/expand/E
+	var/datum/action/innate/fugu/expand/expand_action
 	loot = list(/obj/item/fugu_gland{layer = ABOVE_MOB_LAYER})
 
 /mob/living/simple_animal/hostile/asteroid/fugu/asteroid
@@ -44,23 +45,23 @@
 
 /mob/living/simple_animal/hostile/asteroid/fugu/Initialize()
 	. = ..()
-	E = new
-	E.Grant(src)
+	expand_action = new
+	expand_action.Grant(src)
 
 /mob/living/simple_animal/hostile/asteroid/fugu/Destroy()
-	QDEL_NULL(E)
+	QDEL_NULL(expand_action)
 	return ..()
 
 /mob/living/simple_animal/hostile/asteroid/fugu/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	if(!wumbo)
 		inflate_cooldown = max((inflate_cooldown - 1), 0)
 	if(target && AIStatus == AI_ON)
-		E.Activate()
+		expand_action.Activate()
 	..()
 
 /mob/living/simple_animal/hostile/asteroid/fugu/Aggro()
 	..()
-	E.Activate()
+	expand_action.Activate()
 
 /datum/action/innate/fugu
 	icon_icon = 'icons/mob/actions/actions_animal.dmi'
@@ -72,31 +73,32 @@
 	button_icon_state = "expand"
 
 /datum/action/innate/fugu/expand/Activate()
-	var/mob/living/simple_animal/hostile/asteroid/fugu/F = owner
-	if(F.wumbo)
-		to_chat(F, span_warning("YOU'RE ALREADY WUMBO!"))
+	var/mob/living/simple_animal/hostile/asteroid/fugu/fugu = owner
+	if(fugu.wumbo)
+		to_chat(fugu, span_warning("YOU'RE ALREADY WUMBO!"))
 		return
-	if(F.inflate_cooldown)
-		to_chat(F, span_warning("You need time to gather your strength!"))
+	if(fugu.inflate_cooldown)
+		to_chat(fugu, span_warning("You need time to gather your strength!"))
 		return
-	if(F.buffed)
-		to_chat(F, span_warning("Something is interfering with your growth!"))
+	if(fugu.buffed)
+		to_chat(fugu, span_warning("Something is interfering with your growth!"))
 		return
-	F.wumbo = 1
-	F.icon_state = "Fugu1"
-	F.obj_damage = 60
-	F.melee_damage_lower = 15
-	F.melee_damage_upper = 20
-	F.harm_intent_damage = 0
-	F.throw_message = "is absorbed by the girth of the"
-	F.retreat_distance = null
-	F.minimum_distance = 1
-	F.move_to_delay = 6
-	F.environment_smash = ENVIRONMENT_SMASH_WALLS
-	F.mob_size = MOB_SIZE_LARGE
-	F.speed = 1
-	F.armor = list(melee = 80, bullet = 60, laser = 80, energy = 80, bomb = 80, bio = 80, rad = 80, fire = 80, acid = 80, magic = 80)
-	addtimer(CALLBACK(F, TYPE_PROC_REF(/mob/living/simple_animal/hostile/asteroid/fugu, Deflate)), 100)
+	fugu.wumbo = 1
+	fugu.icon_state = "Fugu1"
+	fugu.obj_damage = 60
+	fugu.melee_damage_lower = 15
+	fugu.melee_damage_upper = 20
+	fugu.harm_intent_damage = 0
+	fugu.throw_message = "is absorbed by the girth of the"
+	fugu.retreat_distance = null
+	fugu.minimum_distance = 1
+	fugu.move_to_delay = 6
+	fugu.environment_smash = ENVIRONMENT_SMASH_WALLS
+	fugu.mob_size = MOB_SIZE_LARGE
+	fugu.speed = 1
+	fugu.deflated_armor = fugu.armor
+	fugu.armor = getArmor(melee = 80, bullet = 60, laser = 80, energy = 80, bomb = 80, bio = 80, rad = 80, fire = 80, acid = 80, magic = 80)
+	addtimer(CALLBACK(fugu, TYPE_PROC_REF(/mob/living/simple_animal/hostile/asteroid/fugu, Deflate)), 100)
 
 /mob/living/simple_animal/hostile/asteroid/fugu/proc/Deflate()
 	if(wumbo)
@@ -115,6 +117,9 @@
 		environment_smash = ENVIRONMENT_SMASH_NONE
 		mob_size = MOB_SIZE_SMALL
 		speed = 0
+		if(deflated_armor)
+			armor = deflated_armor
+			deflated_armor = null
 
 /mob/living/simple_animal/hostile/asteroid/fugu/death(gibbed)
 	Deflate()

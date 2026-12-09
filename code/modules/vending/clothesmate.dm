@@ -94,6 +94,7 @@
 		/obj/item/clothing/suit/toggle/trenchcoat/noir = 3,
 		/obj/item/clothing/suit/toggle/trenchcoat/navy = 3,
 		/obj/item/clothing/suit/toggle/track = 3,
+		/obj/item/clothing/suit/toggle/funnel = 3,
 		/obj/item/clothing/suit/toggle/letterman = 2,
 		/obj/item/clothing/suit/toggle/letterman_red = 2,
 		/obj/item/clothing/under/suit/navy = 1,
