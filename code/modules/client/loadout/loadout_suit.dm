@@ -184,7 +184,7 @@
 	display_name = "track jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/track
 
-/datum/gear/suit/jacket/track
+/datum/gear/suit/jacket/starcity
 	display_name = "track jacket, Star City Freight"
 	path = /obj/item/clothing/suit/toggle/track/starcity
 
