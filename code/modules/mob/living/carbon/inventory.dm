@@ -207,7 +207,7 @@
 		to_chat(src, span_warning("You're not holding anything to give!"))
 		return
 
-	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior
+	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior. it's here for high fives
 		return
 
 	if(!(locate(/mob/living/carbon) in orange(1, src)))
@@ -232,7 +232,7 @@
 	if(get_dist(src, offerer) > 1)
 		to_chat(src, span_warning("[offerer] is out of range!"))
 		return
-	if(!I || offerer.get_active_held_item() != I)
+	if(!I || !offerer.is_holding(I))
 		to_chat(src, span_warning("[offerer] is no longer holding the item they were offering!"))
 		return
 	if(!get_empty_held_indexes())
