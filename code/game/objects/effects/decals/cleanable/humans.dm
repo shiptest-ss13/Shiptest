@@ -338,7 +338,13 @@
 	prev_loc = loc
 
 /obj/effect/decal/cleanable/blood/hitsplatter/proc/post_move(datum/move_loop/source)
-	SIGNAL_HANDLER
+		SIGNAL_HANDLER
+	var/obj/effect/decal/cleanable/blood/new_splatter
+	if(splatter_strength <= 3.5)
+		new_splatter = new /obj/effect/decal/cleanable/blood/squirt(get_turf(src), get_dir(prev_loc, loc), blood_dna_info)
+	else
+		new_splatter = new /obj/effect/decal/cleanable/blood/splatter(get_turf(src))
+	new_splatter.add_blood_DNA(blood_dna_info)
 	for(var/atom/iter_atom in get_turf(src))
 		if(hit_endpoint)
 			return
