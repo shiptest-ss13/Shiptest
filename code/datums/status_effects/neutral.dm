@@ -239,7 +239,7 @@
 	if(!G)
 		return
 	LAZYADD(possible_takers, possible_candidate)
-	G.setup(possible_candidate, owner, offered_item)
+	G.setup(possible_candidate, owner, offered_item, src)
 
 /// Remove the alert and signals for the specified carbon mob.
 /datum/status_effect/offering/proc/remove_candidate(mob/living/carbon/removed_candidate)

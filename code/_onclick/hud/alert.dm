@@ -326,6 +326,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	icon_state = "default"
 	var/mob/living/carbon/offerer
 	var/obj/item/receiving
+	var/datum/status_effect/offering/offerer_status
 
 /**
  * Handles assigning most of the variables for the alert that pops up when an item is offered
@@ -337,7 +338,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
  * * offerer - The person giving the alert and item
  * * receiving - The item being given by the offerer
  */
-/atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
+/atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving, datum/status_effect/offering/offerer_status)
 	name = "[offerer] is offering [receiving]"
 	desc = "[offerer] is offering [receiving]. Click this alert to take it."
 	icon_state = "template"
@@ -345,10 +346,12 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	add_overlay(receiving)
 	src.receiving = receiving
 	src.offerer = offerer
+	src.offerer_status = offerer_status
+
 	RegisterSignal(taker, COMSIG_MOVABLE_MOVED, PROC_REF(check_in_range), override = TRUE) //Override to prevent runtimes when people offer a item multiple times
 
 /atom/movable/screen/alert/give/proc/remove_alert()
-	owner.clear_alert("offering_[offerer.tag]")
+	offerer_status.remove_candidate(owner)
 
 /atom/movable/screen/alert/give/Click(location, control, params)
 	. = ..()
