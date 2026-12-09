@@ -182,7 +182,6 @@
 /datum/status_effect/offering
 	id = "offering"
 	duration = -1
-	tick_interval = -1
 	status_type = STATUS_EFFECT_UNIQUE
 	alert_type = null
 	/// The people who were offered this item at the start
@@ -201,19 +200,25 @@
 	if(give_alert_override)
 		give_alert_type = give_alert_override
 
-	get_candidates()
+	refresh_candidates()
 
-	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(owner_onmove))
 	RegisterSignals(offered_item, list(COMSIG_QDELETING, COMSIG_ITEM_DROPPED), PROC_REF(dropped_item))
+
+/datum/status_effect/offering/tick(seconds_between_ticks)
+	. = ..()
+	refresh_candidates()
 
 /datum/status_effect/offering/Destroy()
 	clear_candidates()
 	return ..()
 
-/// Register all valid nearby takers
-/datum/status_effect/offering/proc/get_candidates()
+/datum/status_effect/offering/proc/refresh_candidates()
+	for(var/mob/living/carbon/taker in possible_takers)
+		if(!owner.CanReach(taker) || taker.is_incapacitated() || !taker.can_hold_items())
+			remove_candidate(taker)
+
 	for(var/mob/living/carbon/possible_taker in orange(1, owner))
-		if(!owner.CanReach(possible_taker) || possible_taker.is_incapacitated() || !possible_taker.can_hold_items())
+		if(LAZYFIND(possible_takers, possible_taker) || !owner.CanReach(possible_taker) || possible_taker.is_incapacitated() || !possible_taker.can_hold_items())
 			continue
 		register_candidate(possible_taker)
 
@@ -234,29 +239,12 @@
 	if(!G)
 		return
 	LAZYADD(possible_takers, possible_candidate)
-	RegisterSignal(possible_candidate, COMSIG_MOVABLE_MOVED, PROC_REF(check_taker_in_range))
 	G.setup(possible_candidate, owner, offered_item)
 
-/// Remove the alert and signals for the specified carbon mob. Automatically removes the status effect when we lost the last taker
+/// Remove the alert and signals for the specified carbon mob.
 /datum/status_effect/offering/proc/remove_candidate(mob/living/carbon/removed_candidate)
 	removed_candidate.clear_alert("offering_[owner.tag]")
 	LAZYREMOVE(possible_takers, removed_candidate)
-	UnregisterSignal(removed_candidate, COMSIG_MOVABLE_MOVED)
-
-/// One of our possible takers moved, see if they left us hanging
-/datum/status_effect/offering/proc/check_taker_in_range(mob/living/carbon/taker)
-	SIGNAL_HANDLER
-	if(owner.CanReach(taker) && !taker.is_incapacitated())
-		return
-
-	remove_candidate(taker)
-
-/// The offerer moved, refresh the list
-/datum/status_effect/offering/proc/owner_onmove(mob/living/carbon/source)
-	SIGNAL_HANDLER
-
-	clear_candidates()
-	get_candidates()
 
 /// We lost the item, give it up
 /datum/status_effect/offering/proc/dropped_item(obj/item/source)
