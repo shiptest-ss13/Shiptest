@@ -451,12 +451,15 @@
 	delete_reservation_contents(block_turfs, can_yield = FALSE)
 
 	for(var/turf/turf as anything in block_turfs)
-		// Reset turf
-		turf.empty(RESERVED_TURF_TYPE, RESERVED_TURF_TYPE, null, CHANGETURF_IGNORE_AIR|CHANGETURF_DEFER_CHANGE|CHANGETURF_DEFER_BATCH)
-		// Reset area
+		// Reset area first, so the new space turf doesn't add starlight only to cut it again
 		var/area/old_area = get_area(turf)
 		space_area.contents += turf
 		turf.change_area(old_area, space_area, skip_daylight_refresh = TRUE)
+		// Reset turf, only sweeping with empty() if anything besides lighting is left
+		if(length(turf.contents) > (turf.lighting_object ? 1 : 0))
+			turf.empty(RESERVED_TURF_TYPE, RESERVED_TURF_TYPE, null, CHANGETURF_IGNORE_AIR|CHANGETURF_DEFER_CHANGE|CHANGETURF_DEFER_BATCH)
+		else
+			turf.ChangeTurf(RESERVED_TURF_TYPE, RESERVED_TURF_TYPE, CHANGETURF_IGNORE_AIR|CHANGETURF_DEFER_CHANGE|CHANGETURF_DEFER_BATCH)
 		turf.virtual_z = 0
 		CHECK_TICK
 
