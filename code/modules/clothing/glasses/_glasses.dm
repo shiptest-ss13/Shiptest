@@ -78,7 +78,7 @@
 	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
 /obj/item/clothing/glasses/meson/Initialize()
-	. == ..()
+	. = ..()
 	START_PROCESSING(SSobj, src)
 
 /obj/item/clothing/glasses/meson/Destroy()
