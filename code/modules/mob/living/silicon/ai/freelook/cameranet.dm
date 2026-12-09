@@ -41,7 +41,7 @@ GLOBAL_DATUM_INIT(cameranet, /datum/cameranet, new)
 
 /// Checks if a chunk has been Generated in x, y, z.
 /datum/cameranet/proc/chunkGenerated(x, y, z)
-	if(z > length(z_levels_with_chunks) || !z_levels_with_chunks[z])
+	if(!z || z > length(z_levels_with_chunks) || !z_levels_with_chunks[z])
 		return null
 	x &= ~(CHUNK_SIZE - 1)
 	y &= ~(CHUNK_SIZE - 1)
@@ -56,9 +56,10 @@ GLOBAL_DATUM_INIT(cameranet, /datum/cameranet, new)
 	. = chunks[key]
 	if(!.)
 		chunks[key] = . = new /datum/camerachunk(x, y, z)
-		if(z > length(z_levels_with_chunks))
-			z_levels_with_chunks.len = z
-		z_levels_with_chunks[z] = TRUE
+		if(z)
+			if(z > length(z_levels_with_chunks))
+				z_levels_with_chunks.len = z
+			z_levels_with_chunks[z] = TRUE
 
 /// Updates what the aiEye can see. It is recommended you use this when the aiEye moves or it's location is set.
 /datum/cameranet/proc/visibility(list/moved_eyes, client/C, list/other_eyes, use_static = USE_STATIC_OPAQUE)
