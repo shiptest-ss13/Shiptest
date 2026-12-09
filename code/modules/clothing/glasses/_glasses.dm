@@ -69,15 +69,30 @@
 
 /obj/item/clothing/glasses/meson
 	name = "optical meson scanner"
-	desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting conditions."
+	desc = "A form of protective eyeware common in the mining industry. Alongside the usual impact protection, it provides greater visibilty in low-light environments and a limited ability to analyze the mineral content of rocks."
 	icon_state = "mesongoggles"
 	item_state = "meson"
 	darkness_view = 2
-	vision_flags = SEE_TURFS
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/lightgreen
 	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
+/obj/item/clothing/glasses/meson/Initialize()
+	. == ..()
+	START_PROCESSING(SSobj, src)
+
+/obj/item/clothing/glasses/meson/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	return ..()
+
+/obj/item/clothing/glasses/meson/process(seconds_per_tick)
+	if(!ishuman(loc))
+		return
+	var/mob/living/carbon/human/user = loc
+	if(user.glasses != src)
+		return
+	var/turf/where_we_are = get_turf(src)
+	mineral_scan_pulse(where_we_are, 5)
 
 /obj/item/clothing/glasses/meson/night
 	name = "night vision meson scanner"
