@@ -438,11 +438,6 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	RegisterSignals(helper, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(helper_moved))
 	RegisterSignals(help_target, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(target_moved))
 
-/atom/movable/screen/alert/help_up_hand/Destroy()
-	UnregisterSignal(helper, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION)
-	UnregisterSignal(help_target, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION)
-	. = ..()
-
 /atom/movable/screen/alert/help_up_hand/proc/clear_alert()
 	owner.clear_alert("help_up_[helper.tag]")
 	helping_hand.current_alert = null
