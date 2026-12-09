@@ -160,9 +160,9 @@
 
 	// firemodes we can use. add or subtract to this list as applicable
 	// NOTE: if FIREMODE_FULLAUTO is here, we get the autofire component on init. if FIREMODE_AIMED is here we get the beam aim component.
-	var/list/gun_firemodes = list(FIREMODE_SEMIAUTO, FIREMODE_BURST, FIREMODE_FULLAUTO, FIREMODE_OTHER, FIREMODE_OTHER_TWO, FIREMODE_AIMED)
+	var/list/gun_firemodes = list(FIREMODE_SEMIAUTO, FIREMODE_BURST, FIREMODE_FULLAUTO, FIREMODE_OTHER, FIREMODE_AIMED)
 	// assoc list that gives each fire mode a name to use
-	var/list/gun_firenames = list(FIREMODE_SEMIAUTO = "single", FIREMODE_BURST = "burst fire", FIREMODE_FULLAUTO = "full auto", FIREMODE_OTHER = "misc. fire", FIREMODE_OTHER_TWO = "very misc. fire", FIREMODE_AIMED = "charged")
+	var/list/gun_firenames = list(FIREMODE_SEMIAUTO = "single", FIREMODE_BURST = "burst fire", FIREMODE_FULLAUTO = "full auto", FIREMODE_OTHER = "misc. fire", FIREMODE_AIMED = "charged")
 	var/fire_select_icon_state_prefix = "" // BASICALLY: the little button you select firing modes from? this is just the prefix of the icon state of that. For example, if we set it as "laser", the fire select will use "laser_single" and so on.
 	var/adjust_fire_select_icon_state_on_safety = FALSE // if we should add "safety_" as an icon prefix if the gun is on safety
 
@@ -245,6 +245,7 @@
 		QDEL_NULL(muzzle_flash)
 	return ..()
 
+// Adds a degradation overlay to the gun.
 /obj/item/gun/proc/glunkify()
 	var/index = "[REF(initial(icon))]-[initial(icon_state)]"
 	var/static/list/scuff_cache = list()
@@ -311,8 +312,7 @@
 	SEND_SIGNAL(src, COMSIG_GUN_CHAMBER_PROCESSED)
 	return FALSE
 
-//check if there's enough ammo/energy/whatever to shoot one time
-//i.e if clicking would make it shoot
+// Returns TRUE if the gun itself is capable of shooting, e.g. it has ammo/energy, isn't safetied, etc.
 /obj/item/gun/proc/can_shoot()
 	if(safety && has_safety)
 		return FALSE
@@ -324,15 +324,18 @@
 		for(var/obj/O in contents)
 			O.emp_act(severity)
 
+// Used by energy guns to make new shots but also syringe guns because fuck it why not
 /obj/item/gun/proc/recharge_newshot()
 	return
 
-/obj/item/gun/afterattack(atom/target, mob/living/user, flag, params)
-	if(fire_gun(target, user, flag, params))
+// This is where the attack chain ties into the firing chain
+/obj/item/gun/afterattack(atom/target, mob/living/user, adjacent, params)
+	if(try_fire_gun(target, user, adjacent, params))
 		return TRUE
 	return ..()
 
-/obj/item/gun/proc/fire_gun(atom/target, mob/living/user, flag, params)
+// See if our click should result in us trying to fire the gun or doing something else
+/obj/item/gun/proc/try_fire_gun(atom/target, mob/living/user, adjacent, params)
 	if(!actually_shoots) // you got the dud
 		balloon_alert(user, "broken!")
 		return
@@ -340,60 +343,57 @@
 		return
 	if(currently_firing_burst) // we're mid burst
 		return
-	if(SEND_SIGNAL(user, COMSIG_MOB_TRYING_TO_FIRE_GUN, src, target, flag, params) & COMPONENT_CANCEL_GUN_FIRE)
+	// Signals - the first is for the user, the second is for the gun. These can cancel the fire.
+	if(SEND_SIGNAL(user, COMSIG_MOB_TRYING_TO_FIRE_GUN, src, target, adjacent, params) & COMPONENT_CANCEL_GUN_FIRE)
 		return
-	if(SEND_SIGNAL(src, COMSIG_GUN_TRY_FIRE, user, target, flag, params) & COMPONENT_CANCEL_GUN_FIRE)
+	if(SEND_SIGNAL(src, COMSIG_GUN_TRY_FIRE, user, target, adjacent, params) & COMPONENT_CANCEL_GUN_FIRE)
 		return
 
-	//This var happens when we are either clicking someone next to us or ourselves. Check if we don't want to fire...
-	if(flag)
-		if(target in user.contents) //can't shoot stuff inside us.
+	// Are we clicking ourselves or something next to us? Let's see if we have a special case.
+	if(adjacent)
+		if(target in user.contents) // no shooting stuff inside us
 			return
-		if(!ismob(target) || user.a_intent == INTENT_DISARM) //melee attack
+		if(!ismob(target) || user.a_intent == INTENT_DISARM) // do a melee attack
 			return
 		if(target == user && user.zone_selected != BODY_ZONE_PRECISE_MOUTH) //so we can't shoot ourselves (unless mouth selected)
 			return
-		if(ismob(target) && user.a_intent == INTENT_GRAB)
+		if(ismob(target) && user.a_intent == INTENT_GRAB) // stick someone up instead of shooting
 			if(user.GetComponent(/datum/component/gunpoint))
 				to_chat(user, span_warning("You are already holding someone up!"))
 				return
 			user.AddComponent(/datum/component/gunpoint, target, src)
 			return
-		if(iscarbon(target))
+		if(iscarbon(target)) // try to treat any wounds
 			var/mob/living/carbon/C = target
 			for(var/i in C.all_wounds)
 				var/datum/wound/W = i
 				if(W.try_treating(src, user))
 					return // another coward cured!
 
-	// Good job, but we have exta checks to do...
-	return pre_fire(target, user, TRUE, flag, params, null)
+	// We are shooting the gun instead of doing any of the stuff above. Onto pre-fire checks!
+	return pre_fire(target, user, TRUE, adjacent, params, null)
 
-/obj/item/gun/proc/pre_fire(atom/target, mob/living/user,  message = TRUE, flag, params = null, zone_override = "", bonus_spread = 0, dual_wielded_gun = FALSE)
+// This is where we check if there's any reasons the shooter cannot fire the gun.
+/obj/item/gun/proc/pre_fire(atom/target, mob/living/user,  message = TRUE, adjacent, params = null, zone_override = "", bonus_spread = 0, dual_wielded_gun = FALSE)
 	add_fingerprint(user)
 
 	// If we have a cooldown, don't do anything, obviously
 	if(on_fire_cooldown())
 		return
 
-	//We check if the user can even use the gun, if not, we assume the user isn't alive(turrets) so we go ahead.
+	// Can the user actually use the gun? If they aren't a mob/living we just assume they can (e.g. turrets)
 	if(istype(user))
 		var/mob/living/living_user = user
 		if(!can_trigger_gun(living_user))
 			return
 
-	//If targetting the mouth, we do suicide instead.
-	if(flag)
+	// If targetting the mouth, we do execution / suicide instead.
+	if(adjacent)
 		if(user.zone_selected == BODY_ZONE_PRECISE_MOUTH)
-			handle_suicide(user, target, params)
+			stick_gun_in_mouth(user, target, params)
 			return
 
-	//Just because we can pull the trigger doesn't mean it can fire. Mostly for safties.
-	if(!can_shoot())
-		shoot_with_empty_chamber(user)
-		return
-
-	//we then check our weapon weight vs if we are being wielded...
+	// Are we a heavy weapon? If so, we need to be wielded.
 	if(weapon_weight == WEAPON_VERY_HEAVY && (!wielded_fully))
 		to_chat(user, span_warning("You need a fully secure grip to fire [src]!"))
 		return
@@ -401,14 +401,19 @@
 		to_chat(user, span_warning("You need a more secure grip to fire [src]!"))
 		return
 
-	// don't shoot if we're pacifist. however since pacifism is stupid we also check again in process_fire because Lol Lmao
+	// And now we check if pulling the trigger is actually able to fire...
+	if(!can_shoot())
+		shoot_with_empty_chamber(user)
+		return
+
+	// Don't shoot if we're a pacifist. However, since pacifism is stupid we also check again in process_fire because Lol Lmao.
 	if(chambered)
 		if(HAS_TRAIT(user, TRAIT_PACIFISM)) // If the user has the pacifist trait, then they won't be able to fire [src] if the round chambered inside of [src] is lethal.
 			if(chambered.harmful) // Is the bullet chambered harmful?
 				to_chat(user, span_warning("[src] is lethally chambered! You don't want to risk harming anyone..."))
 				return
 
-	//Dual wielding handling. Not the biggest fan of this, but it's here. Dual berettas not included
+	// Dual wielding handling. Not the biggest fan of this, but it's here. Dual berettas not included
 	var/loop_counter = 0
 	if(ishuman(user) && user.a_intent == INTENT_HARM && !dual_wielded_gun)
 		var/mob/living/carbon/human/our_cowboy = user
@@ -420,27 +425,20 @@
 				loop_counter++
 				addtimer(CALLBACK(found_gun, TYPE_PROC_REF(/obj/item/gun, pre_fire), target, user, TRUE, FALSE, params, null, bonus_spread, TRUE), loop_counter)
 
-	//get current firemode
+	// If we are using FIREMODE_OTHER we use process_other instead of process_fire.
 	var/current_firemode = gun_firemodes[firemode_index]
-	//FIREMODE_OTHER and its sister directs you to another proc for special handling
 	if(current_firemode == FIREMODE_OTHER)
-		return process_other(target, user, message, flag, params, zone_override, bonus_spread)
-	if(current_firemode == FIREMODE_OTHER_TWO)
-		return process_other_two(target, user, message, flag, params, zone_override, bonus_spread)
+		return process_other(target, user, message, adjacent, params, zone_override, bonus_spread)
 
-	//if all of that succeded, we finally get to process firing
+	// If all of that succeded, we finally get to shoot.
 	return process_fire(target, user, TRUE, params, null, bonus_spread)
 
-/obj/item/gun/proc/process_other(atom/target, mob/living/user, message = TRUE, flag, params = null, zone_override = "", bonus_spread = 0)
-	return // used for oddball guns like the e40
-
-/obj/item/gun/proc/process_other_two(atom/target, mob/living/user, message = TRUE, flag, params = null, zone_override = "", bonus_spread = 0)
-	return // reserved in case another fire mode is needed, if you need special behavior, put it here then call process_fire, or call process_fire and have the special behavior there
-	// whatever the fuck that means
+// PROCESS OTHER - Special proc for nonstandard firing. Currently only used for the E40.
+/obj/item/gun/proc/process_other(atom/target, mob/living/user, message = TRUE, adjacent, params = null, zone_override = "", bonus_spread = 0)
+	return
 
 /**
  * Handles everything involving firing.
- * * gun.dm is still a fucking mess, and I will document everything next time i get to it... for now this will suffice.
  *
  * Returns TRUE or FALSE depending on if it actually fired a shot.
  * Arguments:
@@ -456,18 +454,18 @@
  */
 
 /obj/item/gun/proc/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, burst_firing = FALSE, spread_override = 0, iteration = 0)
-	//OKAY, this prevents us from firing until our cooldown is done
+	// OKAY, this prevents us from firing until our cooldown is done
 	if(!burst_firing) //if we're firing a burst, dont interfere to avoid issues
-		if(on_fire_cooldown())
+		if(on_fire_cooldown()) // cooldown? no firing.
 			return FALSE
 
-	//Check one last time for safeties...
+	// Break out of burst-fire if we stop being able to fire mid-burst.
 	if(!can_shoot())
 		shoot_with_empty_chamber(user)
 		currently_firing_burst = FALSE
 		return FALSE
 
-	//special handling for burst firing
+	// Some sanity checks for burst firing.
 	if(burst_firing)
 		if(!user || !currently_firing_burst)
 			currently_firing_burst = FALSE
@@ -503,12 +501,12 @@
 		sprd = calculate_spread(user, bonus_spread)
 
 	before_firing(target,user)
-	//If we cant fire the round, just end the proc here. Otherwise, continue
+	// Try to create the projectile. If for whatever reason we cannot, stop the chain.
 	if(!chambered.fire_casing(target, user, params, , suppressed, zone_override, sprd, src))
 		shoot_with_empty_chamber(user)
 		currently_firing_burst = FALSE
 		return FALSE
-	//Are we PBing someone? If so, set pointblank to TRUE
+	// Handle the rest of the firing effects
 	shoot_live_shot(user, (get_dist(user, target) <= 1), target, message)
 
 	//process the chamber...
@@ -542,6 +540,7 @@
 /obj/item/gun/proc/on_fire_cooldown()
 	return world.time < fire_cooldown_end
 
+// called when you try firing with no bullet in the chamber or with safeties on. click!
 /obj/item/gun/proc/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	if(!safety && has_safety)
 		to_chat(user, span_danger("*[dry_fire_text]*"))
@@ -555,6 +554,7 @@
 /obj/item/gun/proc/is_out_of_ammo()
 	return TRUE
 
+// handles all of the things that happen when you fire a live round EXCEPT for creating the projectile
 /obj/item/gun/proc/shoot_live_shot(mob/living/user, pointblank = FALSE, atom/pbtarget = null, message = TRUE)
 	var/actual_angle = get_angle_with_scatter((user || get_turf(src)), pbtarget, rand(-recoil_deviation, recoil_deviation) + 180)
 	var/muzzle_angle = get_angle(get_turf(src), pbtarget)
@@ -701,7 +701,8 @@
 #define BRAINS_BLOWN_THROW_RANGE 2
 #define BRAINS_BLOWN_THROW_SPEED 1
 
-/obj/item/gun/proc/handle_suicide(mob/living/carbon/human/user, mob/living/carbon/human/target, params, bypass_timer)
+// handles both gun suicide and executing people with a gun
+/obj/item/gun/proc/stick_gun_in_mouth(mob/living/carbon/human/user, mob/living/carbon/human/target, params, bypass_timer)
 	var/killspeople = TRUE
 	if(!ishuman(user) || !ishuman(target))
 		return
@@ -744,7 +745,7 @@
 	if(chambered && chambered.BB && can_trigger_gun(user))
 		chambered.BB.damage *= 3
 		//Check is here for safeties and such, brain will be removed after
-		if(!pre_fire(target, user, TRUE, FALSE, params, BODY_ZONE_HEAD)) // We're already in handle_suicide, hence the 4th parameter needs to be FALSE to avoid circular logic. Also, BODY_ZONE_HEAD because we want to damage the head as a whole.
+		if(!pre_fire(target, user, TRUE, FALSE, params, BODY_ZONE_HEAD)) // We're already in stick_gun_in_mouth, hence the 4th parameter needs to be FALSE to avoid circular logic. Also, BODY_ZONE_HEAD because we want to damage the head as a whole.
 			return
 
 		var/obj/item/organ/brain/brain_to_blast = target.getorganslot(ORGAN_SLOT_BRAIN)
@@ -858,11 +859,13 @@
 			visible_message(span_danger("\The [src] [cause ? "[cause], suddenly going off" : "suddenly goes off"] without its safeties on!"))
 			unsafe_shot(target)
 
+// called when the gun goes off due to being thrown or something. does not perform any firing effects except for making the projectile.
 /obj/item/gun/proc/unsafe_shot(target)
 	if(chambered)
 		chambered.fire_casing(target,null, null, null, suppressed, null, 0, src,TRUE)
 		playsound(src, fire_sound, 100, TRUE)
 
+// glockleg code. performs no firing effects except for making the projectile
 /mob/living/proc/trip_with_gun(cause)
 	var/mob/living/carbon/human/human_holder
 	if(ishuman(src))
