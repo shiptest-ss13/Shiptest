@@ -253,7 +253,7 @@
 	roll_down = TRUE
 	icon = 'icons/obj/clothing/under/color.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/under/color.dmi'
-	supports_variations = DIGITIGRADE_VARIATION
+	supports_variations = DIGITIGRADE_VARIATION | KEPORI_VARIATION
 	icon_state = "shortjump"
 	item_state = "shortjump"
 	unique_reskin = list("black short jumpsuit" = "shortjumpblack",

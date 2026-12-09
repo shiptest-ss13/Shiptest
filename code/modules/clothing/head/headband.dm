@@ -6,6 +6,8 @@
 	icon_state = "headbandwhite"
 	item_state = "headbandwhite"
 	supports_variations = KEPORI_VARIATION | VOX_VARIATION
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
 	w_class = WEIGHT_CLASS_SMALL
 	unique_reskin = list(
 		"white headband" = "headbandwhite",

@@ -2271,7 +2271,8 @@
 	faction = list("neutral");
 	melee_damage_lower = 5;
 	melee_damage_upper = 10;
-	name = "maurice"
+	name = "maurice";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
 /turf/open/floor/wood/walnut{

@@ -1,6 +1,3 @@
-#define SOLAR_ATTACHMENTS list(/obj/item/attachment/laser_sight,/obj/item/attachment/rail_light,/obj/item/attachment/bayonet,/obj/item/attachment/energy_bayonet,/obj/item/attachment/scope,/obj/item/attachment/gun)
-#define SOLAR_ATTACH_SLOTS list(ATTACHMENT_SLOT_MUZZLE = 1, ATTACHMENT_SLOT_SCOPE = 1, ATTACHMENT_SLOT_RAIL = 1)
-
 ///SOLAR ARMORIES
 //fuck you im not typing the full name out
 //solarwaffledesuckenmydickengeschutzenweaponmanufacturinglocation
@@ -36,6 +33,10 @@
 	valid_attachments = list(
 		/obj/item/attachment/laser_sight,
 		/obj/item/attachment/rail_light,
+		/obj/item/attachment/ammo_counter,
+	)
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
 	)
 
 	autowiki_hidden = FALSE
@@ -69,6 +70,16 @@
 	bolt_drop_sound = 'sound/weapons/gun/pistol/drop_small.ogg'
 
 	fire_select_icon_state_prefix = "caseless_"
+	slot_offsets = list(
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 23,
+			"y" = 21,
+		),
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 31,
+			"y" = 23,
+		)
+	)
 
 // CLARIS - GAUSS RIFLE //
 /obj/item/gun/ballistic/sol_gauss/claris
@@ -88,10 +99,28 @@
 
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 
-	valid_attachments = SOLAR_ATTACHMENTS
+	valid_attachments = list(
+		/obj/item/attachment/laser_sight,
+		/obj/item/attachment/rail_light,
+		/obj/item/attachment/bayonet,
+		/obj/item/attachment/ammo_counter,
+		/obj/item/attachment/gun,
+	)
+
 	slot_available = list(
 		ATTACHMENT_SLOT_MUZZLE = 1,
 		ATTACHMENT_SLOT_RAIL = 1,
+	)
+
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 40,
+			"y" = 18,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 27,
+			"y" = 15,
+		),
 	)
 
 	zoomable = TRUE
@@ -123,8 +152,29 @@
 
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 
-	valid_attachments = SOLAR_ATTACHMENTS
-	slot_available = SOLAR_ATTACH_SLOTS
+	valid_attachments = list(
+		/obj/item/attachment/laser_sight,
+		/obj/item/attachment/rail_light,
+		/obj/item/attachment/bayonet,
+		/obj/item/attachment/ammo_counter,
+		/obj/item/attachment/gun,
+	)
+
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1,
+	)
+
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 39,
+			"y" = 18,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 27,
+			"y" = 17,
+		),
+	)
 
 	gun_firemodes = list(FIREMODE_SEMIAUTO, FIREMODE_FULLAUTO)
 	default_firemode = FIREMODE_SEMIAUTO
@@ -161,6 +211,17 @@
 	recoil_unwielded = 8
 	wield_slowdown = SNIPER_SLOWDOWN
 	wield_delay = 1.3 SECONDS
+
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 38,
+			"y" = 20,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 27,
+			"y" = 17,
+		),
+	)
 
 // ATELIER - HIGH POWERED RAILGUN //
 /obj/item/gun/ballistic/sol_gauss/rail_cannon
@@ -199,7 +260,27 @@
 	internal_magazine = TRUE
 	show_magazine_on_sprite = FALSE
 
-	refused_attachments = list(/obj/item/attachment/silencer)
+	valid_attachments = list(
+		/obj/item/attachment/laser_sight,
+		/obj/item/attachment/rail_light,
+		/obj/item/attachment/bayonet,
+		/obj/item/attachment/ammo_counter,
+		/obj/item/attachment/gun,
+	)
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1,
+	)
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 40,
+			"y" = 19,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 27,
+			"y" = 17,
+		),
+	)
 
 	autowiki_hidden = FALSE
 
@@ -214,11 +295,33 @@
 	allowed_ammo_types = list(/obj/item/ammo_box/magazine/internal/bielersee)
 	unique_attachments = list(/obj/item/attachment/foldable_stock/bielersee)
 	default_attachments = list(/obj/item/attachment/foldable_stock/bielersee)
+
 	slot_offsets = list(
 		ATTACHMENT_SLOT_STOCK = list(
 			"x" = 6,
 			"y" = 18,
+		),
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 30,
+			"y" = 20,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 24,
+			"y" = 19,
+		),
+		ATTACHMENT_SLOT_SCOPE = list(
+			"x" = 12,
+			"y" = 23,
 		)
+	)
+
+	valid_attachments = list(
+		/obj/item/attachment/laser_sight,
+		/obj/item/attachment/rail_light,
+		/obj/item/attachment/bayonet,
+		/obj/item/attachment/scope,
+		/obj/item/attachment/ammo_counter,
+		/obj/item/attachment/gun
 	)
 	slot_available = list(
 		ATTACHMENT_SLOT_MUZZLE = 1,
@@ -226,6 +329,7 @@
 		ATTACHMENT_SLOT_SCOPE = 1,
 		ATTACHMENT_SLOT_STOCK = 1,
 	)
+
 	internal_magazine = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -246,6 +350,35 @@
 	fire_sound = 'sound/weapons/gun/cybersun/gauss.ogg'
 	fire_sound_volume = 35
 	load_sound = 'sound/weapons/gun/gauss/rifle_reload.ogg'
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+
+	valid_attachments = list(
+		/obj/item/attachment/laser_sight,
+		/obj/item/attachment/rail_light,
+		/obj/item/attachment/bayonet,
+		/obj/item/attachment/scope,
+		/obj/item/attachment/ammo_counter,
+		/obj/item/attachment/gun,
+	)
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1,
+		ATTACHMENT_SLOT_SCOPE = 1,
+	)
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 40,
+			"y" = 20,
+		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 29,
+			"y" = 19,
+		),
+		ATTACHMENT_SLOT_SCOPE = list(
+			"x" = 16,
+			"y" = 23,
+		)
+	)
 
 	fire_delay = 0.14 SECONDS
 	burst_delay = 0.09
@@ -280,7 +413,7 @@
 // OLD EIGER - CASELESS PISTOL //
 /obj/item/gun/ballistic/automatic/pistol/solgov/old
 	name = "Model E"
-	desc = "An antique handgun manufactured in the Terran Confederacy. The design is nearly identical to the modern 'Eiger' pistols aside from the color of the furnishing. How this got all the way out here is hard to say. Chambered in 5.56mm caseless."
+	desc = "An antique handgun manufactured in the Terran Confederacy. The design is nearly identical to the modern 'Eiger' pistols aside from the color of the furnishing. How this got all the way out here is hard to say. Chambered in 6mm caseless."
 	icon_state = "model-e-old"
 	item_state = "model-e-old"
 
@@ -313,6 +446,12 @@
 	)
 	default_attachments = list(/obj/item/attachment/gun/ballistic/swiss_cheese_dma)
 	unique_attachments = list(/obj/item/attachment/gun/ballistic/swiss_cheese_dma)
+	slot_offsets = list( // technically we have an underbarrel slot but that's always occupied by the integrated dma so
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 41,
+			"y" = 17,
+		),
+	)
 	manufacturer = MANUFACTURER_SOLARARMORIES
 	spread = 2
 	spread_unwielded = 15

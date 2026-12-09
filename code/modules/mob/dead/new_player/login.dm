@@ -4,6 +4,8 @@
 	if(CONFIG_GET(flag/use_exp_tracking))
 		client.set_exp_from_db()
 		client.set_db_player_flags()
+	if(QDELETED(src) || !client)
+		return
 	if(!mind)
 		mind = new /datum/mind(key)
 		mind.active = TRUE
@@ -20,8 +22,8 @@
 	if(GLOB.admin_notice)
 		to_chat(src, span_notice("<b>Admin Notice:</b>\n \t [GLOB.admin_notice]"))
 
-	var/spc = CONFIG_GET(number/soft_popcap)
-	if(spc && living_player_count() >= spc)
+	var/soft_popcap = CONFIG_GET(number/soft_popcap)
+	if(soft_popcap && living_player_count() >= soft_popcap)
 		to_chat(src, span_notice("<b>Server Notice:</b>\n \t [CONFIG_GET(string/soft_popcap_message)]"))
 
 	sight |= SEE_TURFS
