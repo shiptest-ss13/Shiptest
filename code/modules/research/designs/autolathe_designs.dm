@@ -1445,6 +1445,7 @@
 	id = "space_heater"
 	build_path = /obj/item/circuitboard/machine/space_heater
 	build_type = AUTOLATHE
+	materials = list(/datum/material/glass = 500)
 	category = list ("initial", "Machinery")
 	departmental_flags = ALL
 
@@ -1454,6 +1455,7 @@
 	id = "ship_gravity"
 	build_type = AUTOLATHE
 	build_path = /obj/item/circuitboard/machine/ship_gravity
+	materials = list(/datum/material/glass = 500)
 	category = list("initial", "Machinery")
 
 /datum/design/chem_pack
