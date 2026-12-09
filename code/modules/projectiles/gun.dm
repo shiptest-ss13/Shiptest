@@ -158,9 +158,9 @@
 	var/default_firemode = FIREMODE_SEMIAUTO // fire mode to spawn with
 	var/firemode_index // currently selected fire mode
 
-	// firemodes we can use. add or subtract to this list as applicable
+	// firemodes we are allowed to use. defaults to just semiauto, see code/__DEFINES/guns.dm for full list
 	// NOTE: if FIREMODE_FULLAUTO is here, we get the autofire component on init. if FIREMODE_AIMED is here we get the beam aim component.
-	var/list/gun_firemodes = list(FIREMODE_SEMIAUTO, FIREMODE_BURST, FIREMODE_FULLAUTO, FIREMODE_OTHER, FIREMODE_AIMED)
+	var/list/gun_firemodes = list(FIREMODE_SEMIAUTO)
 	// assoc list that gives each fire mode a name to use
 	var/list/gun_firenames = list(FIREMODE_SEMIAUTO = "single", FIREMODE_BURST = "burst fire", FIREMODE_FULLAUTO = "full auto", FIREMODE_OTHER = "misc. fire", FIREMODE_AIMED = "charged")
 	var/fire_select_icon_state_prefix = "" // BASICALLY: the little button you select firing modes from? this is just the prefix of the icon state of that. For example, if we set it as "laser", the fire select will use "laser_single" and so on.
