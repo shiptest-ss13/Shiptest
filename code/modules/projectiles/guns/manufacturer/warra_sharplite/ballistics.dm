@@ -190,12 +190,11 @@ NO_MAG_GUN_HELPER(automatic/pistol/podium/inteq)
 /obj/item/ammo_box/magazine/co9mm
 	name = "challenger pistol magazine (9mm)"
 	desc = "A 15-round double-stack magazine for challenger pistols. This is also compatable with the Champion machine pistol. These rounds do okay damage, but struggle against armor."
-	icon_state = "commander_mag-12"
+	icon_state = "commander_mag-15"
 	base_icon_state = "commander_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
 	caliber = "9mm"
 	max_ammo = 15
-	multiple_sprites = AMMO_BOX_PER_BULLET
 
 /obj/item/ammo_box/magazine/co9mm/hp
 	name = "pistol magazine (9mm HP)"
@@ -214,7 +213,20 @@ NO_MAG_GUN_HELPER(automatic/pistol/podium/inteq)
 
 /obj/item/ammo_box/magazine/co9mm/update_icon_state()
 	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : round(ammo_count(),2)]"
+	if(ammo_count() == 15)
+		icon_state = "[base_icon_state]-15"
+	else if(ammo_count() >= 12)
+		icon_state = "[base_icon_state]-12"
+	else if(ammo_count() >= 9)
+		icon_state = "[base_icon_state]-9"
+	else if(ammo_count() >= 6)
+		icon_state = "[base_icon_state]-6"
+	else if(ammo_count() >= 3)
+		icon_state = "[base_icon_state]-3"
+	else if(ammo_count() >= 1)
+		icon_state = "[base_icon_state]-1"
+	else
+		icon_state = "[base_icon_state]-0"
 
 
 /obj/item/ammo_box/magazine/co9mm/empty
