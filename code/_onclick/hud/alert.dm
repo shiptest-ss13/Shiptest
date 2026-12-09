@@ -418,6 +418,78 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	if(receiving != offerer.get_active_held_item())
 		examine_list += "\t[span_warning("[offerer]'s arm appears tensed up, as if [offerer.p_they()] plan on pulling it back suddenly...")]"
 
+/// Used with the *hand emote to help people up who have fallen.
+/atom/movable/screen/alert/help_up_hand
+	icon = 'icons/hud/screen_midnight.dmi'
+	icon_state = "help"
+
+	var/mob/living/carbon/helper
+	var/mob/living/carbon/help_target
+	var/obj/item/help_up_hand/helping_hand
+
+/atom/movable/screen/alert/help_up_hand/proc/setup(mob/living/carbon/help_target, mob/living/carbon/helper, obj/item/help_up_hand/helping_hand)
+	name = "[helper] is offering to help you up!"
+	desc = "[helper] is offering to help you up! Click on this to accept."
+
+	src.helper = helper
+	src.help_target = help_target
+	src.helping_hand = helping_hand
+
+	RegisterSignals(helper, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(helper_moved))
+	RegisterSignals(help_target, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(target_moved))
+
+/atom/movable/screen/alert/help_up_hand/Destroy()
+	UnregisterSignal(helper, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION)
+	UnregisterSignal(help_target, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION)
+	. = ..()
+
+/atom/movable/screen/alert/help_up_hand/proc/clear_alert()
+	owner.clear_alert("help_up_[helper.tag]")
+	helping_hand.current_alert = null
+
+/atom/movable/screen/alert/help_up_hand/proc/helper_moved(mob/living/carbon/helper, dir)
+	SIGNAL_HANDLER
+	if(!helper.Adjacent(help_target) || helper.body_position != STANDING_UP)
+		clear_alert()
+
+/atom/movable/screen/alert/help_up_hand/proc/target_moved()
+	SIGNAL_HANDLER
+	if(!helper.Adjacent(help_target) || help_target.body_position != LYING_DOWN)
+		clear_alert()
+
+/atom/movable/screen/alert/help_up_hand/Click(location, control, params)
+	. = ..()
+	try_help()
+
+/atom/movable/screen/alert/help_up_hand/proc/try_help()
+	if(!helper.Adjacent(help_target) || help_target.body_position != LYING_DOWN)
+		return
+
+	if(helper.body_position == LYING_DOWN)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
+		return
+
+	if(help_target.buckled)
+		to_chat(helper, span_warning("You can't help up [help_target], they're buckled to [help_target.buckled]!"))
+
+	playsound(help_target, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
+
+	helper.visible_message(span_notice("[help_target] takes [helper]'s hand!"), span_notice("[help_target] takes your hand!"), ignored_mobs = list(help_target))
+	to_chat(help_target, span_notice("You take [helper]'s hand!"))
+
+	help_target.set_resting(FALSE, TRUE, TRUE)
+
+	if(help_target.body_position == LYING_DOWN)
+		helper.visible_message("[helper] tries to help up [help_target], but they can't get on their feet!", span_warning("You try to help up [help_target], but they can't get on their feet!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_warning("[helper] tries to pull you to your feet, but you can't seem to stand!"))
+	else
+		helper.visible_message("[helper] pulls [help_target] to their feet!", span_nicegreen("You pull [help_target] to their feet!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_nicegreen("[helper] pulls you to your feet. How nice!"))
+
+		SEND_SIGNAL(helper, COMSIG_ADD_MOOD_EVENT, "help_up_[helper.tag]", /datum/mood_event/help_up, help_target, TRUE)
+		SEND_SIGNAL(help_target, COMSIG_ADD_MOOD_EVENT, "help_up_[helper.tag]", /datum/mood_event/help_up, helper, FALSE)
+	qdel(helping_hand)
+
 /// Gives the player the option to succumb while in critical condition
 /atom/movable/screen/alert/succumb
 	name = "Succumb"

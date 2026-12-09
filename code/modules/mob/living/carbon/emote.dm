@@ -219,6 +219,20 @@
 		qdel(noogie)
 		to_chat(user, span_warning("You're incapable of noogie'ing in your current state."))
 
+/datum/emote/living/carbon/help
+	key = "help"
+	key_third_person = "helps"
+	hands_use_check = TRUE
+	mob_type_allowed_typecache = list(/mob/living/carbon)
+
+/datum/emote/living/carbon/help/run_emote(mob/user, params, type_override, intentional)
+	. = ..()
+	var/obj/item/help_up_hand/hand = new(user)
+	if(user.put_in_hands(hand))
+		to_chat(user, span_notice("You ready your hand, ready to help someone up."))
+	else
+		qdel(hand)
+		to_chat(user, span_warning("You're incapable of using your hand in your current state."))
 
 //
 //items that are spawned directly from emotes.
@@ -641,3 +655,76 @@
 		log_combat(owner, sucker, "bopped", src.name, "(setup)")
 		to_chat(sucker, span_userdanger("[owner] bops you with [owner.p_their()] [src.name]!"))
 	qdel(src)
+
+/obj/item/help_up_hand
+	name = "hand"
+	desc = "Give somebody a helping hand."
+	icon_state = "latexballon"
+	item_state = "nothing"
+	force = 0
+	throwforce = 0
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM | NOBLUDGEON
+
+	var/mob/living/carbon/owner
+	var/atom/movable/screen/alert/help_up_hand/current_alert
+
+/obj/item/help_up_hand/Initialize()
+	. = ..()
+	owner = loc
+
+	if(!istype(owner))
+		qdel(src)
+
+/obj/item/help_up_hand/on_offered(mob/living/carbon/offerer)
+	var/list/mob/living/carbon/carbons
+
+	for(var/mob/living/carbon/carbon in oview(1))
+		if(istype(carbon))
+			LAZYADD(carbons, carbon)
+
+	if(LAZYLEN(carbons) == 1)
+		attack(LAZYACCESS(carbons, 1), offerer) // sin
+	else
+		to_chat(owner, )
+
+	return TRUE
+
+/obj/item/help_up_hand/Destroy()
+	if(current_alert)
+		current_alert.owner.clear_alert("help_up_[owner.tag]")
+	. = ..()
+
+/obj/item/help_up_hand/proc/can_help(mob/living/carbon/help_target, mob/living/carbon/helper)
+	if(!loc.Adjacent(help_target) || !istype(helper) || !istype(help_target) || help_target.body_position != LYING_DOWN)
+		return FALSE
+
+	if(helper.body_position == LYING_DOWN)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
+		return FALSE
+
+	if(help_target.buckled)
+		to_chat(helper, span_warning("You can't help up [help_target], they're buckled to [help_target.buckled]!"))
+
+	return TRUE
+
+/obj/item/help_up_hand/pre_attack(mob/living/carbon/help_target, mob/living/carbon/helper, params)
+	if(!can_help(help_target, helper))
+		return TRUE
+/* do i even need this?
+/obj/item/help_up_hand/pre_attack_secondary(mob/living/carbon/help_target, mob/living/carbon/helper, params)
+	if(!can_help(help_target, helper))
+		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+
+	return = SECONDARY_ATTACK_CALL_NORMAL
+*/
+/obj/item/help_up_hand/attack(mob/living/carbon/help_target, mob/living/carbon/helper, params)
+	if(current_alert)
+		current_alert.owner.clear_alert("help_up_[helper.tag]")
+		current_alert = null
+
+	helper.visible_message("[helper] extends their hand to [help_target], ready to pull them to their feet.", span_notice("You extend your hand to [help_target], ready to pull them to their feet!"), ignored_mobs = list(help_target))
+	help_target.show_message(span_notice("[helper] extends their hand to you, ready to pull you to your feet!"), MSG_VISUAL)
+
+	current_alert = help_target.throw_alert("help_up_[helper.tag]", /atom/movable/screen/alert/help_up_hand)
+	current_alert.setup(help_target, helper, src)
+	return TRUE
