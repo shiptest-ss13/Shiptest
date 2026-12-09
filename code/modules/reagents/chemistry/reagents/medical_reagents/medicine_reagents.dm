@@ -175,7 +175,6 @@
 		if(method in list(INGEST, INJECT, PATCH))
 			if(!HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
 				to_chat(exposed_mob, span_boldwarning("Your body ignites in pain as nerves are rapidly reformed, and flesh is freshly knit!"))
-#warn removing silfrine stamina to make up for pain
 				exposed_mob.sharp_pain(BODY_ZONES_ALL, reac_volume, BRUTE, reac_volume*2 SECONDS)
 			for(var/owie in paper_cut_victim.all_wounds)
 				var/datum/wound/paper_cut = owie

@@ -25,6 +25,7 @@
 		/obj/item/inhaler/medical = 5,
 		/obj/item/storage/pill_bottle/licarb = 4,
 		/obj/item/storage/pill_bottle/charcoal/less = 2,
+		/obj/item/storage/pill_bottle/sydrin = 2,
 		/obj/item/reagent_containers/syringe/stasis = 4,
 		/obj/item/reagent_containers/syringe/antibiotic = 4,
 		/obj/item/shock_blanket/emergency = 2,

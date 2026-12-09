@@ -8,20 +8,20 @@
 	/// The parent mob we're tracking.
 	var/mob/living/carbon/parent
 	/// Modifier applied to all [adjust_pain] amounts
-#warn I think we need a proc for medicine that bypasses certain modifiers i.e. analgesia
 	var/pain_modifier = 1
 #warn IPCs also need some methodology for reducing pain. Maybe a channel inherent to the species? Hold in position for a few sesconds /10?/ and it clears the pain off the most painful bodypart. I would say "use tool" but i think making IPCs more reliant on that sucks
 	/// Lazy Assoc list [id] to [modifier], all our pain modifiers affecting our final mod
 	var/list/pain_mods
 	/// Lazy Assoc list [zones] to [references to bodyparts], all the body parts we're tracking
 	var/list/body_zones
-#warn need to be increased / meds should become more effective
 	/// Natural amount of decay given to each limb per 5 ticks of process, increases over time
 	var/natural_pain_decay = -0.4
 	/// The base amount of pain decay received.
 	var/base_pain_decay = -0.4
 	/// Counter to track pain decay. Pain decay is only done once every 5 ticks.
 	var/natural_decay_counter = 0
+	/// i hate that we're doing this but
+	var/synthetic_pain_handler = FALSE
 	/// Cooldown to track the last time we lost pain.
 	COOLDOWN_DECLARE(time_since_last_pain_loss)
 	/// Cooldown to track last time we sent a pain message.
@@ -40,6 +40,9 @@
 		return
 
 	parent = new_parent
+
+	if(isipc(new_parent))
+		synthetic_pain_handler = TRUE
 
 	body_zones = list()
 	for(var/zone in parent.bodyparts)
@@ -299,7 +302,7 @@
 	SEND_SIGNAL(parent, COMSIG_CARBON_PAIN_GAINED, affected_part, amount, type)
 	COOLDOWN_START(src, time_since_last_pain_loss, 60 SECONDS)
 
-	if(amount > 12 && prob(25))
+	if(amount > 20 && prob(25))
 		do_pain_emote("scream", 5 SECONDS)
 	else if(amount > 6 && prob(10))
 		do_pain_emote()

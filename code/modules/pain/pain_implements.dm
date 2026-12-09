@@ -130,6 +130,7 @@
 	name = "bottle of painkillers"
 	desc = "Contains multiple pills used to treat anywhere from mild to extreme pain. CAUTION: Do not take in conjunction with alcohol."
 
+
 /obj/item/storage/pill_bottle/painkillers/ComponentInitialize()
 	. = ..()
 	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
@@ -145,6 +146,35 @@
 		new /obj/item/reagent_containers/pill/morphine/diluted(src)
 	for(var/i in 1 to 2)
 		new /obj/item/reagent_containers/pill/dimorlin(src)
+
+/obj/item/storage/pill_bottle/sydrin
+	name = "bottle of sydrin tablets"
+	desc = "Contains multiple sydrin pills used to treat mild pain. Do not take in conjunction with alcohol."
+
+/obj/item/storage/pill_bottle/sydrin/ComponentInitialize()
+	. = ..()
+	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
+	STR.max_items = 8
+	STR.max_combined_w_class = 16
+
+/obj/item/storage/pill_bottle/sydrin/PopulateContents()
+	for(var/i in 1 to 8)
+		new /obj/item/reagent_containers/pill/sydrin(src)
+
+/obj/item/storage/pill_bottle/paracetamol
+	name = "bottle of paracetamol tablets"
+	desc = "Contains multiple paracetamol pills used to treat mild pain. Do not take in conjunction with alcohol."
+
+/obj/item/storage/pill_bottle/paracetamol/ComponentInitialize()
+	. = ..()
+	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
+	STR.max_items = 8
+	STR.max_combined_w_class = 16
+
+/obj/item/storage/pill_bottle/paracetamol/PopulateContents()
+	for(var/i in 1 to 8)
+		new /obj/item/reagent_containers/pill/paracetamol(src)
+
 
 /// Miner pen.
 /obj/item/reagent_containers/hypospray/medipen/survival/painkiller
