@@ -85,9 +85,6 @@
 	/// Name of the feature. Shows up in Character Setup's header
 	var/feature_name
 
-	///The limbs id supplied for full-body replacing features. TODO: unused? remove
-	var/limbs_id
-
 	/// The alpha/transparency this accessory uses. It's reccomended you should bake transparency into the sprite itself instead
 	var/image_alpha = 255
 

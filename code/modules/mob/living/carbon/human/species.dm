@@ -894,11 +894,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		var/obj/item/bodypart/tail/our_tail = H.get_bodypart(BODY_ZONE_TAIL)
 		for(var/bodypart_iteration as anything in bodyparts_to_add)
 			var/datum/sprite_accessory/bodypart_sprite
-			//edge case
-			if(bodypart_iteration == FEATURE_SPINES)
-				//bodypart_sprite = our_tail?.wagging ? GLOB.animated_spines_list[H.dna.features[FEATURE_SPINES]] : GLOB.spines_list[H.dna.features[FEATURE_SPINES]] // FUCK
-				bodypart_sprite = our_tail?.wagging ? GLOB.mutant_bodypart_list[FEATURE_SPINES_ANIMATED][H.dna.features[bodypart_iteration]] : GLOB.mutant_bodypart_list[FEATURE_SPINES][H.dna.features[bodypart_iteration]]
-				continue
+
 			//we already handled this in handle_body()
 			if(bodypart_iteration == FEATURE_UNDERWEAR_LEGS || bodypart_iteration == FEATURE_UNDERWEAR_SOCKS || bodypart_iteration == FEATURE_UNDERWEAR_TORSO)
 				continue
@@ -906,62 +902,16 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			//handled elsewhere and not really a sprite accessory
 			if(bodypart_iteration == FEATURE_IPC_BRAIN)
 				continue
-			//could maybe make a proc? get_spriteacc_from_glob_featurelist(bodypart_iteration, H.dna.features[bodypart_iteration])
-			bodypart_sprite = GLOB.mutant_bodypart_list[bodypart_iteration][H.dna.features[bodypart_iteration]]
 
-//			switch(bodyparts_to_add)
-//				if(FEATURE_SPINES)
-//					bodypart_sprite = our_tail?.wagging ? GLOB.animated_spines_list[H.dna.features[FEATURE_SPINES]] : GLOB.spines_list[H.dna.features[FEATURE_SPINES]] // FUCK
-//				if(FEATURE_FACE_MARKINGS)
-//					bodypart_sprite = GLOB.face_markings_list[H.dna.features[FEATURE_FACE_MARKINGS]]
-//				if(FEATURE_FRILLS)
-//					bodypart_sprite = GLOB.frills_list[H.dna.features[FEATURE_FRILLS]]
-//				if(FEATURE_HORNS)
-//					bodypart_sprite = GLOB.horns_list[H.dna.features[FEATURE_HORNS]]
-//				if(FEATURE_EARS)
-//					bodypart_sprite = GLOB.ears_list[H.dna.features[FEATURE_EARS]]
-//				if(FEATURE_BODY_MARKINGS)
-//					bodypart_sprite = GLOB.body_markings_list[H.dna.features[FEATURE_BODY_MARKINGS]]
-//				if(FEATURE_WINGS)
-//					bodypart_sprite = GLOB.wings_list[H.dna.features[FEATURE_WINGS]]
-//				if(FEATURE_WINGS_OPEN)
-//					bodypart_sprite = GLOB.wings_open_list[H.dna.features[FEATURE_WINGS_OPEN]]
-//				if(FEATURE_MOTH_WINGS)
-//					bodypart_sprite = GLOB.moth_wings_list[H.dna.features[FEATURE_MOTH_WINGS]]
-//				if(FEATURE_MOTH_FLUFF)
-//					bodypart_sprite = GLOB.moth_fluff_list[H.dna.features[FEATURE_MOTH_FLUFF]]
-//				if(FEATURE_MOTH_MARKINGS)
-//					bodypart_sprite = GLOB.moth_markings_list[H.dna.features[FEATURE_MOTH_MARKINGS]]
-//				if(FEATURE_MOTH_ANTENNAE)
-//					bodypart_sprite = GLOB.moth_antennae_list[H.dna.features[FEATURE_MOTH_ANTENNAE]]
-//				if(FEATURE_MOTH_HEAD)
-//					bodypart_sprite = GLOB.moth_head_list[H.dna.features[FEATURE_MOTH_HEAD]]
-//				if(FEATURE_IPC_SCREEN)
-//					bodypart_sprite = GLOB.ipc_screens_list[H.dna.features[FEATURE_IPC_SCREEN]]
-//				if(FEATURE_IPC_ANTENNA)
-//					bodypart_sprite = GLOB.ipc_antennas_list[H.dna.features[FEATURE_IPC_ANTENNA]]
-//				if(FEATURE_IPC_CHASSIS)
-//					bodypart_sprite = GLOB.ipc_chassis_list[H.dna.features[FEATURE_IPC_CHASSIS]]
-//				if(FEATURE_IPC_BRAIN)
-//					bodypart_sprite = GLOB.ipc_brain_list[H.dna.features[FEATURE_IPC_BRAIN]]
-//				if(FEATURE_SPIDER_LEGS)
-//					bodypart_sprite = GLOB.spider_legs_list[H.dna.features[FEATURE_SPIDER_LEGS]]
-//				if(FEATURE_SPIDER_SPINNERET)
-//					bodypart_sprite = GLOB.spider_spinneret_list[H.dna.features[FEATURE_SPIDER_SPINNERET]]
-//				if(FEATURE_KEPORI_BODY_FEATHERS)
-//					bodypart_sprite = GLOB.kepori_body_feathers_list[H.dna.features[FEATURE_KEPORI_BODY_FEATHERS]]
-//				if(FEATURE_KEPORI_HEAD_FEATHERS)
-//					bodypart_sprite = GLOB.kepori_head_feathers_list[H.dna.features[FEATURE_KEPORI_HEAD_FEATHERS]]
-//				if(FEATURE_KEPORI_TAIL_FEATHERS)
-//					bodypart_sprite = GLOB.kepori_tail_feathers_list[H.dna.features[FEATURE_KEPORI_TAIL_FEATHERS]]
-//				if(FEATURE_KEPORI_FEATHERS)
-//					bodypart_sprite = GLOB.kepori_feathers_list[H.dna.features[FEATURE_KEPORI_FEATHERS]]
-//				if(FEATURE_VOX_HEAD_QUILLS)
-//					bodypart_sprite = GLOB.vox_head_quills_list[H.dna.features[FEATURE_VOX_HEAD_QUILLS]]
-//				if(FEATURE_VOX_NECK_QUILLS)
-//					bodypart_sprite = GLOB.vox_neck_quills_list[H.dna.features[FEATURE_VOX_NECK_QUILLS]]
-//				if(FEATURE_ELZU_HORNS)
-//					bodypart_sprite = GLOB.elzu_horns_list[H.dna.features[FEATURE_ELZU_HORNS]]
+			//edge case
+			if(bodypart_iteration == FEATURE_SPINES)
+				//bodypart_sprite = our_tail?.wagging ? GLOB.animated_spines_list[H.dna.features[FEATURE_SPINES]] : GLOB.spines_list[H.dna.features[FEATURE_SPINES]] // FUCK
+				bodypart_sprite = our_tail?.wagging ? GLOB.mutant_bodypart_list[FEATURE_SPINES_ANIMATED][H.dna.features[bodypart_iteration]] : GLOB.mutant_bodypart_list[FEATURE_SPINES][H.dna.features[bodypart_iteration]]
+
+			if(!bodypart_sprite)
+				//could maybe make a proc? get_spriteacc_from_glob_featurelist(bodypart_iteration, H.dna.features[bodypart_iteration])
+				bodypart_sprite = GLOB.mutant_bodypart_list[bodypart_iteration][H.dna.features[bodypart_iteration]]
+
 			if(!bodypart_sprite || bodypart_sprite.icon_state == "none")
 				continue
 

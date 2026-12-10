@@ -176,6 +176,11 @@
 	icon = 'icons/mob/species/lizard/spines.dmi'
 	feature_id = list(FEATURE_SPINES_ANIMATED)
 
+//kinda bad hack - probably set icon_state to _wag directly once more thigns are done
+/datum/sprite_accessory/spines_animated/New()
+	icon_state = icon_state + "_wag"
+
+
 /datum/sprite_accessory/spines/none
 	name = "None"
 	icon_state = "none"
