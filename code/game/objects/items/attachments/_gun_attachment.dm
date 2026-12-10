@@ -50,7 +50,6 @@
 	var/list/modifiers = params2list(params)
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		INVOKE_ASYNC(attached_gun, TYPE_PROC_REF(/obj/item/gun, try_fire_gun), target, user, flag, params)
-		attached_gun.process_fire(target,user,TRUE)
 		return COMPONENT_CANCEL_GUN_FIRE
 
 /obj/item/attachment/gun/unique_action(mob/living/user)
