@@ -1,5 +1,6 @@
 /datum/sprite_accessory/undershirt
 	icon = 'icons/mob/clothing/underwear/underwear_torso.dmi'
+	feature_id = list(SPECIES_FEATURE_UNDERWEAR_TORSO)
 	//freedom
 	gender = NEUTER
 

@@ -92,36 +92,36 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							"grad_color" = "FFF",
 							"ethcolor" = "9c3030",
 							"moth_bodyfluff_color" = "ECCF8C",
-							"face_markings" = "None",
-							"horns" = "None",
-							"ears" = "None",
-							"wings" = "None",
-							"frills" = "None",
-							"spines" = "None",
-							"body_markings" = "None",
-							"moth_head" = "Flat",
-							"moth_wings" = "Plain",
+							SPECIES_FEATURE_FACE_MARKINGS = "None",
+							SPECIES_FEATURE_HORNS = "None",
+							SPECIES_FEATURE_EARS = "None",
+							SPECIES_FEATURE_WINGS = "None",
+							SPECIES_FEATURE_FRILLS = "None",
+							SPECIES_FEATURE_SPINES = "None",
+							SPECIES_FEATURE_BODY_MARKINGS = "None",
+							SPECIES_FEATURE_MOTH_HEAD = "Flat",
+							SPECIES_FEATURE_MOTH_WINGS = "Plain",
 							"moth_wings_color" = "ECCF8C",
-							"moth_fluff" = "Plain",
+							SPECIES_FEATURE_MOTH_FLUFF = "Plain",
 							"moth_neckfluff_color" = "ECCF8C",
-							"moth_markings" = "None",
+							SPECIES_FEATURE_MOTH_MARKINGS = "None",
 							"moth_markings_color" = "ECCF8C",
-							"moth_antennae" = "Plain",
+							SPECIES_FEATURE_MOTH_ANTENNAE = "Plain",
 							"moth_antennae_color" = "ECCF8C",
-							"spider_legs" = "Plain",
-							"spider_spinneret" = "Plain",
-							"spider_mandibles" = "Plain",
-							"ipc_screen" = "Blue",
-							"ipc_antenna" = "None",
-							"ipc_chassis" = "Morpheus Cyberkinetics (Custom)",
-							"ipc_brain" = "Posibrain",
-							"kepori_feathers" = "None",
-							"kepori_body_feathers" = "None",
-							"kepori_head_feathers" = "None",
-							"kepori_tail_feathers" = "None",
-							"vox_head_quills" = "Plain",
-							"vox_neck_quills" = "Plain",
-							"elzu_horns" = "None",
+							SPECIES_FEATURE_SPIDER_LEGS = "Plain",
+							SPECIES_FEATURE_SPIDER_SPINNERET = "Plain",
+							SPECIES_FEATURE_SPIDER_MANDIBLES = "Plain",
+							SPECIES_FEATURE_IPC_SCREEN = "Blue",
+							SPECIES_FEATURE_IPC_ANTENNA = "None",
+							SPECIES_FEATURE_IPC_CHASSIS = "Morpheus Cyberkinetics (Custom)",
+							SPECIES_FEATURE_IPC_BRAIN = "Posibrain",
+							SPECIES_FEATURE_KEPORI_FEATHERS = "None",
+							SPECIES_FEATURE_KEPORI_BODY_FEATHERS = "None",
+							SPECIES_FEATURE_KEPORI_HEAD_FEATHERS = "None",
+							SPECIES_FEATURE_KEPORI_TAIL_FEATHERS = "None",
+							SPECIES_FEATURE_VOX_HEAD_QUILLS = "Plain",
+							SPECIES_FEATURE_VOX_NECK_QUILLS = "Plain",
+							SPECIES_FEATURE_ELZU_HORNS = "None",
 							"flavor_text" = ""
 						)
 	var/height_filter = "Normal"
@@ -549,36 +549,36 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_FACIAL_HAIR_COLOR]'>[(randomise[RANDOM_FACIAL_HAIR_COLOR]) ? "Lock" : "Unlock"]</A>"
 				dat += "<br></td>"
 
-			if(("moth_head" in pref_species.default_features) && (!fbp))
+			if((SPECIES_FEATURE_MOTH_HEAD in pref_species.default_features) && (!fbp))
 
 				dat += "<h3>Moth Head Type</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=moth_head;task=input'>[features["moth_head"]]</a>"
+				dat += "<a href='byond://?_src_=prefs;preference=moth_head;task=input'>[features[SPECIES_FEATURE_MOTH_HEAD]]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothhead_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothhead_style;task=input'>&gt;</a><BR>"
 
 			//Mutant stuff
 			var/mutant_category = 0
 
-			if("face_markings" in pref_species.default_features)
+			if(SPECIES_FEATURE_FACE_MARKINGS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Face Marking</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=face_markings;task=input'>[features["face_markings"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=face_markings;task=input'>[features[SPECIES_FEATURE_FACE_MARKINGS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("horns" in pref_species.default_features)
+			if(SPECIES_FEATURE_HORNS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Horns</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=horns;task=input'>[features["horns"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=horns;task=input'>[features[SPECIES_FEATURE_HORNS]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
 
@@ -587,52 +587,52 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("frills" in pref_species.default_features)
+			if(SPECIES_FEATURE_FRILLS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Frills</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=frills;task=input'>[features["frills"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=frills;task=input'>[features[SPECIES_FEATURE_FRILLS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("spines" in pref_species.default_features)
+			if(SPECIES_FEATURE_SPINES in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Spines</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=spines;task=input'>[features["spines"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=spines;task=input'>[features[SPECIES_FEATURE_SPINES]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("body_markings" in pref_species.default_features)
+			if(SPECIES_FEATURE_BODY_MARKINGS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Body Markings</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=body_markings;task=input'>[features["body_markings"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=body_markings;task=input'>[features[SPECIES_FEATURE_BODY_MARKINGS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("moth_wings" in pref_species.default_features)
+			if(SPECIES_FEATURE_MOTH_WINGS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Wings</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=moth_wings;task=input'>[features["moth_wings"]]</a>"
+				dat += "<a href='byond://?_src_=prefs;preference=moth_wings;task=input'>[features[SPECIES_FEATURE_MOTH_WINGS]]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothwing_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothwing_style;task=input'>&gt;</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_wings_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_wings_color;task=input'>Change</a><BR>"
 
@@ -641,13 +641,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("moth_fluff" in pref_species.default_features)
+			if(SPECIES_FEATURE_MOTH_FLUFF in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Fluff</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=moth_fluff;task=input'>[features["moth_fluff"]]</a>"
+				dat += "<a href='byond://?_src_=prefs;preference=moth_fluff;task=input'>[features[SPECIES_FEATURE_MOTH_FLUFF]]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothfluff_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothfluff_style;task=input'>&gt;</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_neckfluff_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_neckfluff_color;task=input'>Change</a><BR>"
 
@@ -656,13 +656,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("moth_markings" in pref_species.default_features)
+			if(SPECIES_FEATURE_MOTH_MARKINGS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Markings</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=moth_markings;task=input'>[features["moth_markings"]]</a>"
+				dat += "<a href='byond://?_src_=prefs;preference=moth_markings;task=input'>[features[SPECIES_FEATURE_MOTH_MARKINGS]]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothmarkings_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothmarkings_style;task=input'>&gt;</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_markings_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_markings_color;task=input'>Change</a><BR>"
 
@@ -671,13 +671,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("moth_antennae" in pref_species.default_features)
+			if(SPECIES_FEATURE_MOTH_ANTENNAE in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Moth Antennae</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=moth_antennae;task=input'>[features["moth_antennae"]]</a>"
+				dat += "<a href='byond://?_src_=prefs;preference=moth_antennae;task=input'>[features[SPECIES_FEATURE_MOTH_ANTENNAE]]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=previous_mothantennae_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_mothantennae_style;task=input'>&gt;</a><BR>"
 				dat += "<span style='border: 1px solid #161616; background-color: #[features["moth_antennae_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=moth_antennae_color;task=input'>Change</a><BR>"
 
@@ -687,37 +687,37 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					mutant_category = 0
 
 
-			if("spider_legs" in pref_species.default_features)
+			if(SPECIES_FEATURE_SPIDER_LEGS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 				dat += "<h3>Extra Legs</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=spider_legs;task=input'>[features["spider_legs"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=spider_legs;task=input'>[features[SPECIES_FEATURE_SPIDER_LEGS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("spider_spinneret" in pref_species.default_features)
+			if(SPECIES_FEATURE_SPIDER_SPINNERET in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 				dat += "<h3>Spinneret</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=spider_spinneret;task=input'>[features["spider_spinneret"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=spider_spinneret;task=input'>[features[SPECIES_FEATURE_SPIDER_SPINNERET]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("ipc_screen" in pref_species.default_features)
+			if(SPECIES_FEATURE_IPC_SCREEN in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Screen Style</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=ipc_screen;task=input'>[features["ipc_screen"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=ipc_screen;task=input'>[features[SPECIES_FEATURE_IPC_SCREEN]]</a><BR>"
 
 				dat += "<span style='border: 1px solid #161616; background-color: #[eye_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=eyes;task=input'>Change</a><BR>"
 
@@ -726,13 +726,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("ipc_antenna" in pref_species.default_features)
+			if(SPECIES_FEATURE_IPC_ANTENNA in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Antenna Style</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=ipc_antenna;task=input'>[features["ipc_antenna"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=ipc_antenna;task=input'>[features[SPECIES_FEATURE_IPC_ANTENNA]]</a><BR>"
 
 				dat += "<span style='border:1px solid #161616; background-color: #[facial_hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=facial;task=input'>Change</a><BR>"
 
@@ -741,16 +741,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("ipc_chassis" in pref_species.default_features)
+			if(SPECIES_FEATURE_IPC_CHASSIS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Chassis Style</h3>"
 
-				var/datum/sprite_accessory/body/ipc_chassis/chassis_style = GLOB.ipc_chassis_list[features["ipc_chassis"]]
+				var/datum/sprite_accessory/body/ipc_chassis/chassis_style = GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS][features[SPECIES_FEATURE_IPC_CHASSIS]]
 				if(!chassis_style)
-					chassis_style = pick(GLOB.ipc_chassis_list)
-					features["ipc_chassis"] = chassis_style.name
+					chassis_style = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS])
+					features[SPECIES_FEATURE_IPC_CHASSIS] = chassis_style.name
 				dat += "<a href='byond://?_src_=prefs;preference=ipc_chassis;task=input'>[chassis_style.name]</a>"
 				if(chassis_style.desc)
 					dat += "<a href='byond://?_src_=prefs;preference=body_desc;limb_style=[REF(chassis_style)]'>?</a>"
@@ -761,24 +761,24 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("ipc_brain" in pref_species.default_features)
+			if(SPECIES_FEATURE_IPC_BRAIN in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Brain Type</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=ipc_brain;task=input'>[features["ipc_brain"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=ipc_brain;task=input'>[features[SPECIES_FEATURE_IPC_BRAIN]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("kepori_feathers" in pref_species.default_features)
+			if(SPECIES_FEATURE_KEPORI_FEATHERS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Plumage</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=kepori_feathers;task=input'>[features["kepori_feathers"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=kepori_feathers;task=input'>[features[SPECIES_FEATURE_KEPORI_FEATHERS]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
 
@@ -787,12 +787,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("kepori_head_feathers" in pref_species.default_features)
+			if(SPECIES_FEATURE_KEPORI_HEAD_FEATHERS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Head Feathers</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=kepori_head_feathers;task=input'>[features["kepori_head_feathers"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=kepori_head_feathers;task=input'>[features[SPECIES_FEATURE_KEPORI_HEAD_FEATHERS]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
@@ -800,12 +800,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("kepori_body_feathers" in pref_species.default_features)
+			if(SPECIES_FEATURE_KEPORI_BODY_FEATHERS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Body Feathers</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=kepori_body_feathers;task=input'>[features["kepori_body_feathers"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=kepori_body_feathers;task=input'>[features[SPECIES_FEATURE_KEPORI_BODY_FEATHERS]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
@@ -813,12 +813,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("kepori_tail_feathers" in pref_species.default_features)
+			if(SPECIES_FEATURE_KEPORI_TAIL_FEATHERS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Tail Feathers</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=kepori_tail_feathers;task=input'>[features["kepori_tail_feathers"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=kepori_tail_feathers;task=input'>[features[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS]]</a><BR>"
 				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
@@ -826,12 +826,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("vox_head_quills" in pref_species.default_features)
+			if(SPECIES_FEATURE_VOX_HEAD_QUILLS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Vox Head Quills</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=vox_head_quills;task=input'>[features["vox_head_quills"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=vox_head_quills;task=input'>[features[SPECIES_FEATURE_VOX_HEAD_QUILLS]]</a><BR>"
 				//dat += "<span style='border:1px solid #161616; background-color: #[hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair;task=input'>Change</a><BR>"
 				//dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_HAIR_COLOR]'>[(randomise[RANDOM_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
 
@@ -840,12 +840,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("vox_neck_quills" in pref_species.default_features)
+			if(SPECIES_FEATURE_VOX_NECK_QUILLS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Vox Neck Quills</h3>"
-				dat += "<a href='byond://?_src_=prefs;preference=vox_neck_quills;task=input'>[features["vox_neck_quills"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=vox_neck_quills;task=input'>[features[SPECIES_FEATURE_VOX_NECK_QUILLS]]</a><BR>"
 				//dat += "<span style='border:1px solid #161616; background-color: #[facial_hair_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=facial;task=input'>Change</a><BR>"
 				//dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_FACIAL_HAIR_COLOR]'>[(randomise[RANDOM_FACIAL_HAIR_COLOR]) ? "Lock" : "Unlock"]</A><BR>"
 
@@ -854,26 +854,26 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("ears" in pref_species.default_features)
+			if(SPECIES_FEATURE_EARS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Mutant Ears</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=ears;task=input'>[features["ears"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=ears;task=input'>[features[SPECIES_FEATURE_EARS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
 					dat += "</td>"
 					mutant_category = 0
 
-			if("elzu_horns" in pref_species.default_features)
+			if(SPECIES_FEATURE_ELZU_HORNS in pref_species.default_features)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Horns</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=elzu_horns;task=input'>[features["elzu_horns"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=elzu_horns;task=input'>[features[SPECIES_FEATURE_ELZU_HORNS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
@@ -905,13 +905,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				mutant_category = 0
 			// end generic adjective
 
-			if(("wings" in pref_species.default_features) && GLOB.r_wings_list.len >1)
+			var/list/glob_wings_list = GLOB.mutant_bodypart_list[SPECIES_FEATURE_WINGS]
+			if((SPECIES_FEATURE_WINGS in pref_species.default_features) && glob_wings_list.len >1)
 				if(!mutant_category)
 					dat += APPEARANCE_CATEGORY_COLUMN
 
 				dat += "<h3>Wings</h3>"
 
-				dat += "<a href='byond://?_src_=prefs;preference=wings;task=input'>[features["wings"]]</a><BR>"
+				dat += "<a href='byond://?_src_=prefs;preference=wings;task=input'>[features[SPECIES_FEATURE_WINGS]]</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
@@ -942,7 +943,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(PROSTHETIC_NORMAL, PROSTHETIC_NONE, PROSTHETIC_ROBOTIC)
 						dat += "</td></tr>"
 					else
-						var/datum/sprite_accessory/body/limb_style = GLOB.alternative_body_list[limb_name]
+						var/datum/sprite_accessory/body/limb_style = GLOB.mutant_bodypart_list[SPECIES_FEATURE_ALT_BODY][limb_name]
 						if(!limb_style?.desc)
 							continue
 						dat += "<a href='byond://?_src_=prefs;preference=body_desc;limb_style=[REF(limb_style)]'>?</a></td></tr>"
@@ -1606,7 +1607,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if(isnull(pref_species.species_limbs[zone]))
 					new_limbs[zone] = PROSTHETIC_NONE
 			else
-				var/datum/sprite_accessory/body/limb_style = GLOB.alternative_body_list[custom_limb]
+				var/datum/sprite_accessory/body/limb_style = GLOB.mutant_bodypart_list[SPECIES_FEATURE_ALT_BODY][custom_limb]
 				if(
 					!limb_style \
 					|| (limb_style.allowed_species && !(pref_species.type in limb_style.allowed_species)) \
@@ -1763,15 +1764,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					facial_hair_color = random_color_natural()
 				if("facial_hairstyle")
 					facial_hairstyle = random_facial_hairstyle(gender)
-				if("underwear")
+				if(SPECIES_FEATURE_UNDERWEAR_LEGS)
 					underwear = random_underwear(gender)
 				if("underwear_color")
 					underwear_color = random_color()
-				if("undershirt")
+				if(SPECIES_FEATURE_UNDERWEAR_TORSO)
 					undershirt = random_undershirt(gender)
 				if("undershirt_color")
 					undershirt_color = random_short_color()
-				if("socks")
+				if(SPECIES_FEATURE_UNDERWEAR_SOCKS)
 					socks = random_socks()
 				if("socks_color")
 					socks_color = random_short_color()
@@ -1925,7 +1926,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("previous_hair_gradient_style")
 					features["grad_style"] = previous_list_item(features["grad_style"], GLOB.hair_gradients_list)
 
-				if("underwear")
+				if(SPECIES_FEATURE_UNDERWEAR_LEGS)
 					var/new_underwear
 					new_underwear = input(user, "Choose your character's underwear:", "Character Preference")  as null|anything in GLOB.underwear_list
 					if(new_underwear)
@@ -1936,7 +1937,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_underwear_color)
 						underwear_color = sanitize_hexcolor(new_underwear_color)
 
-				if("undershirt")
+				if(SPECIES_FEATURE_UNDERWEAR_TORSO)
 					var/new_undershirt
 					new_undershirt = input(user, "Choose your character's undershirt:", "Character Preference") as null|anything in GLOB.undershirt_list
 					if(new_undershirt)
@@ -1947,7 +1948,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_undershirt_color)
 						undershirt_color = sanitize_hexcolor(new_undershirt_color)
 
-				if("socks")
+				if(SPECIES_FEATURE_UNDERWEAR_SOCKS)
 					var/new_socks
 					new_socks = input(user, "Choose your character's socks:", "Character Preference") as null|anything in GLOB.socks_list
 					if(new_socks)
@@ -2013,71 +2014,71 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
-				if("face_markings")
+				if(SPECIES_FEATURE_FACE_MARKINGS)
 					var/new_face_markings
-					new_face_markings = input(user, "Choose your character's face markings:", "Character Preference") as null|anything in GLOB.face_markings_list
+					new_face_markings = input(user, "Choose your character's face markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_FACE_MARKINGS]
 					if(new_face_markings)
-						features["face_markings"] = new_face_markings
+						features[SPECIES_FEATURE_FACE_MARKINGS] = new_face_markings
 
-				if("horns")
+				if(SPECIES_FEATURE_HORNS)
 					var/new_horns
-					new_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.horns_list
+					new_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_HORNS]
 					if(new_horns)
-						features["horns"] = new_horns
+						features[SPECIES_FEATURE_HORNS] = new_horns
 
-				if("ears")
+				if(SPECIES_FEATURE_EARS)
 					var/new_ears
-					new_ears = input(user, "Choose your character's mutant ears:", "Character Preference") as null|anything in GLOB.ears_list
+					new_ears = input(user, "Choose your character's mutant ears:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_EARS]
 					if(new_ears)
-						features["ears"] = new_ears
+						features[SPECIES_FEATURE_EARS] = new_ears
 
-				if("wings")
+				if(SPECIES_FEATURE_WINGS)
 					var/new_wings
-					new_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.r_wings_list
+					new_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_WINGS]
 					if(new_wings)
-						features["wings"] = new_wings
+						features[SPECIES_FEATURE_WINGS] = new_wings
 
-				if("frills")
+				if(SPECIES_FEATURE_FRILLS)
 					var/new_frills
-					new_frills = input(user, "Choose your character's frills:", "Character Preference") as null|anything in GLOB.frills_list
+					new_frills = input(user, "Choose your character's frills:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_FRILLS]
 					if(new_frills)
-						features["frills"] = new_frills
+						features[SPECIES_FEATURE_FRILLS] = new_frills
 
-				if("spines")
+				if(SPECIES_FEATURE_SPINES)
 					var/new_spines
-					new_spines = input(user, "Choose your character's spines:", "Character Preference") as null|anything in GLOB.spines_list
+					new_spines = input(user, "Choose your character's spines:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPINES]
 					if(new_spines)
-						features["spines"] = new_spines
+						features[SPECIES_FEATURE_SPINES] = new_spines
 
-				if("body_markings")
+				if(SPECIES_FEATURE_BODY_MARKINGS)
 					var/new_body_markings
-					new_body_markings = input(user, "Choose your character's body markings:", "Character Preference") as null|anything in GLOB.body_markings_list
+					new_body_markings = input(user, "Choose your character's body markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_BODY_MARKINGS]
 					if(new_body_markings)
-						features["body_markings"] = new_body_markings
+						features[SPECIES_FEATURE_BODY_MARKINGS] = new_body_markings
 
-				if("moth_head")
+				if(SPECIES_FEATURE_MOTH_HEAD)
 					var/new_moth_head
-					new_moth_head = input(user, "Choose your character's head type:", "Character Preference") as null|anything in GLOB.moth_head_list
+					new_moth_head = input(user, "Choose your character's head type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_HEAD]
 					if(new_moth_head)
-						features["moth_head"] = new_moth_head
+						features[SPECIES_FEATURE_MOTH_HEAD] = new_moth_head
 
 				if("next_mothhead_style")
-					features["moth_head"] = next_list_item(features["moth_head"], GLOB.moth_head_list)
+					features[SPECIES_FEATURE_MOTH_HEAD] = next_list_item(features[SPECIES_FEATURE_MOTH_HEAD], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_HEAD])
 
 				if("previous_mothhead_style")
-					features["moth_head"] = previous_list_item(features["moth_head"], GLOB.moth_head_list)
+					features[SPECIES_FEATURE_MOTH_HEAD] = previous_list_item(features[SPECIES_FEATURE_MOTH_HEAD], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_HEAD])
 
-				if("moth_wings")
+				if(SPECIES_FEATURE_MOTH_WINGS)
 					var/new_moth_wings
-					new_moth_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.moth_wings_list
+					new_moth_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_WINGS]
 					if(new_moth_wings)
-						features["moth_wings"] = new_moth_wings
+						features[SPECIES_FEATURE_MOTH_WINGS] = new_moth_wings
 
 				if("next_mothwing_style")
-					features["moth_wings"] = next_list_item(features["moth_wings"], GLOB.moth_wings_list)
+					features[SPECIES_FEATURE_MOTH_WINGS] = next_list_item(features[SPECIES_FEATURE_MOTH_WINGS], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_WINGS])
 
 				if("previous_mothwing_style")
-					features["moth_wings"] = previous_list_item(features["moth_wings"], GLOB.moth_wings_list)
+					features[SPECIES_FEATURE_MOTH_WINGS] = previous_list_item(features[SPECIES_FEATURE_MOTH_WINGS], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_WINGS])
 
 				if("moth_wings_color")
 					var/new_moth_wings_color = input(user, "Choose your character's wing color:", "Character Preference","#" + features["moth_wings_color"]) as color|null
@@ -2090,17 +2091,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
-				if("moth_fluff")
+				if(SPECIES_FEATURE_MOTH_FLUFF)
 					var/new_moth_fluff
-					new_moth_fluff = input(user, "Choose your character's fluff:", "Character Preference") as null|anything in GLOB.moth_fluff_list
+					new_moth_fluff = input(user, "Choose your character's fluff:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_FLUFF]
 					if(new_moth_fluff)
-						features["moth_fluff"] = new_moth_fluff
+						features[SPECIES_FEATURE_MOTH_FLUFF] = new_moth_fluff
 
 				if("next_mothfluff_style")
-					features["moth_fluff"] = next_list_item(features["moth_fluff"], GLOB.moth_fluff_list)
+					features[SPECIES_FEATURE_MOTH_FLUFF] = next_list_item(features[SPECIES_FEATURE_MOTH_FLUFF], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_FLUFF])
 
 				if("previous_mothfluff_style")
-					features["moth_fluff"] = previous_list_item(features["moth_fluff"], GLOB.moth_fluff_list)
+					features[SPECIES_FEATURE_MOTH_FLUFF] = previous_list_item(features[SPECIES_FEATURE_MOTH_FLUFF], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_FLUFF])
 
 				if("moth_neckfluff_color")
 					var/new_moth_neckfluff_color = input(user, "Choose your character's neck fluff color:", "Character Preference","#" + features["moth_neckfluff_color"]) as color|null
@@ -2113,17 +2114,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
-				if("moth_markings")
+				if(SPECIES_FEATURE_MOTH_MARKINGS)
 					var/new_moth_markings
-					new_moth_markings = input(user, "Choose your character's markings:", "Character Preference") as null|anything in GLOB.moth_markings_list
+					new_moth_markings = input(user, "Choose your character's markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_MARKINGS]
 					if(new_moth_markings)
-						features["moth_markings"] = new_moth_markings
+						features[SPECIES_FEATURE_MOTH_MARKINGS] = new_moth_markings
 
 				if("next_mothmarkings_style")
-					features["moth_markings"] = next_list_item(features["moth_markings"], GLOB.moth_markings_list)
+					features[SPECIES_FEATURE_MOTH_MARKINGS] = next_list_item(features[SPECIES_FEATURE_MOTH_MARKINGS], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_MARKINGS])
 
 				if("previous_mothmarkings_style")
-					features["moth_markings"] = previous_list_item(features["moth_markings"], GLOB.moth_markings_list)
+					features[SPECIES_FEATURE_MOTH_MARKINGS] = previous_list_item(features[SPECIES_FEATURE_MOTH_MARKINGS], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_MARKINGS])
 
 				if("moth_markings_color")
 					var/new_moth_markings_color = input(user, "Choose your character's markings color:", "Character Preference","#" + features["moth_markings_color"]) as color|null
@@ -2136,17 +2137,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
-				if("moth_antennae")
+				if(SPECIES_FEATURE_MOTH_ANTENNAE)
 					var/new_moth_antennae
-					new_moth_antennae = input(user, "Choose your character's antennae style:", "Character Preference") as null|anything in GLOB.moth_antennae_list
+					new_moth_antennae = input(user, "Choose your character's antennae style:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_ANTENNAE]
 					if(new_moth_antennae)
-						features["moth_antennae"] = new_moth_antennae
+						features[SPECIES_FEATURE_MOTH_ANTENNAE] = new_moth_antennae
 
 				if("next_mothantennae_style")
-					features["moth_antennae"] = next_list_item(features["moth_antennae"], GLOB.moth_antennae_list)
+					features[SPECIES_FEATURE_MOTH_ANTENNAE] = next_list_item(features[SPECIES_FEATURE_MOTH_ANTENNAE], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_ANTENNAE])
 
 				if("previous_mothantennae_style")
-					features["moth_antennae"] = previous_list_item(features["moth_antennae"], GLOB.moth_antennae_list)
+					features[SPECIES_FEATURE_MOTH_ANTENNAE] = previous_list_item(features[SPECIES_FEATURE_MOTH_ANTENNAE], GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_ANTENNAE])
 
 				if("moth_antennae_color")
 					var/new_moth_antennae_color = input(user, "Choose your character's antennae color:", "Character Preference","#" + features["moth_antennae_color"]) as color|null
@@ -2159,89 +2160,89 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
-				if("spider_legs")
+				if(SPECIES_FEATURE_SPIDER_LEGS)
 					var/new_spider_legs
-					new_spider_legs = input(user, "Choose your character's variant of spider legs:", "Character Preference") as null|anything in GLOB.spider_legs_list
+					new_spider_legs = input(user, "Choose your character's variant of spider legs:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPIDER_LEGS]
 					if(new_spider_legs)
-						features["spider_legs"] = new_spider_legs
+						features[SPECIES_FEATURE_SPIDER_LEGS] = new_spider_legs
 
-				if("spider_spinneret")
+				if(SPECIES_FEATURE_SPIDER_SPINNERET)
 					var/new_spider_spinneret
-					new_spider_spinneret = input(user, "Choose your character's spinneret markings:", "Character Preference") as null|anything in GLOB.spider_spinneret_list
+					new_spider_spinneret = input(user, "Choose your character's spinneret markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPIDER_SPINNERET]
 					if(new_spider_spinneret)
-						features["spider_spinneret"] = new_spider_spinneret
+						features[SPECIES_FEATURE_SPIDER_SPINNERET] = new_spider_spinneret
 
-				if("ipc_screen")
+				if(SPECIES_FEATURE_IPC_SCREEN)
 					var/new_ipc_screen
 
-					new_ipc_screen = input(user, "Choose your character's screen:", "Character Preference") as null|anything in GLOB.ipc_screens_list
+					new_ipc_screen = input(user, "Choose your character's screen:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_SCREEN]
 
 					if(new_ipc_screen)
-						features["ipc_screen"] = new_ipc_screen
+						features[SPECIES_FEATURE_IPC_SCREEN] = new_ipc_screen
 
-				if("ipc_antenna")
+				if(SPECIES_FEATURE_IPC_ANTENNA)
 					var/new_ipc_antenna
 
-					new_ipc_antenna = input(user, "Choose your character's antenna:", "Character Preference") as null|anything in GLOB.ipc_antennas_list
+					new_ipc_antenna = input(user, "Choose your character's antenna:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_ANTENNA]
 
 					if(new_ipc_antenna)
-						features["ipc_antenna"] = new_ipc_antenna
+						features[SPECIES_FEATURE_IPC_ANTENNA] = new_ipc_antenna
 
-				if("ipc_chassis")
+				if(SPECIES_FEATURE_IPC_CHASSIS)
 					var/new_ipc_chassis
 
-					new_ipc_chassis = input(user, "Choose your character's chassis:", "Character Preference") as null|anything in GLOB.ipc_chassis_list
+					new_ipc_chassis = input(user, "Choose your character's chassis:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS]
 
 					if(new_ipc_chassis)
-						features["ipc_chassis"] = new_ipc_chassis
+						features[SPECIES_FEATURE_IPC_CHASSIS] = new_ipc_chassis
 
-				if("ipc_brain")
+				if(SPECIES_FEATURE_IPC_BRAIN)
 					var/new_ipc_brain
-					new_ipc_brain = input(user, "Choose your character's brain type:", "Character Preference") as null|anything in GLOB.ipc_brain_list
+					new_ipc_brain = input(user, "Choose your character's brain type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_BRAIN]
 					if(new_ipc_brain)
-						features["ipc_brain"] = new_ipc_brain
+						features[SPECIES_FEATURE_IPC_BRAIN] = new_ipc_brain
 
-				if("kepori_feathers")
+				if(SPECIES_FEATURE_KEPORI_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's plumage type:", "Character Preference") as null|anything in GLOB.kepori_feathers_list
+					new_kepori_feathers = input(user, "Choose your character's plumage type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_FEATHERS]
 					if (new_kepori_feathers)
-						features["kepori_feathers"] = new_kepori_feathers
+						features[SPECIES_FEATURE_KEPORI_FEATHERS] = new_kepori_feathers
 
-				if("kepori_head_feathers")
+				if(SPECIES_FEATURE_KEPORI_HEAD_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's head feathers:", "Character Preference") as null|anything in GLOB.kepori_head_feathers_list
+					new_kepori_feathers = input(user, "Choose your character's head feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_HEAD_FEATHERS]
 					if (new_kepori_feathers)
-						features["kepori_head_feathers"] = new_kepori_feathers
+						features[SPECIES_FEATURE_KEPORI_HEAD_FEATHERS] = new_kepori_feathers
 
-				if("kepori_body_feathers")
+				if(SPECIES_FEATURE_KEPORI_BODY_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's body feathers:", "Character Preference") as null|anything in GLOB.kepori_body_feathers_list
+					new_kepori_feathers = input(user, "Choose your character's body feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_BODY_FEATHERS]
 					if (new_kepori_feathers)
-						features["kepori_body_feathers"] = new_kepori_feathers
+						features[SPECIES_FEATURE_KEPORI_BODY_FEATHERS] = new_kepori_feathers
 
-				if("kepori_tail_feathers")
+				if(SPECIES_FEATURE_KEPORI_TAIL_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's tail feathers:", "Character Preference") as null|anything in GLOB.kepori_tail_feathers_list
+					new_kepori_feathers = input(user, "Choose your character's tail feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS]
 					if (new_kepori_feathers)
-						features["kepori_tail_feathers"] = new_kepori_feathers
+						features[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS] = new_kepori_feathers
 
-				if("vox_head_quills")
+				if(SPECIES_FEATURE_VOX_HEAD_QUILLS)
 					var/new_vox_head_quills
-					new_vox_head_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.vox_head_quills_list
+					new_vox_head_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_VOX_HEAD_QUILLS]
 					if (new_vox_head_quills)
-						features["vox_head_quills"] = new_vox_head_quills
+						features[SPECIES_FEATURE_VOX_HEAD_QUILLS] = new_vox_head_quills
 
-				if("vox_neck_quills")
+				if(SPECIES_FEATURE_VOX_NECK_QUILLS)
 					var/new_vox_neck_quills
-					new_vox_neck_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.vox_neck_quills_list
+					new_vox_neck_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_VOX_NECK_QUILLS]
 					if (new_vox_neck_quills)
-						features["vox_neck_quills"] = new_vox_neck_quills
+						features[SPECIES_FEATURE_VOX_NECK_QUILLS] = new_vox_neck_quills
 
-				if("elzu_horns")
+				if(SPECIES_FEATURE_ELZU_HORNS)
 					var/new_elzu_horns
-					new_elzu_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.elzu_horns_list
+					new_elzu_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_ELZU_HORNS]
 					if(new_elzu_horns)
-						features["elzu_horns"] = new_elzu_horns
+						features[SPECIES_FEATURE_ELZU_HORNS] = new_elzu_horns
 
 				if("s_tone")
 					var/new_s_tone = input(user, "Choose your character's skin-tone:", "Character Preference")  as null|anything in GLOB.skin_tones
@@ -2395,8 +2396,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						pronouns = friendlyPronouns[pickedPronouns]
 				if("fbp")
 					fbp = !fbp
-					if(("moth_head" in pref_species.default_features) && (fbp))
-						features["moth_head"] = "Flat"
+					if((SPECIES_FEATURE_MOTH_HEAD in pref_species.default_features) && (fbp))
+						features[SPECIES_FEATURE_MOTH_HEAD] = "Flat"
 				if("limbs")
 					if(href_list["customize_limb"])
 						var/limb = href_list["customize_limb"]
@@ -2409,8 +2410,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							limb_options["None"] = PROSTHETIC_NONE // starting without a head or chest causes instant death, must be disallowed
 						var/obj/item/bodypart/part_candidate
 						var/datum/sprite_accessory/body/limb_style
-						for(var/body in GLOB.alternative_body_list)
-							limb_style = GLOB.alternative_body_list[body]
+						for(var/body in GLOB.mutant_bodypart_list[SPECIES_FEATURE_ALT_BODY])
+							limb_style = GLOB.mutant_bodypart_list[SPECIES_FEATURE_ALT_BODY][body]
 							if(limb_style.locked)
 								continue
 							if(limb_style == pref_species.prosthetic_style)
@@ -2827,7 +2828,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					qdel(old_part)
 				character.regenerate_limb(zone, robotic = TRUE)
 			else
-				var/datum/sprite_accessory/body/limb_style = GLOB.alternative_body_list[custom_limbs[zone]]
+				var/datum/sprite_accessory/body/limb_style = GLOB.mutant_bodypart_list[SPECIES_FEATURE_ALT_BODY][custom_limbs[zone]]
 				var/obj/item/bodypart/new_part = limb_style.replacement_bodyparts[zone]
 				if(!character_setup && !(new_part.bodytype & BODYTYPE_ROBOTIC)) // this preserves non-prosthetics through anything that regenerates the whole bodypart
 					character.dna.species.species_limbs[zone] = new_part

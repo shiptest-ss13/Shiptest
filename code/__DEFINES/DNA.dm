@@ -227,20 +227,37 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 
 
 //species feature defines, used to replace the mass of text features everywhere
-#define SPECIES_FEATURE_MOTH_HEAD "moth_head"
-#define SPECIES_FEATURE_FACE_MARKINGS "face_markings"
+//TODO: remove SPECIES_
+
+//this is mostly used to make sure hair gets a global var
+#define SPECIES_FEATURE_HAIRSTYLE "hairstyle"
+#define SPECIES_FEATURE_HAIR_GRADIENT "hair_gradient"
+#define SPECIES_FEATURE_FACIAL_HAIRSTYLE "facial_hairstyle"
+//same with underwear
+#define SPECIES_FEATURE_UNDERWEAR_LEGS "underwear"
+#define SPECIES_FEATURE_UNDERWEAR_SOCKS "socks"
+#define SPECIES_FEATURE_UNDERWEAR_TORSO "undershirt"
+
+#define SPECIES_FEATURE_EARS "ears"
+#define SPECIES_FEATURE_WINGS "wings"
+#define SPECIES_FEATURE_WINGS_OPEN "wingsopen"
 #define SPECIES_FEATURE_HORNS "horns"
 #define SPECIES_FEATURE_FRILLS "frills"
 #define SPECIES_FEATURE_SPINES "spines"
+#define SPECIES_FEATURE_SPINES_ANIMATED "spinesanimated"
+#define SPECIES_FEATURE_FACE_MARKINGS "face_markings"
 #define SPECIES_FEATURE_BODY_MARKINGS "body_markings"
+#define SPECIES_FEATURE_MOTH_HEAD "moth_head"
 #define SPECIES_FEATURE_MOTH_WINGS "moth_wings"
 #define SPECIES_FEATURE_MOTH_FLUFF "moth_fluff"
 #define SPECIES_FEATURE_MOTH_MARKINGS "moth_markings"
 #define SPECIES_FEATURE_MOTH_ANTENNAE "moth_antennae"
 #define SPECIES_FEATURE_SPIDER_LEGS "spider_legs"
 #define SPECIES_FEATURE_SPIDER_SPINNERET "spider_spinneret"
+#define SPECIES_FEATURE_SPIDER_MANDIBLES "spider_mandibles"
 #define SPECIES_FEATURE_IPC_SCREEN "ipc_screen"
 #define SPECIES_FEATURE_IPC_ANTENNA "ipc_antenna"
+#define SPECIES_FEATURE_ALT_BODY "alt_body"
 #define SPECIES_FEATURE_IPC_CHASSIS "ipc_chassis"
 #define SPECIES_FEATURE_IPC_BRAIN "ipc_brain"
 #define SPECIES_FEATURE_KEPORI_FEATHERS "kepori_feathers"
@@ -249,6 +266,4 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 #define SPECIES_FEATURE_KEPORI_TAIL_FEATHERS "kepori_tail_feathers"
 #define SPECIES_FEATURE_VOX_HEAD_QUILLS "vox_head_quills"
 #define SPECIES_FEATURE_VOX_NECK_QUILLS "vox_neck_quills"
-#define SPECIES_FEATURE_EARS "ears"
 #define SPECIES_FEATURE_ELZU_HORNS "elzu_horns"
-#define SPECIES_FEATURE_WINGS "wings"

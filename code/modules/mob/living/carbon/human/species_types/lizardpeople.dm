@@ -6,10 +6,10 @@
 	species_age_max = 175
 	species_traits = list(MUTCOLORS, LIPS, EMOTE_OVERLAY, MUTCOLORS_SECONDARY)
 	inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID|MOB_REPTILE
-	mutant_bodyparts = list("face_markings", "frills", "horns", "spines", "body_markings")
+	mutant_bodyparts = list(SPECIES_FEATURE_FACE_MARKINGS, SPECIES_FEATURE_FRILLS, SPECIES_FEATURE_HORNS, SPECIES_FEATURE_SPINES, SPECIES_FEATURE_BODY_MARKINGS)
 	coldmod = 1.5
 	heatmod = 0.67
-	default_features = list("mcolor" = "0F0", "face_markings" = "None", "horns" = "None", "frills" = "None", "spines" = "None", "body_markings" = "None")
+	default_features = list("mcolor" = "0F0", SPECIES_FEATURE_FACE_MARKINGS = "None", SPECIES_FEATURE_HORNS = "None", SPECIES_FEATURE_FRILLS = "None", SPECIES_FEATURE_SPINES = "None", SPECIES_FEATURE_BODY_MARKINGS = "None")
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_PRIDE | MIRROR_MAGIC | RACE_SWAP | ERT_SPAWN
 	attack_verb = "slash"
 	attack_sound = 'sound/weapons/slash.ogg'

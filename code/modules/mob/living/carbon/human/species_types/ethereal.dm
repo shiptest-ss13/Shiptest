@@ -29,8 +29,8 @@
 	max_temp_comfortable = HUMAN_BODYTEMP_NORMAL + 55
 
 	hair_alpha = 200
-	mutant_bodyparts = list("elzu_horns")
-	default_features = list("elzu_horns" = "None")
+	mutant_bodyparts = list(SPECIES_FEATURE_ELZU_HORNS)
+	default_features = list(SPECIES_FEATURE_ELZU_HORNS = "None")
 	species_eye_path = 'icons/mob/ethereal_parts.dmi'
 
 	species_organs = list(

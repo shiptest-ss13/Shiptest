@@ -318,7 +318,7 @@
 	.["head"] = head
 	.["mask"] = mask
 	.["neck"] = neck
-	.["ears"] = ears
+	.[SPECIES_FEATURE_EARS] = ears
 	.["glasses"] = glasses
 	.["id"] = id
 	.["l_pocket"] = l_pocket
@@ -383,7 +383,7 @@
 	head = text2path(outfit_data["head"])
 	mask = text2path(outfit_data["mask"])
 	neck = text2path(outfit_data["neck"])
-	ears = text2path(outfit_data["ears"])
+	ears = text2path(outfit_data[SPECIES_FEATURE_EARS])
 	glasses = text2path(outfit_data["glasses"])
 	id = text2path(outfit_data["id"])
 	l_pocket = text2path(outfit_data["l_pocket"])

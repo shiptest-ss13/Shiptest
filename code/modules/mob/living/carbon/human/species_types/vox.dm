@@ -4,8 +4,8 @@
 	id = SPECIES_VOX
 	default_color = "6060FF"
 	species_age_max = 280
-	mutant_bodyparts = list("vox_head_quills", "vox_neck_quills")
-	default_features = list("mcolor" = "0F0", "wings" = "None", "vox_head_quills" = "None", "vox_neck_quills" = "None")
+	mutant_bodyparts = list(SPECIES_FEATURE_VOX_HEAD_QUILLS, SPECIES_FEATURE_VOX_NECK_QUILLS)
+	default_features = list("mcolor" = "0F0", SPECIES_FEATURE_WINGS = "None", SPECIES_FEATURE_VOX_HEAD_QUILLS = "None", SPECIES_FEATURE_VOX_NECK_QUILLS = "None")
 	meat = /obj/item/food/meat/slab/chicken
 	disliked_food = GRAIN
 	liked_food = MEAT

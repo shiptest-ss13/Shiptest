@@ -6,8 +6,8 @@
 	species_traits = list(HAIR,NOTRANSSTING,NO_DNA_COPY,NOZOMBIE,MUTCOLORS,REVIVESBYHEALING,NOHUSK,NOMOUTH) //all of these + whatever we inherit from the real species
 	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_USE_PROSTHETIC,TRAIT_VIRUSIMMUNE,TRAIT_NOBREATH,TRAIT_RADIMMUNE,TRAIT_GENELESS,TRAIT_LIMBATTACHMENT,)
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
-	mutant_bodyparts = list("ipc_screen", "ipc_antenna", "ipc_chassis", "ipc_brain")
-	default_features = list("mcolor" = "#7D7D7D", "ipc_screen" = "Static", "ipc_antenna" = "None", "ipc_chassis" = "Morpheus Cyberkinetics (Custom)", "ipc_brain" = "Posibrain")
+	mutant_bodyparts = list(SPECIES_FEATURE_IPC_SCREEN, SPECIES_FEATURE_IPC_ANTENNA, SPECIES_FEATURE_IPC_CHASSIS, SPECIES_FEATURE_IPC_BRAIN)
+	default_features = list("mcolor" = "#7D7D7D", SPECIES_FEATURE_IPC_SCREEN = "Static", SPECIES_FEATURE_IPC_ANTENNA = "None", SPECIES_FEATURE_IPC_CHASSIS = "Morpheus Cyberkinetics (Custom)", SPECIES_FEATURE_IPC_BRAIN = "Posibrain")
 	meat = /obj/item/stack/sheet/plasteel{amount = 5}
 	skinned_type = /obj/item/stack/sheet/metal{amount = 10}
 	exotic_bloodtype = "Coolant"
@@ -69,12 +69,16 @@
 	)
 
 /datum/species/ipc/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load, robotic = TRUE) // Let's make that IPC actually robotic.
-	var/datum/sprite_accessory/body/ipc_chassis/chassis_of_choice = GLOB.ipc_chassis_list[C.dna.features["ipc_chassis"]]
+	var/test1 = GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS]
+	var/test2 = C.dna.features[SPECIES_FEATURE_IPC_CHASSIS]
+//	var/test3 = test1[test2]
+
+	var/datum/sprite_accessory/body/ipc_chassis/chassis_of_choice = GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS][C.dna.features[SPECIES_FEATURE_IPC_CHASSIS]]
 	if(chassis_of_choice)
 		prosthetic_style = chassis_of_choice
 	else // in case of fuckery
-		stack_trace("Invalid IPC chassis: [C.dna.features["ipc_chassis"]]")
-	if(C.dna?.features["ipc_brain"] == "Man-Machine Interface")
+		stack_trace("Invalid IPC chassis: [C.dna.features[SPECIES_FEATURE_IPC_CHASSIS]]")
+	if(C.dna?.features[SPECIES_FEATURE_IPC_BRAIN] == "Man-Machine Interface")
 		species_organs[ORGAN_SLOT_BRAIN] = /obj/item/organ/brain/mmi_holder
 	. = ..(C, old_species, pref_load, robotic = TRUE)
 	update_screen_action(C)
@@ -101,8 +105,8 @@
 /datum/species/ipc/spec_death(gibbed, mob/living/carbon/C)
 	if(!(C.get_bodypart(BODY_ZONE_HEAD)?.bodytype & BODYTYPE_BOXHEAD))
 		return
-	saved_screen = C.dna.features["ipc_screen"]
-	C.dna.features["ipc_screen"] = "BSOD"
+	saved_screen = C.dna.features[SPECIES_FEATURE_IPC_SCREEN]
+	C.dna.features[SPECIES_FEATURE_IPC_SCREEN] = "BSOD"
 	C.update_body()
 	addtimer(CALLBACK(src, PROC_REF(post_death), C), 5 SECONDS)
 
@@ -111,7 +115,7 @@
 		return
 	if(!(C.get_bodypart(BODY_ZONE_HEAD)?.bodytype & BODYTYPE_BOXHEAD))
 		return
-	C.dna.features["ipc_screen"] = null // Turns off their monitor on death.
+	C.dna.features[SPECIES_FEATURE_IPC_SCREEN] = null // Turns off their monitor on death.
 	C.update_body()
 
 /datum/action/innate/change_screen
@@ -121,7 +125,7 @@
 	button_icon_state = "drone_vision"
 
 /datum/action/innate/change_screen/Activate()
-	var/screen_choice = input(usr, "Which screen do you want to use?", "Screen Change") as null | anything in GLOB.ipc_screens_list
+	var/screen_choice = input(usr, "Which screen do you want to use?", "Screen Change") as null | anything in GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_SCREEN]
 	var/color_choice = input(usr, "Which color do you want your screen to be?", "Color Change") as null | color
 	if(!screen_choice)
 		return
@@ -138,7 +142,7 @@
 		return
 	if(!(H.get_bodypart(BODY_ZONE_HEAD)?.bodytype & BODYTYPE_BOXHEAD) && !our_head.draw_eyes)
 		return
-	H.dna.features["ipc_screen"] = screen_choice
+	H.dna.features[SPECIES_FEATURE_IPC_SCREEN] = screen_choice
 	H.eye_color = sanitize_hexcolor(color_choice)
 	H.update_body()
 
@@ -263,7 +267,7 @@
 
 /datum/species/ipc/spec_revival(mob/living/carbon/human/H)
 	if(H.get_bodypart(BODY_ZONE_HEAD)?.bodytype & BODYTYPE_BOXHEAD)
-		H.dna.features["ipc_screen"] = "BSOD"
+		H.dna.features[SPECIES_FEATURE_IPC_SCREEN] = "BSOD"
 		H.update_body()
 	H.say("Reactivating [pick("core systems", "central subroutines", "key functions")]...")
 	addtimer(CALLBACK(src, PROC_REF(post_revival), H), 6 SECONDS)
@@ -273,7 +277,7 @@
 		return
 	if(!(H.get_bodypart(BODY_ZONE_HEAD)?.bodytype & BODYTYPE_BOXHEAD))
 		return
-	H.dna.features["ipc_screen"] = saved_screen
+	H.dna.features[SPECIES_FEATURE_IPC_SCREEN] = saved_screen
 	H.update_body()
 
 /mob/living/carbon/proc/charge(datum/source, amount, repairs)

@@ -4,6 +4,7 @@
 
 /datum/sprite_accessory/vox_head_quills
 	icon = 'icons/mob/species/vox/vox_quills.dmi'
+	feature_id = list(SPECIES_FEATURE_VOX_HEAD_QUILLS)
 	color_src = null
 
 /datum/sprite_accessory/vox_head_quills/none
@@ -47,7 +48,7 @@
 
 /datum/sprite_accessory/vox_head_quills/horns
 	name = "Horns"
-	icon_state = "horns"
+	icon_state = SPECIES_FEATURE_HORNS
 
 /datum/sprite_accessory/vox_head_quills/longhawk
 	name = "Longhawk"
@@ -77,6 +78,7 @@
 
 /datum/sprite_accessory/vox_neck_quills
 	icon = 'icons/mob/species/vox/vox_quills.dmi'
+	feature_id = list(SPECIES_FEATURE_VOX_NECK_QUILLS)
 	color_src = null
 
 /datum/sprite_accessory/vox_neck_quills/none

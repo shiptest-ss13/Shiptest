@@ -1,6 +1,7 @@
 /datum/sprite_accessory/body // Used for changing limb icons, doesn't need to hold the actual icon.
 	icon = null
 	icon_state = "who cares fuck you"
+	feature_id = list(SPECIES_FEATURE_ALT_BODY)
 	/// When selected, clicking the [?] button will provide a description of this body.
 	var/desc
 	/// Associated list of bodyparts by zone.

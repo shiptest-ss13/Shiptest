@@ -40,80 +40,36 @@
 	return pick(GLOB.backpacklist)
 
 /proc/random_features()
-	if(!GLOB.face_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/face_markings, GLOB.face_markings_list)
-	if(!GLOB.horns_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/horns, GLOB.horns_list)
-	if(!GLOB.ears_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ears, GLOB.horns_list)
-	if(!GLOB.frills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/frills, GLOB.frills_list)
-	if(!GLOB.spines_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spines, GLOB.spines_list)
-	if(!GLOB.body_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/body_markings, GLOB.body_markings_list)
-	if(!GLOB.wings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.wings_list)
-	if(!GLOB.moth_wings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_wings, GLOB.moth_wings_list)
-	if(!GLOB.moth_fluff_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_fluff, GLOB.moth_fluff_list)
-	if(!GLOB.moth_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, GLOB.moth_markings_list)
-	if(!GLOB.moth_antennae_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_antennae, GLOB.moth_antennae_list)
-	if(!GLOB.moth_head_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_head, GLOB.moth_head_list)
-	if(!GLOB.ipc_screens_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_screens, GLOB.ipc_screens_list)
-	if(!GLOB.ipc_antennas_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_antennas, GLOB.ipc_antennas_list)
-	if(!GLOB.ipc_chassis_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/body/ipc_chassis, GLOB.ipc_chassis_list)
-	if(!GLOB.spider_legs_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_legs, GLOB.spider_legs_list)
-	if(!GLOB.spider_spinneret_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_spinneret, GLOB.spider_spinneret_list)
-	if(!GLOB.kepori_feathers_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_feathers_list)
-	if(!GLOB.kepori_tail_feathers_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_tail_feathers_list)
-	if(!GLOB.vox_head_quills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_head_quills, GLOB.vox_head_quills_list)
-	if(!GLOB.vox_neck_quills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_neck_quills, GLOB.vox_neck_quills_list)
-	if(!GLOB.elzu_horns_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/elzu_horns, GLOB.elzu_horns_list)
 	//For now we will always return none for ears.
 	//if you don't keep this alphabetised I'm going to personally steal your shins and sell them online
 	return list(
-		"body_markings" = pick(GLOB.body_markings_list),
-		"ears" = "None",
-		"elzu_horns" = pick(GLOB.elzu_horns_list),
+		SPECIES_FEATURE_BODY_MARKINGS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_BODY_MARKINGS]),
+		SPECIES_FEATURE_EARS = "None",
+		SPECIES_FEATURE_ELZU_HORNS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_ELZU_HORNS]),
 		"ethcolor" = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)],
 		"flavor_text" = "",
-		"frills" = pick(GLOB.frills_list),
-		"horns" = pick(GLOB.horns_list),
-		"ipc_antenna" = pick(GLOB.ipc_antennas_list),
-		"ipc_brain" = pick(GLOB.ipc_brain_list),
-		"ipc_chassis" = pick(GLOB.ipc_chassis_list),
-		"ipc_screen" = pick(GLOB.ipc_screens_list),
-		"kepori_body_feathers" = pick(GLOB.kepori_body_feathers_list),
-		"kepori_head_feathers" = pick(GLOB.kepori_head_feathers_list),
-		"kepori_feathers" = pick(GLOB.kepori_feathers_list),
-		"kepori_tail_feathers" = pick(GLOB.kepori_tail_feathers_list),
+		SPECIES_FEATURE_FRILLS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_FRILLS]),
+		SPECIES_FEATURE_HORNS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_HORNS]),
+		SPECIES_FEATURE_IPC_ANTENNA = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_ANTENNA]),
+		SPECIES_FEATURE_IPC_BRAIN = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_BRAIN]),
+		SPECIES_FEATURE_IPC_CHASSIS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_CHASSIS]),
+		SPECIES_FEATURE_IPC_SCREEN = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_IPC_SCREEN]),
+		SPECIES_FEATURE_KEPORI_BODY_FEATHERS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_BODY_FEATHERS]),
+		SPECIES_FEATURE_KEPORI_HEAD_FEATHERS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_HEAD_FEATHERS]),
+		SPECIES_FEATURE_KEPORI_FEATHERS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_FEATHERS]),
+		SPECIES_FEATURE_KEPORI_TAIL_FEATHERS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS]),
 		"mcolor" = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
 		"mcolor2" = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
-		"moth_fluff" = pick(GLOB.moth_fluff_list),
-		"moth_markings" = pick(GLOB.moth_markings_list),
-		"moth_wings" = pick(GLOB.moth_wings_list),
-		"face_markings" = pick(GLOB.face_markings_list),
-		"spider_legs" = pick(GLOB.spider_legs_list),
-		"spider_spinneret" = pick(GLOB.spider_spinneret_list),
-		"spines" = pick(GLOB.spines_list),
-		"vox_head_quills" = pick(GLOB.vox_head_quills_list),
-		"vox_neck_quills" = pick(GLOB.vox_neck_quills_list),
-		"wings" = "None",
+		SPECIES_FEATURE_MOTH_FLUFF = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_FLUFF]),
+		SPECIES_FEATURE_MOTH_MARKINGS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_MARKINGS]),
+		SPECIES_FEATURE_MOTH_WINGS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_MOTH_WINGS]),
+		SPECIES_FEATURE_FACE_MARKINGS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_FACE_MARKINGS]),
+		SPECIES_FEATURE_SPIDER_LEGS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPIDER_LEGS]),
+		SPECIES_FEATURE_SPIDER_SPINNERET = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPIDER_SPINNERET]),
+		SPECIES_FEATURE_SPINES = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_SPINES]),
+		SPECIES_FEATURE_VOX_HEAD_QUILLS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_VOX_HEAD_QUILLS]),
+		SPECIES_FEATURE_VOX_NECK_QUILLS = pick(GLOB.mutant_bodypart_list[SPECIES_FEATURE_VOX_NECK_QUILLS]),
+		SPECIES_FEATURE_WINGS = "None",
 	)
 
 /proc/random_hairstyle(gender)

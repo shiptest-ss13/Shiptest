@@ -1,5 +1,6 @@
 /datum/sprite_accessory/socks
 	icon = 'icons/mob/clothing/underwear/underwear_socks.dmi'
+	feature_id = list(SPECIES_FEATURE_UNDERWEAR_SOCKS)
 
 /datum/sprite_accessory/socks/nude
 	name = "Nude"

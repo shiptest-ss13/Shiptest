@@ -5,8 +5,8 @@
 	species_traits = list(LIPS, HAIR, EMOTE_OVERLAY, MUTCOLORS)
 	inherent_traits = list(TRAIT_ANTENNAE)
 	inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID|MOB_BUG
-	mutant_bodyparts = list("moth_wings", "moth_fluff", "moth_markings", "moth_antennae", "moth_head")
-	default_features = list("moth_wings" = "Plain", "moth_fluff" = "Plain", "moth_markings" = "None", "moth_antennae" = "Plain", "moth_head" = "Flat")
+	mutant_bodyparts = list(SPECIES_FEATURE_MOTH_WINGS, SPECIES_FEATURE_MOTH_FLUFF, SPECIES_FEATURE_MOTH_MARKINGS, SPECIES_FEATURE_MOTH_ANTENNAE, SPECIES_FEATURE_MOTH_HEAD)
+	default_features = list(SPECIES_FEATURE_MOTH_WINGS = "Plain", SPECIES_FEATURE_MOTH_FLUFF = "Plain", SPECIES_FEATURE_MOTH_MARKINGS = "None", SPECIES_FEATURE_MOTH_ANTENNAE = "Plain", SPECIES_FEATURE_MOTH_HEAD = "Flat")
 	attack_verb = "slash"
 	attack_sound = 'sound/weapons/slash.ogg'
 	miss_sound = 'sound/weapons/slashmiss.ogg'
@@ -58,26 +58,26 @@
 	. = ..()
 	if(.) //if the mob is immune to fire, don't burn wings off.
 		return
-	if(!("moth_wings" in H.dna.species.mutant_bodyparts)) //if they don't have wings, you can't burn em, can ye
+	if(!(SPECIES_FEATURE_MOTH_WINGS in H.dna.species.mutant_bodyparts)) //if they don't have wings, you can't burn em, can ye
 		return
-	if(H.dna.features["moth_wings"] != "Burnt Off" && H.bodytemperature >= 500 && H.fire_stacks > 0) //do not go into the extremely hot light. you will not survive
+	if(H.dna.features[SPECIES_FEATURE_MOTH_WINGS] != "Burnt Off" && H.bodytemperature >= 500 && H.fire_stacks > 0) //do not go into the extremely hot light. you will not survive
 		if(flying_species) //This is all exclusive to if the person has the effects of a potion of flight
 			if(H.movement_type & FLYING)
 				ToggleFlight(H)
 				H.Knockdown(1.5 SECONDS)
 			fly.Remove(H)
 			QDEL_NULL(fly)
-			H.dna.features["wings"] = "None"
+			H.dna.features[SPECIES_FEATURE_WINGS] = "None"
 			handle_mutant_bodyparts(H)
 
-	else if(H.dna.features["moth_wings"] == "Burnt Off" && H.bodytemperature >= 800 && H.fire_stacks > 0) //do not go into the extremely hot light. you will not survive
+	else if(H.dna.features[SPECIES_FEATURE_MOTH_WINGS] == "Burnt Off" && H.bodytemperature >= 800 && H.fire_stacks > 0) //do not go into the extremely hot light. you will not survive
 		if(flying_species) //This is all exclusive to if the person has the effects of a potion of flight
 			if(H.movement_type & FLYING)
 				ToggleFlight(H)
 				H.Knockdown(1.5 SECONDS)
 			fly.Remove(H)
 			QDEL_NULL(fly)
-			H.dna.features["wings"] = "None"
+			H.dna.features[SPECIES_FEATURE_WINGS] = "None"
 			handle_mutant_bodyparts(H)
 
 /datum/species/moth/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H, seconds_per_tick, times_fired)

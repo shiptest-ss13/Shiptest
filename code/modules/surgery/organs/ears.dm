@@ -1,6 +1,6 @@
 /obj/item/organ/ears
-	name = "ears"
-	icon_state = "ears"
+	name = SPECIES_FEATURE_EARS
+	icon_state = SPECIES_FEATURE_EARS
 	desc = "There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EARS
@@ -95,16 +95,16 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Cat"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Cat"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/cat/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/penguin
@@ -134,16 +134,16 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Cat"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Cat"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/cat/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/fox
@@ -153,16 +153,16 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Fox"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Fox"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/fox/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/rabbit
@@ -172,48 +172,48 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Rabbit"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Rabbit"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/rabbit/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/rabbit/bent/Insert(mob/living/carbon/human/ear_owner, special = 0, drop_if_replaced = TRUE)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Bent Rabbit"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Bent Rabbit"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/rabbit/bent/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/rabbit/floppy/Insert(mob/living/carbon/human/ear_owner, special = 0, drop_if_replaced = TRUE)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Floppy Rabbit"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Floppy Rabbit"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/floppy/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/dog
@@ -223,16 +223,16 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Dog"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Dog"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/dog/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/horse
@@ -242,16 +242,16 @@
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Horse"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Horse"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/horse/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = ear_owner.hair_color
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/elf
@@ -261,16 +261,16 @@
 	..()
 	if(istype(ear_owner))
 		color = skintone2hex(ear_owner.skin_tone)
-		ear_owner.dna.species.mutant_bodyparts |= "ears"
-		ear_owner.dna.features["ears"] = "Elf"
+		ear_owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_EARS
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "Elf"
 		ear_owner.update_body()
 
 /obj/item/organ/ears/elf/Remove(mob/living/carbon/human/ear_owner,  special = 0)
 	..()
 	if(istype(ear_owner))
 		color = skintone2hex(ear_owner.skin_tone)
-		ear_owner.dna.features["ears"] = "None"
-		ear_owner.dna.species.mutant_bodyparts -= "ears"
+		ear_owner.dna.features[SPECIES_FEATURE_EARS] = "None"
+		ear_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_EARS
 		ear_owner.update_body()
 
 /obj/item/organ/ears/cybernetic
@@ -309,7 +309,7 @@
 	icon_state = "robotic_ears"
 	desc = "A pair of microphones intended to be installed in an IPC head, that grant the ability to hear."
 	zone = "head"
-	slot = "ears"
+	slot = SPECIES_FEATURE_EARS
 	gender = PLURAL
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC

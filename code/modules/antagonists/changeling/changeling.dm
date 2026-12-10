@@ -291,7 +291,7 @@
 	prof.undershirt = H.undershirt
 	prof.socks = H.socks
 
-	var/list/slots = list("head", "wear_mask", "back", "wear_suit", "w_uniform", "shoes", "belt", "gloves", "glasses", "ears", "wear_id", "s_store")
+	var/list/slots = list("head", "wear_mask", "back", "wear_suit", "w_uniform", "shoes", "belt", "gloves", "glasses", SPECIES_FEATURE_EARS, "wear_id", "s_store")
 	for(var/slot in slots)
 		if(slot in H.vars)
 			var/obj/item/clothing/I = H.vars[slot]

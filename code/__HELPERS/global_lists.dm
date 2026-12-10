@@ -13,35 +13,10 @@
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
 	//socks
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
-	//bodypart accessories (blizzard intensifies)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body_markings, GLOB.body_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/face_markings, GLOB.face_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/horns,GLOB.horns_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ears, GLOB.ears_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.wings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings_open, GLOB.wings_open_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/frills, GLOB.frills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spines, GLOB.spines_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spines_animated, GLOB.animated_spines_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.r_wings_list,roundstart = TRUE)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_wings, GLOB.moth_wings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_antennae, GLOB.moth_antennae_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, GLOB.moth_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_fluff, GLOB.moth_fluff_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_head, GLOB.moth_head_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_screens, GLOB.ipc_screens_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_antennas, GLOB.ipc_antennas_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body, GLOB.alternative_body_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body/ipc_chassis, GLOB.ipc_chassis_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_legs, GLOB.spider_legs_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_spinneret, GLOB.spider_spinneret_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_body_feathers, GLOB.kepori_body_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_head_feathers, GLOB.kepori_head_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_tail_feathers, GLOB.kepori_tail_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_head_quills, GLOB.vox_head_quills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_neck_quills, GLOB.vox_neck_quills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/elzu_horns,GLOB.elzu_horns_list)
+	//all sprite features, all non-fixed, non-clothing things that add overlays to the base sprite, like frills, socks, wings, and hair
+	stack_trace("test")
+	stack_trace("hello breakpoints???")
+	init_all_sprite_accessories()
 
 	//Species
 	for(var/spath in subtypesof(/datum/species))
@@ -104,32 +79,43 @@
 
 /proc/init_all_sprite_accessories()
 	for(var/datum/sprite_accessory/cur_accessory_path as anything in subtypesof(/datum/sprite_accessory))
-		//Likely a parent type if it has no name
-		if(!cur_accessory_path::name)
-			continue
-		//if locked is TRUE, it means the accessory should not be in the setup menu
-		if(cur_accessory_path::locked)
-			continue
-		//Broken or unset
-		if(!cur_accessory_path::feature_id)
-			stack_trace("[cur_accessory_path::name] ([cur_accessory_path]) has no feature_id set. Probably fix this.")
-			continue
-		if(!GLOB.mutant_bodypart_list[cur_accessory_path.feature_id])
-			//creates a new assoc val with the list
-			GLOB.mutant_bodypart_list[cur_accessory_path.feature_id] = list()
-
-		// the list in the glob that's the one we used
-		var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_accessory_path.feature_id]
-
 		// a lot of legacy code relies on this global list being initalized instead of just a path
 		// hence i'm keeping the behavior here
 		var/datum/sprite_accessory/new_accessory = new cur_accessory_path()
 
-		// if no icon state, we assume it's like a 'none' option, basically selecting nothing.
-		if(new_accessory.icon_state)
-			our_bodypart_list[new_accessory.name] = new_accessory
-		else
-			our_bodypart_list += new_accessory.name
+		///if what we're iterating is a list, use this
+		var/list/feature_list = new_accessory.feature_id
 
+		//Likely a parent type if it has no name
+		if(!new_accessory::name)
+			continue
+		//if locked is TRUE, it means the accessory should not be in the setup menu
+		if(new_accessory::locked)
+			continue
+		//Broken or unset
+		if(!new_accessory::feature_id)
+			stack_trace("[new_accessory::name] ([new_accessory]) has no feature_id set. Probably fix this.")
+			continue
 
-/proc/handle_sprite_accessory()
+		for(var/cur_feature in feature_list)
+			if(!GLOB.mutant_bodypart_list[cur_feature])
+				//creates a new assoc val with the list
+				GLOB.mutant_bodypart_list[cur_feature] = list()
+				log_world("CREATED NEW LIST FOR FEATURE [cur_feature].")
+				to_chat(world, "CREATED NEW LIST FOR FEATURE [cur_feature].")
+
+			// the list in the glob that's the one we used
+			var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_feature]
+
+			// if no icon state, we assume it's like a 'none' option, basically selecting nothing.
+			if(new_accessory.icon_state)
+				our_bodypart_list[new_accessory.name] = new_accessory
+				log_world("ADDED [new_accessory.name] TO [our_bodypart_list[our_bodypart_list]]")
+				to_chat(world, "ADDED [new_accessory.name] TO [our_bodypart_list[our_bodypart_list]]")
+			else
+				our_bodypart_list += new_accessory.name
+				log_world("ADDED [new_accessory.name] (EMPTY) TO [our_bodypart_list[our_bodypart_list]]")
+				to_chat(world, "ADDED [new_accessory.name] (EMPTY) TO [our_bodypart_list[our_bodypart_list]]")
+
+/proc/get_feature_list_from_global_mutant_bodypart_list(feature_to_look_for)
+	return GLOB.mutant_bodypart_list[feature_to_look_for]
