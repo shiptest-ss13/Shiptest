@@ -184,6 +184,18 @@
 	display_name = "track jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/track
 
+/datum/gear/suit/jacket/starcity
+	display_name = "track jacket, Star City Freight"
+	path = /obj/item/clothing/suit/toggle/track/starcity
+
+/datum/gear/suit/jacket/funnel
+	display_name = "funnel neck jacket, colorable"
+	path = /obj/item/clothing/suit/toggle/funnel
+
+/datum/gear/suit/jacket/clover
+	display_name = "Clover Corp. funnel neck jacket"
+	path = /obj/item/clothing/suit/toggle/funnel/clover
+
 /datum/gear/suit/jacket/range
 	display_name = "range fleece"
 	path = /obj/item/clothing/suit/toggle/fleece
