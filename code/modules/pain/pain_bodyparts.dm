@@ -347,3 +347,11 @@
 /obj/item/bodypart/l_arm/robot/surplus
 	pain = 40
 	bodypart_pain_modifier = 0.8
+
+// --- Tail ---
+/obj/item/bodypart/tail
+	max_pain = PAIN_TAIL_MAX
+
+/obj/item/bodypart/tail/ipc
+	pain = 20
+	bodypart_pain_modifier = 0.2

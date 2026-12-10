@@ -22,6 +22,7 @@
 #define PAIN_LIMB_REMOVED 30
 
 /// Max pains for bodyparts
+#define PAIN_TAIL_MAX 35
 #define PAIN_LIMB_MAX 70
 #define PAIN_CHEST_MAX 120
 #define PAIN_HEAD_MAX 100
