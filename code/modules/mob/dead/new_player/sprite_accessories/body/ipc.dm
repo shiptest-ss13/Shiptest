@@ -7,7 +7,7 @@
 	icon = null
 	icon_state = "who cares fuck you" // In order to pull the chassis correctly, we need AN icon_state(see line 36-39). It doesn't have to be useful, because it isn't used.
 	//we want this to be selectable by all bodytypes, but
-	feature_id = list(SPECIES_FEATURE_IPC_CHASSIS, SPECIES_FEATURE_ALT_BODY)
+	feature_id = list(FEATURE_IPC_CHASSIS, FEATURE_ALT_BODY)
 	color_src = null
 	/// Associated list of bodyparts by zone.
 	replacement_bodyparts = list(

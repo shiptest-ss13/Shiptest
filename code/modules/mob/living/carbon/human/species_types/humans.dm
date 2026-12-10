@@ -3,8 +3,8 @@
 	id = SPECIES_HUMAN
 	default_color = "FFFFFF"
 	species_traits = list(HAIR,FACEHAIR,LIPS,EMOTE_OVERLAY,SKINCOLORS)
-	default_features = list("mcolor" = "FFF", SPECIES_FEATURE_EARS = "None", SPECIES_FEATURE_WINGS = "None")
-	mutant_bodyparts = list(SPECIES_FEATURE_EARS)
+	default_features = list("mcolor" = "FFF", FEATURE_EARS = "None", FEATURE_WINGS = "None")
+	mutant_bodyparts = list(FEATURE_EARS)
 	use_skintones = TRUE
 	skinned_type = /obj/item/stack/sheet/animalhide/human
 	disliked_food = GROSS | RAW | CLOTH
@@ -25,7 +25,7 @@
 
 /datum/species/human/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	var/modded = FALSE
-	switch(C.dna.features[SPECIES_FEATURE_EARS])
+	switch(C.dna.features[FEATURE_EARS])
 		if("Elf")
 			species_organs[ORGAN_SLOT_EARS] = /obj/item/organ/ears/elf
 			modded = TRUE

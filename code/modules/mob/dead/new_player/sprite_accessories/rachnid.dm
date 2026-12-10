@@ -4,7 +4,7 @@
 
 /datum/sprite_accessory/spider_legs
 	icon = 'icons/mob/species/rachnid/spider_legs.dmi'
-	feature_id = list(SPECIES_FEATURE_SPIDER_LEGS)
+	feature_id = list(FEATURE_SPIDER_LEGS)
 	color_src = null
 	secondary_color_overlay = TRUE
 
@@ -16,7 +16,7 @@
 
 /datum/sprite_accessory/spider_spinneret
 	icon = 'icons/mob/species/rachnid/spider_spinneret.dmi'
-	feature_id = list(SPECIES_FEATURE_SPIDER_SPINNERET)
+	feature_id = list(FEATURE_SPIDER_SPINNERET)
 	color_src = MUTCOLORS
 	secondary_color_overlay = TRUE
 

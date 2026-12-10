@@ -4,7 +4,7 @@
 
 /datum/sprite_accessory/ipc_screens
 	icon = 'icons/mob/ipc_accessories.dmi'
-	feature_id = list(SPECIES_FEATURE_IPC_SCREEN)
+	feature_id = list(FEATURE_IPC_SCREEN)
 	color_src = EYECOLOR
 
 /datum/sprite_accessory/ipc_screens/blank
@@ -179,7 +179,7 @@
 
 /datum/sprite_accessory/ipc_antennas
 	icon = 'icons/mob/ipc_accessories.dmi'
-	feature_id = list(SPECIES_FEATURE_IPC_ANTENNA)
+	feature_id = list(FEATURE_IPC_ANTENNA)
 	color_src = FACEHAIR
 
 /datum/sprite_accessory/ipc_antennas/none
@@ -228,7 +228,7 @@
 
 /datum/sprite_accessory/ipc_antennas/horns
 	name = "Horns"
-	icon_state = SPECIES_FEATURE_HORNS
+	icon_state = FEATURE_HORNS
 
 /datum/sprite_accessory/ipc_antennas/langle
 	name = "Left Angle"

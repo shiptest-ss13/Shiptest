@@ -3,7 +3,7 @@
 //Start wings
 /datum/sprite_accessory/moth_wings
 	icon = 'icons/mob/species/moth/moth_wings.dmi'
-	feature_id = list(SPECIES_FEATURE_MOTH_WINGS)
+	feature_id = list(FEATURE_MOTH_WINGS)
 	color_src = null
 
 /datum/sprite_accessory/moth_wings/none
@@ -71,7 +71,7 @@
 //Start markings
 /datum/sprite_accessory/moth_markings
 	icon = 'icons/mob/species/moth/moth_markings.dmi'
-	feature_id = list(SPECIES_FEATURE_MOTH_MARKINGS)
+	feature_id = list(FEATURE_MOTH_MARKINGS)
 	color_src = null
 
 /datum/sprite_accessory/moth_markings/none
@@ -96,7 +96,7 @@
 //Moth fluff, the bit around the neck
 /datum/sprite_accessory/moth_fluff
 	icon = 'icons/mob/species/moth/moth_fluff.dmi'
-	feature_id = list(SPECIES_FEATURE_MOTH_FLUFF)
+	feature_id = list(FEATURE_MOTH_FLUFF)
 	color_src = null
 
 /datum/sprite_accessory/moth_fluff/plain
@@ -153,7 +153,7 @@
 //Moth Antennae
 /datum/sprite_accessory/moth_antennae
 	icon = 'icons/mob/species/moth/moth_antennae.dmi'
-	feature_id = list(SPECIES_FEATURE_MOTH_ANTENNAE)
+	feature_id = list(FEATURE_MOTH_ANTENNAE)
 	color_src = null
 
 /datum/sprite_accessory/moth_antennae/none
@@ -210,7 +210,7 @@
 //Moth head types
 /datum/sprite_accessory/moth_head
 	icon = 'icons/mob/species/moth/moth_head.dmi'
-	feature_id = list(SPECIES_FEATURE_MOTH_HEAD)
+	feature_id = list(FEATURE_MOTH_HEAD)
 	color_src = BODYFLUFFCOLORS
 
 /datum/sprite_accessory/moth_head/flat

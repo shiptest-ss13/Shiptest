@@ -6,11 +6,11 @@
 
 /datum/sprite_accessory/wings
 	icon = 'icons/mob/clothing/wings.dmi'
-	feature_id = list(SPECIES_FEATURE_WINGS)
+	feature_id = list(FEATURE_WINGS)
 
 /datum/sprite_accessory/wings_open
 	icon = 'icons/mob/clothing/wings.dmi'
-	feature_id = list(SPECIES_FEATURE_WINGS_OPEN)
+	feature_id = list(FEATURE_WINGS_OPEN)
 
 //Human/Misc wings
 

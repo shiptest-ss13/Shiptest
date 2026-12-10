@@ -711,7 +711,7 @@
 	new /obj/item/grenade/syndieminibomb(src)
 
 /obj/item/storage/backpack/henchmen
-	name = SPECIES_FEATURE_WINGS
+	name = FEATURE_WINGS
 	desc = "Granted to the henchmen who deserve it. This probably doesn't include you."
 	icon_state = "henchmen"
 	item_state = "henchmen"

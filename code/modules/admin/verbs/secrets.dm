@@ -346,7 +346,7 @@
 				SEND_SOUND(H, sound('sound/ai/animes.ogg'))
 
 				if(H.dna.species.id == SPECIES_HUMAN)
-					if(H.dna.features[SPECIES_FEATURE_EARS] == "None")
+					if(H.dna.features[FEATURE_EARS] == "None")
 						var/obj/item/organ/ears/cat/ears = new
 						ears.Insert(H, drop_if_replaced=FALSE)
 					if(!H.get_bodypart(BODY_ZONE_TAIL))

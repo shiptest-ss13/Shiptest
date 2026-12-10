@@ -1,7 +1,7 @@
 // "Hair" feathers
 
 /datum/sprite_accessory/kepori_feathers
-	feature_id = list(SPECIES_FEATURE_KEPORI_FEATHERS)
+	feature_id = list(FEATURE_KEPORI_FEATHERS)
 	color_src = HAIR
 	body_zone = BODY_ZONE_HEAD
 	icon = 'icons/mob/species/kepori/kepori_parts.dmi'
@@ -56,7 +56,7 @@
 // Head/Face feathers
 
 /datum/sprite_accessory/kepori_head_feathers
-	feature_id = list(SPECIES_FEATURE_KEPORI_HEAD_FEATHERS)
+	feature_id = list(FEATURE_KEPORI_HEAD_FEATHERS)
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_HEAD
 	icon = 'icons/mob/species/kepori/kepori_parts.dmi'
@@ -75,7 +75,7 @@
 // Body feathers
 
 /datum/sprite_accessory/kepori_body_feathers
-	feature_id = list(SPECIES_FEATURE_KEPORI_BODY_FEATHERS)
+	feature_id = list(FEATURE_KEPORI_BODY_FEATHERS)
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_CHEST
 	icon = 'icons/mob/species/kepori/kepori_parts.dmi'
@@ -101,12 +101,12 @@
 
 /datum/sprite_accessory/kepori_body_feathers/wings
 	name = "Wings"
-	icon_state = SPECIES_FEATURE_WINGS
+	icon_state = FEATURE_WINGS
 
 // Tail feathers
 
 /datum/sprite_accessory/kepori_tail_feathers
-	feature_id = list(SPECIES_FEATURE_KEPORI_TAIL_FEATHERS)
+	feature_id = list(FEATURE_KEPORI_TAIL_FEATHERS)
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_CHEST
 	icon = 'icons/mob/species/kepori/kepori_parts.dmi'

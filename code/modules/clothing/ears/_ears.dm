@@ -1,7 +1,7 @@
 
 //Ears: currently only used for headsets and earmuffs
 /obj/item/clothing/ears
-	name = SPECIES_FEATURE_EARS
+	name = FEATURE_EARS
 	lefthand_file = 'icons/mob/inhands/clothing/ears_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/clothing/ears_righthand.dmi'
 	w_class = WEIGHT_CLASS_TINY

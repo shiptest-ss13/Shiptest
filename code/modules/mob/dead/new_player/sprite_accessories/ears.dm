@@ -2,7 +2,7 @@
 
 /datum/sprite_accessory/ears
 	icon = 'icons/mob/mutant_bodyparts.dmi'
-	feature_id = list(SPECIES_FEATURE_EARS)
+	feature_id = list(FEATURE_EARS)
 
 /datum/sprite_accessory/ears/human/none
 	name = "None"

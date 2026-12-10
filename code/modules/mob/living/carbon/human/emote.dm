@@ -185,7 +185,7 @@
 
 /datum/emote/living/carbon/human/wing
 	key = "wing"
-	key_third_person = SPECIES_FEATURE_WINGS
+	key_third_person = FEATURE_WINGS
 	message = "their wings."
 
 /datum/emote/living/carbon/human/wing/run_emote(mob/user, params, type_override, intentional)
@@ -200,7 +200,7 @@
 /datum/emote/living/carbon/human/wing/select_message_type(mob/user, intentional)
 	. = ..()
 	var/mob/living/carbon/human/H = user
-	if(SPECIES_FEATURE_WINGS in H.dna.species.mutant_bodyparts)
+	if(FEATURE_WINGS in H.dna.species.mutant_bodyparts)
 		. = "opens " + message
 	else
 		. = "closes " + message
@@ -209,23 +209,23 @@
 	if(!..())
 		return FALSE
 	var/mob/living/carbon/human/H = user
-	if(H.dna && H.dna.species && (H.dna.features[SPECIES_FEATURE_WINGS] != "None"))
+	if(H.dna && H.dna.species && (H.dna.features[FEATURE_WINGS] != "None"))
 		return TRUE
 
 /mob/living/carbon/human/proc/OpenWings()
 	if(!dna || !dna.species)
 		return
-	if(SPECIES_FEATURE_WINGS in dna.species.mutant_bodyparts)
-		dna.species.mutant_bodyparts -= SPECIES_FEATURE_WINGS
-		dna.species.mutant_bodyparts |= SPECIES_FEATURE_WINGS_OPEN
+	if(FEATURE_WINGS in dna.species.mutant_bodyparts)
+		dna.species.mutant_bodyparts -= FEATURE_WINGS
+		dna.species.mutant_bodyparts |= FEATURE_WINGS_OPEN
 	update_body()
 
 /mob/living/carbon/human/proc/CloseWings()
 	if(!dna || !dna.species)
 		return
-	if(SPECIES_FEATURE_WINGS_OPEN in dna.species.mutant_bodyparts)
-		dna.species.mutant_bodyparts -= SPECIES_FEATURE_WINGS_OPEN
-		dna.species.mutant_bodyparts |= SPECIES_FEATURE_WINGS
+	if(FEATURE_WINGS_OPEN in dna.species.mutant_bodyparts)
+		dna.species.mutant_bodyparts -= FEATURE_WINGS_OPEN
+		dna.species.mutant_bodyparts |= FEATURE_WINGS
 	update_body()
 	if(isturf(loc))
 		var/turf/T = loc

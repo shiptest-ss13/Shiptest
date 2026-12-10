@@ -67,7 +67,7 @@
 	icon_state = "owl_wings"
 	base_icon_state = "owl_wings"
 	item_state = "owl_wings"
-	togglename = SPECIES_FEATURE_WINGS
+	togglename = FEATURE_WINGS
 	body_parts_covered = ARMS|CHEST
 	actions_types = list(/datum/action/item_action/toggle_wings)
 

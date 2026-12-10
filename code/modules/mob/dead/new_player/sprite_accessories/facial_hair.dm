@@ -2,7 +2,7 @@
 
 /datum/sprite_accessory/facial_hair
 	icon = 'icons/mob/human_face.dmi'
-	feature_id = list(SPECIES_FEATURE_FACIAL_HAIRSTYLE)
+	feature_id = list(FEATURE_FACIAL_HAIRSTYLE)
 	gender = MALE
 
 /datum/sprite_accessory/facial_hair/abe

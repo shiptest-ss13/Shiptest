@@ -4,7 +4,7 @@
 
 /datum/sprite_accessory/hair
 	icon = 'icons/mob/human_face.dmi'	  // default icon for all hairs
-	feature_id = list(SPECIES_FEATURE_HAIRSTYLE)
+	feature_id = list(FEATURE_HAIRSTYLE)
 	body_zone = BODY_ZONE_HEAD
 
 /datum/sprite_accessory/hair/afro
@@ -613,7 +613,7 @@
 
 /datum/sprite_accessory/hair_gradient
 	icon = 'icons/mob/hair_gradients.dmi'
-	feature_id = list(SPECIES_FEATURE_HAIRSTYLE)
+	feature_id = list(FEATURE_HAIRSTYLE)
 	body_zone = BODY_ZONE_HEAD
 
 /datum/sprite_accessory/hair_gradient/none

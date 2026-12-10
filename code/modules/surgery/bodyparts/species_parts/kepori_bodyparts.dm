@@ -70,11 +70,11 @@
 		return
 	if(owner)
 		if(!feathers)
-			feathers = owner.dna.features[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS]
+			feathers = owner.dna.features[FEATURE_KEPORI_TAIL_FEATHERS]
 		else
-			owner.dna.features[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS] = feathers
-		owner.dna.species.mutant_bodyparts |= SPECIES_FEATURE_KEPORI_TAIL_FEATHERS
+			owner.dna.features[FEATURE_KEPORI_TAIL_FEATHERS] = feathers
+		owner.dna.species.mutant_bodyparts |= FEATURE_KEPORI_TAIL_FEATHERS
 	else if(.)
 		var/mob/living/carbon/old_owner = .
-		old_owner.dna.species.mutant_bodyparts -= SPECIES_FEATURE_KEPORI_TAIL_FEATHERS
-		feathers = old_owner.dna.features[SPECIES_FEATURE_KEPORI_TAIL_FEATHERS]
+		old_owner.dna.species.mutant_bodyparts -= FEATURE_KEPORI_TAIL_FEATHERS
+		feathers = old_owner.dna.features[FEATURE_KEPORI_TAIL_FEATHERS]

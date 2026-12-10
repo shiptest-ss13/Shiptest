@@ -4,7 +4,7 @@
 
 /datum/sprite_accessory/body_markings
 	icon = 'icons/mob/species/lizard/markings.dmi'
-	feature_id = list(SPECIES_FEATURE_BODY_MARKINGS)
+	feature_id = list(FEATURE_BODY_MARKINGS)
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_CHEST
 	synthetic_icon_state = "none"
@@ -30,7 +30,7 @@
 
 /datum/sprite_accessory/face_markings
 	icon = 'icons/mob/species/lizard/markings.dmi'
-	feature_id = list(SPECIES_FEATURE_FACE_MARKINGS)
+	feature_id = list(FEATURE_FACE_MARKINGS)
 	body_zone = BODY_ZONE_HEAD
 	color_src = MUTCOLORS_SECONDARY
 	synthetic_icon_state = "none"
@@ -63,7 +63,7 @@
 
 /datum/sprite_accessory/horns
 	icon = 'icons/mob/species/lizard/horns.dmi'
-	feature_id = list(SPECIES_FEATURE_HORNS)
+	feature_id = list(FEATURE_HORNS)
 	color_src = HAIR
 	body_zone = BODY_ZONE_HEAD
 	synthetic_color_src = MUTCOLORS_SECONDARY
@@ -117,7 +117,7 @@
 
 /datum/sprite_accessory/frills
 	icon = 'icons/mob/species/lizard/frills.dmi'
-	feature_id = list(SPECIES_FEATURE_FRILLS)
+	feature_id = list(FEATURE_FRILLS)
 	secondary_color_overlay = TRUE
 
 /datum/sprite_accessory/frills/none
@@ -135,7 +135,7 @@
 
 /datum/sprite_accessory/frills/ears
 	name = "Ears"
-	icon_state = SPECIES_FEATURE_EARS
+	icon_state = FEATURE_EARS
 
 /datum/sprite_accessory/frills/ears_long
 	name = "Ears (Long)"
@@ -170,11 +170,11 @@
 
 /datum/sprite_accessory/spines
 	icon = 'icons/mob/species/lizard/spines.dmi'
-	feature_id = list(SPECIES_FEATURE_SPINES)
+	feature_id = list(FEATURE_SPINES)
 
 /datum/sprite_accessory/spines_animated
 	icon = 'icons/mob/species/lizard/spines.dmi'
-	feature_id = list(SPECIES_FEATURE_SPINES_ANIMATED)
+	feature_id = list(FEATURE_SPINES_ANIMATED)
 
 /datum/sprite_accessory/spines/none
 	name = "None"
