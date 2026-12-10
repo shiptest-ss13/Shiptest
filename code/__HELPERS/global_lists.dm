@@ -13,9 +13,8 @@
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
 	//socks
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
+
 	//all sprite features, all non-fixed, non-clothing things that add overlays to the base sprite, like frills, socks, wings, and hair
-	stack_trace("test")
-	stack_trace("hello breakpoints???")
 	init_all_sprite_accessories()
 
 	//Species
