@@ -36,7 +36,15 @@
 		to_chat(user, span_danger("You [response_harm_simple] [src]!"))
 		playsound(loc, attacked_sound, 25, TRUE, -1)
 
-		var/damage = rand(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh)
+		var/skilled_attacker = user.mind?.has_skill(/datum/skill/hand_to_hand)
+		var/damage_roll = rand()
+		if(skilled_attacker)
+			damage_roll = max(damage_roll, rand())
+		var/damage = LERP(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh, damage_roll)
+		damage += max(
+			user.get_ability_modifier(ABILITY_STR),
+			skilled_attacker ? user.get_ability_modifier(ABILITY_FIN) : 0,
+		) + user.physiology.punch_mod
 
 		attack_threshold_check(damage)
 		log_combat(user, src, "attacked")

@@ -32,7 +32,7 @@
 	/// Sound played if the step fails
 	var/failure_sound
 	/// Trait required to have a good chance of success.
-	var/trait_required = TRAIT_SURGEON
+	var/skill_required = /datum/skill/surgery
 
 /datum/surgery_step/proc/try_op(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
 	var/success = FALSE
@@ -106,7 +106,7 @@
 	fail_prob = min(max(0, modded_time - (time * SURGERY_SLOWDOWN_CAP_MULTIPLIER)),99)//if modded_time > time * modifier, then fail_prob = modded_time - time*modifier. starts at 0, caps at 99
 	modded_time = min(modded_time, time * SURGERY_SLOWDOWN_CAP_MULTIPLIER)//also if that, then cap modded_time at time*modifier
 
-	if(trait_required && !HAS_TRAIT(user, trait_required))
+	if(skill_required && !user.mind?.has_skill(skill_required))
 		fail_prob = (fail_prob + 20) * 2 // eeyikes!
 
 	if(iscyborg(user))//any immunities to surgery slowdown should go in this check.

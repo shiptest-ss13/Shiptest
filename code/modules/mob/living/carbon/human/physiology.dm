@@ -17,6 +17,9 @@
 
 	var/siemens_coeff = 1 	// resistance to shocks
 
+	/// Modifier for unarmed damage
+	var/punch_mod = 0
+
 	var/stun_mod = 1      	// % stun modifier
 	var/bleed_mod = 1     	// % bleeding modifier
 	var/datum/armor/armor 	// internal armor datum

@@ -55,7 +55,7 @@
 	// round 2 (hit! 180 degrees)
 	attack_dir = turn(attack_dir, -90)
 	lizard.setDir(attack_dir, forced = TRUE)
-	var/turf/attack_turf = get_step(lizard, original_dir)
+	var/turf/attack_turf = get_step(lizard, get_dir(lizard, target))
 	var/datum/species/spec = lizard.dna.species
 	lizard.do_item_attack_animation(attack_turf, ATTACK_EFFECT_KICK)
 	play_fov_effect(attack_turf, 5, "attack")

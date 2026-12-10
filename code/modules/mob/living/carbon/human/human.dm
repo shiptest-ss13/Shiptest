@@ -1356,6 +1356,14 @@
 /mob/living/carbon/human/get_ability(ability)
 	return physiology.abilities[ability]
 
+/// Sets a mob's ability score to a given amount.
+/mob/living/carbon/human/set_ability(ability, value)
+	physiology.abilities[ability] = value
+
+/// Adjusts an ability by a given amount.
+/mob/living/carbon/human/adjust_ability(ability, value)
+	physiology.abilities[ability] += value
+
 /// Checks the modifier of a mob's ability score. Defaults to zero.
 /mob/living/carbon/human/get_ability_modifier(ability)
 	return physiology.abilities[ability] - ABILITY_MIDPOINT

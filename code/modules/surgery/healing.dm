@@ -46,7 +46,7 @@
 	var/brute_multiplier = 0 //multiplies the damage that the patient has. if 0 the patient wont get any additional healing from the damage he has.
 	var/burn_multiplier = 0
 	fuckup_damage = 0 //When the reckoning is not postponed indefinitely
-	trait_required = null
+	skill_required = null
 
 /// Returns a string letting the surgeon know roughly how much longer the surgery is estimated to take at the going rate
 /datum/surgery_step/heal/proc/get_progress(mob/user, mob/living/carbon/target, brute_healed, burn_healed)

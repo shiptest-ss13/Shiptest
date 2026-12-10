@@ -74,13 +74,13 @@ SUBSYSTEM_DEF(skills)
 			else
 				ab_string = "None"
 			var/list/req_skillnames = list()
-			for(var/datum/skill/req in skill.skill_req)
-				req_skillnames += req.name
+			for(var/datum/skill/req as anything in skill.skill_req)
+				req_skillnames += req::name
 			skills_data += list(list(
 				"name" = skill.name,
 				"desc" = skill.desc,
 				"ref" = REF(skill),
-				"reqs" = req_skillnames.len && "(Requires [english_list(req_skillnames)])",
+				"reqs" = req_skillnames.len ? "(Requires [english_list(req_skillnames)])" : null,
 				"cost" = ab_string,
 				"selected" = (skill.type in user_prefs.skills),
 				"canSelect" = skill.can_select(user_prefs)
@@ -117,6 +117,12 @@ SUBSYSTEM_DEF(skills)
 				return
 			if(skill.type in user_prefs.skills)
 				user_prefs.skills -= skill.type
+				var/datum/skill/req
+				for(var/req_type in user_prefs.skills)
+					req = all_skills[req_type]
+					if(req.can_select(user_prefs, TRUE))
+						continue
+					user_prefs.skills -= req_type
 				user_prefs.update_skill_costs()
 			else if(skill.can_select(user_prefs))
 				user_prefs.skills += skill.type

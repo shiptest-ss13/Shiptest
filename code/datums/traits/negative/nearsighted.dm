@@ -1,6 +1,6 @@
 /datum/quirk/nearsighted //t. errorage
 	name = "Nearsighted"
-	desc = "You are nearsighted without prescription glasses, but spawn with a pair."
+	desc = "You are nearsighted without prescription glasses, but spawn with a pair. Perception is reduced by 3 while not wearing them."
 	value = -1
 	gain_text = span_danger("Things far away from you start looking blurry.")
 	lose_text = span_notice("You start seeing faraway things normally again.")

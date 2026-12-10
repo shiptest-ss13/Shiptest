@@ -9,7 +9,7 @@
 	time = 2.4 SECONDS
 	preop_sound = 'sound/items/screwdriver.ogg'
 	success_sound = 'sound/items/screwdriver2.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/mechanic_open/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to unscrew the shell of [target]'s [parse_zone(target_zone)]..."),
@@ -34,7 +34,7 @@
 	time = 2.4 SECONDS
 	preop_sound = 'sound/items/screwdriver.ogg'
 	success_sound = 'sound/items/screwdriver2.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/mechanic_close/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to screw the shell of [target]'s [parse_zone(target_zone)]..."),
@@ -58,7 +58,7 @@
 	preop_sound = 'sound/items/tape_flip.ogg'
 	success_sound = 'sound/items/taperecorder_close.ogg'
 	failure_sound = 'sound/machines/defib_zap.ogg'
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/prepare_electronics/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to prepare electronics in [target]'s [parse_zone(target_zone)]..."),
@@ -73,7 +73,7 @@
 		TOOL_RETRACTOR = 10)
 	time = 2.4 SECONDS
 	preop_sound = 'sound/items/ratchet.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/mechanic_unwrench/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to unwrench some bolts in [target]'s [parse_zone(target_zone)]..."),
@@ -93,7 +93,7 @@
 		TOOL_RETRACTOR = 10)
 	time = 2.4 SECONDS
 	preop_sound = 'sound/items/ratchet.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/mechanic_wrench/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to wrench some bolts in [target]'s [parse_zone(target_zone)]..."),
@@ -112,7 +112,7 @@
 	time = 1 SECONDS
 	preop_sound = 'sound/items/ratchet.ogg'
 	success_sound = 'sound/machines/doorclick.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/open_hatch/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to open the hatch holders in [target]'s [parse_zone(target_zone)]..."),
@@ -127,7 +127,7 @@
 	time = 1 SECONDS
 	preop_sound = 'sound/machines/doorclick.ogg'
 	success_sound = 'sound/items/ratchet.ogg'
-	trait_required = null
+	skill_required = null
 
 /datum/surgery_step/close_hatch/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to close the hatch holders in [target]'s [parse_zone(target_zone)]..."),
@@ -143,7 +143,7 @@
 		TOOL_HEMOSTAT = 55,
 		TOOL_CROWBAR = 100,
 		/obj/item/kitchen/fork = 35)
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 //prosthesis removal
 /datum/surgery_step/prosthesis_removal
@@ -155,7 +155,7 @@
 	time = 2.8 SECONDS
 	preop_sound = 'sound/items/ratchet.ogg'
 	success_sound = 'sound/machines/doorclick.ogg'
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/prosthesis_removal/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to unseat [target]'s [parse_zone(target_zone)]..."),
@@ -178,7 +178,7 @@
 		/obj/item/bodypart = 100)
 	time = 32
 	var/organ_rejection_dam = 0
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/add_prosthetic/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	if(!istype(tool, /obj/item/bodypart))
@@ -224,7 +224,7 @@
 		TOOL_SAW = 50,
 	)
 	time = 4 SECONDS
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/cut_plating/tool_check(mob/user, obj/item/tool)
 	if(tool.usesound)
@@ -251,7 +251,7 @@
 	preop_sound = 'sound/machines/pda_button1.ogg'
 	success_sound = 'sound/machines/doorclick.ogg'
 	time = 2 SECONDS
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/add_plating/tool_check(mob/user, obj/item/tool)
 	if(isstack(tool))
@@ -321,7 +321,7 @@
 	preop_sound = 'sound/items/tape_flip.ogg'
 	success_sound = 'sound/items/taperecorder_close.ogg'
 	time = 2 SECONDS
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/replace_frame/tool_check(mob/user, obj/item/tool)
 	if(isstack(tool))
@@ -388,7 +388,7 @@
 		TOOL_WELDER = 100,
 	)
 	time = 3 SECONDS
-	trait_required = TRAIT_MECHANIC
+	skill_required = /datum/skill/robotics
 
 /datum/surgery_step/weld_plating/tool_check(mob/user, obj/item/tool)
 	if(tool.usesound)

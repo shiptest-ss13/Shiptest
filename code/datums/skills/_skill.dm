@@ -12,7 +12,7 @@
 	/// Ability score costs of this skill.
 	var/list/ability_costs
 
-/datum/skill/proc/can_select(datum/preferences/user_pref)
+/datum/skill/proc/can_select(datum/preferences/user_pref, ignore_costs = FALSE)
 	if(skill_req)
 		for(var/skill_type in skill_req)
 			if(!(skill_type in user_pref.skills))
@@ -21,8 +21,8 @@
 		for(var/skill_type in incompatible)
 			if(skill_type in user_pref.skills)
 				return FALSE
-	if(ability_costs)
-		for(var/ability in ability_costs)
+	if(ability_costs && !ignore_costs)
+		for(var/ability in get_costs(user_pref))
 			if(user_pref.abilities[ability] - user_pref.cached_skill_costs[ability] < ability_costs[ability])
 				return FALSE
 	return TRUE

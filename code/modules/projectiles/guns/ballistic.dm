@@ -283,7 +283,7 @@
 		return FALSE
 
 ///Handles all the logic of magazine ejection, if tac_load is set that magazine will be tacloaded in the place of the old eject
-/obj/item/gun/ballistic/proc/eject_magazine(mob/user, display_message = TRUE, obj/item/ammo_box/magazine/tac_load = null)
+/obj/item/gun/ballistic/proc/eject_magazine(mob/living/user, display_message = TRUE, obj/item/ammo_box/magazine/tac_load = null)
 	if(isliving(user) && loc == user)
 		ai_note_enemy_reloading(user)
 	if (magazine.ammo_count())
@@ -299,7 +299,7 @@
 	update_appearance()
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
 	if (tac_load)
-		if(do_after(user, tactical_reload_delay, src, hidden = TRUE))
+		if(do_after(user, tactical_reload_delay * (1 - user.get_ability_modifier(ABILITY_FIN) / 4), src, hidden = TRUE))
 			if (insert_magazine(user, tac_load, FALSE))
 				to_chat(user, span_notice("You perform a tactical reload on \the [src]."))
 			else

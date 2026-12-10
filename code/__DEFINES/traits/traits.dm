@@ -261,8 +261,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_ABDUCTOR_TRAINING "abductor-training"
 #define TRAIT_ABDUCTOR_SCIENTIST_TRAINING "abductor-scientist-training"
 #define TRAIT_SURGEON "surgeon"
-#define TRAIT_MECHANIC "mechanic"
-#define TRAIT_MINER "miner"
 #define TRAIT_STRONG_GRABBER "strong_grabber"
 #define TRAIT_MAGIC_CHOKE "magic_choke"
 #define TRAIT_SOOTHED_THROAT "soothed-throat"
@@ -283,7 +281,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_XENO_IMMUNE "xeno_immune"//prevents xeno huggies implanting skeletons
 #define TRAIT_NAIVE "naive"
 #define TRAIT_PRIMITIVE "primitive"
-#define TRAIT_GUNSLINGER "gunslinger"
 #define TRAIT_ELECTRONIC_VOICEBOX "electronic_voicebox"
 #define TRAIT_SPECIAL_TRAUMA_BOOST "special_trauma_boost" ///Increases chance of getting special traumas, makes them harder to cure
 #define TRAIT_BLOODCRAWL_EAT "bloodcrawl_eat"

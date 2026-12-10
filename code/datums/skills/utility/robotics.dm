@@ -2,8 +2,8 @@
 	name = "Robotics"
 	desc = "You know how to perform complex repairs on robots."
 	category = SKILL_CAT_UTILITY
-	traits = list(TRAIT_MECHANIC)
+	skill_req = list(/datum/skill/electronics)
 	ability_costs = list(
-		ABILITY_INT = 2,
-		ABILITY_FIN = 2,
+		ABILITY_INT = 2, // "cheap" bc prerequisite
+		ABILITY_FIN = 1,
 	)

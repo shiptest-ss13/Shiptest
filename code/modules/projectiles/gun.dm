@@ -751,19 +751,30 @@
 	return
 
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER))
+	if(user.mind?.has_skill(/datum/skill/gunslinger))
 		recoil_bonus += gunslinger_recoil_bonus
+	recoil_bonus += clamp(0.5 + weapon_weight - user.get_ability(ABILITY_STR) / 2, -3, 3)
 	recoil_bonus *= user.recoil_effect
 	return clamp(recoil_bonus, min_recoil, INFINITY)
 
-/obj/item/gun/proc/calculate_spread(mob/user, bonus_spread)
+/obj/item/gun/proc/calculate_spread(mob/living/user, bonus_spread)
 	var/final_spread = 0
 	var/randomized_gun_spread = 0
 	var/randomized_bonus_spread = 0
 
 	final_spread += bonus_spread
 
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER))
+	// Guns require a minimum strength or will suffer accuracy
+	// Light - STR 3
+	// Medium - STR 5
+	// Heavy - STR 7
+	// Very Heavy - STR 9
+	// Maximum deviation is +32 from wielding a Very Heavy weapon with 1 STR
+	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
+	if(strength_mod > 0)
+		final_spread += rand(strength_mod, strength_mod * 4)
+
+	if(user.mind?.has_skill(/datum/skill/gunslinger))
 		randomized_bonus_spread += min(gunslinger_spread_bonus, rand(0, gunslinger_spread_bonus))
 
 	if(HAS_TRAIT(user, TRAIT_POOR_AIM))
@@ -775,6 +786,9 @@
 	randomized_gun_spread =	rand(0, wielded_fully ? spread : spread_unwielded)
 
 	final_spread += randomized_gun_spread + randomized_bonus_spread
+
+	// Between 0.6x and 1.4x spread based on perception
+	final_spread *= 1 - user.get_ability_modifier(ABILITY_PER) / 16
 
 	//Clamp it down to avoid guns with negative spread to have worse recoil...
 	final_spread = clamp(final_spread, 0, INFINITY)

@@ -242,10 +242,11 @@
 		ui = new(user, src, "Wires", "[holder.name] Wires")
 		ui.open()
 
+
 /datum/wires/ui_data(mob/user)
 	var/list/data = list()
 	var/list/payload = list()
-	var/reveal_wires = FALSE
+	var/reveal_wires = TRUE
 
 	// Admin ghost can see a purpose of each wire.
 	if(isAdminGhostAI(user))
@@ -255,8 +256,16 @@
 	else if(user.is_holding_item_of_type(/obj/item/multitool/abductor))
 		reveal_wires = TRUE
 
+	// Bomb defusal experts always know.
+	else if(randomize && user.mind?.has_skill(/datum/skill/eod))
+		reveal_wires = TRUE
+
+	// Engineers can see wires unless sufficiently obfuscated.
+	else if(!randomize && user.mind?.has_skill(/datum/skill/electronics))
+		reveal_wires = TRUE
+
 	// Station blueprints do that too, but only if the wires are not randomized.
-	else if(user.is_holding_item_of_type(/obj/item/areaeditor/blueprints) && !randomize)
+	else if(!randomize && user.is_holding_item_of_type(/obj/item/areaeditor/blueprints))
 		reveal_wires = TRUE
 
 	var/colorblind = HAS_TRAIT(user, TRAIT_COLORBLIND) || HAS_TRAIT(user, TRAIT_BLIND)

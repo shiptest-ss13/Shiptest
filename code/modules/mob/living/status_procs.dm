@@ -427,10 +427,12 @@
 	REMOVE_TRAIT(src, TRAIT_NEARSIGHT, source)
 	if(!HAS_TRAIT(src, TRAIT_NEARSIGHT))
 		clear_fullscreen("nearsighted")
+		adjust_ability(ABILITY_PER, 3)
 
 /mob/living/proc/become_nearsighted(source)
 	if(!HAS_TRAIT(src, TRAIT_NEARSIGHT))
 		overlay_fullscreen("nearsighted", /atom/movable/screen/fullscreen/impaired, 1)
+		adjust_ability(ABILITY_PER, -3)
 	ADD_TRAIT(src, TRAIT_NEARSIGHT, source)
 
 /mob/living/proc/cure_husk(source)

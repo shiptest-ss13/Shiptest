@@ -4,7 +4,7 @@
 	category = SKILL_CAT_COMBAT
 	ability_costs = list(
 		ABILITY_STR = 1,
-		ABILITY_FIN = 4,
+		ABILITY_FIN = 3,
 	)
 
 /datum/skill/tail_attack/can_select(datum/preferences/user_pref)

@@ -1,9 +1,9 @@
 /datum/skill/hand_to_hand
 	name = "Unarmed Proficiency"
-	desc = "Proficiency in hand-to-hand combat. Your punches no longer miss, inflict more consistent damage, and use Finesse instead of Strength if it's higher."
+	desc = "Proficiency in hand-to-hand combat. Damage from your punches is rolled twice, picking the higher number. \
+			Unarmed attacks against you are much more likely to miss."
 	category = SKILL_CAT_COMBAT
-	traits = list(TRAIT_PERFECT_ATTACKER)
 	ability_costs = list(
-		ABILITY_STR = 2,
-		ABILITY_FIN = 3,
+		ABILITY_STR = 3,
+		ABILITY_FIN = 2,
 	)
