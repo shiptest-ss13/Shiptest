@@ -1605,10 +1605,10 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(!affecting) //Something went wrong. Maybe the limb is missing?
 		affecting = H.get_first_available_bodypart()
 
-	hit_area = affecting.name
+	hit_area = affecting.plaintext_zone
 	var/def_zone = affecting.body_zone
 
-	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, FALSE, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"))
+	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"), span_warning("Your armor was penetrated on your [hit_area]!"))
 	armor_block = min(90,armor_block) //cap damage reduction at 90%
 	var/Iwound_bonus = I.wound_bonus
 
@@ -1990,13 +1990,16 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(target_human.coretemperature < bodytemp_cold_damage_limit && !HAS_TRAIT(target_human, TRAIT_RESISTCOLD))
 		switch(target_human.coretemperature)
 			if(201 to HUMAN_BODYTEMP_COLD_DAMAGE_LIMIT)
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_1 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 100)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_1 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 1)
 			if(120 to 200)
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_2 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 200)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_2 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 2)
 			else
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_3 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 300)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_3 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 3)
 
 /**

@@ -61,7 +61,7 @@
 	)
 
 /datum/sprite_accessory/body/ipc_tail/sarathi_large
-	name = "Synthetic Large Sarathi Tail"
+	name = "Synthetic Large Sarathi Tail (Positronic)"
 	replacement_bodyparts = list(
 		BODY_ZONE_TAIL = /obj/item/bodypart/tail/ipc/pgf/large
 	)

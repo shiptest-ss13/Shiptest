@@ -4,11 +4,11 @@
 	id = SPECIES_VOX
 	default_color = "6060FF"
 	species_age_max = 280
-	mutant_bodyparts = list(FEATURE_VOX_HEAD_QUILLS, FEATURE_VOX_NECK_QUILLS)
-	default_features = list("mcolor" = "0F0", FEATURE_WINGS = "None", FEATURE_VOX_HEAD_QUILLS = "None", FEATURE_VOX_NECK_QUILLS = "None")
-	meat = /obj/item/food/meat/slab/chicken
-	disliked_food = GRAIN
+	mutant_bodyparts = list("vox_head_quills", "vox_neck_quills")
+	default_features = list("mcolor" = "0F0", "wings" = "None", "vox_head_quills" = "None", "vox_neck_quills" = "None")
+	disliked_food = NONE
 	liked_food = MEAT
+	toxic_food = NONE
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP
 	loreblurb = "Vox are a big bird-like species with quills, much larger and much more long-lasting than other species. Sadly, not much else is known."
 	attack_verb = "slash"

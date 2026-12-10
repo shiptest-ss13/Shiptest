@@ -590,7 +590,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		to_chat(parent, "Some of your previously selected quirks have been removed: [english_list(removed_quirks)].")
 
 	//Flavor Text
-	S["feature_flavor_text"]		>> features["flavor_text"]
+	READ_FILE(S["feature_flavor_text"], features["flavor_text"])
+	READ_FILE(S["feature_flavor_portrait"], features["flavor_portrait"])
+	READ_FILE(S["feature_flavor_portrait_source"], features["flavor_portrait_source"])
 
 	//try to fix any outdated data if necessary
 	//preference updating will handle saving the updated data for us.
@@ -693,6 +695,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	features[FEATURE_VOX_NECK_QUILLS]			= sanitize_inlist(features[FEATURE_VOX_NECK_QUILLS], GLOB.mutant_bodypart_list[FEATURE_VOX_NECK_QUILLS], "None")
 	features[FEATURE_ELZU_HORNS]				= sanitize_inlist(features[FEATURE_ELZU_HORNS], GLOB.mutant_bodypart_list[FEATURE_ELZU_HORNS])
 	features["flavor_text"]				= sanitize_text(features["flavor_text"], initial(features["flavor_text"]))
+	features["flavor_portrait"]			= sanitize_text(features["flavor_portrait"], initial(features["flavor_portrait"]))
+	features["flavor_portrait_source"]	= sanitize_text(features["flavor_portrait_source"], initial(features["flavor_portrait_source"]))
 
 	all_quirks = SANITIZE_LIST(all_quirks)
 
@@ -779,6 +783,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Flavor text
 	WRITE_FILE(S["feature_flavor_text"]			, features["flavor_text"])
+	WRITE_FILE(S["feature_flavor_portrait"]		, features["flavor_portrait"])
+	WRITE_FILE(S["feature_flavor_portrait_source"]	, features["flavor_portrait_source"])
+
 	//Custom names
 	for(var/custom_name_id in GLOB.preferences_custom_names)
 		var/savefile_slot_name = custom_name_id + "_name" //TODO remove this

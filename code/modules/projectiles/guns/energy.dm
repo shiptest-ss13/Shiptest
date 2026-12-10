@@ -114,11 +114,13 @@
 
 /obj/item/gun/energy/proc/update_ammo_types()
 	var/obj/item/ammo_casing/energy/shot
-	for (var/i = 1, i <= ammo_type.len, i++)
-		var/shottype = ammo_type[i]
+	for (var/ammo_index = 1, ammo_index <= ammo_type.len, ammo_index++)
+		var/shottype = ammo_type[ammo_index]
 		shot = new shottype(src)
-		ammo_type[i] = shot
+		ammo_type[ammo_index] = shot
 	shot = ammo_type[select]
+	if(!shot)
+		return
 	fire_sound = shot.fire_sound
 	fire_delay = shot.delay
 
@@ -246,7 +248,9 @@
 	if(safety && !visuals)
 		return FALSE
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
-	return !QDELETED(cell) ? (cell.charge >= shot.e_cost) : FALSE
+	if(!shot || QDELETED(cell))
+		return FALSE
+	return cell.charge >= shot.e_cost
 
 /obj/item/gun/energy/recharge_newshot(no_cyborg_drain)
 	if (!ammo_type || !cell)
@@ -254,18 +258,20 @@
 	if(use_cyborg_cell && !no_cyborg_drain)
 		if(!iscyborg(loc))
 			return
-		var/mob/living/silicon/robot/R = loc
-		if(!R.cell)
+		var/mob/living/silicon/robot/borg = loc
+		if(!borg.cell)
 			return
 		var/obj/item/ammo_casing/energy/shot = ammo_type[select] //Necessary to find cost of shot
-		if(!R.cell.use(shot.e_cost)) 		//Take power from the borg...
-			shoot_with_empty_chamber(R)
+		if(!shot)
+			return
+		if(!borg.cell.use(shot.e_cost)) 		//Take power from the borg...
+			shoot_with_empty_chamber(borg)
 			return
 		cell.give(shot.e_cost)	//... to recharge the shot
 	if(!chambered)
-		var/obj/item/ammo_casing/energy/AC = ammo_type[select]
-		if(cell.charge >= AC.e_cost) //if there's enough power in the cell cell...
-			chambered = AC //...prepare a new shot based on the current ammo type selected
+		var/obj/item/ammo_casing/energy/next_shot = ammo_type[select]
+		if(next_shot && cell.charge >= next_shot.e_cost) //if there's enough power in the cell cell...
+			chambered = next_shot //...prepare a new shot based on the current ammo type selected
 			if(!chambered.BB)
 				chambered.newshot()
 
@@ -312,7 +318,7 @@
 /datum/action/item_action/toggle_ammotype/UpdateButtons(status_only = FALSE, force = FALSE)
 	var/obj/item/gun/energy/our_gun = target
 	var/obj/item/ammo_casing/energy/shot = our_gun.ammo_type[our_gun.select]
-	var/current_ammotype = shot.select_name
+	var/current_ammotype = shot?.select_name || "fallback"
 
 	var/manufacturer_prefix = "fallback"
 	if (our_gun.manufacturer == MANUFACTURER_EOEHOMA)
@@ -343,10 +349,11 @@
 	if (select > ammo_type.len)
 		select = 1
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
-	fire_sound = shot.fire_sound
-	fire_delay = shot.delay
-	if (shot.select_name)
-		to_chat(user, span_notice("[src] is now set to [shot.select_name]."))
+	if(shot)
+		fire_sound = shot.fire_sound
+		fire_delay = shot.delay
+		if (shot.select_name)
+			to_chat(user, span_notice("[src] is now set to [shot.select_name]."))
 	chambered = null
 	playsound(user, 'sound/weapons/gun/general/selector.ogg', 100, TRUE)
 	recharge_newshot(TRUE)
@@ -361,7 +368,7 @@
 	new_item_state = initial(icon_state)
 	if(modifystate)
 		var/obj/item/ammo_casing/energy/shot = ammo_type[select]
-		new_item_state += "[shot.select_name]"
+		new_item_state += "[shot?.select_name]"
 	new_item_state += "[ratio]"
 	item_state = new_item_state
 	return ..()
@@ -395,21 +402,21 @@
 			. += "[icon_state]_cellempty"
 	if(ratio == 0)
 		if(modifystate)
-			. += "[icon_state]_[shot.select_name]"
+			. += "[icon_state]_[shot?.select_name]"
 		. += "[icon_state]_empty"
 	else
 		if(!shaded_charge)
 			if(modifystate)
-				. += "[icon_state]_[shot.select_name]"
-				overlay_icon_state += "_[shot.select_name]"
+				. += "[icon_state]_[shot?.select_name]"
+				overlay_icon_state += "_[shot?.select_name]"
 			var/mutable_appearance/charge_overlay = mutable_appearance(icon, overlay_icon_state)
-			for(var/i = ratio, i >= 1, i--)
-				charge_overlay.pixel_x = ammo_x_offset * (i - 1)
-				charge_overlay.pixel_y = ammo_y_offset * (i - 1)
+			for(var/charge_step = ratio, charge_step >= 1, charge_step--)
+				charge_overlay.pixel_x = ammo_x_offset * (charge_step - 1)
+				charge_overlay.pixel_y = ammo_y_offset * (charge_step - 1)
 				. += new /mutable_appearance(charge_overlay)
 		else
 			if(modifystate)
-				. += "[icon_state]_charge[ratio]_[shot.select_name]" //:drooling_face:
+				. += "[icon_state]_charge[ratio]_[shot?.select_name]" //:drooling_face:
 			else
 				. += "[icon_state]_charge[ratio]"
 
@@ -466,7 +473,8 @@
 		. += "You can switch ammo modes by pressing the <b>Ammo Toggle</b> button."
 	if(cell)
 		. += "\The [name]'s cell has [cell.percent()]% charge remaining."
-		. += "\The [name] has [round(cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode."
+		if(shot)
+			. += "\The [name] has [round(cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode."
 	else
 		. += span_notice("\The [name] doesn't seem to have a cell!")
 

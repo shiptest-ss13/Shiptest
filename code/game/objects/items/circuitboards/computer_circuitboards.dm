@@ -203,11 +203,6 @@
 	icon_state = "generic"
 	build_path = /obj/machinery/computer/pod
 
-/obj/item/circuitboard/computer/slot_machine
-	name = "Slot Machine (Computer Board)"
-	icon_state = "generic"
-	build_path = /obj/machinery/computer/slot_machine
-
 /obj/item/circuitboard/computer/swfdoor
 	name = "Magix (Computer Board)"
 	icon_state = "generic"
@@ -302,11 +297,6 @@
 	build_path = /obj/machinery/computer/teleporter
 
 //Security
-
-/obj/item/circuitboard/computer/gulag_teleporter_console
-	name = "Labor Camp teleporter console (Computer Board)"
-	icon_state = "security"
-	build_path = /obj/machinery/computer/prisoner/gulag_teleporter_computer
 
 /obj/item/circuitboard/computer/prisoner
 	name = "Prisoner Management Console (Computer Board)"

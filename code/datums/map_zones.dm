@@ -418,6 +418,7 @@
 	parent_level = null
 	LAZYREMOVE(SSidlenpcpool.idle_mobs_by_virtual_level, "[id]")
 	LAZYREMOVE(SSai_controllers.sleeping_ai_by_virtual_level, "[id]")
+	GLOB.ai_sight_blocker_virtual_levels -= "[id]"
 	SSmapping.virtual_z_translation -= "[id]"
 	parent_map_zone.remove_virtual_level(src)
 	if(up_linkage)
@@ -455,7 +456,7 @@
 		// Reset area
 		var/area/old_area = get_area(turf)
 		space_area.contents += turf
-		turf.change_area(old_area, space_area)
+		turf.change_area(old_area, space_area, skip_daylight_refresh = TRUE)
 		turf.virtual_z = 0
 		CHECK_TICK
 

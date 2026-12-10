@@ -327,7 +327,7 @@
 		else
 			return clamp(w_class * 6, 10, 100) // Multiply the item's weight class by 6, then clamp the value between 10 and 100
 
-/mob/living/proc/send_item_attack_message(obj/item/attacking_item, mob/living/user, hit_area, obj/item/bodypart/hit_bodypart)
+/mob/living/proc/send_item_attack_message(obj/item/attacking_item, mob/living/user, hit_area_text, obj/item/bodypart/hit_bodypart)
 	var/message_verb = "attacked"
 	if(length(attacking_item.attack_verb))
 		message_verb = "[pick(attacking_item.attack_verb)]"
@@ -335,8 +335,8 @@
 		return
 
 	var/message_hit_area = ""
-	if(hit_area)
-		message_hit_area = " in the [hit_area]"
+	if(hit_area_text)
+		message_hit_area = " in the [hit_area_text]"
 
 	var/attack_message = "[src] is [message_verb][message_hit_area] with [attacking_item]!"
 	var/attack_message_local = "You're [message_verb][message_hit_area] with [attacking_item]!"

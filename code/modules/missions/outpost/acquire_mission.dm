@@ -188,6 +188,7 @@
 	secure = TRUE
 	locked = TRUE
 	drag_slowdown = 1
+	anchored = FALSE
 	max_integrity = 300
 	armor = list("melee" = 50, "bullet" = 10, "laser" = 10, "energy" = 0, "bomb" = 30, "bio" = 0, "rad" = 30, "fire" = 80, "acid" = 70)
 	mob_storage_capacity = 1

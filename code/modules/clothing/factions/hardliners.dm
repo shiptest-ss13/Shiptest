@@ -122,6 +122,7 @@
 	body_parts_covered = CHEST|GROIN
 	icon_state = "hl_captain"
 	item_state = "hl_captain"
+	base_icon_state = "hl_captain"
 	icon = 'icons/obj/clothing/faction/hardliners/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/faction/hardliners/suits.dmi'
 	blood_overlay_type = "coat"

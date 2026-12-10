@@ -539,6 +539,10 @@
 	name = "Twintails (Long)"
 	icon_state = "hair_twintaillong"
 
+/datum/sprite_accessory/hair/twintailslow
+	name = "Twintails (Low)"
+	icon_state = "hair_twintailslow"
+
 /datum/sprite_accessory/hair/twintailsbang
 	name = "Twintail Bangs"
 	icon_state = "hair_twintailbangs"
@@ -598,6 +602,10 @@
 /datum/sprite_accessory/hair/wavyalt
 	name = "Wavy (Alt Bangs)"
 	icon_state = "hair_wavyalt"
+
+/datum/sprite_accessory/hair/wavycurls
+	name = "Wavy (Curls)"
+	icon_state = "hair_wavycurls"
 
 /datum/sprite_accessory/hair/wavyshort
 	name = "Wavy (Short)"

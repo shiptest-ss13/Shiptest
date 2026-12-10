@@ -48,6 +48,8 @@
 		FEATURE_ELZU_HORNS = pick(GLOB.mutant_bodypart_list[FEATURE_ELZU_HORNS]),
 		"ethcolor" = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)],
 		"flavor_text" = "",
+		"flavor_portrait" = "",
+		"flavor_portrait_source" = "",
 		FEATURE_FRILLS = pick(GLOB.mutant_bodypart_list[FEATURE_FRILLS]),
 		FEATURE_HORNS = pick(GLOB.mutant_bodypart_list[FEATURE_HORNS]),
 		FEATURE_IPC_ANTENNA = pick(GLOB.mutant_bodypart_list[FEATURE_IPC_ANTENNA]),

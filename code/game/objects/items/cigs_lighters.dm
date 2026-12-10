@@ -243,8 +243,8 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(reagents.total_volume)
 		var/to_smoke = REAGENTS_METABOLISM
 		if(iscarbon(loc))
-			var/mob/living/carbon/C = loc
-			if (src == C.wear_mask) // if it's in the human/monkey mouth, transfer reagents to the mob
+			var/mob/living/carbon/smoker = loc
+			if (src == smoker.wear_mask) // if it's in the human/monkey mouth, transfer reagents to the mob
 				/*
 				* Given the amount of time the cig will last, and how often we take a hit, find the number
 				* of chems to give them each time so they'll have smoked it all by the end.
@@ -254,13 +254,13 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 				var/fraction = min(to_smoke / reagents.total_volume, 1)
 
-				reagents.expose(C, INHALE, fraction)
-				var/obj/item/organ/lungs/L = C.getorganslot(ORGAN_SLOT_LUNGS)
-				if(L && !(L.organ_flags & ORGAN_SYNTHETIC))
-					C.adjustOrganLoss(ORGAN_SLOT_LUNGS, lung_harm)
+				reagents.expose(smoker, INHALE, fraction)
+				var/obj/item/organ/lungs/lungs = smoker.getorganslot(ORGAN_SLOT_LUNGS)
+				if(lungs && !(lungs.organ_flags & ORGAN_SYNTHETIC))
+					smoker.adjustOrganLoss(ORGAN_SLOT_LUNGS, lung_harm)
 
-				var/obj/item/clothing/headwear = C.get_item_by_slot(ITEM_SLOT_HEAD)
-				if(headwear?.clothing_flags & STOPSPRESSUREDAMAGE)
+				var/obj/item/clothing/headwear = smoker.get_item_by_slot(ITEM_SLOT_HEAD)
+				if(istype(headwear) && (headwear.clothing_flags & STOPSPRESSUREDAMAGE))
 					enclosed = TRUE
 
 		if(!enclosed)
@@ -515,7 +515,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		if(ismob(loc))
 			var/mob/living/M = loc
 			to_chat(M, span_notice("Your [name] goes out."))
-			lit = 0
+			lit = FALSE
 			icon_state = icon_off
 			item_state = icon_off
 			M.update_inv_wear_mask()
@@ -558,7 +558,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	var/turf/location = get_turf(user)
 	if(lit)
 		user.visible_message(span_notice("[user] puts out [src]."), span_notice("You put out [src]."))
-		lit = 0
+		lit = FALSE
 		icon_state = icon_off
 		item_state = icon_off
 		STOP_PROCESSING(SSobj, src)
@@ -603,7 +603,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	light_power = 0.6
 	light_color = LIGHT_COLOR_FIRE
 	light_on = FALSE
-	var/lit = 0
+	var/lit = FALSE
 	var/fancy = TRUE
 	var/overlay_state
 	var/overlay_list = list(
@@ -767,7 +767,6 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(get_temperature())
 		. = span_notice("After some fiddling, [user] manages to light [A] with [src].")
 
-
 /obj/item/lighter/slime
 	name = "slime zippo"
 	desc = "A specialty zippo made from slimes and industry. Has a much hotter flame than normal."
@@ -790,6 +789,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/lighter/liz
 	name = "small blaze"
 	desc = "A little flame of your own, currently located dangerously in your mouth."
+	w_class = WEIGHT_CLASS_NORMAL
 	icon_state = "fire"
 	item_state = "fire"
 	overlay_state = "fire"
