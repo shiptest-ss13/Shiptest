@@ -5,8 +5,20 @@
 	species_traits = list(LIPS, HAIR, EMOTE_OVERLAY, MUTCOLORS)
 	inherent_traits = list(TRAIT_ANTENNAE)
 	inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID|MOB_BUG
-	mutant_bodyparts = list(FEATURE_MOTH_WINGS, FEATURE_MOTH_FLUFF, FEATURE_MOTH_MARKINGS, FEATURE_MOTH_ANTENNAE, FEATURE_MOTH_HEAD)
-	default_features = list(FEATURE_MOTH_WINGS = "Plain", FEATURE_MOTH_FLUFF = "Plain", FEATURE_MOTH_MARKINGS = "None", FEATURE_MOTH_ANTENNAE = "Plain", FEATURE_MOTH_HEAD = "Flat")
+	mutant_bodyparts = list(\
+		FEATURE_MOTH_WINGS,
+		FEATURE_MOTH_FLUFF,
+		FEATURE_MOTH_MARKINGS,
+		FEATURE_MOTH_ANTENNAE,
+		FEATURE_MOTH_HEAD,
+	)
+	default_features = list(\
+		FEATURE_MOTH_WINGS = "Plain",
+		FEATURE_MOTH_FLUFF = "Plain",
+		FEATURE_MOTH_MARKINGS = "None",
+		FEATURE_MOTH_ANTENNAE = "Plain",
+		FEATURE_MOTH_HEAD = "Flat",
+	)
 	attack_verb = "slash"
 	attack_sound = 'sound/weapons/slash.ogg'
 	miss_sound = 'sound/weapons/slashmiss.ogg'

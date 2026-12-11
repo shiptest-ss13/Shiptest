@@ -11,7 +11,10 @@
 	species_traits = list(LIPS, MUTCOLORS_PARTSONLY)
 	inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID|MOB_BUG
 	mutant_bodyparts = list(FEATURE_SPIDER_LEGS, FEATURE_SPIDER_SPINNERET)
-	default_features = list(FEATURE_SPIDER_LEGS = "Carapaced", FEATURE_SPIDER_SPINNERET = "Plain")
+	default_features = list(\
+		FEATURE_SPIDER_LEGS = "Carapaced",
+		FEATURE_SPIDER_SPINNERET = "Plain",
+	)
 	attack_verb = "slash"
 	attack_sound = 'sound/weapons/slash.ogg'
 	miss_sound = 'sound/weapons/slashmiss.ogg'

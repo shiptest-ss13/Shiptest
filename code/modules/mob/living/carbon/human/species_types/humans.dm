@@ -3,7 +3,11 @@
 	id = SPECIES_HUMAN
 	default_color = "FFFFFF"
 	species_traits = list(HAIR,FACEHAIR,LIPS,EMOTE_OVERLAY,SKINCOLORS)
-	default_features = list("mcolor" = "FFF", FEATURE_EARS = "None", FEATURE_WINGS = "None")
+	default_features = list(\
+		FEATURE_MUTANT_COLOR = "FFF",
+		FEATURE_EARS = "None",
+		FEATURE_WINGS = "None"
+	)
 	mutant_bodyparts = list(FEATURE_EARS)
 	use_skintones = TRUE
 	skinned_type = /obj/item/stack/sheet/animalhide/human

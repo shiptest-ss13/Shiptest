@@ -21,9 +21,9 @@
 	H.generic_adjective = pick_species_adjective(H)
 
 	// Mutant randomizing, doesn't affect the mob appearance unless it's the specific mutant.
-	H.dna.features["mcolor"] = random_short_color()
-	H.dna.features["mcolor2"] = random_short_color()
-	H.dna.features["ethcolor"] = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)]
+	H.dna.features[FEATURE_MUTANT_COLOR] = random_short_color()
+	H.dna.features[FEATURE_MUTANT_COLOR2] = random_short_color()
+	H.dna.features[FEATURE_ELZU_COLOR] = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)]
 	H.dna.features[FEATURE_FACE_MARKINGS] = pick(GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS])
 	H.dna.features[FEATURE_HORNS] = pick(GLOB.mutant_bodypart_list[FEATURE_HORNS])
 	H.dna.features[FEATURE_FRILLS] = pick(GLOB.mutant_bodypart_list[FEATURE_FRILLS])

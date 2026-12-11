@@ -499,7 +499,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["hairstyle_name"], hairstyle)
 	READ_FILE(S["facial_style_name"], facial_hairstyle)
 	READ_FILE(S["feature_grad_style"], features[FEATURE_HAIR_GRADIENT])
-	READ_FILE(S["feature_grad_color"], features["grad_color"])
+	READ_FILE(S["feature_grad_color"], features[FEATURE_HAIR_GRADIENT_COLOR])
 	READ_FILE(S["underwear"], underwear)
 	READ_FILE(S["underwear_color"], underwear_color)
 	READ_FILE(S["undershirt"], undershirt)
@@ -516,9 +516,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["learned_languages"], learned_languages)
 	READ_FILE(S["native_language"], native_language)
 	native_language ||= /datum/language/galactic_common
-	READ_FILE(S["feature_mcolor"], features["mcolor"])
-	READ_FILE(S["feature_mcolor2"], features["mcolor2"])
-	READ_FILE(S["feature_ethcolor"], features["ethcolor"])
+	READ_FILE(S["feature_mcolor"], features[FEATURE_MUTANT_COLOR])
+	READ_FILE(S["feature_mcolor2"], features[FEATURE_MUTANT_COLOR2])
+	READ_FILE(S["feature_ethcolor"], features[FEATURE_ELZU_COLOR])
 	READ_FILE(S["feature_moth_bodyfluff_color"], features[FEATURE_MOTH_BODYFLUFF_COLOR])
 	READ_FILE(S["feature_moth_neckfluff_color"], features[FEATURE_MOTH_FLUFF_COLOR])
 	READ_FILE(S["feature_lizard_face_markings"], features[FEATURE_FACE_MARKINGS])
@@ -590,9 +590,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		to_chat(parent, "Some of your previously selected quirks have been removed: [english_list(removed_quirks)].")
 
 	//Flavor Text
-	READ_FILE(S["feature_flavor_text"], features["flavor_text"])
-	READ_FILE(S["feature_flavor_portrait"], features["flavor_portrait"])
-	READ_FILE(S["feature_flavor_portrait_source"], features["flavor_portrait_source"])
+	READ_FILE(S["feature_flavor_text"], features[FEATURE_FLAVORTEXT])
+	READ_FILE(S["feature_flavor_portrait"], features[FEATURE_FLAVORTEXT_PORTRAIT])
+	READ_FILE(S["feature_flavor_portrait_source"], features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE])
 
 	//try to fix any outdated data if necessary
 	//preference updating will handle saving the updated data for us.
@@ -613,11 +613,11 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(!custom_names[custom_name_id])
 			custom_names[custom_name_id] = get_default_name(custom_name_id)
 
-	if(!features["mcolor"] || text2num(features["mcolor"], 16) == 0)
-		features["mcolor"] = random_color()
+	if(!features[FEATURE_MUTANT_COLOR] || text2num(features[FEATURE_MUTANT_COLOR], 16) == 0)
+		features[FEATURE_MUTANT_COLOR] = random_color()
 
-	if(!features["ethcolor"] || text2num(features["ethcolor"], 16) == 0)
-		features["ethcolor"] = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)]
+	if(!features[FEATURE_ELZU_COLOR] || text2num(features[FEATURE_ELZU_COLOR], 16) == 0)
+		features[FEATURE_ELZU_COLOR] = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)]
 
 	if(!features[FEATURE_MOTH_BODYFLUFF_COLOR] || text2num(features[FEATURE_MOTH_BODYFLUFF_COLOR], 16) == 0)
 		features[FEATURE_MOTH_BODYFLUFF_COLOR] = random_color()
@@ -660,10 +660,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	fbp					= sanitize_integer(fbp, FALSE, TRUE, FALSE)
 	height_filter		= sanitize_inlist(height_filter, GLOB.height_filters, "Normal")
 	features[FEATURE_HAIR_GRADIENT]				= sanitize_inlist(features[FEATURE_HAIR_GRADIENT], GLOB.mutant_bodypart_list[FEATURE_HAIR_GRADIENT])
-	features["grad_color"]				= sanitize_hexcolor(features["grad_color"])
-	features["mcolor"]					= sanitize_hexcolor(features["mcolor"])
-	features["mcolor2"]					= sanitize_hexcolor(features["mcolor2"])
-	features["ethcolor"]				= copytext_char(features["ethcolor"], 1, 7)
+	features[FEATURE_HAIR_GRADIENT_COLOR]				= sanitize_hexcolor(features[FEATURE_HAIR_GRADIENT_COLOR])
+	features[FEATURE_MUTANT_COLOR]					= sanitize_hexcolor(features[FEATURE_MUTANT_COLOR])
+	features[FEATURE_MUTANT_COLOR2]					= sanitize_hexcolor(features[FEATURE_MUTANT_COLOR2])
+	features[FEATURE_ELZU_COLOR]				= copytext_char(features[FEATURE_ELZU_COLOR], 1, 7)
 	features[FEATURE_MOTH_BODYFLUFF_COLOR]	= sanitize_hexcolor(features[FEATURE_MOTH_BODYFLUFF_COLOR])
 	features[FEATURE_FACE_MARKINGS]			= sanitize_inlist(features[FEATURE_FACE_MARKINGS], GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS])
 	features[FEATURE_HORNS]					= sanitize_inlist(features[FEATURE_HORNS], GLOB.mutant_bodypart_list[FEATURE_HORNS])
@@ -693,9 +693,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	features[FEATURE_VOX_HEAD_QUILLS]			= sanitize_inlist(features[FEATURE_VOX_HEAD_QUILLS], GLOB.mutant_bodypart_list[FEATURE_VOX_HEAD_QUILLS], "None")
 	features[FEATURE_VOX_NECK_QUILLS]			= sanitize_inlist(features[FEATURE_VOX_NECK_QUILLS], GLOB.mutant_bodypart_list[FEATURE_VOX_NECK_QUILLS], "None")
 	features[FEATURE_ELZU_HORNS]				= sanitize_inlist(features[FEATURE_ELZU_HORNS], GLOB.mutant_bodypart_list[FEATURE_ELZU_HORNS])
-	features["flavor_text"]				= sanitize_text(features["flavor_text"], initial(features["flavor_text"]))
-	features["flavor_portrait"]			= sanitize_text(features["flavor_portrait"], initial(features["flavor_portrait"]))
-	features["flavor_portrait_source"]	= sanitize_text(features["flavor_portrait_source"], initial(features["flavor_portrait_source"]))
+	features[FEATURE_FLAVORTEXT]				= sanitize_text(features[FEATURE_FLAVORTEXT], initial(features[FEATURE_FLAVORTEXT]))
+	features[FEATURE_FLAVORTEXT_PORTRAIT]			= sanitize_text(features[FEATURE_FLAVORTEXT_PORTRAIT], initial(features[FEATURE_FLAVORTEXT_PORTRAIT]))
+	features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]	= sanitize_text(features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE], initial(features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]))
 
 	all_quirks = SANITIZE_LIST(all_quirks)
 
@@ -721,7 +721,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["age"]							, age)
 	WRITE_FILE(S["hair_color"]					, hair_color)
 	WRITE_FILE(S["facial_hair_color"]			, facial_hair_color)
-	WRITE_FILE(S["feature_grad_color"]			, features["grad_color"])
+	WRITE_FILE(S["feature_grad_color"]			, features[FEATURE_HAIR_GRADIENT_COLOR])
 	WRITE_FILE(S["eye_color"]					, eye_color)
 	WRITE_FILE(S["skin_tone"]					, skin_tone)
 	WRITE_FILE(S["hairstyle_name"]				, hairstyle)
@@ -742,9 +742,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["custom_limbs"]				, custom_limbs)
 	WRITE_FILE(S["learned_languages"]			, learned_languages)
 	WRITE_FILE(S["native_language"]				, native_language)
-	WRITE_FILE(S["feature_mcolor"]				, features["mcolor"])
-	WRITE_FILE(S["feature_mcolor2"]				, features["mcolor2"])
-	WRITE_FILE(S["feature_ethcolor"]			, features["ethcolor"])
+	WRITE_FILE(S["feature_mcolor"]				, features[FEATURE_MUTANT_COLOR])
+	WRITE_FILE(S["feature_mcolor2"]				, features[FEATURE_MUTANT_COLOR2])
+	WRITE_FILE(S["feature_ethcolor"]			, features[FEATURE_ELZU_COLOR])
 	WRITE_FILE(S["feature_moth_bodyfluff_color"], features[FEATURE_MOTH_BODYFLUFF_COLOR])
 	WRITE_FILE(S["feature_moth_neckfluff_color"], features[FEATURE_MOTH_FLUFF_COLOR])
 	WRITE_FILE(S["feature_lizard_face_markings"], features[FEATURE_FACE_MARKINGS])
@@ -781,9 +781,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["fbp"]							, fbp)
 
 	//Flavor text
-	WRITE_FILE(S["feature_flavor_text"]			, features["flavor_text"])
-	WRITE_FILE(S["feature_flavor_portrait"]		, features["flavor_portrait"])
-	WRITE_FILE(S["feature_flavor_portrait_source"]	, features["flavor_portrait_source"])
+	WRITE_FILE(S["feature_flavor_text"]			, features[FEATURE_FLAVORTEXT])
+	WRITE_FILE(S["feature_flavor_portrait"]		, features[FEATURE_FLAVORTEXT_PORTRAIT])
+	WRITE_FILE(S["feature_flavor_portrait_source"]	, features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE])
 
 	//Custom names
 	for(var/custom_name_id in GLOB.preferences_custom_names)

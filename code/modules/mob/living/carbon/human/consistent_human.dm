@@ -15,9 +15,9 @@
 	facial_hair_color = hair_color
 	eye_color = color_from_seed(copytext(seed, 3, 9))
 
-	dna.features["mcolor"] = color_from_seed(copytext(seed, 1, 9))
-	dna.features["mcolor2"] = color_from_seed(copytext(seed, 2, 10))
-	dna.features["ethcolor"] = color_from_seed(copytext(seed, 3, 11))
+	dna.features[FEATURE_MUTANT_COLOR] = color_from_seed(copytext(seed, 1, 9))
+	dna.features[FEATURE_MUTANT_COLOR2] = color_from_seed(copytext(seed, 2, 10))
+	dna.features[FEATURE_ELZU_COLOR] = color_from_seed(copytext(seed, 3, 11))
 
 	dna.features[FEATURE_FACE_MARKINGS] = GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS[hex2num(copytext(seed, 3, 4)) % length(GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS]) + 1]]
 	dna.features[FEATURE_HORNS] = GLOB.mutant_bodypart_list[FEATURE_HORNS[hex2num(copytext(seed, 4, 5)) % length(GLOB.mutant_bodypart_list[FEATURE_HORNS]) + 1]]

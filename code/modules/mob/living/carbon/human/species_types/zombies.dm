@@ -1,5 +1,7 @@
 #define REGENERATION_DELAY 60  // After taking damage, how long it takes for automatic regeneration to begin
 
+//re:cruft; i dont hate the idea of zombies, but the implmentation here is pretty terrible, i assume since it was named 'memezombie', i dont think it was meant to be very good either
+//could probably be remooved at some point
 /datum/species/zombie
 	// 1spooky
 	name = "\improper High-Functioning Zombie"

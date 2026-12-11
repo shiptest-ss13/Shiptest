@@ -1323,12 +1323,12 @@
 		flavor_text_html = "<div width=50%>[flavor_text_html]</div><img src='[new_portrait]' style='float: right' width=50%></img>"
 
 	if(dna)
-		dna.features["flavor_text"] = flavor_text
-		dna.features["flavor_portrait"] = new_portrait
+		dna.features[FEATURE_FLAVORTEXT] = flavor_text
+		dna.features[FEATURE_FLAVORTEXT_PORTRAIT] = new_portrait
 		dna.features["flavor_source"] = new_source
 
 /mob/living/carbon/proc/flavor_text_callback(user, new_text)
-	set_flavor_text(new_text, dna.features["flavor_portrait"], dna.features["flavor_source"])
+	set_flavor_text(new_text, dna.features[FEATURE_FLAVORTEXT_PORTRAIT], dna.features["flavor_source"])
 
 /mob/living/carbon/verb/change_flavor_text()
 	set name = "Change Flavor Text"

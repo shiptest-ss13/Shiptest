@@ -269,7 +269,7 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 #define FEATURE_VOX_NECK_QUILLS "vox_neck_quills"
 #define FEATURE_ELZU_HORNS "elzu_horns"
 
-//not used by sprite accessories, mainly for organizing savefiles
+//not used by sprite accessories directly, mainly for organizing savefiles
 
 #define FEATURE_MOTH_BODYFLUFF_COLOR "moth_bodyfluff_color"
 #define FEATURE_MOTH_WINGS_COLOR "moth_wings_color"
@@ -277,7 +277,13 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 #define FEATURE_MOTH_MARKINGS_COLOR	"moth_markings_color"
 #define FEATURE_MOTH_ANTENNAE_COLOR	"moth_antennae_color"
 
+#define FEATURE_ELZU_COLOR "ethcolor"
+#define FEATURE_HAIR_GRADIENT_COLOR "grad_color"
 
-//todo
+//do note this is called something different depending on the part of code taht calls it, beware
 #define FEATURE_MUTANT_COLOR "mcolor"
 #define FEATURE_MUTANT_COLOR2 "mcolor2"
+
+#define FEATURE_FLAVORTEXT "flavor_text"
+#define FEATURE_FLAVORTEXT_PORTRAIT "flavor_portrait"
+#define FEATURE_FLAVORTEXT_PORTRAIT_SOURCE "flavor_portrait_source"

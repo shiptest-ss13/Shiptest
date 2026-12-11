@@ -86,11 +86,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/datum/species/pref_species = new /datum/species/human()	//Mutant race
 	var/species_looking_at = "human"	 //used as a helper to keep track of in the species select thingy
 	var/list/features = list(
-							"mcolor" = "FFF",
-							"mcolor2" = "FFF",
+							FEATURE_MUTANT_COLOR = "FFF",
+							FEATURE_MUTANT_COLOR2 = "FFF",
 							FEATURE_HAIR_GRADIENT = "None",
-							"grad_color" = "FFF",
-							"ethcolor" = "9c3030",
+							FEATURE_HAIR_GRADIENT_COLOR = "FFF",
+							FEATURE_ELZU_COLOR = "9c3030",
 							FEATURE_MOTH_BODYFLUFF_COLOR = "ECCF8C",
 							FEATURE_FACE_MARKINGS = "None",
 							FEATURE_HORNS = "None",
@@ -113,7 +113,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							FEATURE_SPIDER_MANDIBLES = "Plain",
 							FEATURE_IPC_SCREEN = "Blue",
 							FEATURE_IPC_ANTENNA = "None",
-							FEATURE_IPC_CHASSIS = "Morpheus Cyberkinetics (Custom)",
+							FEATURE_IPC_CHASSIS = "Custom Unplated",
 							FEATURE_IPC_BRAIN = "Posibrain",
 							FEATURE_KEPORI_FEATHERS = "None",
 							FEATURE_KEPORI_BODY_FEATHERS = "None",
@@ -122,9 +122,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							FEATURE_VOX_HEAD_QUILLS = "Plain",
 							FEATURE_VOX_NECK_QUILLS = "Plain",
 							FEATURE_ELZU_HORNS = "None",
-							"flavor_text" = "",
-							"flavor_portrait" = "",
-							"flavor_portrait_source" = ""
+							FEATURE_FLAVORTEXT = "",
+							FEATURE_FLAVORTEXT_PORTRAIT = "",
+							FEATURE_FLAVORTEXT_PORTRAIT_SOURCE = ""
 						)
 	var/height_filter = "Normal"
 	var/list/randomise = list(
@@ -379,14 +379,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 			dat += "<br><b>Flavor Text: </b>"
 			var/flavortext = "\[...\]"
-			if(length(features["flavor_text"]) > 40)
-				flavortext = copytext_char(features["flavor_text"], 1, 37) + "..."
-			else if(length(features["flavor_text"]))
-				flavortext = features["flavor_text"]
+			if(length(features[FEATURE_FLAVORTEXT]) > 40)
+				flavortext = copytext_char(features[FEATURE_FLAVORTEXT], 1, 37) + "..."
+			else if(length(features[FEATURE_FLAVORTEXT]))
+				flavortext = features[FEATURE_FLAVORTEXT]
 			dat += "<a href='byond://?_src_=prefs;preference=flavor_text;task=input'>[flavortext]</a>"
 
 			dat += "<br><b>Portrait:</b>"
-			var/portrait_text = length(features["flavor_portrait"]) ? "\[Image by [features["flavor_portrait_source"]]\]" : "\[Unset\]"
+			var/portrait_text = length(features[FEATURE_FLAVORTEXT_PORTRAIT]) ? "\[Image by [features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]]\]" : "\[Unset\]"
 			dat += "<a href='byond://?_src_=prefs;preference=flavor_portrait;task=input'>[portrait_text]</a>"
 
 			dat += "<br><br><b>Special Names:</b><BR>"
@@ -495,14 +495,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			// Everyone gets mutant colors now.
 			dat += "<h3>Mutant Colors</h3>"
 
-			dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color;task=input'>Change</a><BR>"
-			dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+			dat += "<span style='border: 1px solid #161616; background-color: #[features[FEATURE_MUTANT_COLOR]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color;task=input'>Change</a><BR>"
+			dat += "<span style='border: 1px solid #161616; background-color: #[features[FEATURE_MUTANT_COLOR2]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 			if(istype(pref_species, /datum/species/elzuose)) //not the best thing to do tbf but I dont know whats better.
 
 				dat += "<h3>Elzuosa Color</h3>"
 
-				dat += "<span style='border: 1px solid #161616; background-color: #[features["ethcolor"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=color_ethereal;task=input'>Change</a><BR>"
+				dat += "<span style='border: 1px solid #161616; background-color: #[features[FEATURE_ELZU_COLOR]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=color_ethereal;task=input'>Change</a><BR>"
 
 			if(istype(pref_species, /datum/species/moth))
 
@@ -540,7 +540,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				dat += "<a href='byond://?_src_=prefs;preference=previous_hair_gradient_style;task=input'>&lt;</a> <a href='byond://?_src_=prefs;preference=next_hair_gradient_style;task=input'>&gt;</a><BR>"
 
-				dat += "<span style='border:1px solid #161616; background-color: #[features["grad_color"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair_gradient;task=input'>Change</a>"
+				dat += "<span style='border:1px solid #161616; background-color: #[features[FEATURE_HAIR_GRADIENT_COLOR]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=hair_gradient;task=input'>Change</a>"
 
 			if(FACEHAIR in pref_species.species_traits)
 
@@ -798,7 +798,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				dat += "<h3>Head Feathers</h3>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_head_feathers;task=input'>[features[FEATURE_KEPORI_HEAD_FEATHERS]]</a><BR>"
-				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+				dat += "<span style='border:1px solid #161616; background-color: #[features[FEATURE_MUTANT_COLOR2]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
@@ -811,7 +811,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				dat += "<h3>Body Feathers</h3>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_body_feathers;task=input'>[features[FEATURE_KEPORI_BODY_FEATHERS]]</a><BR>"
-				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+				dat += "<span style='border:1px solid #161616; background-color: #[features[FEATURE_MUTANT_COLOR2]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
@@ -824,7 +824,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				dat += "<h3>Tail Feathers</h3>"
 				dat += "<a href='byond://?_src_=prefs;preference=kepori_tail_feathers;task=input'>[features[FEATURE_KEPORI_TAIL_FEATHERS]]</a><BR>"
-				dat += "<span style='border:1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+				dat += "<span style='border:1px solid #161616; background-color: #[features[FEATURE_MUTANT_COLOR2]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
 
 				mutant_category++
 				if(mutant_category >= MAX_MUTANT_ROWS)
@@ -1674,9 +1674,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				pref_species = new newtype()
 				custom_limbs = sanitize_custom_limbs(custom_limbs, TRUE)
 				//Now that we changed our species, we must verify that the mutant colour is still allowed.
-				var/temp_hsv = RGBtoHSV(features["mcolor"])
-				if(text2num(features["mcolor"], 16) == 0  || (!(MUTCOLORS_PARTSONLY in pref_species.species_traits) && ReadHSV(temp_hsv)[3] < ReadHSV("#191919")[3]))
-					features["mcolor"] = pref_species.default_color
+				var/temp_hsv = RGBtoHSV(features[FEATURE_MUTANT_COLOR])
+				if(text2num(features[FEATURE_MUTANT_COLOR], 16) == 0  || (!(MUTCOLORS_PARTSONLY in pref_species.species_traits) && ReadHSV(temp_hsv)[3] < ReadHSV("#191919")[3]))
+					features[FEATURE_MUTANT_COLOR] = pref_species.default_color
 				user << browse(null, "window=speciespick")
 				ShowChoices(user)
 				age = rand(pref_species.species_age_min, pref_species.species_age_max)
@@ -1845,13 +1845,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(new_age)
 						age = clamp(round(text2num(new_age)), pref_species.species_age_min, pref_species.species_age_max)
 
-				if("flavor_text")
-					tgui_markdown(user, "Flavor Text", CALLBACK(src, PROC_REF(set_flavortext)), features["flavor_text"], MAX_FLAVOR_LEN, "A snippet of text shown when others examine you, describing what you may look like. This can also be used for OOC notes. The first line (up to 100 characters) will be shown directly on examine, while the rest will need to be opened in a separate window.", "Enter flavortext for [real_name].")
+				if(FEATURE_FLAVORTEXT)
+					tgui_markdown(user, "Flavor Text", CALLBACK(src, PROC_REF(set_flavortext)), features[FEATURE_FLAVORTEXT], MAX_FLAVOR_LEN, "A snippet of text shown when others examine you, describing what you may look like. This can also be used for OOC notes. The first line (up to 100 characters) will be shown directly on examine, while the rest will need to be opened in a separate window.", "Enter flavortext for [real_name].")
 					//Async prompt so no need to refresh
 					return TRUE
 
-				if("flavor_portrait")
-					var/url = input(user, "A URL to an image that will be shown when others examine you.", "Flavor Portrait", features["flavor_portrait"]) as text|null
+				if(FEATURE_FLAVORTEXT_PORTRAIT)
+					var/url = input(user, "A URL to an image that will be shown when others examine you.", "Flavor Portrait", features[FEATURE_FLAVORTEXT_PORTRAIT]) as text|null
 					if(isnull(url))
 						return
 
@@ -1859,11 +1859,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						alert(user, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Gyazo or imgbb.")
 						return
 
-					features["flavor_portrait"] = url
-					var/source = input(user, "The name of the artist or other source for the specified image.", "Flavor Portrait", features["flavor_portrait_source"]) as text|null
+					features[FEATURE_FLAVORTEXT_PORTRAIT] = url
+					var/source = input(user, "The name of the artist or other source for the specified image.", "Flavor Portrait", features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]) as text|null
 					if(isnull(source))
 						return
-					features["flavor_portrait_source"] = source
+					features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE] = source
 
 				if("hair")
 					var/new_hair = input(user, "Choose your character's hair colour:", "Character Preference","#"+hair_color) as color|null
@@ -1912,9 +1912,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						facial_hairstyle = previous_list_item(facial_hairstyle, GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE])
 
 				if("hair_gradient")
-					var/new_hair_gradient_color = input(user, "Choose your character's hair gradient colour:", "Character Preference","#"+features["grad_color"]) as color|null
+					var/new_hair_gradient_color = input(user, "Choose your character's hair gradient colour:", "Character Preference","#"+features[FEATURE_HAIR_GRADIENT_COLOR]) as color|null
 					if(new_hair_gradient_color)
-						features["grad_color"] = sanitize_hexcolor(new_hair_gradient_color)
+						features[FEATURE_HAIR_GRADIENT_COLOR] = sanitize_hexcolor(new_hair_gradient_color)
 
 				if("hair_gradient_style")
 					var/new_gradient_style
@@ -1975,24 +1975,24 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 
 				if("mutant_color")
-					var/new_mutantcolor = input(user, "Choose your character's primary alien/mutant color:", "Character Preference","#" + features["mcolor"]) as color|null
+					var/new_mutantcolor = input(user, "Choose your character's primary alien/mutant color:", "Character Preference","#" + features[FEATURE_MUTANT_COLOR]) as color|null
 					if(new_mutantcolor)
 						var/temp_hsv = RGBtoHSV(new_mutantcolor)
 						if(new_mutantcolor == "#000000")
-							features["mcolor"] = pref_species.default_color
+							features[FEATURE_MUTANT_COLOR] = pref_species.default_color
 						else if((MUTCOLORS_PARTSONLY in pref_species.species_traits) || ReadHSV(temp_hsv)[3] >= ReadHSV("#191919")[3]) // mutantcolors must be bright, but only if they affect the skin
-							features["mcolor"] = sanitize_hexcolor(new_mutantcolor)
+							features[FEATURE_MUTANT_COLOR] = sanitize_hexcolor(new_mutantcolor)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
 				if("mutant_color_2")
-					var/new_mutantcolor = input(user, "Choose your character's secondary alien/mutant color:", "Character Preference","#" + features["mcolor2"]) as color|null
+					var/new_mutantcolor = input(user, "Choose your character's secondary alien/mutant color:", "Character Preference","#" + features[FEATURE_MUTANT_COLOR2]) as color|null
 					if(new_mutantcolor)
 						var/temp_hsv = RGBtoHSV(new_mutantcolor)
 						if(new_mutantcolor == "#000000")
-							features["mcolor2"] = pref_species.default_color
+							features[FEATURE_MUTANT_COLOR2] = pref_species.default_color
 						else if((MUTCOLORS_PARTSONLY in pref_species.species_traits) || ReadHSV(temp_hsv)[3] >= ReadHSV("#191919")[3]) // mutantcolors must be bright, but only if they affect the skin
-							features["mcolor2"] = sanitize_hexcolor(new_mutantcolor)
+							features[FEATURE_MUTANT_COLOR2] = sanitize_hexcolor(new_mutantcolor)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
@@ -2008,11 +2008,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
 				if("color_ethereal")
-					var/new_etherealcolor = input(user, "Choose your elzuose color:", "Character Preference","#"+features["ethcolor"]) as color|null
+					var/new_etherealcolor = input(user, "Choose your elzuose color:", "Character Preference","#"+features[FEATURE_ELZU_COLOR]) as color|null
 					if(new_etherealcolor)
 						var/temp_hsv = RGBtoHSV(new_etherealcolor)
 						if(ReadHSV(temp_hsv)[3] >= ReadHSV("#505050")[3]) // elzu colors should be bright
-							features["ethcolor"] = sanitize_hexcolor(new_etherealcolor)
+							features[FEATURE_ELZU_COLOR] = sanitize_hexcolor(new_etherealcolor)
 						else
 							to_chat(user, span_danger("Invalid color. Your color is not bright enough."))
 
@@ -2785,7 +2785,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	else
 		REMOVE_TRAIT(character, TRAIT_USE_PROSTHETIC, ROUNDSTART_TRAIT)
 
-	character.set_flavor_text(features["flavor_text"], features["flavor_portrait"], features["flavor_portrait_source"]) //Let's update their flavor_text at least initially
+	character.set_flavor_text(features[FEATURE_FLAVORTEXT], features[FEATURE_FLAVORTEXT_PORTRAIT], features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]) //Let's update their flavor_text at least initially
 
 	if(loadout) //I have been told not to do this because it's too taxing on performance, but hey, I did it anyways! //I hate you old me //don't be mean
 		for(var/gear in equipped_gear)
@@ -2858,7 +2858,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	character.generic_adjective = generic_adjective
 	character.hair_color = hair_color
 	character.facial_hair_color = facial_hair_color
-	character.grad_color = features["grad_color"]
+	character.grad_color = features[FEATURE_HAIR_GRADIENT_COLOR]
 
 	character.hairstyle = hairstyle
 	character.facial_hairstyle = facial_hairstyle
@@ -2920,7 +2920,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 /datum/preferences/proc/set_flavortext(user, result)
 	//Only prompt them if they had flavor text to begin with
-	if(!result && (!features["flavor_text"] || tgui_alert(user, "Are you sure you want to clear your flavour text?", "Character Preference", list("Yes", "No")) != "Yes"))
+	if(!result && (!features[FEATURE_FLAVORTEXT] || tgui_alert(user, "Are you sure you want to clear your flavour text?", "Character Preference", list("Yes", "No")) != "Yes"))
 		return
-	features["flavor_text"] = result
+	features[FEATURE_FLAVORTEXT] = result
 	ShowChoices(user)

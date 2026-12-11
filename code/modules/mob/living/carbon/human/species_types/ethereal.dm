@@ -75,7 +75,7 @@
 	if(!ishuman(_carbon))
 		return
 	var/mob/living/carbon/human/ethereal = _carbon
-	default_color = "#[ethereal.dna.features["ethcolor"]]"
+	default_color = "#[ethereal.dna.features[FEATURE_ELZU_COLOR]]"
 	RegisterSignal(ethereal, COMSIG_ATOM_EMP_ACT, PROC_REF(on_emp_act))
 	ethereal_light = ethereal.mob_light()
 	spec_updatehealth(ethereal)
@@ -85,7 +85,7 @@
 	RegisterSignal(ethereal, COMSIG_MOVABLE_MOVED, PROC_REF(uproot))
 
 	//The following code is literally only to make admin-spawned ethereals not be black.
-	_carbon.dna.features["mcolor"] = _carbon.dna.features["ethcolor"] //Ethcolor and Mut color are both dogshit and will be replaced
+	_carbon.dna.features[FEATURE_MUTANT_COLOR] = _carbon.dna.features[FEATURE_ELZU_COLOR] //Ethcolor and Mut color are both dogshit and will be replaced
 	var/obj/item/bodypart/body_part
 	for(var/zone in _carbon.bodyparts)
 		body_part = _carbon.bodyparts[zone]

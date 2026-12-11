@@ -53,7 +53,7 @@
 	destination.dna.real_name = real_name
 	destination.dna.temporary_mutations = temporary_mutations.Copy()
 	//Update the flavor_text to use new dna text
-	destination.set_flavor_text(destination.dna.features["flavor_text"], destination.dna.features["portrait_url"], destination.dna.features["portrait_source"])
+	destination.set_flavor_text(destination.dna.features[FEATURE_FLAVORTEXT], destination.dna.features["portrait_url"], destination.dna.features["portrait_source"])
 	if(transfer_SE)
 		destination.dna.mutation_index = mutation_index
 		destination.dna.default_mutation_genes = default_mutation_genes
@@ -367,7 +367,7 @@
 	if(newfeatures)
 		dna.features = newfeatures
 		//Update the flavor_text to use new dna text
-		set_flavor_text(dna.features["flavor_text"], dna.features["portrait_url"], dna.features["portrait_source"])
+		set_flavor_text(dna.features[FEATURE_FLAVORTEXT], dna.features["portrait_url"], dna.features["portrait_source"])
 
 	if(mrace)
 		var/datum/species/newrace = new mrace.type

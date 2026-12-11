@@ -6,8 +6,19 @@
 	species_traits = list(HAIR,NOTRANSSTING,NO_DNA_COPY,NOZOMBIE,MUTCOLORS,REVIVESBYHEALING,NOHUSK,NOMOUTH) //all of these + whatever we inherit from the real species
 	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_USE_PROSTHETIC,TRAIT_VIRUSIMMUNE,TRAIT_NOBREATH,TRAIT_RADIMMUNE,TRAIT_GENELESS,TRAIT_LIMBATTACHMENT,)
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
-	mutant_bodyparts = list(FEATURE_IPC_SCREEN, FEATURE_IPC_ANTENNA, FEATURE_IPC_CHASSIS, FEATURE_IPC_BRAIN)
-	default_features = list("mcolor" = "#7D7D7D", FEATURE_IPC_SCREEN = "Static", FEATURE_IPC_ANTENNA = "None", FEATURE_IPC_CHASSIS = "Morpheus Cyberkinetics (Custom)", FEATURE_IPC_BRAIN = "Posibrain")
+	mutant_bodyparts = list(\
+		FEATURE_IPC_SCREEN,
+		FEATURE_IPC_ANTENNA,
+		FEATURE_IPC_CHASSIS,
+		FEATURE_IPC_BRAIN
+	)
+	default_features = list(\
+		FEATURE_MUTANT_COLOR = "#7D7D7D",
+		FEATURE_IPC_SCREEN = "Static",
+		FEATURE_IPC_ANTENNA = "None",
+		FEATURE_IPC_CHASSIS = "Custom Unplated",
+		FEATURE_IPC_BRAIN = "Posibrain"
+	)
 	meat = /obj/item/stack/sheet/plasteel{amount = 5}
 	skinned_type = /obj/item/stack/sheet/metal{amount = 10}
 	exotic_bloodtype = "Coolant"

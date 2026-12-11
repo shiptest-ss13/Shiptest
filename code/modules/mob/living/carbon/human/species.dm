@@ -556,7 +556,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(!forced_colour)
 				if(hair_color)
 					if(hair_color == "mutcolor")
-						facial_overlay.color = "#" + H.dna.features["mcolor"]
+						facial_overlay.color = "#" + H.dna.features[FEATURE_MUTANT_COLOR]
 					else if(hair_color == "fixedmutcolor")
 						facial_overlay.color = "#[fixed_mut_color]"
 					else
@@ -600,7 +600,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				if(!forced_colour)
 					if(hair_color)
 						if(hair_color == "mutcolor")
-							hair_overlay.color = "#" + H.dna.features["mcolor"]
+							hair_overlay.color = "#" + H.dna.features[FEATURE_MUTANT_COLOR]
 						else if(hair_color == "fixedmutcolor")
 							hair_overlay.color = "#[fixed_mut_color]"
 						else
@@ -944,9 +944,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
 							else
-								accessory_overlay.color = "#[H.dna.features["mcolor"]]"
+								accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 						if(MUTCOLORS_SECONDARY)
-							accessory_overlay.color = "#[H.dna.features["mcolor2"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR2]]"
 						if(SKINCOLORS)
 							accessory_overlay.color = "#[(skintone2hex(H.skin_tone))]"
 						if(NECKFLUFFCOLORS)
@@ -962,7 +962,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 						if(HAIR)
 							if(hair_color == "mutcolor")
-								accessory_overlay.color = "#[H.dna.features["mcolor"]]"
+								accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 							else if(hair_color == "fixedmutcolor")
 								accessory_overlay.color = "#[fixed_mut_color]"
 							else
@@ -984,7 +984,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 				if(bodypart_sprite.center)
 					primary_color_overlay_mut = center_image(primary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
-				primary_color_overlay_mut.color = "#[H.dna.features["mcolor"]]"
+				primary_color_overlay_mut.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 				standing += primary_color_overlay_mut
 
 			if(bodypart_sprite.secondary_color_overlay)
@@ -996,7 +996,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 				if(bodypart_sprite.center)
 					secondary_color_overlay_mut = center_image(secondary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
-				secondary_color_overlay_mut.color = "#[H.dna.features["mcolor2"]]"
+				secondary_color_overlay_mut.color = "#[H.dna.features[FEATURE_MUTANT_COLOR2]]"
 				standing += secondary_color_overlay_mut
 
 		H.overlays_standing[layer] = standing.Copy()

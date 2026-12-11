@@ -15,41 +15,6 @@
 	conversion in savefile.dm
 */
 
-//Roundstart argument builds a specific list for roundstart parts where some parts may be locked
-/proc/init_sprite_accessory_subtypes(prototype, list/L, list/male, list/female, roundstart = FALSE)
-	if(!istype(L))
-		L = list()
-	if(!istype(male))
-		male = list()
-	if(!istype(female))
-		female = list()
-
-	for(var/datum/sprite_accessory/path as anything in subtypesof(prototype))
-		if(roundstart)
-			var/datum/sprite_accessory/P = path
-			if(initial(P.locked))
-				continue
-
-		if(!path::name)
-			continue
-
-		var/datum/sprite_accessory/D = new path()
-
-		if(D.icon_state)
-			L[D.name] = D
-		else
-			L += D.name
-
-		switch(D.gender)
-			if(MALE)
-				male += D.name
-			if(FEMALE)
-				female += D.name
-			else
-				male += D.name
-				female += D.name
-	return L
-
 /datum/sprite_accessory
 
 	/// The icon file the accessory is located in
@@ -60,11 +25,12 @@
 	var/name
 	/// Determines if the accessory will be skipped or included in random hair generations
 	var/gender = NEUTER
-	///TODO: remove Does this look different depending on gender?
+	/// Does this look different depending on gender? Generally should be set to null, this is kept for compatablity
 	var/gender_specific
 
 	/// (UNDERWEAR ONLY) If true, ignores color preferences for this article of underwear, used for pre-colored sprites
-	// TODO: not really a todo, can't underwear just use the same color_src system...?
+	// it may occur to you this isn't really needed when color_src is RIGHT THERE
+	// AND WE COULD JUST USE THAT INSTEAD, but for compatablity reasons we will keep this affront to god
 	var/use_static
 
 	/// This is the species feature that this accessory will get its color from.
@@ -77,7 +43,8 @@
 	/// Decides if this sprite has a overlay that uses the secondary mutant color. This is seperate from color_src, so this allows for bicolored parts.
 	var/secondary_color_overlay
 
-	var/locked = FALSE					//Is this part locked from roundstart selection? Used for parts that apply effects
+	/// Is this part locked from roundstart selection? Meant for parts that apply buffs (eg. big wings that float you) but is not commonly used in practice
+	var/locked = FALSE
 
 	/// Our text id for our feature, eg 'moth_markings'. If set, it appears in the category with any species that has the category set in mutant_bodyparts,
 	// Or if the 'have_all_features' var is set, which should be only usable for testing (or bus, go figure)

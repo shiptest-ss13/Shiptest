@@ -1042,7 +1042,7 @@
 	switch(random)
 		if(1)
 			to_chat(user, span_danger("Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a dragon without the cool abilities."))
-			H.dna.features = list("mcolor" = "A02720", FEATURE_FACE_MARKINGS = "None", FEATURE_HORNS = "Curled", FEATURE_EARS = "None", FEATURE_WINGS = "None", FEATURE_FRILLS = "None", FEATURE_SPINES = "Long", FEATURE_BODY_MARKINGS = "Dark Tiger Body")
+			H.dna.features = list(FEATURE_MUTANT_COLOR = "A02720", FEATURE_FACE_MARKINGS = "None", FEATURE_HORNS = "Curled", FEATURE_EARS = "None", FEATURE_WINGS = "None", FEATURE_FRILLS = "None", FEATURE_SPINES = "Long", FEATURE_BODY_MARKINGS = "Dark Tiger Body")
 			H.eye_color = "fee5a3"
 			H.set_species(/datum/species/lizard)
 		if(2)
