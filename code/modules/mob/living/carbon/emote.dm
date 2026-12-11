@@ -558,12 +558,12 @@
 
 /obj/item/hand
 	name = "hand"
-	desc = "It's your own open hand. You could <b>help</b> someone up, <b>offer</b> a high five, or <b>harmfully</b> slap them."
+	desc = "It's your own open hand. You could <b>help</b> someone up, <b>harmfully</b> slap them, or <b>offer</b> a high five. You could also prank someone by switching off from your active hand while offering a high five..."
 	icon_state = "latexballon"
 	item_state = "nothing"
 	force = 0
 	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM | NOBLUDGEON
 
 	var/mob/living/carbon/owner
 	var/atom/movable/screen/alert/help_up_hand/help_up_alert
