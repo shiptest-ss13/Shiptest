@@ -337,6 +337,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
  * * taker - The person receiving the alert
  * * offerer - The person giving the alert and item
  * * receiving - The item being given by the offerer
+ * * offerer_status - The status effect that threw this alert
  */
 /atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving, datum/status_effect/offering/offerer_status)
 	name = "[offerer] is offering [receiving]"
