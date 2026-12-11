@@ -190,6 +190,8 @@
 	var/obj/item/offered_item
 	/// The type of alert given to people when offered, in case you need to override some behavior (like for high-fives)
 	var/give_alert_type = /atom/movable/screen/alert/give
+	/// world.time used to keep track of how long nobody has been nearby while we're offering
+	var/nobody_around_time = 0
 
 /datum/status_effect/offering/on_creation(mob/living/new_owner, obj/item/offer, give_alert_override)
 	. = ..()
@@ -221,10 +223,15 @@
 		if(LAZYFIND(possible_takers, possible_taker) || !owner.CanReach(possible_taker) || possible_taker.is_incapacitated() || !possible_taker.can_hold_items())
 			continue
 		register_candidate(possible_taker)
+		nobody_around_time = 0
 
 	if(!possible_takers && !QDELING(src)) // no one around
-		to_chat(owner, span_warning("There's no one nearby. You stop offering [offered_item]."))
-		qdel(src)
+		if(!nobody_around_time)
+			nobody_around_time = world.time
+
+		else if(world.time - nobody_around_time >= 5 SECONDS)
+			to_chat(owner, span_warning("There's no one nearby. You stop offering [offered_item]."))
+			qdel(src)
 
 /// Unregister all possible takers
 /datum/status_effect/offering/proc/clear_candidates()
