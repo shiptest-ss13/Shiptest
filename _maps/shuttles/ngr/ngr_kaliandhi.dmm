@@ -66,7 +66,9 @@
 	dir = 4
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/meter/atmos/layer2,
+/obj/machinery/meter/atmos/layer2{
+	name = "distribution loop meter"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "ao" = (
@@ -156,11 +158,15 @@
 /obj/machinery/camera/autoname/directional/east{
 	network = list("ngr_kali")
 	},
-/obj/structure/tank_dispenser,
 /obj/effect/turf_decal/industrial/outline{
 	color = "#791500"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/suit_storage_unit/inherit/industrial,
+/obj/item/clothing/head/helmet/space/syndicate/ngr,
+/obj/item/clothing/mask/gas/syndicate,
+/obj/item/tank/internals/oxygen,
+/obj/item/clothing/suit/space/syndicate/ngr,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "aM" = (
@@ -353,6 +359,14 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/industrial/warning/orange,
+/obj/effect/turf_decal/siding/thinplating/dark,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
 "bT" = (
@@ -501,27 +515,6 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/corner/opaque/red/half,
-/obj/machinery/firealarm/directional/north{
-	pixel_x = -7;
-	pixel_y = 32
-	},
-/obj/machinery/button/door{
-	id = "kali_eng_shut";
-	name = "Engineering Shutters";
-	pixel_x = 4;
-	pixel_y = 23
-	},
-/obj/machinery/computer/atmos_control/external/kaliandhi{
-	icon_state = "computer-left"
-	},
-/obj/item/desk_flag/ngr{
-	pixel_x = 12;
-	pixel_y = 19
-	},
-/obj/item/clothing/head/beret/eng/hazard{
-	pixel_x = -9;
-	pixel_y = 16
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -657,8 +650,8 @@
 	pixel_x = -4;
 	pixel_y = 7
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 1
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -700,9 +693,6 @@
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/engines/starboard)
 "ds" = (
-/obj/machinery/computer/atmos_alert{
-	icon_state = "computer-right"
-	},
 /obj/effect/turf_decal/techfloor{
 	dir = 5
 	},
@@ -710,6 +700,9 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/computer/security/telescreen/directional/east{
+	network = list("ngr_kali_engi")
+	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
 "du" = (
@@ -834,6 +827,10 @@
 /area/ship/cargo)
 "dR" = (
 /obj/machinery/door/airlock/external,
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 1
+	},
+/obj/effect/turf_decal/techfloor,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/maintenance/starboard)
 "dW" = (
@@ -972,6 +969,14 @@
 "eD" = (
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/industrial/warning/orange,
+/obj/effect/turf_decal/siding/thinplating/dark,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
 	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
@@ -1413,11 +1418,11 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 1
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -1467,6 +1472,9 @@
 /obj/machinery/porta_turret/ship/ngr/light{
 	dir = 6;
 	id = "kali_grid"
+	},
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 1
 	},
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/hangar)
@@ -1518,10 +1526,6 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/structure/closet/crate/secure{
-	name = "Patriotism Crate";
-	desc = "A secure crate containing the Flag of the Republic, perfectly pressed and folded for rapid deployment."
-	},
 /obj/item/sign/flag/ngr,
 /obj/item/sign/flag/ngr,
 /obj/item/sign/flag/ngr,
@@ -1533,6 +1537,10 @@
 	color = "#791500"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate/secure{
+	name = "Patriotism Crate";
+	desc = "A secure crate containing the Flag of the Republic, perfectly pressed and folded for rapid deployment."
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/cargo)
 "hc" = (
@@ -1694,14 +1702,6 @@
 	pixel_x = -7;
 	pixel_y = -3
 	},
-/obj/item/clothing/mask/gas/syndicate{
-	pixel_x = -7;
-	pixel_y = -3
-	},
-/obj/item/clothing/mask/gas/syndicate{
-	pixel_x = -7;
-	pixel_y = -3
-	},
 /obj/item/melee/knife/survival{
 	pixel_x = -5;
 	pixel_y = 8
@@ -1813,19 +1813,17 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 8
-	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 9
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 9
 	},
-/turf/open/floor/plasteel/tech,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 9
+	},
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "ia" = (
 /obj/effect/turf_decal/corner/opaque/tan{
@@ -1914,6 +1912,9 @@
 /obj/machinery/defibrillator_mount/loaded{
 	pixel_x = -25
 	},
+/obj/effect/turf_decal/steeldecal/steel_decals10{
+	dir = 9
+	},
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical/surgery)
 "it" = (
@@ -1991,8 +1992,11 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
-/turf/open/floor/plasteel/tech,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "iQ" = (
 /obj/structure/cable,
@@ -2087,6 +2091,9 @@
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
 	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
@@ -2196,11 +2203,11 @@
 /area/ship/security/armory)
 "jZ" = (
 /obj/effect/turf_decal/corner/opaque/red/full,
-/obj/structure/cable{
-	icon_state = "2-8"
-	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -2242,10 +2249,6 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
 "kl" = (
-/obj/effect/turf_decal/techfloor,
-/obj/effect/turf_decal/corner/opaque/red/half{
-	dir = 1
-	},
 /obj/item/cigbutt,
 /obj/structure/rack,
 /obj/item/storage/toolbox/syndicate{
@@ -2265,7 +2268,6 @@
 	pixel_x = 5;
 	pixel_y = -2
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/dim/directional/south,
 /obj/item/analyzer{
 	pixel_x = -1;
@@ -2274,16 +2276,11 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
 "kp" = (
-/obj/effect/turf_decal/corner/opaque/red/full,
-/obj/structure/cable{
-	icon_state = "4-8"
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 1
 	},
-/obj/machinery/holopad/secure,
-/obj/effect/turf_decal/industrial/outline{
-	color = "#791500"
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/engineering)
+/turf/open/floor/engine/hull/reinforced,
+/area/ship/hangar)
 "ku" = (
 /obj/effect/turf_decal/industrial/outline/red,
 /obj/machinery/portable_atmospherics/scrubber,
@@ -2335,8 +2332,12 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/structure/cable{
-	icon_state = "1-2"
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/line,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
 	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
@@ -2353,11 +2354,16 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 8
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "le" = (
@@ -2555,8 +2561,11 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
 	dir = 4
 	},
 /turf/open/floor/plasteel/tech,
@@ -2597,13 +2606,6 @@
 /obj/item/clothing/suit/space/syndicate/engie,
 /obj/item/clothing/mask/gas/syndicate,
 /obj/item/tank/internals/oxygen/yellow,
-/obj/effect/turf_decal/corner/opaque/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/techfloor{
-	dir = 10
-	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/radio/intercom/directional/west,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -2814,8 +2816,8 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 9
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -2872,12 +2874,12 @@
 	color = "#791500"
 	},
 /obj/machinery/light/directional/east,
+/obj/effect/decal/cleanable/dirt,
 /obj/machinery/suit_storage_unit/inherit/industrial,
-/obj/item/clothing/suit/space/syndicate/ngr,
-/obj/item/tank/internals/oxygen,
 /obj/item/clothing/head/helmet/space/syndicate/ngr,
 /obj/item/clothing/mask/gas/syndicate,
-/obj/effect/decal/cleanable/dirt,
+/obj/item/tank/internals/oxygen,
+/obj/item/clothing/suit/space/syndicate/ngr,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "ox" = (
@@ -3220,6 +3222,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 1
+	},
+/obj/effect/turf_decal/techfloor,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/maintenance/starboard)
 "pO" = (
@@ -3394,6 +3400,7 @@
 /obj/item/geiger_counter,
 /obj/item/storage/firstaid/radiation,
 /obj/effect/mapping_helpers/crate_shelve,
+/obj/item/watertank/anti_rad,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/storage)
 "qL" = (
@@ -3474,13 +3481,12 @@
 /obj/machinery/button/shieldwallgen{
 	id = "kali_entrance_holo_port";
 	pixel_x = 9;
-	pixel_y = 19;
-	name = "Portside Holofield"
+	pixel_y = 19
 	},
 /obj/machinery/button/door{
 	id = "kalicargoport";
 	pixel_y = 21;
-	name = "Portside Blast Doors"
+	name = "Blast Doors"
 	},
 /obj/machinery/light/floor,
 /obj/effect/turf_decal/techfloor{
@@ -3650,11 +3656,14 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/central)
 "sC" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
-/turf/open/floor/plasteel/tech,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "sG" = (
 /obj/structure/chair/office/dark{
@@ -3835,14 +3844,7 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/crew/cryo)
 "tp" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 9
-	},
-/obj/machinery/computer/security/telescreen/entertainment/wall/directional/west,
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/chair/office,
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "tr" = (
@@ -3967,6 +3969,7 @@
 	color = "#791500"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate/freezer/blood,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/cargo)
 "uc" = (
@@ -4050,6 +4053,14 @@
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/obj/effect/turf_decal/corner/opaque/tan,
+/obj/effect/turf_decal/trimline/opaque/bar/corner,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 9
 	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
@@ -4475,7 +4486,11 @@
 /area/ship/engineering/engine)
 "wD" = (
 /obj/structure/table/reinforced,
-/turf/open/floor/plasteel/tech,
+/obj/machinery/recharger{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "wR" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/atmos/kali_andhi_hydrogen{
@@ -4501,18 +4516,29 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security)
 "wX" = (
-/obj/structure/cable{
-	icon_state = "2-4"
+/obj/machinery/button/door{
+	id = "kali_eng_shut";
+	name = "Engineering Shutters";
+	pixel_x = 4;
+	pixel_y = 23
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/cabinet/fireaxe{
-	dir = 4;
-	pixel_x = -24
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -7;
+	pixel_y = 32
 	},
-/turf/open/floor/plating,
-/area/ship/engineering/electrical)
+/obj/item/desk_flag/ngr{
+	pixel_x = 12;
+	pixel_y = 19
+	},
+/obj/item/clothing/head/beret/eng/hazard{
+	pixel_x = -9;
+	pixel_y = 16
+	},
+/obj/machinery/computer/atmos_control/external/kaliandhi{
+	icon_state = "computer-left"
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/engineering)
 "wZ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/structure/cable{
@@ -4547,14 +4573,9 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security)
 "xh" = (
-/obj/effect/turf_decal/corner/opaque/red/three_quarters{
-	dir = 8
-	},
-/obj/effect/turf_decal/techfloor/corner{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "1-4"
+/obj/effect/turf_decal/techfloor,
+/obj/effect/turf_decal/corner/opaque/red{
+	dir = 5
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -4565,11 +4586,14 @@
 /turf/open/floor/plating,
 /area/ship/maintenance/starboard)
 "xp" = (
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/structure/cable{
-	icon_state = "4-8"
+	icon_state = "1-2"
 	},
-/turf/open/floor/plasteel/patterned/grid/dark,
-/area/ship/engineering/electrical)
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plating,
+/area/ship/engineering)
 "xq" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 10
@@ -4598,11 +4622,6 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo)
 "xu" = (
-/obj/structure/closet/secure_closet/engineering_welding{
-	req_access = null;
-	req_access_txt = "11"
-	},
-/obj/effect/turf_decal/industrial/outline/yellow,
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 18;
@@ -4612,7 +4631,28 @@
 	pixel_x = 32;
 	pixel_y = -9
 	},
-/turf/open/floor/plasteel/tech/grid,
+/obj/structure/closet/wall/eng/directional/south{
+	pixel_x = 4;
+	pixel_y = -27
+	},
+/obj/item/clothing/head/welding,
+/obj/item/clothing/head/welding,
+/obj/item/weldingtool,
+/obj/item/weldingtool,
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/industrial/warning/orange/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating/dark/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/corner,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
 "xw" = (
 /obj/effect/turf_decal/corner/opaque/tan{
@@ -4676,6 +4716,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plastic,
 /area/ship/crew/toilet)
+"xN" = (
+/obj/effect/turf_decal/corner/opaque/beige/mono,
+/obj/structure/table,
+/obj/machinery/jukebox/boombox,
+/turf/open/floor/plasteel/mono/dark,
+/area/ship/crew/canteen)
 "xW" = (
 /obj/effect/turf_decal/corner/transparent/black/full,
 /obj/structure/cable{
@@ -4755,10 +4801,6 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half,
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 5
-	},
 /obj/machinery/light_switch{
 	pixel_x = -10;
 	pixel_y = 20
@@ -4769,6 +4811,13 @@
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
 	dir = 1
 	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 8
+	},
+/obj/effect/turf_decal/steeldecal/steel_decals_central7,
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "yp" = (
@@ -4810,17 +4859,19 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
 "yy" = (
-/obj/structure/chair/plastic{
-	dir = 8
-	},
-/obj/machinery/atmospherics/components/binary/valve/on/layer4{
-	name = "connector to filtration"
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/effect/decal/cleanable/oil,
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating,
+/obj/machinery/atmospherics/components/binary/pump/layer4{
+	name = "canister to filtration"
+	},
+/turf/open/floor/plasteel/tech,
 /area/ship/cargo)
+"yD" = (
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 6
+	},
+/turf/open/floor/engine/hull/reinforced,
+/area/ship/hangar)
 "yF" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 9
@@ -4907,19 +4958,9 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/central)
 "zn" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 1
-	},
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 10
-	},
-/obj/machinery/firealarm/directional/south{
-	pixel_x = 9;
-	pixel_y = -32
-	},
-/obj/structure/extinguisher_cabinet/directional/south{
-	pixel_x = -7;
-	pixel_y = -23
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 6
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
@@ -4943,23 +4984,6 @@
 /area/ship/cargo)
 "zy" = (
 /obj/machinery/light/directional/east,
-/obj/structure/rack,
-/obj/item/trench_tool{
-	pixel_x = -2;
-	pixel_y = 11
-	},
-/obj/item/trench_tool{
-	pixel_x = 1;
-	pixel_y = 7
-	},
-/obj/item/trench_tool{
-	pixel_x = 5;
-	pixel_y = 3
-	},
-/obj/item/trench_tool{
-	pixel_x = 9;
-	pixel_y = -1
-	},
 /obj/effect/turf_decal/industrial/outline{
 	color = "#791500"
 	},
@@ -4967,6 +4991,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/tank_dispenser,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "zG" = (
@@ -5019,21 +5044,40 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "zR" = (
-/obj/structure/bed{
-	dir = 1
+/obj/structure/table/rolling{
+	desc = "A domestically-manufactured competitor to Makosso-Warra's infamous Rolly-Poly. It can and will move."
 	},
-/obj/item/bedsheet/medical{
-	dir = 1
+/obj/item/sensor_device{
+	pixel_x = -7;
+	pixel_y = 10
 	},
-/obj/structure/curtain,
-/obj/effect/turf_decal/corner/opaque/bottlegreen{
-	dir = 4
+/obj/item/paper_bin{
+	pixel_x = 6;
+	pixel_y = 5
 	},
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
-	dir = 1
+/obj/item/pen/fourcolor{
+	pixel_x = 5;
+	pixel_y = 6
 	},
-/obj/item/radio/intercom/directional/west,
-/obj/effect/decal/cleanable/dirt,
+/obj/machinery/button/door{
+	dir = 1;
+	id = "kali_med_privacy";
+	name = "Privacy Shutters";
+	pixel_x = 2;
+	pixel_y = -20
+	},
+/obj/machinery/light_switch{
+	dir = 1;
+	pixel_x = 11;
+	pixel_y = -19
+	},
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f"
+	},
+/obj/item/folder/white{
+	pixel_x = -10;
+	pixel_y = 0
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "zS" = (
@@ -5172,16 +5216,14 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
 	dir = 5
 	},
 /turf/open/floor/plasteel/tech,
@@ -5259,6 +5301,7 @@
 	name = "thruster cutoff valve"
 	},
 /obj/effect/decal/cleanable/oil/streak,
+/obj/machinery/airalarm/directional/north,
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/engines/port)
 "Bk" = (
@@ -5545,12 +5588,12 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/structure/closet/crate/rations,
 /obj/structure/crate_shelf,
 /obj/effect/turf_decal/industrial/outline{
 	color = "#791500"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate/rations,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/cargo)
 "CT" = (
@@ -5740,8 +5783,6 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/effect/mob_spawn/human/corpse,
-/obj/structure/closet/body_bag,
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical/morgue)
 "DT" = (
@@ -5772,6 +5813,12 @@
 /obj/item/storage/backpack/messenger/sec,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security)
+"DW" = (
+/obj/machinery/computer/atmos_alert{
+	icon_state = "computer-right"
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/engineering)
 "DX" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/high_volume/siphon/atmos/oxygen_output/kaliandhi,
 /turf/open/floor/engine/o2,
@@ -5824,14 +5871,15 @@
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "Eh" = (
-/obj/machinery/computer/security/telescreen/directional/east{
-	network = list("ngr_kali_engi")
-	},
 /obj/effect/turf_decal/techfloor{
 	dir = 4
 	},
 /obj/effect/turf_decal/corner/opaque/red{
 	dir = 9
+	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -5968,12 +6016,9 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
 "EU" = (
-/obj/structure/table/reinforced,
-/obj/machinery/recharger{
-	pixel_x = 7;
-	pixel_y = 6
-	},
-/turf/open/floor/plasteel/tech,
+/obj/structure/ore_box,
+/obj/effect/turf_decal/box/red,
+/turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "Fb" = (
 /obj/effect/turf_decal/borderfloorblack,
@@ -6094,6 +6139,19 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/engineering/engine)
+"FK" = (
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 5
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/line{
+	dir = 1
+	},
+/obj/structure/sign/departments/medbay/alt{
+	pixel_x = 0;
+	pixel_y = 31
+	},
+/turf/open/floor/plasteel/tech,
+/area/ship/hallway/central)
 "FO" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/tech,
@@ -6142,6 +6200,8 @@
 	pixel_y = 0
 	},
 /obj/item/folder/documents/syndicate/ngr,
+/obj/item/disk/holodisk,
+/obj/item/disk/holodisk,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "Gn" = (
@@ -6384,8 +6444,8 @@
 /obj/structure/platform/industrial{
 	dir = 8
 	},
-/obj/structure/ore_box,
-/turf/open/floor/plasteel/tech,
+/obj/structure/table/reinforced,
+/turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "Hr" = (
 /obj/effect/turf_decal/corner/transparent/black/full,
@@ -6625,8 +6685,12 @@
 /area/ship/external/dark)
 "Is" = (
 /obj/effect/turf_decal/corner/opaque/red/full,
-/obj/structure/chair/office/dark{
-	dir = 1
+/obj/machinery/holopad/secure,
+/obj/effect/turf_decal/industrial/outline{
+	color = "#791500"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -6670,13 +6734,19 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/bridge)
 "IB" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 1
+/obj/machinery/firealarm/directional/south{
+	pixel_x = -9;
+	pixel_y = -32
 	},
-/obj/effect/turf_decal/corner/opaque/tan{
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = 4;
+	pixel_y = -27
+	},
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
 	dir = 10
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "IC" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -7010,15 +7080,8 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering/electrical)
 "Km" = (
-/obj/structure/chair/office,
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 8
-	},
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 6
-	},
 /obj/machinery/light/directional/east,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "Ko" = (
 /obj/effect/turf_decal/industrial/outline/yellow,
@@ -7073,6 +7136,12 @@
 /obj/machinery/airalarm/directional/west,
 /turf/open/floor/plating,
 /area/ship/engineering/atmospherics)
+"KE" = (
+/obj/machinery/computer/monitor{
+	icon_state = "computer-middle"
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/engineering)
 "KH" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
@@ -7311,28 +7380,23 @@
 /turf/open/floor/plastic,
 /area/ship/crew/canteen)
 "LI" = (
-/obj/structure/closet/wall/white/directional/east{
-	name = "medical doctor's locker"
+/obj/machinery/computer/security/telescreen/entertainment/wall/directional/north,
+/obj/item/radio/intercom/directional/east,
+/obj/structure/bed,
+/obj/item/bedsheet/medical,
+/obj/structure/curtain,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 1
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen{
-	dir = 8
+/obj/effect/turf_decal/steeldecal/steel_decals10{
+	dir = 6
 	},
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
-	dir = 8
+/obj/effect/turf_decal/steeldecal/steel_decals10{
+	dir = 5
 	},
-/obj/item/storage/pouch/medical,
-/obj/item/clothing/shoes/combat,
-/obj/item/clothing/glasses/hud/health,
-/obj/item/clothing/under/syndicate/ngr,
-/obj/item/clothing/head/ngr/surgical,
-/obj/item/clothing/suit/ngr/smock,
-/obj/item/clothing/head/ngr,
-/obj/item/clothing/head/ngr/flap,
-/obj/item/clothing/mask/breath/ngr,
-/obj/item/clothing/neck/shemagh/ngr,
-/obj/item/storage/belt/medical/webbing,
-/obj/item/storage/backpack/duffelbag/syndie/med,
-/turf/open/floor/plasteel/tech,
+/obj/machinery/iv_drip,
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "LL" = (
 /obj/effect/turf_decal/corner/opaque/tan{
@@ -7459,9 +7523,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable{
 	icon_state = "1-4"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /turf/open/floor/plasteel/tech/grid,
@@ -7599,15 +7660,46 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/industrial/warning/orange,
+/obj/effect/turf_decal/siding/thinplating/dark,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
 "MT" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen,
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
-	dir = 4
+/obj/structure/rack,
+/obj/item/storage/box/masks{
+	pixel_x = -8;
+	pixel_y = 8
 	},
-/obj/structure/closet/crate/freezer/blood,
-/obj/machinery/iv_drip,
+/obj/item/storage/box/gloves{
+	pixel_x = 6;
+	pixel_y = 10
+	},
+/obj/item/storage/firstaid/regular{
+	pixel_x = 8;
+	pixel_y = 2
+	},
+/obj/item/storage/firstaid/medical{
+	pixel_x = -10;
+	pixel_y = 2
+	},
+/obj/item/stack/medical/splint/twelve,
+/obj/item/clothing/gloves/nitrile/evil{
+	pixel_y = -10;
+	pixel_x = -2
+	},
+/obj/machinery/camera/autoname/directional/west{
+	network = list("ngr_kali")
+	},
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 1
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "MW" = (
@@ -7858,10 +7950,10 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/corner/opaque/red/half,
-/obj/machinery/computer/monitor{
-	icon_state = "computer-middle"
-	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/chair/office/dark{
+	dir = 1
+	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
 "NT" = (
@@ -7977,11 +8069,9 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "Ot" = (
-/obj/structure/cable{
-	icon_state = "1-8"
-	},
-/turf/open/floor/plasteel/patterned/grid/dark,
-/area/ship/engineering/electrical)
+/obj/effect/turf_decal/borderfloorblack,
+/turf/open/floor/engine/hull/reinforced,
+/area/ship/hangar)
 "Ow" = (
 /obj/effect/turf_decal/siding/wood/end/maple{
 	dir = 4
@@ -8015,14 +8105,14 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 8
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "OI" = (
@@ -8157,6 +8247,9 @@
 	dir = 8
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "Pi" = (
@@ -8195,48 +8288,25 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/security/armory)
 "PI" = (
-/obj/structure/table/rolling{
-	desc = "A domestically-manufactured competitor to Makosso-Warra's infamous Rolly-Poly. It can and will move."
+/obj/machinery/computer/security/telescreen/entertainment/wall/directional/south{
+	pixel_x = 0;
+	pixel_y = -30
 	},
-/obj/machinery/button/door{
-	dir = 1;
-	id = "kali_med_privacy";
-	name = "Privacy Shutters";
-	pixel_x = -8;
-	pixel_y = -20
+/obj/item/radio/intercom/directional/east,
+/obj/structure/bed,
+/obj/item/bedsheet/medical,
+/obj/structure/curtain,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f"
 	},
-/obj/item/healthanalyzer{
-	pixel_x = -9;
-	pixel_y = -6
+/obj/effect/turf_decal/steeldecal/steel_decals10{
+	dir = 10
 	},
-/obj/item/sensor_device{
-	pixel_x = -6;
-	pixel_y = 4
+/obj/effect/turf_decal/steeldecal/steel_decals10{
+	dir = 9
 	},
-/obj/item/paper_bin{
-	pixel_x = 8;
-	pixel_y = 8
-	},
-/obj/item/pen/fourcolor{
-	pixel_x = 7;
-	pixel_y = 9
-	},
-/obj/item/folder/white{
-	pixel_x = 3;
-	pixel_y = 4
-	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen{
-	dir = 1
-	},
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters,
-/obj/machinery/light_switch{
-	dir = 1;
-	pixel_x = -2;
-	pixel_y = -19
-	},
-/obj/machinery/airalarm/directional/east,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plasteel/tech,
+/obj/machinery/iv_drip,
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "PJ" = (
 /obj/structure/cable{
@@ -8249,7 +8319,9 @@
 	dir = 4
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/meter/atmos/layer4,
+/obj/machinery/meter/atmos/layer4{
+	name = "waste loop meter"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "PM" = (
@@ -8322,10 +8394,15 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
 	dir = 4
+	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/corner/opaque/beige/half{
+	dir = 8
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
@@ -8365,6 +8442,17 @@
 "Qw" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/industrial/warning/orange/corner,
+/obj/effect/turf_decal/siding/thinplating/dark/corner,
+/obj/effect/turf_decal/trimline/opaque/bar/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
 	},
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/electrical)
@@ -8496,12 +8584,12 @@
 	color = "#791500"
 	},
 /obj/machinery/airalarm/directional/east,
-/obj/machinery/suit_storage_unit/inherit/industrial,
-/obj/item/tank/internals/oxygen,
-/obj/item/clothing/mask/gas/syndicate,
-/obj/item/clothing/head/helmet/space/syndicate/ngr,
-/obj/item/clothing/suit/space/syndicate/ngr,
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/suit_storage_unit/inherit/industrial,
+/obj/item/clothing/head/helmet/space/syndicate/ngr,
+/obj/item/clothing/mask/gas/syndicate,
+/obj/item/tank/internals/oxygen,
+/obj/item/clothing/suit/space/syndicate/ngr,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "Ro" = (
@@ -8720,14 +8808,14 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/structure/cable{
-	icon_state = "2-4"
-	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "St" = (
@@ -8736,10 +8824,6 @@
 	},
 /obj/effect/turf_decal/trimline/opaque/bar/filled/shrink_ccw{
 	dir = 1
-	},
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = 0;
-	pixel_y = 31
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/central)
@@ -8916,6 +9000,10 @@
 	port_direction = 4;
 	name = "Kali-Andhi"
 	},
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 1
+	},
+/obj/effect/turf_decal/techfloor,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/maintenance/starboard)
 "Tf" = (
@@ -8951,13 +9039,6 @@
 /obj/item/gear_pack/anglegrinder,
 /obj/item/storage/backpack/duffelbag/engineering,
 /obj/item/clothing/glasses/welding,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/techfloor{
-	dir = 6
-	},
-/obj/effect/turf_decal/corner/opaque/red{
-	dir = 1
-	},
 /obj/structure/sign/poster/contraband/gec{
 	pixel_x = -1;
 	pixel_y = -33
@@ -9170,12 +9251,24 @@
 /obj/effect/turf_decal/industrial/outline{
 	color = "#791500"
 	},
-/obj/machinery/suit_storage_unit/inherit/industrial,
-/obj/item/clothing/suit/space/syndicate/ngr,
-/obj/item/tank/internals/oxygen,
-/obj/item/clothing/mask/gas/syndicate,
-/obj/item/clothing/head/helmet/space/syndicate/ngr,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/rack,
+/obj/item/trench_tool{
+	pixel_x = 9;
+	pixel_y = -1
+	},
+/obj/item/trench_tool{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/obj/item/trench_tool{
+	pixel_x = 1;
+	pixel_y = 7
+	},
+/obj/item/trench_tool{
+	pixel_x = -2;
+	pixel_y = 11
+	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "UQ" = (
@@ -9246,7 +9339,7 @@
 /obj/machinery/door/airlock/hatch{
 	dir = 2;
 	name = "Officer's Quarters";
-	req_access_txt = "list(19)"
+	req_access_txt = "19"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -9409,21 +9502,27 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/storage)
 "VW" = (
-/obj/structure/bed{
-	dir = 1
-	},
-/obj/item/bedsheet/medical{
-	dir = 1
-	},
-/obj/structure/curtain,
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 4
-	},
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 9
-	},
 /obj/machinery/light/directional/west,
-/obj/effect/decal/cleanable/dirt,
+/obj/item/storage/backpack/duffelbag/syndie/med,
+/obj/item/clothing/head/ngr/flap,
+/obj/item/storage/belt/medical/webbing,
+/obj/item/clothing/neck/shemagh/ngr,
+/obj/item/storage/pouch/medical,
+/obj/item/clothing/mask/breath/ngr,
+/obj/item/clothing/head/ngr,
+/obj/item/clothing/suit/ngr/smock,
+/obj/item/clothing/head/ngr/surgical,
+/obj/item/clothing/shoes/combat,
+/obj/item/clothing/glasses/hud/health,
+/obj/item/clothing/under/syndicate/ngr,
+/obj/structure/closet/secure_closet/medical{
+	populate = 0
+	},
+/obj/item/clothing/accessory/armband/medblue,
+/obj/item/healthanalyzer{
+	pixel_x = -9;
+	pixel_y = -6
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "Wd" = (
@@ -9458,13 +9557,12 @@
 	id = "kalicargoport";
 	pixel_x = -6;
 	pixel_y = 5;
-	name = "Portside Blast Doors"
+	name = "Blast Doors"
 	},
 /obj/machinery/button/shieldwallgen{
 	id = "kali_entrance_holo_port";
 	pixel_x = 5;
-	pixel_y = 5;
-	name = "Portside Holofield"
+	pixel_y = 5
 	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 5
@@ -9510,7 +9608,7 @@
 /obj/effect/turf_decal/steeldecal/steel_decals_central4{
 	dir = 4
 	},
-/obj/machinery/airalarm/directional/west,
+/obj/structure/closet/firecloset/wall/directional/west,
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/engineering/engines/port)
 "Wx" = (
@@ -9593,7 +9691,10 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security)
 "WT" = (
-/obj/effect/turf_decal/corner/opaque/bottlegreen/mono,
+/obj/effect/turf_decal/borderfloorwhite{
+	color = "#57967f";
+	dir = 4
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/medical)
 "WU" = (
@@ -9697,38 +9798,7 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
 "Xs" = (
-/obj/structure/rack,
-/obj/item/storage/box/gloves{
-	pixel_x = 6;
-	pixel_y = 10
-	},
-/obj/item/storage/box/masks{
-	pixel_x = -8;
-	pixel_y = 8
-	},
-/obj/item/storage/firstaid/medical{
-	pixel_x = -10;
-	pixel_y = 2
-	},
-/obj/item/storage/firstaid/regular{
-	pixel_x = 8;
-	pixel_y = 2
-	},
-/obj/item/clothing/gloves/nitrile/evil{
-	pixel_y = -10;
-	pixel_x = -2
-	},
-/obj/item/stack/medical/splint/twelve,
-/obj/effect/turf_decal/corner/opaque/bottlegreen/half{
-	dir = 8
-	},
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 6
-	},
-/obj/machinery/camera/autoname/directional/east{
-	network = list("ngr_kali")
-	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "Xu" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
@@ -9927,6 +9997,9 @@
 	subship_template = /datum/map_template/shuttle/subshuttles/gryke;
 	name = "Kali-Andhi Hangar"
 	},
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 5
+	},
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/hangar)
 "YL" = (
@@ -10015,16 +10088,11 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security/armory)
 "YU" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/power/apc/auto_name/directional/east,
 /obj/effect/turf_decal/techfloor{
-	dir = 4
+	dir = 6
 	},
 /obj/effect/turf_decal/corner/opaque/red{
-	dir = 9
+	dir = 1
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
@@ -10281,9 +10349,11 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
 "ZQ" = (
-/obj/machinery/airalarm/directional/east,
-/turf/open/floor/plasteel/patterned/grid/dark,
-/area/ship/engineering/electrical)
+/obj/structure/chair/handrail,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/plasteel/tech,
+/area/ship/cargo)
 "ZR" = (
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/medical/morgue)
@@ -10665,8 +10735,8 @@ SU
 uV
 Eg
 jr
-wX
 nS
+xp
 oa
 Mk
 Ok
@@ -10697,8 +10767,8 @@ hf
 eP
 Pc
 uq
-xp
 tN
+wX
 cp
 jZ
 xh
@@ -10729,11 +10799,11 @@ xW
 dz
 Sr
 kU
-Ot
 ji
+KE
 NR
 Is
-kp
+xh
 kl
 tN
 DP
@@ -10760,9 +10830,9 @@ wd
 wd
 eP
 Lw
-Qw
-ZQ
+kU
 ji
+DW
 ds
 Eh
 YU
@@ -11140,7 +11210,7 @@ Ea
 gi
 Hx
 gq
-Ro
+xN
 HG
 Ro
 XO
@@ -11326,7 +11396,7 @@ AS
 mb
 WT
 zn
-sz
+ab
 St
 Id
 CA
@@ -11390,8 +11460,8 @@ hY
 iG
 sC
 IB
-ab
-Gs
+sz
+FK
 Id
 qc
 fL
@@ -11654,7 +11724,7 @@ AI
 te
 te
 lN
-ZH
+yD
 ZH
 ZH
 ZH
@@ -11749,8 +11819,8 @@ oL
 AI
 DP
 DP
+Ot
 ZH
-ZH
 DP
 DP
 DP
@@ -11758,7 +11828,7 @@ DP
 DP
 DP
 ZH
-ZH
+kp
 DP
 DP
 "}
@@ -11781,7 +11851,7 @@ AI
 ry
 DP
 DP
-ZH
+Ot
 DP
 DP
 DP
@@ -11992,7 +12062,7 @@ DP
 DP
 DP
 Cg
-Er
+ZQ
 yj
 jt
 Rr
