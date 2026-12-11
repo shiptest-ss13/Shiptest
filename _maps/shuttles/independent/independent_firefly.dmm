@@ -369,6 +369,14 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
+/obj/machinery/button/door{
+	id = "fireflycapdorm";
+	name = "Dorm window";
+	pixel_y = -21;
+	pixel_x = -11;
+	specialfunctions = 4;
+	dir = 1
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
 "dk" = (
@@ -433,44 +441,11 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "es" = (
-/obj/item/storage/guncase/pistol/viper{
-	pixel_x = -2;
-	pixel_y = 11
+/obj/effect/spawner/bunk_bed{
+	dir = 4
 	},
-/obj/structure/closet/secure_closet/wall/directional/north{
-	name = "captain's locker";
-	req_access_txt = "20";
-	icon_state = "solgov_wall"
-	},
-/obj/item/clothing/gloves/color/captain{
-	pixel_x = 8;
-	pixel_y = 11
-	},
-/obj/item/clothing/shoes/laceup{
-	pixel_x = 10;
-	pixel_y = -9
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -7;
-	pixel_y = -3
-	},
-/obj/item/clothing/suit/armor/vest/capcarapace/duster{
-	pixel_x = 14;
-	pixel_y = 10
-	},
-/obj/item/clothing/suit/armor/captaincoat{
-	pixel_x = 4;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/caphat{
-	pixel_x = 5;
-	pixel_y = 16
-	},
-/obj/item/storage/backpack/captain{
-	pixel_x = -11;
-	pixel_y = -5
-	},
-/obj/item/megaphone/command,
+/obj/machinery/airalarm/directional/west,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/carpet/black,
 /area/ship/crew/dorm/commad)
 "et" = (
@@ -565,14 +540,14 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/medical)
 "fM" = (
-/obj/structure/dresser{
-	dir = 4;
-	pixel_x = -6
+/obj/machinery/light/directional/east,
+/obj/effect/decal/cleanable/oil,
+/obj/machinery/autolathe/hacked,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 5
 	},
-/obj/machinery/airalarm/directional/west,
-/obj/machinery/firealarm/directional/south,
-/turf/open/floor/carpet/black,
-/area/ship/crew/dorm/commad)
+/turf/open/floor/plasteel,
+/area/ship/cargo)
 "gf" = (
 /obj/effect/turf_decal/techfloor{
 	dir = 1
@@ -812,37 +787,45 @@
 /turf/open/floor/plasteel,
 /area/ship/crew/ccommons)
 "jp" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/structure/closet/secure_closet/wall/directional/north{
-	name = "officer's locker";
-	req_access_txt = "19";
-	icon_state = "solgov_wall"
+/obj/item/storage/guncase/pistol/viper{
+	pixel_x = -2;
+	pixel_y = 11
 	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -4;
-	pixel_y = -5
+/obj/item/clothing/gloves/color/captain{
+	pixel_x = 8;
+	pixel_y = 11
 	},
 /obj/item/clothing/shoes/laceup{
-	pixel_x = 8;
-	pixel_y = -10
+	pixel_x = 10;
+	pixel_y = -9
 	},
-/obj/item/clothing/under/suit/charcoal{
-	pixel_x = 7;
-	pixel_y = 12
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -7;
+	pixel_y = -3
 	},
-/obj/item/clothing/suit/lawyer/charcoal{
-	pixel_x = 9
+/obj/item/clothing/suit/armor/vest/capcarapace/duster{
+	pixel_x = 14;
+	pixel_y = 10
 	},
-/obj/item/clothing/under/rank/command/head_of_personnel{
-	pixel_x = -4;
-	pixel_y = 9
+/obj/item/clothing/suit/armor/captaincoat{
+	pixel_x = 4;
+	pixel_y = 7
 	},
-/obj/item/clothing/suit/jacket/leather/duster/command{
-	pixel_x = 11;
-	pixel_y = 6
+/obj/item/clothing/head/caphat{
+	pixel_x = 5;
+	pixel_y = 16
 	},
-/obj/item/clothing/glasses/sunglasses,
+/obj/item/storage/backpack/captain{
+	pixel_x = -11;
+	pixel_y = -5
+	},
 /obj/item/megaphone/command,
+/obj/structure/closet/secure_closet/wall/directional/east{
+	icon_state = "solgov_wall";
+	req_access_txt = "20";
+	name = "Captain's Locker"
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm/commad)
 "jq" = (
@@ -948,23 +931,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/aft)
 "lJ" = (
-/obj/item/trash/can{
-	pixel_x = 6;
-	pixel_y = -3
-	},
-/obj/item/trash/can/food/beefbroth{
-	pixel_x = -2;
-	pixel_y = 17
-	},
-/obj/item/trash/can/food/beefbroth{
-	pixel_x = -12;
-	pixel_y = 3
-	},
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_y = 32
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/hallway/central)
 "lO" = (
 /obj/machinery/advanced_airlock_controller/directional/south,
@@ -1605,15 +1572,6 @@
 	},
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
-"tf" = (
-/obj/structure/window/plasma/reinforced/plastitanium,
-/obj/structure/grille,
-/obj/machinery/door/poddoor/shutters{
-	dir = 8;
-	id = "fireflycapdorm"
-	},
-/turf/open/floor/plating,
-/area/ship/crew/dorm/commad)
 "tF" = (
 /obj/structure/railing/thin{
 	dir = 8
@@ -2044,15 +2002,21 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engines/starboard)
 "yn" = (
-/obj/machinery/light/small/directional/south,
-/obj/machinery/button/door{
-	id = "fireflycapdorm";
-	name = "Dorm window";
-	pixel_y = -21;
-	pixel_x = -11;
-	specialfunctions = 4;
+/obj/structure/dresser/wall/directional/south,
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/structure/cable/green{
+	icon_state = "0-4"
+	},
+/obj/machinery/light/small/directional/south{
+	pixel_x = -12;
+	pixel_y = -28
+	},
+/obj/machinery/light_switch{
+	pixel_x = 11;
+	pixel_y = -20;
 	dir = 1
 	},
+/obj/structure/chair/bench/beige/directional/east,
 /turf/open/floor/carpet/black,
 /area/ship/crew/dorm/commad)
 "yF" = (
@@ -2505,9 +2469,12 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
 "Fn" = (
-/obj/structure/falsewall/plastitanium,
-/turf/open/floor/plating,
-/area/ship/bridge)
+/obj/structure/table/reinforced,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/ship/cargo)
 "Fs" = (
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 8
@@ -2701,9 +2668,11 @@
 /turf/open/floor/carpet/green,
 /area/ship/crew/ccommons)
 "GV" = (
-/obj/machinery/light/directional/east,
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plasteel/patterned,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 9
+	},
+/obj/effect/decal/cleanable/glass,
+/turf/open/floor/plasteel,
 /area/ship/cargo)
 "Hr" = (
 /obj/effect/turf_decal/techfloor{
@@ -2801,13 +2770,23 @@
 	},
 /area/ship/crew/dorm/dormtwo)
 "HM" = (
-/obj/effect/spawner/bunk_bed{
-	dir = 4
+/obj/structure/table/reinforced,
+/obj/machinery/recharger{
+	pixel_x = 4;
+	pixel_y = 3
 	},
-/obj/machinery/light/small/directional/west,
-/obj/item/radio/intercom/directional/north,
-/turf/open/floor/carpet/black,
-/area/ship/crew/dorm/commad)
+/obj/machinery/firealarm/directional/east{
+	pixel_y = -3
+	},
+/obj/structure/extinguisher_cabinet/directional/east{
+	pixel_x = 28;
+	pixel_y = 10
+	},
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 6
+	},
+/turf/open/floor/plasteel,
+/area/ship/cargo)
 "HN" = (
 /obj/effect/turf_decal/industrial/traffic{
 	dir = 1
@@ -2818,22 +2797,6 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "Ic" = (
-/obj/structure/falsewall/plastitanium,
-/turf/open/floor/plating,
-/area/ship/hallway/central)
-"Ii" = (
-/obj/machinery/atmospherics/pipe/layer_manifold{
-	dir = 4
-	},
-/obj/machinery/atmospherics/components/binary/pump/layer2{
-	dir = 1
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/engineering/engines/starboard)
-"Ik" = (
 /obj/structure/table/reinforced,
 /obj/item/stack/sheet/metal/twenty{
 	pixel_x = 6;
@@ -2857,7 +2820,29 @@
 	pixel_y = 6;
 	auto_scatter = 0
 	},
-/turf/open/floor/plasteel/patterned,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/ship/cargo)
+"Ii" = (
+/obj/machinery/atmospherics/pipe/layer_manifold{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/binary/pump/layer2{
+	dir = 1
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plasteel/dark,
+/area/ship/engineering/engines/starboard)
+"Ik" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel,
 /area/ship/cargo)
 "Iv" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
@@ -3667,17 +3652,41 @@
 /turf/open/floor/plasteel/patterned/grid,
 /area/ship/hallway/aft)
 "ST" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/obj/machinery/power/apc/auto_name/directional/east,
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -4;
+	pixel_y = -5
+	},
+/obj/item/clothing/shoes/laceup{
+	pixel_x = 8;
+	pixel_y = -10
+	},
+/obj/item/clothing/under/suit/charcoal{
+	pixel_x = 7;
+	pixel_y = 12
+	},
+/obj/item/clothing/suit/lawyer/charcoal{
+	pixel_x = 9
+	},
+/obj/item/clothing/under/rank/command/head_of_personnel{
+	pixel_x = -4;
+	pixel_y = 9
+	},
+/obj/item/clothing/suit/jacket/leather/duster/command{
+	pixel_x = 11;
+	pixel_y = 6
+	},
+/obj/item/clothing/glasses/sunglasses,
+/obj/item/megaphone/command,
+/obj/structure/closet/secure_closet/wall/directional/east{
+	icon_state = "solgov_wall";
+	req_access_txt = "19";
+	name = "Officer's Locker"
+	},
 /obj/structure/cable/green{
-	icon_state = "0-2"
+	icon_state = "2-8"
 	},
-/obj/machinery/light_switch{
-	dir = 8;
-	pixel_x = 20;
-	pixel_y = -13
-	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm/commad)
 "Tj" = (
@@ -3819,8 +3828,11 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering/engines/starboard)
 "Ux" = (
-/obj/machinery/autolathe/hacked,
-/turf/open/floor/plasteel/patterned,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/glass,
+/turf/open/floor/plasteel,
 /area/ship/cargo)
 "Uy" = (
 /obj/effect/turf_decal/siding/wood/walnut{
@@ -4173,20 +4185,11 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/ccommons)
 "YN" = (
-/obj/structure/table/reinforced,
-/obj/machinery/recharger{
-	pixel_x = 4;
-	pixel_y = 3
-	},
 /obj/machinery/airalarm/directional/south,
-/obj/machinery/firealarm/directional/east{
-	pixel_y = -3
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 10
 	},
-/obj/structure/extinguisher_cabinet/directional/east{
-	pixel_x = 28;
-	pixel_y = 10
-	},
-/turf/open/floor/plasteel/patterned,
+/turf/open/floor/plasteel,
 /area/ship/cargo)
 "YQ" = (
 /obj/effect/turf_decal/corner/transparent/grey/diagonal{
@@ -4792,11 +4795,11 @@ jW
 cW
 Qo
 Qo
-Ae
-Ae
-Ae
-Ae
 cW
+fM
+Fn
+Ic
+HM
 cW
 CF
 AV
@@ -4819,11 +4822,11 @@ cW
 Lf
 Lf
 Ae
-HM
-fM
+Ae
+Ae
 Ae
 lJ
-Ic
+lJ
 Rj
 qy
 uX
@@ -4848,7 +4851,7 @@ Ae
 es
 yn
 Ae
-Fn
+Gl
 Gl
 vi
 up
@@ -4897,7 +4900,7 @@ jW
 jW
 jW
 Ae
-tf
+Ae
 Ae
 Ae
 WU
