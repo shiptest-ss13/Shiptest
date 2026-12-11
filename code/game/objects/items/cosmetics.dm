@@ -130,7 +130,7 @@
 						return
 					if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 						return
-					var/new_style = input(user, "Select a facial hairstyle", "Grooming")  as null|anything in GLOB.facial_hairstyles_list
+					var/new_style = input(user, "Select a facial hairstyle", "Grooming")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The mask is in the way!"))
 						return
@@ -226,7 +226,7 @@
 						return
 					if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 						return
-					var/new_style = input(user, "Select a hairstyle", "Grooming")  as null|anything in GLOB.hairstyles_list
+					var/new_style = input(user, "Select a hairstyle", "Grooming")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The headgear is in the way!"))
 						return

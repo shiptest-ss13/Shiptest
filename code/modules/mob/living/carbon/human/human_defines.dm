@@ -20,7 +20,7 @@
 	///Colour used for the hair gradient.
 	var/grad_color = "000"
 	///Style used for the hair gradient.
-	var/grad_style
+	var/grad_style = "None"
 
 	//Facial hair colour and style
 	var/facial_hair_color = "000"

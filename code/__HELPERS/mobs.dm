@@ -22,19 +22,13 @@
 			return "000000"
 
 /proc/random_underwear(gender)
-	if(!GLOB.underwear_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/underwear, GLOB.underwear_list)
-	return pick(GLOB.underwear_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS])
 
 /proc/random_undershirt()
-	if(!GLOB.undershirt_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
-	return pick(GLOB.undershirt_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO])
 
 /proc/random_socks()
-	if(!GLOB.socks_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
-	return pick(GLOB.socks_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS])
 
 /proc/random_backpack()
 	return pick(GLOB.backpacklist)
@@ -72,25 +66,17 @@
 		FEATURE_VOX_HEAD_QUILLS = pick(GLOB.mutant_bodypart_list[FEATURE_VOX_HEAD_QUILLS]),
 		FEATURE_VOX_NECK_QUILLS = pick(GLOB.mutant_bodypart_list[FEATURE_VOX_NECK_QUILLS]),
 		FEATURE_WINGS = "None",
+		FEATURE_HAIR_GRADIENT = "None",
 	)
 
 /proc/random_hairstyle(gender)
-	switch(gender)
-		if(MALE)
-			return pick(GLOB.hairstyles_male_list)
-		if(FEMALE)
-			return pick(GLOB.hairstyles_female_list)
-		else
-			return pick(GLOB.hairstyles_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE])
 
 /proc/random_facial_hairstyle(gender)
-	switch(gender)
-		if(MALE)
-			return pick(GLOB.facial_hairstyles_male_list)
-		if(FEMALE)
-			return pick(GLOB.facial_hairstyles_female_list)
-		else
-			return pick(GLOB.facial_hairstyles_list)
+	//inherits behavior lf gendered system where female gender always got returned an empty list
+	if(gender == FEMALE)
+		return GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]["Shaved"]
+	return pick(GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE])
 
 /proc/random_unique_name(gender, attempts_to_find_unique_name=10)
 	for(var/i in 1 to attempts_to_find_unique_name)

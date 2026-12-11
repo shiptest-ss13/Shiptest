@@ -3,17 +3,6 @@
 //////////////////////////
 
 /proc/make_datum_references_lists()
-	//hair
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/hair, GLOB.hairstyles_list, GLOB.hairstyles_male_list, GLOB.hairstyles_female_list)
-	//facial hair
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/facial_hair, GLOB.facial_hairstyles_list, GLOB.facial_hairstyles_male_list, GLOB.facial_hairstyles_female_list)
-	//underwear
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/underwear, GLOB.underwear_list)
-	//undershirt
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
-	//socks
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
-
 	//all sprite features, all non-fixed, non-clothing things that add overlays to the base sprite, like frills, socks, wings, and hair
 	init_all_sprite_accessories()
 
@@ -32,11 +21,6 @@
 	for(var/path in subtypesof(/datum/surgery))
 		GLOB.surgeries_list += new path()
 	sortList(GLOB.surgeries_list, /proc/cmp_typepaths_asc)
-
-	// Hair Gradients - Initialise all /datum/sprite_accessory/hair_gradient into an list indexed by gradient-style name
-	for(var/path in subtypesof(/datum/sprite_accessory/hair_gradient))
-		var/datum/sprite_accessory/hair_gradient/H = new path()
-		GLOB.hair_gradients_list[H.name] = H
 
 	//Materials
 	for(var/path in subtypesof(/datum/material))
@@ -96,6 +80,7 @@
 			stack_trace("[new_accessory::name] ([new_accessory]) has no feature_id set. Probably fix this.")
 			continue
 
+		//iterate through every feature this accessory belongs to, and adds it to each one's global list
 		for(var/cur_feature in feature_list)
 			if(!GLOB.mutant_bodypart_list[cur_feature])
 				//creates a new assoc val with the list
@@ -103,10 +88,10 @@
 				log_world("CREATED NEW LIST FOR FEATURE [cur_feature].")
 				to_chat(world, "CREATED NEW LIST FOR FEATURE [cur_feature].")
 
-			// the list in the glob that's the one we used
+			// the list in the global assoc that's the one need
 			var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_feature]
 
-			// if no icon state, we assume it's like a 'none' option, basically selecting nothing.
+			// if no icon state, we assume it is a 'none' option; selecting the absence of a feature
 			if(new_accessory.icon_state)
 				our_bodypart_list[new_accessory.name] = new_accessory
 				log_world("ADDED [new_accessory.name] TO [our_bodypart_list[our_bodypart_list]]")

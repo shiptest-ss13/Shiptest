@@ -548,7 +548,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			facialhair_hidden = TRUE
 
 	if(H.facial_hairstyle && (FACEHAIR in species_traits) && !facialhair_hidden)
-		S = GLOB.facial_hairstyles_list[H.facial_hairstyle]
+		S = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE][H.facial_hairstyle]
 		if(S)
 
 			var/mutable_appearance/facial_overlay = mutable_appearance(S.icon, S.icon_state, -HAIR_LAYER)
@@ -588,7 +588,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				hair_overlay.icon_state = "debrained"
 
 		else if(H.hairstyle && (HAIR in species_traits))
-			S = GLOB.hairstyles_list[H.hairstyle]
+			S = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE][H.hairstyle]
 			if(S)
 
 				var/hair_state = S.icon_state
@@ -612,7 +612,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 					grad_style = H.grad_style
 					grad_color = H.grad_color
 					if(grad_style)
-						var/datum/sprite_accessory/gradient = GLOB.hair_gradients_list[grad_style]
+						var/datum/sprite_accessory/gradient = GLOB.mutant_bodypart_list[FEATURE_HAIR_GRADIENT][grad_style]
 						var/icon/temp = icon(gradient.icon, gradient.icon_state)
 						var/icon/temp_hair = icon(hair_file, hair_state)
 						temp.Blend(temp_hair, ICON_ADD)
@@ -716,7 +716,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	//Underwear, Undershirts & Socks
 	if(!(NO_UNDERWEAR in species_traits))
 		if(H.underwear)
-			var/datum/sprite_accessory/underwear/underwear = GLOB.underwear_list[H.underwear]
+			var/datum/sprite_accessory/underwear/underwear = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS][H.underwear]
 			if(underwear)
 				var/mutable_appearance/underwear_overlay
 				var/icon_state = underwear.icon_state
@@ -733,7 +733,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				standing += underwear_overlay
 
 		if(H.undershirt)
-			var/datum/sprite_accessory/undershirt/undershirt = GLOB.undershirt_list[H.undershirt]
+			var/datum/sprite_accessory/undershirt/undershirt = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO][H.undershirt]
 			if(undershirt)
 				var/mutable_appearance/undershirt_overlay
 				var/icon_file = undershirt.icon
@@ -747,7 +747,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				standing += undershirt_overlay
 
 		if(H.socks && H.num_legs >= 2 && !(NOSOCKS in species_traits))
-			var/datum/sprite_accessory/socks/socks = GLOB.socks_list[H.socks]
+			var/datum/sprite_accessory/socks/socks = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS][H.socks]
 			if(socks)
 				var/mutable_appearance/socks_overlay
 				var/icon_state = socks.icon_state
@@ -885,7 +885,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(!bodyparts_to_add)
 		return
 
-	//fuck gender variation
+	//ideally we shouldnt be using gender variation, but for as long as we do, this handles it
 	var/gender = (H.gender == FEMALE) ? "f" : "m"
 
 	for(var/layer in relevent_layers)
@@ -950,15 +950,15 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 						if(SKINCOLORS)
 							accessory_overlay.color = "#[(skintone2hex(H.skin_tone))]"
 						if(NECKFLUFFCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_neckfluff_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_FLUFF_COLOR]]"
 						if(WINGCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_wings_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_WINGS_COLOR]]"
 						if(ANTENNAECOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_antennae_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_ANTENNAE_COLOR]]"
 						if(MARKINGCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_markings_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_MARKINGS_COLOR]]"
 						if(BODYFLUFFCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_bodyfluff_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_BODYFLUFF_COLOR]]"
 
 						if(HAIR)
 							if(hair_color == "mutcolor")

@@ -621,7 +621,7 @@
 
 /datum/sprite_accessory/hair_gradient
 	icon = 'icons/mob/hair_gradients.dmi'
-	feature_id = list(FEATURE_HAIRSTYLE)
+	feature_id = list(FEATURE_HAIR_GRADIENT)
 	body_zone = BODY_ZONE_HEAD
 
 /datum/sprite_accessory/hair_gradient/none

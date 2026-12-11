@@ -8,8 +8,8 @@
 	gender = list(MALE, FEMALE)[hex2num(copytext(seed, 1, 2)) % 2 + 1]
 	skin_tone = GLOB.skin_tones[hex2num(copytext(seed, 2, 3)) % length(GLOB.skin_tones) + 1]
 
-	hairstyle = GLOB.hairstyles_list[hex2num(copytext(seed, 1, 3)) % length(GLOB.hairstyles_list) + 1]
-	facial_hairstyle = GLOB.facial_hairstyles_list[hex2num(copytext(seed, 3, 6)) % length(GLOB.facial_hairstyles_list) + 1]
+	hairstyle = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE][hex2num(copytext(seed, 1, 3)) % length(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]) + 1]
+	facial_hairstyle = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE][hex2num(copytext(seed, 3, 6)) % length(GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]) + 1]
 
 	hair_color = color_natural_from_seed(copytext(seed, 1, 6))
 	facial_hair_color = hair_color

@@ -258,3 +258,14 @@
 	name = "Synth Ram"
 	icon_state = "ram_synth"
 
+// while not visible, this seems like a more elegant way to handle this
+/datum/sprite_accessory/ipc_brain
+	feature_id = list(FEATURE_IPC_BRAIN)
+	icon_state = null
+
+/datum/sprite_accessory/ipc_brain/posibrain
+	name = "Posibrain"
+
+/datum/sprite_accessory/ipc_brain/mmi
+	name = "Man-Machine Interface"
+

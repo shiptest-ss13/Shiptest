@@ -227,11 +227,12 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 
 
 //species feature defines, used to replace the mass of text features everywhere
-//TODO: remove SPECIES_
+
+
 
 //this is mostly used to make sure hair gets a global var
 #define FEATURE_HAIRSTYLE "hairstyle"
-#define FEATURE_HAIR_GRADIENT "hair_gradient"
+#define FEATURE_HAIR_GRADIENT "grad_style"
 #define FEATURE_FACIAL_HAIRSTYLE "facial_hairstyle"
 //same with underwear
 #define FEATURE_UNDERWEAR_LEGS "underwear"
@@ -267,3 +268,16 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 #define FEATURE_VOX_HEAD_QUILLS "vox_head_quills"
 #define FEATURE_VOX_NECK_QUILLS "vox_neck_quills"
 #define FEATURE_ELZU_HORNS "elzu_horns"
+
+//not used by sprite accessories, mainly for organizing savefiles
+
+#define FEATURE_MOTH_BODYFLUFF_COLOR "moth_bodyfluff_color"
+#define FEATURE_MOTH_WINGS_COLOR "moth_wings_color"
+#define FEATURE_MOTH_FLUFF_COLOR "moth_neckfluff_color"
+#define FEATURE_MOTH_MARKINGS_COLOR	"moth_markings_color"
+#define FEATURE_MOTH_ANTENNAE_COLOR	"moth_antennae_color"
+
+
+//todo
+#define FEATURE_MUTANT_COLOR "mcolor"
+#define FEATURE_MUTANT_COLOR2 "mcolor2"
