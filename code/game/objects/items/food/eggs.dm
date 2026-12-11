@@ -25,6 +25,8 @@
 		/datum/reagent/consumable/eggyolk = 5,
 		/datum/reagent/consumable/eggwhite = 4,
 	)
+	bite_consumption = 9 // send me a video of you taking 5 bites of a whole raw egg without spilling any and i'll revert this
+	eatverbs = list("gulp")
 	microwaved_type = /obj/item/food/boiledegg
 	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_TINY
@@ -98,7 +100,6 @@
 		/datum/reagent/consumable/eggyolk = 2,
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 	)
-	bite_consumption = 1
 	tastes = list("egg" = 4, "salt" = 1, "pepper" = 1)
 	foodtypes = EGG | BREAKFAST
 
@@ -108,9 +109,8 @@
 	icon = 'icons/obj/food/egg.dmi'
 	icon_state = "rawegg"
 	food_reagents = list() //Receives all reagents from its whole egg counterpart
-	bite_consumption = 1
 	tastes = list("raw egg" = 6, "sliminess" = 1)
-	eatverbs = list("gulp down")
+	eatverbs = list("gulp")
 	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_SMALL
 
@@ -140,7 +140,6 @@
 		/datum/reagent/consumable/nutriment/protein = 10,
 		/datum/reagent/consumable/nutriment/vitamin = 3
 	)
-	bite_consumption = 1
 	w_class = WEIGHT_CLASS_SMALL
 	tastes = list("egg" = 1, "cheese" = 1)
 	foodtypes = EGG | BREAKFAST | DAIRY //yeah, I say this just about reaches the threshold of dairy foodgroup
@@ -231,3 +230,21 @@
 	)
 	tastes = list("custard" = 1)
 	foodtypes = EGG | VEGETABLES
+
+/obj/item/food/egg/small //made this for the awebo bird but could be reused for other small birds added in the future?
+	name = "small egg"
+	desc = "An egg smaller than the average one sold in markets. Presumably from a bird smaller than a chicken."
+	icon = 'icons/obj/food/egg.dmi'
+	icon_state = "egg"
+	item_state = "egg"
+	food_reagents = list(
+		/datum/reagent/consumable/eggyolk = 3,
+		/datum/reagent/consumable/eggwhite = 2,
+	)
+	microwaved_type = /obj/item/food/boiledegg //cooking it completely changes the contents anyway so i think it's fine if it gets the same stats as usual once it's cooked. it's just a poor source of egg chems
+	foodtypes = EGG | RAW
+	w_class = WEIGHT_CLASS_TINY
+
+/obj/item/food/egg/small/Initialize()
+	. = ..()
+	transform = transform.Scale(0.5, 0.5) //this is lazy but i don't wanna sprite more stuff

@@ -7,6 +7,7 @@
 	icon_state = "cutting_board"
 	force = 5
 	throwforce = 7 //Imagine someone just throws the entire fucking cutting board at you
+	anchored = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 	pass_flags = PASSTABLE
 	layer = BELOW_OBJ_LAYER //So newly spawned food appears on top of the board rather than under it
@@ -143,8 +144,11 @@
 
 #undef GET_RECIPE
 
+/obj/item/cutting_board/unanchored
+	anchored = FALSE
+
 GLOBAL_LIST_INIT(cutting_board_recipe, list(
-	new/datum/stack_recipe("wooden cutting board", /obj/item/cutting_board, 5, time = 2 SECONDS),
+	new/datum/stack_recipe("wooden cutting board", /obj/item/cutting_board/unanchored, 5, time = 2 SECONDS),
 ))
 
 /obj/item/stack/sheet/mineral/wood/get_main_recipes()

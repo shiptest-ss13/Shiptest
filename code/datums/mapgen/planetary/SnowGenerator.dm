@@ -87,7 +87,7 @@
 
 /datum/biome/snow
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 25
+		/turf/open/floor/plating/asteroid/snow = 25
 	)
 	flora_spawn_list = list(
 		/obj/structure/flora/tree/pine = 4,
@@ -109,6 +109,8 @@
 		/mob/living/simple_animal/hostile/asteroid/ice_whelp = 5,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity = 10,
 		/obj/effect/spawner/random/snow_monkey_pack = 5,
+		/mob/living/simple_animal/hostile/retaliate/chicken/awebo = 20,
+		/obj/effect/spawner/random/chicken/awebo/flock = 5
 	)
 	feature_spawn_chance = 0.5
 	feature_spawn_list = list(
@@ -124,7 +126,7 @@
 
 /datum/biome/snow/lush
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 25
+		/turf/open/floor/plating/asteroid/snow = 25
 	)
 	flora_spawn_list = list(
 		/obj/structure/flora/grass/both = 1,
@@ -133,7 +135,7 @@
 
 /datum/biome/snow/thawed
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/icerock/lit = 1
+		/turf/open/floor/plating/asteroid/icerock = 1
 	)
 	flora_spawn_chance = 40
 	flora_spawn_list = list(
@@ -163,7 +165,7 @@
 
 /datum/biome/arctic
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/snow/lit = 1
+		/turf/open/floor/plating/asteroid/snow = 1
 	)
 	feature_spawn_chance = 1
 	feature_spawn_list = list(
@@ -184,6 +186,7 @@
 		/mob/living/simple_animal/hostile/asteroid/ice_demon/random = 1,
 		/mob/living/simple_animal/hostile/asteroid/ice_whelp = 1,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity = 5,
+		/mob/living/simple_animal/hostile/retaliate/chicken/awebo = 10,
 	)
 	mob_spawn_chance = 1
 
@@ -196,7 +199,7 @@
 
 /datum/biome/iceberg
 	open_turf_types = list(
-		/turf/open/floor/plating/asteroid/iceberg/lit = 7,
+		/turf/open/floor/plating/asteroid/iceberg = 7,
 		/turf/closed/mineral/ice = 10
 	)
 	mob_spawn_chance = 2
@@ -328,3 +331,7 @@
 	open_turf_types = list(
 		/turf/open/lava/plasma/ice_moon = 1
 	)
+
+//TODO: REMINDER TO DO THIS MELT SNOW AROUND LAVA
+///datum/map_generator/planet_generator/snow/postgen_check_turf()
+//	return

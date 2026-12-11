@@ -39,7 +39,8 @@
 		examine_list += span_notice("- You can switch firemodes on the [name] by pressing the Toggle Energy button.")
 	if(e_gun.cell)
 		examine_list += span_notice("- \The [name]'s cell has [gun_cell.percent()]% charge remaining.")
-		examine_list += span_notice("- \The [name] has [round(gun_cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode.")
+		if(shot)
+			examine_list += span_notice("- \The [name] has [round(gun_cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode.")
 	else
 		. += span_notice("- \The [name] doesn't seem to have a cell!")
 	if(!e_gun.internal_magazine)

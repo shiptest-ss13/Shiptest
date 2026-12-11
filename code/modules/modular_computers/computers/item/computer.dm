@@ -184,17 +184,14 @@
 	if(!display_overlays)
 		return
 	if(enabled)
+		var/current_program_icon = active_program?.program_icon_state || icon_state_menu
+		. += current_program_icon
 		if(emissive_screen)
-			var/current_program_icon = active_program?.program_icon_state || icon_state_menu
-			SSvis_overlays.add_vis_overlay(src, icon, current_program_icon, layer, plane, dir)
-			SSvis_overlays.add_vis_overlay(src, icon, current_program_icon, layer, EMISSIVE_PLANE, dir)
-		else
-			. += active_program?.program_icon_state || icon_state_menu
+			. += emissive_appearance(icon, current_program_icon)
 
 	if(atom_integrity <= integrity_failure * max_integrity)
 		. += "bsod"
 		. += "broken"
-
 
 // On-click handling. Turns on the computer if it's off and opens the GUI.
 /obj/item/modular_computer/interact(mob/user)
