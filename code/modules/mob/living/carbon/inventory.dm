@@ -207,11 +207,11 @@
 		to_chat(src, span_warning("You're not holding anything to give!"))
 		return
 
-	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior. it's here for high fives
-		return
-
 	if(!(locate(/mob/living/carbon) in orange(1, src)))
 		to_chat(src, span_warning("There's no one nearby to give anything to!"))
+		return
+
+	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior.
 		return
 
 	//WS End

@@ -380,9 +380,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	var/mob/living/carbon/taker = owner
 	if(receiving == offerer.get_active_held_item())
 		receiving.on_offer_taken(offerer, taker)
-		remove_alert()
-		for(var/obj/item/slapper/slap_hand in offerer.held_items)
-			qdel(slap_hand) // we do this here so the slapper doesn't dropdel, qdeling the status effect and alerts, and causing a runtime from multiple qdel's on the same object
+		offerer.remove_status_effect(STATUS_EFFECT_OFFERING) // this will clear the alert as well
 		return
 	too_slow_p1()
 
@@ -390,7 +388,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 /atom/movable/screen/alert/give/highfive/proc/too_slow_p1()
 	var/mob/living/carbon/rube = owner
 	if(!rube || !offerer)
-		remove_alert()
+		qdel(src)
 		return
 
 	offerer.visible_message(span_notice("[rube] rushes in to high-five [offerer], but-"), span_nicegreen("[rube] falls for your trick just as planned, lunging for a high-five that no longer exists! Classic!"), ignored_mobs=rube)
@@ -401,7 +399,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 /atom/movable/screen/alert/give/highfive/proc/too_slow_p2()
 	var/mob/living/carbon/rube = owner
 	if(!rube || !offerer)
-		remove_alert()
+		qdel(src)
 		return
 
 	offerer.visible_message(span_danger("[offerer] pulls away from [rube]'s slap at the last second, dodging the high-five entirely!"), span_nicegreen("[rube] fails to make contact with your hand, making an utter fool of [rube.p_them()]self!"), span_hear("You hear a disappointing sound of flesh not hitting flesh!"), ignored_mobs=rube)
@@ -420,16 +418,16 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	if(receiving != offerer.get_active_held_item())
 		examine_list += "\t[span_warning("[offerer]'s arm appears tensed up, as if [offerer.p_they()] plan on pulling it back suddenly...")]"
 
-/// Used with the *help emote to help people up who have fallen.
+/// Used with the *hand emote to help people up who have fallen.
 /atom/movable/screen/alert/help_up_hand
 	icon = 'icons/hud/screen_midnight.dmi'
 	icon_state = "help"
 
 	var/mob/living/carbon/helper
 	var/mob/living/carbon/help_target
-	var/obj/item/help_up_hand/helping_hand
+	var/obj/item/hand/helping_hand
 
-/atom/movable/screen/alert/help_up_hand/proc/setup(mob/living/carbon/help_target, mob/living/carbon/helper, obj/item/help_up_hand/helping_hand)
+/atom/movable/screen/alert/help_up_hand/proc/setup(mob/living/carbon/help_target, mob/living/carbon/helper, obj/item/hand/helping_hand)
 	name = "[helper] is offering to help you up!"
 	desc = "[helper] is offering to help you up! Click on this to accept."
 
@@ -442,19 +440,17 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/help_up_hand/proc/clear_alert()
 	help_target.clear_alert("help_up_[helper.tag]")
-	helping_hand.current_alert = null
+	helping_hand.help_up_alert = null
 
 /atom/movable/screen/alert/help_up_hand/proc/helper_moved(mob/living/carbon/helper, dir)
 	SIGNAL_HANDLER
 
 	if(!helper.Adjacent(help_target))
+		to_chat(helper, span_warning("You moved too far away to help [help_target]. You put your hand down."))
 		clear_alert()
-		return
-
-	if(helper.body_position != STANDING_UP)
-		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
+	else if(helper.body_position != STANDING_UP)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down! You put your hand down."))
 		clear_alert()
-		return
 
 /atom/movable/screen/alert/help_up_hand/proc/target_moved()
 	SIGNAL_HANDLER
@@ -462,11 +458,9 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	if(!helper.Adjacent(help_target))
 		to_chat(helper, span_warning("[help_target] moved too far away. You put your hand down."))
 		clear_alert()
-		return
-
-	if(help_target.body_position != LYING_DOWN)
+	else if(help_target.body_position != LYING_DOWN)
 		to_chat(helper, span_warning("[help_target] got up without you. You put your hand down."))
-		return
+		clear_alert()
 
 /atom/movable/screen/alert/help_up_hand/Click(location, control, params)
 	. = ..()
