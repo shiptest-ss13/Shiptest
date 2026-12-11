@@ -66,6 +66,7 @@
 	var/area/our_area = get_area(our_turf)
 	if(!our_area.outdoors)
 		//hit the ceiling
+		visible_message(span_warning("The flare hits the ceiling of the area and tumbles to the ground in a fizzle!"))
 		playsound(src.loc, 'sound/effects/clang.ogg', 50, FALSE, FALSE)
 		return INITIALIZE_HINT_QDEL
 	particles = new /particles/smoke/turf_fire

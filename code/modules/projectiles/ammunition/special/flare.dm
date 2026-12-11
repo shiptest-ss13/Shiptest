@@ -7,12 +7,8 @@
 	caseless = TRUE
 	projectile_type = /obj/projectile/flare
 	auto_rotate = FALSE
-	stack_size = 1
+	stack_type = null
 	auto_scatter = FALSE
-
-/obj/item/ammo_casing/flare/try_stacking(obj/item/ammo_casing/other_casing, mob/living/user)
-	//no fuck off
-	return FALSE
 
 /obj/item/ammo_casing/flare/signal
 	name = "signal flare"
