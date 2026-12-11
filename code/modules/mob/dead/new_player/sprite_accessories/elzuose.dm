@@ -5,6 +5,7 @@
 /datum/sprite_accessory/elzu_horns
 	icon = 'icons/mob/ethereal_parts.dmi'
 	feature_id = list(FEATURE_ELZU_HORNS)
+	state_prefix = "horns_"
 
 /datum/sprite_accessory/elzu_horns/none
 	name = "None"

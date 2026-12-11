@@ -7,10 +7,12 @@
 /datum/sprite_accessory/wings
 	icon = 'icons/mob/clothing/wings.dmi'
 	feature_id = list(FEATURE_WINGS)
+	state_prefix = "wings_"
 
 /datum/sprite_accessory/wings_open
 	icon = 'icons/mob/clothing/wings.dmi'
 	feature_id = list(FEATURE_WINGS_OPEN)
+	state_prefix = "wings_"
 
 //Human/Misc wings
 

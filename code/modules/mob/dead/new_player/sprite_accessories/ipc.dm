@@ -3,9 +3,10 @@
 // Start screens
 
 /datum/sprite_accessory/ipc_screens
-	icon = 'icons/mob/ipc_accessories.dmi'
+	icon = 'icons/mob/species/ipc/screen.dmi'
 	feature_id = list(FEATURE_IPC_SCREEN)
 	color_src = EYECOLOR
+	state_prefix = "screen_"
 
 /datum/sprite_accessory/ipc_screens/blank
 	name = "Blank Canvas"
@@ -178,9 +179,10 @@
 // Start antennas
 
 /datum/sprite_accessory/ipc_antennas
-	icon = 'icons/mob/ipc_accessories.dmi'
+	icon = 'icons/mob/species/ipc/antenna.dmi'
 	feature_id = list(FEATURE_IPC_ANTENNA)
 	color_src = FACEHAIR
+	state_prefix = "antenna_"
 
 /datum/sprite_accessory/ipc_antennas/none
 	name = "None"

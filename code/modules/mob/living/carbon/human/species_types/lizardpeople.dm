@@ -1,5 +1,4 @@
 /datum/species/lizard
-	// Reptilian humanoids with scaled skin and tails.
 	name = "\improper Sarathi"
 	id = SPECIES_SARATHI
 	default_color = "00FF00"

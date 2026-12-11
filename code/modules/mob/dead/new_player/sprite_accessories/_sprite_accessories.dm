@@ -21,10 +21,11 @@
 	var/icon
 	/// The icon_state of this accessory
 	var/icon_state
+	/// The prefix that preceeds 'icon_state' when looking in a feature file. example being if icon_state="simple" and state_prefix="horn_", game lookds for 'horn_simple'
+	var/state_prefix
 	/// Preview name, what shows up in the charcter setup menu list
 	var/name
-	/// Determines if the accessory will be skipped or included in random hair generations
-	var/gender = NEUTER
+
 	/// Does this look different depending on gender? Generally should be set to null, this is kept for compatablity
 	var/gender_specific
 
@@ -46,13 +47,18 @@
 	/// Is this part locked from roundstart selection? Meant for parts that apply buffs (eg. big wings that float you) but is not commonly used in practice
 	var/locked = FALSE
 
-	/// Our text id for our feature, eg 'moth_markings'. If set, it appears in the category with any species that has the category set in mutant_bodyparts,
-	// Or if the 'have_all_features' var is set, which should be only usable for testing (or bus, go figure)
+	/// A list of text ids for the feature group we belong to, eg 'moth_markings'.
+	/// If set, it appears in the category with any species that has the category set in mutant_bodyparts,
 	var/feature_id
-	/// Name of the feature. Shows up in Character Setup's header
-	var/feature_name
 
-	/// The alpha/transparency this accessory uses. It's reccomended you should bake transparency into the sprite itself instead
+	///The list of all species that can select this. This is for a future where mutiple species use the same feature category, but dont want everything to be shared.
+	// Or if the 'have_all_features' var is set on prefs, which should be only usable for testing (or bus, go figure)
+	// If unset, defaults to allowing  any species to have this, if they have the features category.
+
+	// The only example i could have thought of before is ipc tails since a lot were human tails duped. Since thats reworked, this is not taken full advantage of at the moment
+	var/allowed_species_list
+
+	/// The alpha/transparency this accessory uses. It's highly reccomended you should bake transparency into the sprite itself instead
 	var/image_alpha = 255
 
 	/// Should we center the sprite? if TRUE, see below
@@ -62,7 +68,8 @@
 	/// If wider than 32, the game will adjust the sprite to center it on bigger sprite resolutions, used for things like tall ears
 	var/dimension_y = 32
 
-	/// The body part this accessory 'belongs' to. This appears to be only used for synthetic versions of tails, though truthfully, prosthetic tails should be a thing
+	/// The body part this accessory 'belongs' to. This appears to be only used for synthetic versions of tails, though truthfully,
+	// prosthetics should be a seperate option, as only sarathi horns use it, and nothing else (formerly tails did, not as if this comment)
 	var/body_zone = BODY_ZONE_CHEST
 	/// The icon_state to use when the bodypart it's attached to is synthetic
 	var/synthetic_icon_state

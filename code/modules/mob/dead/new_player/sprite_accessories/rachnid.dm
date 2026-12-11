@@ -7,6 +7,7 @@
 	feature_id = list(FEATURE_SPIDER_LEGS)
 	color_src = null
 	secondary_color_overlay = TRUE
+	state_prefix = "spider_legs_"
 
 /datum/sprite_accessory/spider_legs/carapace
 	name = "Carapace"
@@ -19,6 +20,7 @@
 	feature_id = list(FEATURE_SPIDER_SPINNERET)
 	color_src = MUTCOLORS
 	secondary_color_overlay = TRUE
+	state_prefix = "spider_spinneret_"
 
 /datum/sprite_accessory/spider_spinneret/spikecore
 	name = "Spikecore"

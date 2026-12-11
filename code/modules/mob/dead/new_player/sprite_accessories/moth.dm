@@ -5,6 +5,7 @@
 	icon = 'icons/mob/species/moth/moth_wings.dmi'
 	feature_id = list(FEATURE_MOTH_WINGS)
 	color_src = null
+	state_prefix = "wings_"
 
 /datum/sprite_accessory/moth_wings/none
 	name = "None"
@@ -57,7 +58,7 @@
 
 /datum/sprite_accessory/moth_wings/small
 	name = "Tiny"
-	icon_state = "small"
+	icon_state = "moth_tiny"
 	color_src = WINGCOLORS
 
 /datum/sprite_accessory/moth_wings/rosy
@@ -73,6 +74,7 @@
 	icon = 'icons/mob/species/moth/moth_markings.dmi'
 	feature_id = list(FEATURE_MOTH_MARKINGS)
 	color_src = null
+	state_prefix = "moth_markings_"
 
 /datum/sprite_accessory/moth_markings/none
 	name = "None"
@@ -98,6 +100,7 @@
 	icon = 'icons/mob/species/moth/moth_fluff.dmi'
 	feature_id = list(FEATURE_MOTH_FLUFF)
 	color_src = null
+	state_prefix = "moth_fluff_"
 
 /datum/sprite_accessory/moth_fluff/plain
 	name = "Plain"
@@ -155,6 +158,7 @@
 	icon = 'icons/mob/species/moth/moth_antennae.dmi'
 	feature_id = list(FEATURE_MOTH_ANTENNAE)
 	color_src = null
+	state_prefix = "moth_antennae_"
 
 /datum/sprite_accessory/moth_antennae/none
 	name = "Tucked Away"
@@ -212,6 +216,7 @@
 	icon = 'icons/mob/species/moth/moth_head.dmi'
 	feature_id = list(FEATURE_MOTH_HEAD)
 	color_src = BODYFLUFFCOLORS
+	state_prefix = "moth_head_"
 
 /datum/sprite_accessory/moth_head/flat
 	name = "Flat"

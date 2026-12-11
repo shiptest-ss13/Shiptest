@@ -6,6 +6,7 @@
 	icon = 'icons/mob/human_face.dmi'	  // default icon for all hairs
 	feature_id = list(FEATURE_HAIRSTYLE)
 	body_zone = BODY_ZONE_HEAD
+	state_prefix = "hair_"
 
 /datum/sprite_accessory/hair/afro
 	name = "Afro"

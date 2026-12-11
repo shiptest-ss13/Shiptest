@@ -930,9 +930,11 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 						used_color_src = bodypart_sprite.synthetic_color_src
 
 			if(bodypart_sprite.gender_specific)
-				accessory_overlay.icon_state = "[gender]_[bodypart_iteration]_[icon_state_name]_[layertext]"
+				//accessory_overlay.icon_state = "[gender]_[bodypart_iteration]_[icon_state_name]_[layertext]"
+				accessory_overlay.icon_state = "[gender]_[bodypart_sprite.state_prefix][icon_state_name]_[layertext]"
 			else
-				accessory_overlay.icon_state = "m_[bodypart_iteration]_[icon_state_name]_[layertext]"
+				//accessory_overlay.icon_state = "[bodypart_iteration]_[icon_state_name]_[layertext]"
+				accessory_overlay.icon_state = "[bodypart_sprite.state_prefix][icon_state_name]_[layertext]"
 
 			if(bodypart_sprite.center)
 				accessory_overlay = center_image(accessory_overlay, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)

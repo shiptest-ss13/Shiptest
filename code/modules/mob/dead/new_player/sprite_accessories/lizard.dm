@@ -8,6 +8,7 @@
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_CHEST
 	synthetic_icon_state = "none"
+	state_prefix = "body_markings_"
 
 /datum/sprite_accessory/body_markings/none
 	name = "None"
@@ -34,6 +35,7 @@
 	body_zone = BODY_ZONE_HEAD
 	color_src = MUTCOLORS_SECONDARY
 	synthetic_icon_state = "none"
+	state_prefix = "face_markings_"
 
 /datum/sprite_accessory/face_markings/none
 	name = "None"
@@ -64,6 +66,7 @@
 /datum/sprite_accessory/horns
 	icon = 'icons/mob/species/lizard/horns.dmi'
 	feature_id = list(FEATURE_HORNS)
+	state_prefix = "horns_"
 	color_src = HAIR
 	body_zone = BODY_ZONE_HEAD
 	synthetic_color_src = MUTCOLORS_SECONDARY
@@ -76,6 +79,7 @@
 /datum/sprite_accessory/horns/broken
 	name = "Broken"
 	icon_state = "broken"
+	//These are set to 'none' to force these horns into having no sprites, if randomgen selects them
 	synthetic_icon_state = "none"
 
 /datum/sprite_accessory/horns/lightning
@@ -118,6 +122,7 @@
 /datum/sprite_accessory/frills
 	icon = 'icons/mob/species/lizard/frills.dmi'
 	feature_id = list(FEATURE_FRILLS)
+	state_prefix = "frills"
 	secondary_color_overlay = TRUE
 
 /datum/sprite_accessory/frills/none
@@ -171,15 +176,13 @@
 /datum/sprite_accessory/spines
 	icon = 'icons/mob/species/lizard/spines.dmi'
 	feature_id = list(FEATURE_SPINES)
+	state_prefix = "spines_"
 
 /datum/sprite_accessory/spines_animated
 	icon = 'icons/mob/species/lizard/spines.dmi'
 	feature_id = list(FEATURE_SPINES_ANIMATED)
-
-//kinda bad hack - probably set icon_state to _wag directly once more thigns are done
-/datum/sprite_accessory/spines_animated/New()
-	icon_state = icon_state + "_wag"
-
+	//adds _wag to the suffix instead of prefix
+	state_prefix = "spines_"
 
 /datum/sprite_accessory/spines/none
 	name = "None"
@@ -195,7 +198,7 @@
 
 /datum/sprite_accessory/spines_animated/short
 	name = "Short"
-	icon_state = "short"
+	icon_state = "short_wag"
 
 /datum/sprite_accessory/spines/shortmeme
 	name = "Short + Membrane"
@@ -203,7 +206,7 @@
 
 /datum/sprite_accessory/spines_animated/shortmeme
 	name = "Short + Membrane"
-	icon_state = "shortmeme"
+	icon_state = "shortmeme_wag"
 
 /datum/sprite_accessory/spines/long
 	name = "Long"
@@ -211,7 +214,7 @@
 
 /datum/sprite_accessory/spines_animated/long
 	name = "Long"
-	icon_state = "long"
+	icon_state = "long_wag"
 
 /datum/sprite_accessory/spines/longmeme
 	name = "Long + Membrane"
@@ -219,7 +222,7 @@
 
 /datum/sprite_accessory/spines_animated/longmeme
 	name = "Long + Membrane"
-	icon_state = "longmeme"
+	icon_state = "longmeme_wag"
 
 /datum/sprite_accessory/spines/aquatic
 	name = "Aquatic"
@@ -227,4 +230,4 @@
 
 /datum/sprite_accessory/spines_animated/aquatic
 	name = "Aquatic"
-	icon_state = "aqua"
+	icon_state = "aqua_wag"
