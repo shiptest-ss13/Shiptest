@@ -108,7 +108,9 @@
 /// either called immediately or in the tick after pointed() was called, as per the [DEFAULT_QUEUE_OR_CALL_VERB()] macro
 /mob/proc/_pointed(atom/pointing_at)
 	if(client && !(pointing_at in view(client.view, src)))
-		return FALSE
+		var/atom/movable/holder = pointing_at.loc
+		if(!ismovable(holder) || !(pointing_at in holder.vis_contents) || !(holder in view(client.view, src)))
+			return FALSE
 
 	point_at(pointing_at)
 

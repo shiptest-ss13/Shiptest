@@ -597,16 +597,17 @@
 	return ..()
 //WS End
 
-/obj/item/robot_module/security/respawn_consumable(mob/living/silicon/robot/R, coeff = 1)
+/obj/item/robot_module/security/respawn_consumable(mob/living/silicon/robot/robot, coeff = 1)
 	..()
-	var/obj/item/gun/energy/e_gun/advtaser/cyborg/T = locate(/obj/item/gun/energy/e_gun/advtaser/cyborg) in basic_modules
-	if(T)
-		if(T.cell.charge < T.cell.maxcharge)
-			var/obj/item/ammo_casing/energy/S = T.ammo_type[T.select]
-			T.cell.give(S.e_cost * coeff)
-			T.update_appearance()
+	var/obj/item/gun/energy/e_gun/advtaser/cyborg/taser = locate(/obj/item/gun/energy/e_gun/advtaser/cyborg) in basic_modules
+	if(taser)
+		if(taser.cell.charge < taser.cell.maxcharge)
+			var/obj/item/ammo_casing/energy/shot = taser.ammo_type[taser.select]
+			if(shot)
+				taser.cell.give(shot.e_cost * coeff)
+			taser.update_appearance()
 		else
-			T.charge_timer = 0
+			taser.charge_timer = 0
 
 /obj/item/robot_module/peacekeeper
 	name = "Peacekeeper"

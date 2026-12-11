@@ -109,7 +109,8 @@
 	if(is_incapacitated(ignore_restraints = TRUE))
 		return
 
-	face_atom(A)
+	if(A != src)
+		face_atom(A)
 
 	var/obj/item/gun/held_gun = get_active_held_item()
 	if(istype(held_gun) && held_gun.try_buffer_click(src, A, params, modifiers))

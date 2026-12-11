@@ -11,3 +11,54 @@
   goober3, TheArbiber, Janus:
   - rscadd: You can now revive dead crewmembers via AutoDoc at your local outpost
       medbay.
+2026-12-06:
+  AnomalousPotato:
+  - rscadd: You can now gulp down a raw, unbroken egg in one bite
+  - rscadd: Omelettes and eggs no longer take twice as long to eat
+  - rscadd: Shorts grayscale fallback for kepori.
+  - bugfix: Adjusted a couple of grayscale color choices for shorts and the patient
+      gown.
+  Erikafox:
+  - bugfix: hardliner jacket toggle
+  - bugfix: premapped pencil skirt icons
+  zimon9:
+  - balance: run delay is standardized -- shouldn't be player facing in any way
+2026-12-07:
+  AnomalousPotato:
+  - rscdel: Burn infections and sepsis
+  - rscadd: Ointment is now more effective at healing burn wounds, use it with bandages!
+  - rscadd: Reagents that used to heal infection now boost burn wound healing.
+  Ghommie, Gristlebee:
+  - rscadd: Black Market Selling
+  - rscadd: Power tools to open market
+  - rscdel: Pleasure vivifier becoming MNDFCK
+  - balance: Black Market prices
+  - bugfix: 7.62 ammo being a datum instead of an obj path
+  Gristlebee:
+  - rscadd: Outpost Catalog handheld
+  cablefish:
+  - rscdel: Removed Nanotrasen.
+  thearbiber:
+  - rscadd: flechette guns (not shotgun flechettes)
+2026-12-08:
+  AnomalousPotato:
+  - rscadd: Planets and other locations with ships that have been spawned by or used
+      by a player will no longer despawn.
+  Aquidu, prodirus:
+  - rscadd: Willow Grouse have been sighted on ice-class planetoids.
+  cablefish:
+  - balance: Mobs from drills now spawn on the tiles adjacent to the hole.
+  rye-rice, Prodirus:
+  - rscadd: Ruins should have somewhat better lighting
+  - rscadd: Hangars should now have weather show in them
+  - rscadd: Planets now have area lighting by default, allowing better performance.
+  - rscadd: Planets can now have varying time of days.
+  - rscdel: Planet turfs are no longer all individually lit.
+2026-12-09:
+  prodirus:
+  - bugfix: Accelerando's effects no longer stop halfway through
+  - bugfix: Cigarettes no longer last forever when wearing headphones
+  - bugfix: Wumborian fugu now gets armour set properly when inflating/deflating
+  thearbiber:
+  - rscadd: funnel neck jackets
+  - rscadd: kepori track jacket support

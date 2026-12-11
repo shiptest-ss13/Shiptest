@@ -614,6 +614,17 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/science/workshop)
+"cy" = (
+/obj/effect/turf_decal/borderfloor{
+	layer = 2.030;
+	dir = 8
+	},
+/obj/structure/rack,
+/obj/item/attachment/gun/ballistic/flare{
+	pixel_y = -3
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/security/armory)
 "cC" = (
 /obj/effect/turf_decal/corner/opaque/blue{
 	dir = 10
@@ -1372,64 +1383,6 @@
 /obj/structure/ore_box,
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo/starboard)
-"gy" = (
-/obj/structure/closet/secure_closet/armory2{
-	anchored = 1;
-	populate = 0;
-	name = "ammunition locker";
-	req_access = list(48)
-	},
-/obj/effect/turf_decal/borderfloor{
-	dir = 6;
-	layer = 2.030
-	},
-/obj/item/stock_parts/cell/gun/sharplite/plus{
-	pixel_x = 4;
-	pixel_y = 1
-	},
-/obj/item/stock_parts/cell/gun/sharplite/plus{
-	pixel_x = 4;
-	pixel_y = 1
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/item/stock_parts/cell/gun/sharplite{
-	pixel_y = -2;
-	pixel_x = -2
-	},
-/obj/machinery/camera/autoname/directional/north,
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/security/armory)
 "gB" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -2025,78 +1978,6 @@
 	pixel_y = -6
 	},
 /turf/open/floor/plasteel/lightgrey,
-/area/ship/medical)
-"jJ" = (
-/obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/effect/turf_decal/corner/transparent/white/mono,
-/obj/structure/closet/secure_closet/medical3{
-	populate = 0;
-	anchored = 1;
-	name = "medical locker";
-	req_access = list(5)
-	},
-/obj/item/storage/backpack/duffelbag/med,
-/obj/item/storage/backpack/medic,
-/obj/item/storage/backpack/satchel/med,
-/obj/item/storage/backpack/messenger/med,
-/obj/item/storage/backpack/messenger/para,
-/obj/item/clothing/under/warra/medical{
-	pixel_x = -5
-	},
-/obj/item/clothing/under/warra/medical/paramedic{
-	pixel_x = 5
-	},
-/obj/item/clothing/shoes/laceup{
-	pixel_y = -13;
-	pixel_x = -5
-	},
-/obj/item/clothing/shoes/heels/black{
-	pixel_y = -13
-	},
-/obj/item/clothing/shoes/jackboots{
-	pixel_x = 5;
-	pixel_y = -7
-	},
-/obj/item/clothing/gloves/nitrile,
-/obj/item/clothing/gloves/nitrile/blue{
-	pixel_y = -4
-	},
-/obj/item/clothing/suit/toggle/labcoat/warra{
-	pixel_x = -4;
-	pixel_y = 6
-	},
-/obj/item/clothing/suit/warra/medical_smock{
-	pixel_x = -5;
-	pixel_y = -4
-	},
-/obj/item/clothing/suit/toggle/labcoat/warra/paramedic{
-	pixel_y = 5;
-	pixel_x = 4
-	},
-/obj/item/clothing/suit/hooded/wintercoat/medical/paramedic{
-	pixel_x = 4
-	},
-/obj/item/clothing/head/warra/surgical{
-	pixel_x = -6;
-	pixel_y = 5
-	},
-/obj/item/clothing/head/warra/cap/medical{
-	pixel_y = 5
-	},
-/obj/item/clothing/head/hardhat/warra/blue{
-	pixel_y = 5;
-	pixel_x = 6
-	},
-/obj/item/clothing/glasses/hud/health{
-	pixel_y = 4
-	},
-/obj/item/storage/belt/medical{
-	pixel_y = -4
-	},
-/obj/machinery/holosign/makossowarra{
-	pixel_y = 32
-	},
-/turf/open/floor/plasteel/mono,
 /area/ship/medical)
 "jL" = (
 /obj/effect/turf_decal/siding/white{
@@ -4577,6 +4458,78 @@
 	},
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
+"xh" = (
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/effect/turf_decal/corner/transparent/white/mono,
+/obj/structure/closet/secure_closet/medical{
+	populate = 0;
+	anchored = 1;
+	name = "medical locker";
+	req_access = list(5)
+	},
+/obj/item/storage/backpack/duffelbag/med,
+/obj/item/storage/backpack/medic,
+/obj/item/storage/backpack/satchel/med,
+/obj/item/storage/backpack/messenger/med,
+/obj/item/storage/backpack/messenger/para,
+/obj/item/clothing/under/warra/medical{
+	pixel_x = -5
+	},
+/obj/item/clothing/under/warra/medical/paramedic{
+	pixel_x = 5
+	},
+/obj/item/clothing/shoes/laceup{
+	pixel_y = -13;
+	pixel_x = -5
+	},
+/obj/item/clothing/shoes/heels/black{
+	pixel_y = -13
+	},
+/obj/item/clothing/shoes/jackboots{
+	pixel_x = 5;
+	pixel_y = -7
+	},
+/obj/item/clothing/gloves/nitrile,
+/obj/item/clothing/gloves/nitrile/blue{
+	pixel_y = -4
+	},
+/obj/item/clothing/suit/toggle/labcoat/warra{
+	pixel_x = -4;
+	pixel_y = 6
+	},
+/obj/item/clothing/suit/warra/medical_smock{
+	pixel_x = -5;
+	pixel_y = -4
+	},
+/obj/item/clothing/suit/toggle/labcoat/warra/paramedic{
+	pixel_y = 5;
+	pixel_x = 4
+	},
+/obj/item/clothing/suit/hooded/wintercoat/medical/paramedic{
+	pixel_x = 4
+	},
+/obj/item/clothing/head/warra/surgical{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/clothing/head/warra/cap/medical{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/hardhat/warra/blue{
+	pixel_y = 5;
+	pixel_x = 6
+	},
+/obj/item/clothing/glasses/hud/health{
+	pixel_y = 4
+	},
+/obj/item/storage/belt/medical{
+	pixel_y = -4
+	},
+/obj/machinery/holosign/makossowarra{
+	pixel_y = 32
+	},
+/turf/open/floor/plasteel/mono,
+/area/ship/medical)
 "xu" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -9079,17 +9032,6 @@
 "Xb" = (
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo/starboard)
-"Xd" = (
-/obj/effect/turf_decal/borderfloor{
-	layer = 2.030;
-	dir = 8
-	},
-/obj/structure/rack,
-/obj/item/attachment/gun/ballistic/flare{
-	pixel_y = -3
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/security/armory)
 "Xe" = (
 /turf/closed/wall/mineral/titanium,
 /area/ship/science/workshop)
@@ -9210,6 +9152,64 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/storage/equip)
+"XR" = (
+/obj/structure/closet/secure_closet/armory{
+	anchored = 1;
+	populate = 0;
+	name = "ammunition locker";
+	req_access = list(48)
+	},
+/obj/effect/turf_decal/borderfloor{
+	dir = 6;
+	layer = 2.030
+	},
+/obj/item/stock_parts/cell/gun/sharplite/plus{
+	pixel_x = 4;
+	pixel_y = 1
+	},
+/obj/item/stock_parts/cell/gun/sharplite/plus{
+	pixel_x = 4;
+	pixel_y = 1
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/item/stock_parts/cell/gun/sharplite{
+	pixel_y = -2;
+	pixel_x = -2
+	},
+/obj/machinery/camera/autoname/directional/north,
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/security/armory)
 "XV" = (
 /obj/effect/turf_decal/trimline/opaque/nsorange/filled/line{
 	dir = 8
@@ -10881,7 +10881,7 @@ Jb
 Jb
 Jb
 VV
-gy
+XR
 ey
 ld
 zs
@@ -10890,7 +10890,7 @@ ah
 PX
 UK
 qk
-jJ
+xh
 Zj
 oQ
 jI
@@ -10951,7 +10951,7 @@ Jb
 Jb
 VV
 PA
-Xd
+cy
 Of
 VV
 Jq

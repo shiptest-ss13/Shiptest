@@ -1569,7 +1569,8 @@
 	a_intent = "help";
 	name = "David";
 	desc = "An immature goliath. Someone has managed to, somehow, slip a collar around its neck, with jangling dogtags, too.";
-	pixel_x = 0
+	pixel_x = 0;
+	stop_automated_movement_when_pulled = 1
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew)
@@ -3204,7 +3205,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/central)
 "Dq" = (
-/obj/structure/closet/wardrobe/cargotech{
+/obj/structure/closet/colordoor/orange{
 	name = "wrecker's wardrobe";
 	populate = 0
 	},
@@ -3841,7 +3842,7 @@
 /turf/open/floor/plasteel,
 /area/ship/science/workshop)
 "HW" = (
-/obj/structure/closet/wardrobe/cargotech{
+/obj/structure/closet/colordoor/orange{
 	name = "wrecker's wardrobe";
 	populate = 0
 	},
@@ -4372,7 +4373,7 @@
 	pixel_y = 28
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	req_access = null;
 	populate = 0
 	},

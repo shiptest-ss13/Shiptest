@@ -611,7 +611,7 @@
 /turf/open/floor/plating,
 /area/outpost/maintenance/fore)
 "abW" = (
-/obj/machinery/computer/slot_machine,
+/obj/machinery/slot_machine,
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/court)
 "abX" = (
@@ -952,7 +952,7 @@
 /turf/open/floor/carpet,
 /area/outpost/crew/bar)
 "acQ" = (
-/obj/machinery/roulette,
+/obj/machinery/vending/disposable_guns,
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/court)
 "acS" = (
@@ -2955,7 +2955,7 @@
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/bar)
 "ail" = (
-/obj/structure/closet/secure_closet/brig,
+/obj/structure/closet/secure_closet,
 /turf/open/floor/plasteel/patterned,
 /area/outpost/security)
 "ain" = (
@@ -5624,7 +5624,8 @@
 /area/outpost/maintenance/fore)
 "aqR" = (
 /obj/machinery/light/dim/directional/west,
-/obj/machinery/vending/lottery,
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/three,
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/outpost/storage)
 "aqS" = (
@@ -5660,10 +5661,10 @@
 /turf/open/floor/plasteel/dark,
 /area/outpost/crew/library)
 "aqU" = (
-/obj/structure/closet/secure_closet/freezer/gulag_fridge,
 /obj/item/reagent_containers/pill/floorpill,
 /obj/item/reagent_containers/pill/floorpill,
 /obj/item/reagent_containers/pill/floorpill,
+/obj/structure/closet/secure_closet/freezer,
 /turf/open/floor/plasteel/grimy,
 /area/outpost/maintenance/port)
 "aqV" = (
@@ -7953,7 +7954,8 @@
 /turf/open/floor/plasteel/dark,
 /area/outpost/hallway/port)
 "axF" = (
-/obj/machinery/vending/disposable_guns,
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/three,
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/outpost/storage)
 "axG" = (
@@ -8817,8 +8819,8 @@
 /turf/open/floor/wood/walnut,
 /area/outpost/hallway/port)
 "azI" = (
-/obj/machinery/computer/slot_machine,
 /obj/machinery/light/directional/north,
+/obj/machinery/vending/lottery,
 /turf/open/floor/wood/walnut,
 /area/outpost/crew/court)
 "azK" = (
@@ -15778,7 +15780,7 @@
 /turf/open/floor/plasteel/tech/techmaint,
 /area/outpost/maintenance/fore)
 "aUa" = (
-/obj/structure/closet/secure_closet/brig/wall/directional/west,
+/obj/structure/closet/secure_closet/wall/directional/west,
 /turf/open/floor/plasteel/patterned,
 /area/outpost/security)
 "aUb" = (
