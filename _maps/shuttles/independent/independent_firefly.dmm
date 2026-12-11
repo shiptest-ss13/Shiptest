@@ -354,11 +354,11 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/crew/ccommons)
 "da" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
-	dir = 8
+	dir = 10
+	},
+/obj/effect/turf_decal/siding/thinplating/dark/corner{
+	dir = 4
 	},
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
@@ -1073,9 +1073,7 @@
 	pixel_x = 5;
 	pixel_y = 6
 	},
-/obj/machinery/computer/security/telescreen/entertainment{
-	pixel_y = 25
-	},
+/obj/machinery/computer/security/telescreen/entertainment/wall/directional/north,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "nM" = (
@@ -2004,9 +2002,8 @@
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
 	dir = 4
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/obj/machinery/atmospherics/pipe/simple/orange/hidden{
-	dir = 8
+/obj/machinery/atmospherics/components/binary/valve{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
@@ -2114,15 +2111,13 @@
 	piping_layer = 4;
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 5
 	},
 /obj/machinery/atmospherics/pipe/simple/dark/hidden/layer5{
 	dir = 8
 	},
+/obj/machinery/atmospherics/pipe/manifold/supply/visible/layer2,
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
 "zx" = (
@@ -2993,9 +2988,6 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/medical)
 "KE" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 1
-	},
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 9
 	},
@@ -3007,18 +2999,13 @@
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
 "KM" = (
-/obj/effect/turf_decal/siding/thinplating/dark/corner{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/orange/hidden{
-	dir = 8
-	},
 /obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/table,
 /obj/item/food/deadmouse{
 	pixel_x = -3;
 	pixel_y = 10
 	},
+/obj/machinery/atmospherics/pipe/manifold/orange/hidden,
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
 "KR" = (
@@ -3934,9 +3921,6 @@
 /area/ship/engineering/engines/starboard)
 "Vx" = (
 /obj/structure/table/reinforced,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
@@ -3944,6 +3928,9 @@
 	dir = 8
 	},
 /obj/machinery/cell_charger,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 6
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
 "Vz" = (
@@ -4116,12 +4103,13 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
 "Xu" = (
-/obj/machinery/atmospherics/pipe/manifold/orange/hidden{
-	dir = 4
-	},
 /obj/structure/cable/green,
 /obj/machinery/power/apc/auto_name/directional/east,
-/turf/open/floor/plasteel/tech,
+/obj/machinery/atmospherics/components/binary/valve,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
+/turf/open/floor/plating,
 /area/ship/engineering/engines/port)
 "Xy" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
@@ -4152,6 +4140,7 @@
 /obj/structure/cable/green{
 	icon_state = "6-9"
 	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
 "Yt" = (
