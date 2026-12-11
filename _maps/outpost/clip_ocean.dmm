@@ -15896,9 +15896,6 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/outpost/crew/bar)
 "MU" = (
-/obj/structure/closet/secure_closet/medical1{
-	populate = 0
-	},
 /obj/item/storage/firstaid/brute{
 	pixel_x = 10;
 	pixel_y = 5
@@ -15943,6 +15940,7 @@
 	color = "#75A2BB"
 	},
 /obj/machinery/light/small/directional/east,
+/obj/structure/closet/secure_closet/medical,
 /turf/open/floor/plasteel/tech/grid,
 /area/outpost/operations)
 "MV" = (
