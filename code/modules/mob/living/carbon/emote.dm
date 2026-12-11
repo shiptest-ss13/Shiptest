@@ -676,17 +676,6 @@
 		qdel(src)
 
 /obj/item/help_up_hand/on_offered(mob/living/carbon/offerer)
-	var/list/mob/living/carbon/carbons
-
-	for(var/mob/living/carbon/carbon in oview(1))
-		if(istype(carbon) && carbon.body_position == LYING_DOWN)
-			LAZYADD(carbons, carbon)
-
-	if(LAZYLEN(carbons) == 1)
-		attack(LAZYACCESS(carbons, 1), offerer) // sin
-	else
-		to_chat(owner, span_warning("You can only lift a single person at a time! Try <b>helping</b> them directly."))
-
 	return TRUE
 
 /obj/item/help_up_hand/Destroy()
@@ -695,15 +684,16 @@
 	. = ..()
 
 /obj/item/help_up_hand/proc/can_help(mob/living/carbon/help_target, mob/living/carbon/helper)
-	if(!loc.Adjacent(help_target) || !istype(helper) || !istype(help_target) || help_target.body_position != LYING_DOWN)
+	if(!loc.Adjacent(help_target) || !istype(helper) || !istype(help_target))
 		return FALSE
 
 	if(helper.body_position == LYING_DOWN)
 		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
 		return FALSE
 
-	if(help_target.buckled)
-		to_chat(helper, span_warning("You can't help up [help_target], they're buckled to [help_target.buckled]!"))
+	if(help_target.body_position != LYING_DOWN && !help_target.buckled)
+		to_chat(helper, span_warning("[help_target] is already standing up!"))
+		return FALSE
 
 	return TRUE
 

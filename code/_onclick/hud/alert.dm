@@ -368,7 +368,6 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	SIGNAL_HANDLER
 
 	if(!offerer.CanReach(taker))
-		to_chat(owner, span_warning("You moved out of range of [offerer]!"))
 		remove_alert()
 
 /atom/movable/screen/alert/give/highfive/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
@@ -442,44 +441,56 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	RegisterSignals(help_target, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(target_moved))
 
 /atom/movable/screen/alert/help_up_hand/proc/clear_alert()
-	owner.clear_alert("help_up_[helper.tag]")
+	help_target.clear_alert("help_up_[helper.tag]")
 	helping_hand.current_alert = null
 
 /atom/movable/screen/alert/help_up_hand/proc/helper_moved(mob/living/carbon/helper, dir)
 	SIGNAL_HANDLER
-	if(!helper.Adjacent(help_target) || helper.body_position != STANDING_UP)
+
+	if(!helper.Adjacent(help_target))
 		clear_alert()
+		return
+
+	if(helper.body_position != STANDING_UP)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
+		clear_alert()
+		return
 
 /atom/movable/screen/alert/help_up_hand/proc/target_moved()
 	SIGNAL_HANDLER
-	if(!helper.Adjacent(help_target) || help_target.body_position != LYING_DOWN)
+
+	if(!helper.Adjacent(help_target))
+		to_chat(helper, span_warning("[help_target] moved too far away. You put your hand down."))
 		clear_alert()
+		return
+
+	if(help_target.body_position != LYING_DOWN)
+		to_chat(helper, span_warning("[help_target] got up without you. You put your hand down."))
+		return
 
 /atom/movable/screen/alert/help_up_hand/Click(location, control, params)
 	. = ..()
 	try_help()
 
 /atom/movable/screen/alert/help_up_hand/proc/try_help()
-	if(!helper.Adjacent(help_target) || help_target.body_position != LYING_DOWN)
+	if(help_target.is_incapacitated() || helper.is_incapacitated())
 		return
-
-	if(helper.body_position == LYING_DOWN)
-		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
-		return
-
-	if(help_target.buckled)
-		to_chat(helper, span_warning("You can't help up [help_target], they're buckled to [help_target.buckled]!"))
 
 	playsound(help_target, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
 
 	helper.visible_message(span_notice("[help_target] takes [helper]'s hand!"), span_notice("[help_target] takes your hand!"), ignored_mobs = list(help_target))
 	to_chat(help_target, span_notice("You take [helper]'s hand!"))
 
+	if(help_target.buckled && help_target.buckled.unbuckle_mob(help_target) != help_target)
+		helper.visible_message("[helper] tries to pull up [help_target], but they're firmly buckled to [help_target.buckled]!", span_warning("You try to pull up [help_target], but they're firmly buckled to [help_target.buckled]!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_warning("[helper] tries to pull you up, but you're firmly buckled to [help_target.buckled]!"))
+		return
+
 	help_target.set_resting(FALSE, TRUE, TRUE)
 
 	if(help_target.body_position == LYING_DOWN)
-		helper.visible_message("[helper] tries to help up [help_target], but they can't get on their feet!", span_warning("You try to help up [help_target], but they can't get on their feet!"), ignored_mobs = list(help_target))
-		to_chat(help_target, span_warning("[helper] tries to pull you to your feet, but you can't seem to stand!"))
+		helper.visible_message("[helper] tries to pull up [help_target], but they can't get on their feet!", span_warning("You try to help up [help_target], but they can't get on their feet!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_warning("[helper] tries to pull you to your feet, but you aren't able to stand!"))
 	else
 		helper.visible_message("[helper] pulls [help_target] to their feet!", span_nicegreen("You pull [help_target] to their feet!"), ignored_mobs = list(help_target))
 		to_chat(help_target, span_nicegreen("[helper] pulls you to your feet. How nice!"))
