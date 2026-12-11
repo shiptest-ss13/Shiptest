@@ -21,23 +21,6 @@
 	. = ..()
 	AddComponent(/datum/component/zoom/standalone, require_two_handed = FALSE, stay_zoomed_while_moving = FALSE, zoom_out_radius = zoom_out_mod, zoom_out_offset = zoom_mod)
 
-/obj/item/attachment/scope/old
-	icon_state = "small_scope_old"
-
-/obj/item/attachment/scope/long
-	name = "long range scope"
-	desc = "An attachment for the scope of a weapon. Allows one to aim down the sight."
-	icon_state = "scope"
-
-	size_mod = 1
-	unique_reskin = null
-	unique_reskin_flags = null
-
-	zoom_mod = 10
-	zoom_out_mod = 3
-	min_recoil_mod = 0.1
-	aim_slowdown_mod = 0.4
-
 /obj/item/attachment/scope/apply_attachment(obj/item/gun/gun, mob/user)
 	. = ..()
 	gun.zoom_amt = zoom_mod
@@ -52,3 +35,24 @@
 	gun.min_recoil_aimed = initial(gun.min_recoil_aimed)
 	gun.aimed_wield_slowdown = initial(gun.aimed_wield_slowdown)
 	return TRUE
+
+/obj/item/attachment/scope/old
+	icon_state = "small_scope_old"
+
+/obj/item/attachment/long_scope
+	name = "long range scope"
+	desc = "An attachment for the scope of a weapon. Allows one to aim down the sight."
+	icon_state = "scope"
+
+	slot = ATTACHMENT_SLOT_SCOPE
+	pixel_shift_x = 1
+	pixel_shift_y = 2
+	size_mod = 1
+	var/zoom_mod = 10
+	var/zoom_out_mod = 3
+	var/min_recoil_mod = 0.1
+	var/aim_slowdown_mod = 0.4
+
+/obj/item/attachment/scope/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/zoom/standalone, require_two_handed = FALSE, stay_zoomed_while_moving = FALSE, zoom_out_radius = zoom_out_mod, zoom_out_offset = zoom_mod)

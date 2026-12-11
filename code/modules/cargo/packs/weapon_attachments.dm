@@ -59,11 +59,11 @@
 	contains = list(/obj/item/attachment/scope)
 	crate_name = "scope crate"
 
-/datum/supply_pack/attachment/scope/long
+/datum/supply_pack/attachment/long_scope
 	name = "Long Scope Crate"
 	desc = "Contains a single high powered scope to be mounted on a firearm."
 	cost = 800
-	contains = list(/obj/item/attachment/scope/long)
+	contains = list(/obj/item/attachment/long_scope)
 	crate_name = "scope crate"
 
 /datum/supply_pack/attachment/shotgun
