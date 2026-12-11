@@ -481,7 +481,7 @@
 		M.visible_message(span_notice("[M] shakes [src], trying to get [p_them()] up!"), \
 						null, span_hear("You hear the rustling of clothes."), DEFAULT_MESSAGE_RANGE, list(M, src))
 		to_chat(M, span_notice("You shake [src], trying to get [p_them()] up!"))
-		to_chat(src, span_notice("[M] shakes you to get you up!"))
+		to_chat(src, span_notice("[M] shakes you, trying to get you up!"))
 
 		if(istype(M.dna.species, /datum/species/moth)) //WS edit - moth dust from hugging
 			mothdust += 10;
