@@ -17,8 +17,6 @@
 	var/list/replacement_organs = list()
 	/// Associated list of features granted by this chassis and their default values.
 	var/list/body_features = list()
-	///	Whitelist of species allowed to apply this.
-	var/list/allowed_species
 	/// Bodytype to apply to the species.
 	var/bodytype = BODYTYPE_HUMANOID
 

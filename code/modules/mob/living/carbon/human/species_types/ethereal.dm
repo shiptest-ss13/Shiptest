@@ -31,7 +31,7 @@
 	hair_alpha = 200
 	mutant_bodyparts = list(FEATURE_ELZU_HORNS)
 	default_features = list(FEATURE_ELZU_HORNS = "None")
-	species_eye_path = 'icons/mob/ethereal_parts.dmi'
+	species_eye_path = 'icons/mob/species/ethereal/elzu_eyes.dmi'
 
 	species_organs = list(
 		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,

@@ -5,6 +5,7 @@
 /datum/sprite_accessory/body_markings
 	icon = 'icons/mob/species/lizard/markings.dmi'
 	feature_id = list(FEATURE_BODY_MARKINGS)
+	allowed_species_list = list(/datum/species/lizard)
 	color_src = MUTCOLORS_SECONDARY
 	body_zone = BODY_ZONE_CHEST
 	synthetic_icon_state = "none"
@@ -32,6 +33,7 @@
 /datum/sprite_accessory/face_markings
 	icon = 'icons/mob/species/lizard/markings.dmi'
 	feature_id = list(FEATURE_FACE_MARKINGS)
+	allowed_species_list = list(/datum/species/lizard)
 	body_zone = BODY_ZONE_HEAD
 	color_src = MUTCOLORS_SECONDARY
 	synthetic_icon_state = "none"
@@ -66,6 +68,7 @@
 /datum/sprite_accessory/horns
 	icon = 'icons/mob/species/lizard/horns.dmi'
 	feature_id = list(FEATURE_HORNS)
+	allowed_species_list = list(/datum/species/lizard)
 	state_prefix = "horns_"
 	color_src = HAIR
 	body_zone = BODY_ZONE_HEAD
@@ -122,7 +125,8 @@
 /datum/sprite_accessory/frills
 	icon = 'icons/mob/species/lizard/frills.dmi'
 	feature_id = list(FEATURE_FRILLS)
-	state_prefix = "frills"
+	allowed_species_list = list(/datum/species/lizard)
+	state_prefix = "frills_"
 	secondary_color_overlay = TRUE
 
 /datum/sprite_accessory/frills/none
@@ -176,11 +180,13 @@
 /datum/sprite_accessory/spines
 	icon = 'icons/mob/species/lizard/spines.dmi'
 	feature_id = list(FEATURE_SPINES)
+	allowed_species_list = list(/datum/species/lizard)
 	state_prefix = "spines_"
 
 /datum/sprite_accessory/spines_animated
 	icon = 'icons/mob/species/lizard/spines.dmi'
 	feature_id = list(FEATURE_SPINES_ANIMATED)
+	allowed_species_list = list(/datum/species/lizard)
 	//adds _wag to the suffix instead of prefix
 	state_prefix = "spines_"
 

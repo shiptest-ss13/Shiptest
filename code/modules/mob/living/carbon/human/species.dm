@@ -980,9 +980,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(bodypart_sprite.primary_color_overlay)
 				var/mutable_appearance/primary_color_overlay_mut = mutable_appearance(bodypart_sprite.icon, layer = -layer)
 				if(bodypart_sprite.gender_specific)
-					primary_color_overlay_mut.icon_state = "[gender]_[bodypart_iteration]_secondary_[bodypart_sprite.icon_state]_[layertext]"
+					primary_color_overlay_mut.icon_state = "[gender]_[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 				else
-					primary_color_overlay_mut.icon_state = "m_[bodypart_iteration]_secondary_[bodypart_sprite.icon_state]_[layertext]"
+					primary_color_overlay_mut.icon_state = "[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 
 				if(bodypart_sprite.center)
 					primary_color_overlay_mut = center_image(primary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
@@ -992,9 +992,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(bodypart_sprite.secondary_color_overlay)
 				var/mutable_appearance/secondary_color_overlay_mut = mutable_appearance(bodypart_sprite.icon, layer = -layer)
 				if(bodypart_sprite.gender_specific)
-					secondary_color_overlay_mut.icon_state = "[gender]_[bodypart_iteration]_secondary_[bodypart_sprite.icon_state]_[layertext]"
+					secondary_color_overlay_mut.icon_state = "[gender]_[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 				else
-					secondary_color_overlay_mut.icon_state = "m_[bodypart_iteration]_secondary_[bodypart_sprite.icon_state]_[layertext]"
+					secondary_color_overlay_mut.icon_state = "[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 
 				if(bodypart_sprite.center)
 					secondary_color_overlay_mut = center_image(secondary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)

@@ -1,5 +1,5 @@
 /datum/sprite_accessory/body/sarathi_tail
-	allowed_species = list(/datum/species/lizard)
+	allowed_species_list = list(/datum/species/lizard)
 
 /datum/sprite_accessory/body/sarathi_tail/one_color
 	name = "One-Color Sarathi Tail"

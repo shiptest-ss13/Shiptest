@@ -171,6 +171,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_names = list()
 	var/preferred_ai_core_display = "Blue"
 	var/generic_adjective = "Unremarkable"
+
+	///ignores species restrictions on features, does not save as this shouldnt be saved
+	var/have_all_features
+
 	//Quirk list
 	var/list/all_quirks = list()
 
@@ -1615,7 +1619,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				var/datum/sprite_accessory/body/limb_style = GLOB.mutant_bodypart_list[FEATURE_ALT_BODY][custom_limb]
 				if(
 					!limb_style \
-					|| (limb_style.allowed_species && !(pref_species.type in limb_style.allowed_species)) \
+					|| (limb_style.allowed_species_list && !(pref_species.type in limb_style.allowed_species_list)) \
 					|| !(limb_style.replacement_bodyparts[zone]) \
 					|| !(pref_species.bodytype & limb_style.bodytype) \
 				)
@@ -1872,7 +1876,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("hairstyle")
 					var/new_hairstyle
-					new_hairstyle = input(user, "Choose your character's hairstyle:", "Character Preference")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
+					new_hairstyle = input(user, "Choose your character's hairstyle:", "Character Preference")  as null|anything in get_available_features(FEATURE_HAIRSTYLE)
 					if(new_hairstyle)
 						hairstyle = new_hairstyle
 
@@ -1895,7 +1899,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(gender == FEMALE)
 						new_facial_hairstyle = "Shaved"
 					else
-						new_facial_hairstyle = input(user, "Choose your character's facial-hairstyle:", "Character Preference")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
+						new_facial_hairstyle = input(user, "Choose your character's facial-hairstyle:", "Character Preference")  as null|anything in get_available_features(FEATURE_FACIAL_HAIRSTYLE)
 					if(new_facial_hairstyle)
 						facial_hairstyle = new_facial_hairstyle
 
@@ -1918,7 +1922,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("hair_gradient_style")
 					var/new_gradient_style
-					new_gradient_style = input(user, "Choose your character's hair gradient style:", "Character Preference")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_HAIR_GRADIENT]
+					new_gradient_style = input(user, "Choose your character's hair gradient style:", "Character Preference")  as null|anything in get_available_features(FEATURE_HAIR_GRADIENT)
 					if(new_gradient_style)
 						features[FEATURE_HAIR_GRADIENT] = new_gradient_style
 
@@ -1930,7 +1934,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_UNDERWEAR_LEGS)
 					var/new_underwear
-					new_underwear = input(user, "Choose your character's underwear:", "Character Preference")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS]
+					new_underwear = input(user, "Choose your character's underwear:", "Character Preference")  as null|anything in get_available_features(FEATURE_UNDERWEAR_LEGS)
 					if(new_underwear)
 						underwear = new_underwear
 
@@ -1941,7 +1945,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_UNDERWEAR_TORSO)
 					var/new_undershirt
-					new_undershirt = input(user, "Choose your character's undershirt:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO]
+					new_undershirt = input(user, "Choose your character's undershirt:", "Character Preference") as null|anything in get_available_features(FEATURE_UNDERWEAR_TORSO)
 					if(new_undershirt)
 						undershirt = new_undershirt
 
@@ -1952,7 +1956,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_UNDERWEAR_SOCKS)
 					var/new_socks
-					new_socks = input(user, "Choose your character's socks:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS]
+					new_socks = input(user, "Choose your character's socks:", "Character Preference") as null|anything in get_available_features(FEATURE_UNDERWEAR_SOCKS)
 					if(new_socks)
 						socks = new_socks
 
@@ -2018,49 +2022,49 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_FACE_MARKINGS)
 					var/new_face_markings
-					new_face_markings = input(user, "Choose your character's face markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS]
+					new_face_markings = input(user, "Choose your character's face markings:", "Character Preference") as null|anything in get_available_features(FEATURE_FACE_MARKINGS)
 					if(new_face_markings)
 						features[FEATURE_FACE_MARKINGS] = new_face_markings
 
 				if(FEATURE_HORNS)
 					var/new_horns
-					new_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_HORNS]
+					new_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in get_available_features(FEATURE_HORNS)
 					if(new_horns)
 						features[FEATURE_HORNS] = new_horns
 
 				if(FEATURE_EARS)
 					var/new_ears
-					new_ears = input(user, "Choose your character's mutant ears:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_EARS]
+					new_ears = input(user, "Choose your character's mutant ears:", "Character Preference") as null|anything in get_available_features(FEATURE_EARS)
 					if(new_ears)
 						features[FEATURE_EARS] = new_ears
 
 				if(FEATURE_WINGS)
 					var/new_wings
-					new_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_WINGS]
+					new_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in get_available_features(FEATURE_WINGS)
 					if(new_wings)
 						features[FEATURE_WINGS] = new_wings
 
 				if(FEATURE_FRILLS)
 					var/new_frills
-					new_frills = input(user, "Choose your character's frills:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_FRILLS]
+					new_frills = input(user, "Choose your character's frills:", "Character Preference") as null|anything in get_available_features(FEATURE_FRILLS)
 					if(new_frills)
 						features[FEATURE_FRILLS] = new_frills
 
 				if(FEATURE_SPINES)
 					var/new_spines
-					new_spines = input(user, "Choose your character's spines:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_SPINES]
+					new_spines = input(user, "Choose your character's spines:", "Character Preference") as null|anything in get_available_features(FEATURE_SPINES)
 					if(new_spines)
 						features[FEATURE_SPINES] = new_spines
 
 				if(FEATURE_BODY_MARKINGS)
 					var/new_body_markings
-					new_body_markings = input(user, "Choose your character's body markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_BODY_MARKINGS]
+					new_body_markings = input(user, "Choose your character's body markings:", "Character Preference") as null|anything in get_available_features(FEATURE_BODY_MARKINGS)
 					if(new_body_markings)
 						features[FEATURE_BODY_MARKINGS] = new_body_markings
 
 				if(FEATURE_MOTH_HEAD)
 					var/new_moth_head
-					new_moth_head = input(user, "Choose your character's head type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_HEAD]
+					new_moth_head = input(user, "Choose your character's head type:", "Character Preference") as null|anything in get_available_features(FEATURE_MOTH_HEAD)
 					if(new_moth_head)
 						features[FEATURE_MOTH_HEAD] = new_moth_head
 
@@ -2072,7 +2076,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_MOTH_WINGS)
 					var/new_moth_wings
-					new_moth_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_WINGS]
+					new_moth_wings = input(user, "Choose your character's wings:", "Character Preference") as null|anything in get_available_features(FEATURE_MOTH_WINGS)
 					if(new_moth_wings)
 						features[FEATURE_MOTH_WINGS] = new_moth_wings
 
@@ -2095,7 +2099,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_MOTH_FLUFF)
 					var/new_moth_fluff
-					new_moth_fluff = input(user, "Choose your character's fluff:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_FLUFF]
+					new_moth_fluff = input(user, "Choose your character's fluff:", "Character Preference") as null|anything in get_available_features(FEATURE_MOTH_FLUFF)
 					if(new_moth_fluff)
 						features[FEATURE_MOTH_FLUFF] = new_moth_fluff
 
@@ -2118,7 +2122,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_MOTH_MARKINGS)
 					var/new_moth_markings
-					new_moth_markings = input(user, "Choose your character's markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_MARKINGS]
+					new_moth_markings = input(user, "Choose your character's markings:", "Character Preference") as null|anything in get_available_features(FEATURE_MOTH_MARKINGS)
 					if(new_moth_markings)
 						features[FEATURE_MOTH_MARKINGS] = new_moth_markings
 
@@ -2141,7 +2145,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_MOTH_ANTENNAE)
 					var/new_moth_antennae
-					new_moth_antennae = input(user, "Choose your character's antennae style:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_ANTENNAE]
+					new_moth_antennae = input(user, "Choose your character's antennae style:", "Character Preference") as null|anything in get_available_features(FEATURE_MOTH_ANTENNAE)
 					if(new_moth_antennae)
 						features[FEATURE_MOTH_ANTENNAE] = new_moth_antennae
 
@@ -2164,20 +2168,20 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if(FEATURE_SPIDER_LEGS)
 					var/new_spider_legs
-					new_spider_legs = input(user, "Choose your character's variant of spider legs:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_SPIDER_LEGS]
+					new_spider_legs = input(user, "Choose your character's variant of spider legs:", "Character Preference") as null|anything in get_available_features(FEATURE_SPIDER_LEGS)
 					if(new_spider_legs)
 						features[FEATURE_SPIDER_LEGS] = new_spider_legs
 
 				if(FEATURE_SPIDER_SPINNERET)
 					var/new_spider_spinneret
-					new_spider_spinneret = input(user, "Choose your character's spinneret markings:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_SPIDER_SPINNERET]
+					new_spider_spinneret = input(user, "Choose your character's spinneret markings:", "Character Preference") as null|anything in get_available_features(FEATURE_SPIDER_SPINNERET)
 					if(new_spider_spinneret)
 						features[FEATURE_SPIDER_SPINNERET] = new_spider_spinneret
 
 				if(FEATURE_IPC_SCREEN)
 					var/new_ipc_screen
 
-					new_ipc_screen = input(user, "Choose your character's screen:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_IPC_SCREEN]
+					new_ipc_screen = input(user, "Choose your character's screen:", "Character Preference") as null|anything in get_available_features(FEATURE_IPC_SCREEN)
 
 					if(new_ipc_screen)
 						features[FEATURE_IPC_SCREEN] = new_ipc_screen
@@ -2185,7 +2189,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if(FEATURE_IPC_ANTENNA)
 					var/new_ipc_antenna
 
-					new_ipc_antenna = input(user, "Choose your character's antenna:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_IPC_ANTENNA]
+					new_ipc_antenna = input(user, "Choose your character's antenna:", "Character Preference") as null|anything in get_available_features(FEATURE_IPC_ANTENNA)
 
 					if(new_ipc_antenna)
 						features[FEATURE_IPC_ANTENNA] = new_ipc_antenna
@@ -2193,56 +2197,56 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if(FEATURE_IPC_CHASSIS)
 					var/new_ipc_chassis
 
-					new_ipc_chassis = input(user, "Choose your character's chassis:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_IPC_CHASSIS]
+					new_ipc_chassis = input(user, "Choose your character's chassis:", "Character Preference") as null|anything in get_available_features(FEATURE_IPC_CHASSIS)
 
 					if(new_ipc_chassis)
 						features[FEATURE_IPC_CHASSIS] = new_ipc_chassis
 
 				if(FEATURE_IPC_BRAIN)
 					var/new_ipc_brain
-					new_ipc_brain = input(user, "Choose your character's brain type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_IPC_BRAIN]
+					new_ipc_brain = input(user, "Choose your character's brain type:", "Character Preference") as null|anything in get_available_features(FEATURE_IPC_BRAIN)
 					if(new_ipc_brain)
 						features[FEATURE_IPC_BRAIN] = new_ipc_brain
 
 				if(FEATURE_KEPORI_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's plumage type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_KEPORI_FEATHERS]
+					new_kepori_feathers = input(user, "Choose your character's plumage type:", "Character Preference") as null|anything in get_available_features(FEATURE_KEPORI_FEATHERS)
 					if (new_kepori_feathers)
 						features[FEATURE_KEPORI_FEATHERS] = new_kepori_feathers
 
 				if(FEATURE_KEPORI_HEAD_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's head feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_KEPORI_HEAD_FEATHERS]
+					new_kepori_feathers = input(user, "Choose your character's head feathers:", "Character Preference") as null|anything in get_available_features(FEATURE_KEPORI_HEAD_FEATHERS)
 					if (new_kepori_feathers)
 						features[FEATURE_KEPORI_HEAD_FEATHERS] = new_kepori_feathers
 
 				if(FEATURE_KEPORI_BODY_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's body feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_KEPORI_BODY_FEATHERS]
+					new_kepori_feathers = input(user, "Choose your character's body feathers:", "Character Preference") as null|anything in get_available_features(FEATURE_KEPORI_BODY_FEATHERS)
 					if (new_kepori_feathers)
 						features[FEATURE_KEPORI_BODY_FEATHERS] = new_kepori_feathers
 
 				if(FEATURE_KEPORI_TAIL_FEATHERS)
 					var/new_kepori_feathers
-					new_kepori_feathers = input(user, "Choose your character's tail feathers:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_KEPORI_TAIL_FEATHERS]
+					new_kepori_feathers = input(user, "Choose your character's tail feathers:", "Character Preference") as null|anything in get_available_features(FEATURE_KEPORI_TAIL_FEATHERS)
 					if (new_kepori_feathers)
 						features[FEATURE_KEPORI_TAIL_FEATHERS] = new_kepori_feathers
 
 				if(FEATURE_VOX_HEAD_QUILLS)
 					var/new_vox_head_quills
-					new_vox_head_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_VOX_HEAD_QUILLS]
+					new_vox_head_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in get_available_features(FEATURE_VOX_HEAD_QUILLS)
 					if (new_vox_head_quills)
 						features[FEATURE_VOX_HEAD_QUILLS] = new_vox_head_quills
 
 				if(FEATURE_VOX_NECK_QUILLS)
 					var/new_vox_neck_quills
-					new_vox_neck_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_VOX_NECK_QUILLS]
+					new_vox_neck_quills = input(user, "Choose your character's face type:", "Character Preference") as null|anything in get_available_features(FEATURE_VOX_NECK_QUILLS)
 					if (new_vox_neck_quills)
 						features[FEATURE_VOX_NECK_QUILLS] = new_vox_neck_quills
 
 				if(FEATURE_ELZU_HORNS)
 					var/new_elzu_horns
-					new_elzu_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in GLOB.mutant_bodypart_list[FEATURE_ELZU_HORNS]
+					new_elzu_horns = input(user, "Choose your character's horns:", "Character Preference") as null|anything in get_available_features(FEATURE_ELZU_HORNS)
 					if(new_elzu_horns)
 						features[FEATURE_ELZU_HORNS] = new_elzu_horns
 
@@ -2425,7 +2429,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							part_candidate = limb_style.replacement_bodyparts[limb]
 							if(isnull(part_candidate))
 								continue
-							if(limb_style.allowed_species && !(pref_species.type in limb_style.allowed_species))
+							if(limb_style.allowed_species_list && !(pref_species.type in limb_style.allowed_species_list))
 								continue
 							if(!(pref_species.bodytype & initial(part_candidate.bodytype))) // don't allow vox and kepori to select limbs that aren't compatible
 								continue
@@ -2924,3 +2928,34 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		return
 	features[FEATURE_FLAVORTEXT] = result
 	ShowChoices(user)
+
+//gets all available features of this feature category that are not locked nor species locked
+/datum/preferences/proc/get_available_features(feature_id)
+	if(!feature_id)
+		return
+
+	var/list/cur_feature_list = GLOB.mutant_bodypart_list[feature_id]
+	var/list/available_options = cur_feature_list.Copy()
+
+	for(var/current_item in cur_feature_list)
+		var/datum/sprite_accessory/selected_accessory = cur_feature_list[current_item]
+		if(isnull(current_item))
+			available_options -= current_item
+			continue
+
+		//check if it's a 'none' option, if it is, continue without removing
+		if(!selected_accessory)
+			continue
+
+		if(selected_accessory.locked)
+			available_options -= current_item
+			continue
+
+		// Does this accessory even have a species restriction? And if so,
+		// checks if it's allowed to be displayed. if 'have_all_features' is true, then
+		if(selected_accessory.allowed_species_list && !have_all_features && !(pref_species.type in selected_accessory.allowed_species_list))
+			// remove the accessories that do not match what we want
+			available_options -= current_item
+
+	return available_options
+

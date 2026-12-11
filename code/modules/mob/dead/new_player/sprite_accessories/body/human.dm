@@ -1,5 +1,5 @@
 /datum/sprite_accessory/body/human_tail
-	allowed_species = list(/datum/species/human)
+	allowed_species_list = list(/datum/species/human)
 
 /datum/sprite_accessory/body/human_tail/cat
 	name = "Cat Tail"

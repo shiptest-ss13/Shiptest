@@ -3,6 +3,7 @@
 /datum/sprite_accessory/ears
 	icon = 'icons/mob/mutant_bodyparts.dmi'
 	feature_id = list(FEATURE_EARS)
+	allowed_species_list = list(/datum/species/human)
 	state_prefix = "ears_"
 
 /datum/sprite_accessory/ears/human/none

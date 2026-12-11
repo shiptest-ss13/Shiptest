@@ -1,5 +1,5 @@
 /datum/sprite_accessory/body/elzu_tail
-	allowed_species = list(/datum/species/elzuose)
+	allowed_species_list = list(/datum/species/elzuose)
 
 /datum/sprite_accessory/body/elzu_tail/bifurcated
 	name = "Bifurcated Elzuose Tail"

@@ -10,14 +10,14 @@
 		FEATURE_IPC_SCREEN,
 		FEATURE_IPC_ANTENNA,
 		FEATURE_IPC_CHASSIS,
-		FEATURE_IPC_BRAIN
+		FEATURE_IPC_BRAIN,
 	)
 	default_features = list(\
 		FEATURE_MUTANT_COLOR = "#7D7D7D",
 		FEATURE_IPC_SCREEN = "Static",
 		FEATURE_IPC_ANTENNA = "None",
 		FEATURE_IPC_CHASSIS = "Custom Unplated",
-		FEATURE_IPC_BRAIN = "Posibrain"
+		FEATURE_IPC_BRAIN = "Posibrain",
 	)
 	meat = /obj/item/stack/sheet/plasteel{amount = 5}
 	skinned_type = /obj/item/stack/sheet/metal{amount = 10}

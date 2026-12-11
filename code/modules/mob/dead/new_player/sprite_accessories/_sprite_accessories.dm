@@ -51,12 +51,11 @@
 	/// If set, it appears in the category with any species that has the category set in mutant_bodyparts,
 	var/feature_id
 
-	///The list of all species that can select this. This is for a future where mutiple species use the same feature category, but dont want everything to be shared.
-	// Or if the 'have_all_features' var is set on prefs, which should be only usable for testing (or bus, go figure)
+	/// The list of all species that can select this. For when mutiple species use the same feature category, but dont want everything to be shared.
+	/// Examples being certain legs or tails
+	// Or if the 'have_all_features' var is set on prefs, which should be only usable for testing
 	// If unset, defaults to allowing  any species to have this, if they have the features category.
-
-	// The only example i could have thought of before is ipc tails since a lot were human tails duped. Since thats reworked, this is not taken full advantage of at the moment
-	var/allowed_species_list
+	var/list/allowed_species_list
 
 	/// The alpha/transparency this accessory uses. It's highly reccomended you should bake transparency into the sprite itself instead
 	var/image_alpha = 255

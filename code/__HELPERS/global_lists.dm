@@ -72,9 +72,9 @@
 		//Likely a parent type if it has no name
 		if(!new_accessory::name)
 			continue
-		//if locked is TRUE, it means the accessory should not be in the setup menu
-		if(new_accessory::locked)
-			continue
+		//if locked is TRUE, it means the accessory should not be in the setup menu, unlike old system, we still add them to the global list
+		// reason is if something wanted to use the accessory, it wouldn't work as it wouldn't appear as theres nothing in the list
+
 		//Broken or unset
 		if(!new_accessory::feature_id)
 			stack_trace("[new_accessory::name] ([new_accessory]) has no feature_id set. Probably fix this.")
@@ -85,8 +85,6 @@
 			if(!GLOB.mutant_bodypart_list[cur_feature])
 				//creates a new assoc val with the list
 				GLOB.mutant_bodypart_list[cur_feature] = list()
-				log_world("CREATED NEW LIST FOR FEATURE [cur_feature].")
-				to_chat(world, "CREATED NEW LIST FOR FEATURE [cur_feature].")
 
 			// the list in the global assoc that's the one need
 			var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_feature]
@@ -94,12 +92,8 @@
 			// if no icon state, we assume it is a 'none' option; selecting the absence of a feature
 			if(new_accessory.icon_state)
 				our_bodypart_list[new_accessory.name] = new_accessory
-				log_world("ADDED [new_accessory.name] TO [our_bodypart_list[our_bodypart_list]]")
-				to_chat(world, "ADDED [new_accessory.name] TO [our_bodypart_list[our_bodypart_list]]")
 			else
 				our_bodypart_list += new_accessory.name
-				log_world("ADDED [new_accessory.name] (EMPTY) TO [our_bodypart_list[our_bodypart_list]]")
-				to_chat(world, "ADDED [new_accessory.name] (EMPTY) TO [our_bodypart_list[our_bodypart_list]]")
 
 /proc/get_feature_list_from_global_mutant_bodypart_list(feature_to_look_for)
 	return GLOB.mutant_bodypart_list[feature_to_look_for]

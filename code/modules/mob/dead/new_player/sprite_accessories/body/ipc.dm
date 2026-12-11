@@ -22,7 +22,7 @@
 //Tails
 
 /datum/sprite_accessory/body/ipc_tail
-	allowed_species = list(/datum/species/ipc)
+	allowed_species_list = list(/datum/species/ipc)
 
 /datum/sprite_accessory/body/ipc_tail/plug
 	name = "Power Plug"
