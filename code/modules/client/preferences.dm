@@ -1850,8 +1850,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					return TRUE
 
 				if("flavor_portrait")
-					var/url = input(user, "A URL to an image that will be shown when others examine you.", "Flavor Portrait", features["flavor_portrait"]) as text|null
-					if(isnull(url))
+					var/url = input(user, "A URL to an image that will be shown when others examine you. Leave blank to reset.", "Flavor Portrait", features["flavor_portrait"]) as text|null
+					if(isnull(url) || (url == ""))
+						var/confirm_reset_portrait = tgui_input_list(user, "Reset character portrait?", "Character Portrait Reset Confirmation", list("Yes", "No"))
+						if(confirm_reset_portrait == "Yes")
+							url = null
+							features["flavor_portrait"] = null
+							features["flavor_portrait_source"] = null
 						return
 
 					if(!findtext(url, /datum/component/flavor_text::flavortext_regex))
