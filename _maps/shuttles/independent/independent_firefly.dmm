@@ -540,11 +540,31 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/medical)
 "fM" = (
-/obj/machinery/light/directional/east,
-/obj/effect/decal/cleanable/oil,
-/obj/machinery/autolathe/hacked,
+/obj/structure/table/reinforced,
+/obj/item/stack/sheet/metal/twenty{
+	pixel_x = 6;
+	pixel_y = 6;
+	auto_scatter = 0
+	},
+/obj/machinery/button/door{
+	pixel_x = 21;
+	pixel_y = -6;
+	dir = 8;
+	id = "fireflycargo"
+	},
+/obj/machinery/button/shieldwallgen{
+	pixel_x = 20;
+	pixel_y = 4;
+	dir = 8;
+	id = "fireflyshield"
+	},
+/obj/item/stack/sheet/glass/twenty{
+	pixel_x = -8;
+	pixel_y = 6;
+	auto_scatter = 0
+	},
 /obj/effect/turf_decal/siding/thinplating{
-	dir = 5
+	dir = 4
 	},
 /turf/open/floor/plasteel,
 /area/ship/cargo)
@@ -1572,6 +1592,14 @@
 	},
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
+"tf" = (
+/obj/structure/table/reinforced,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/obj/item/radio/intercom/directional/east,
+/turf/open/floor/plasteel,
+/area/ship/cargo)
 "tF" = (
 /obj/structure/railing/thin{
 	dir = 8
@@ -1670,6 +1698,7 @@
 /turf/open/floor/plasteel/patterned/ridged,
 /area/ship/bridge)
 "ut" = (
+/obj/structure/chair/handrail,
 /turf/open/floor/plasteel/tech,
 /area/ship/cargo)
 "uC" = (
@@ -2469,9 +2498,11 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/ship/external/dark)
 "Fn" = (
-/obj/structure/table/reinforced,
+/obj/machinery/light/directional/east,
+/obj/effect/decal/cleanable/oil,
+/obj/machinery/autolathe/hacked,
 /obj/effect/turf_decal/siding/thinplating{
-	dir = 4
+	dir = 5
 	},
 /turf/open/floor/plasteel,
 /area/ship/cargo)
@@ -2785,6 +2816,7 @@
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 6
 	},
+/obj/machinery/airalarm/directional/south,
 /turf/open/floor/plasteel,
 /area/ship/cargo)
 "HN" = (
@@ -2795,35 +2827,6 @@
 	icon_state = "1-10"
 	},
 /turf/open/floor/plasteel/patterned,
-/area/ship/cargo)
-"Ic" = (
-/obj/structure/table/reinforced,
-/obj/item/stack/sheet/metal/twenty{
-	pixel_x = 6;
-	pixel_y = 6;
-	auto_scatter = 0
-	},
-/obj/machinery/button/door{
-	pixel_x = 21;
-	pixel_y = -6;
-	dir = 8;
-	id = "fireflycargo"
-	},
-/obj/machinery/button/shieldwallgen{
-	pixel_x = 20;
-	pixel_y = 4;
-	dir = 8;
-	id = "fireflyshield"
-	},
-/obj/item/stack/sheet/glass/twenty{
-	pixel_x = -8;
-	pixel_y = 6;
-	auto_scatter = 0
-	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 4
-	},
-/turf/open/floor/plasteel,
 /area/ship/cargo)
 "Ii" = (
 /obj/machinery/atmospherics/pipe/layer_manifold{
@@ -2849,7 +2852,9 @@
 /area/ship/crew/dorm)
 "IG" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/item/radio/intercom/directional/east,
+/obj/structure/chair/handrail{
+	dir = 8
+	},
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "IO" = (
@@ -4185,9 +4190,11 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/ccommons)
 "YN" = (
-/obj/machinery/airalarm/directional/south,
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 10
+	},
+/obj/structure/chair/handrail{
+	dir = 1
 	},
 /turf/open/floor/plasteel,
 /area/ship/cargo)
@@ -4796,9 +4803,9 @@ cW
 Qo
 Qo
 cW
-fM
 Fn
-Ic
+tf
+fM
 HM
 cW
 CF
