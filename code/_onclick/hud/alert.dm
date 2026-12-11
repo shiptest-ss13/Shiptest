@@ -444,7 +444,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	help_target.clear_alert("help_up_[helper.tag]")
 	helping_hand.help_up_alert = null
 
-/atom/movable/screen/alert/help_up_hand/proc/helper_moved(mob/living/carbon/helper, dir)
+/atom/movable/screen/alert/help_up_hand/proc/helper_moved()
 	SIGNAL_HANDLER
 
 	if(!helper.Adjacent(help_target))
