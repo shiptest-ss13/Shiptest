@@ -455,15 +455,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
-"ey" = (
-/obj/machinery/suit_storage_unit/inherit,
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_x = -30;
-	pixel_y = 0
-	},
-/obj/item/clothing/suit/space/hardsuit/esh,
-/turf/open/floor/plasteel/tech,
-/area/ship/bridge)
 "eB" = (
 /obj/effect/turf_decal/corner/transparent/grey/diagonal{
 	dir = 4
@@ -2211,6 +2202,17 @@
 	},
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
+"At" = (
+/obj/machinery/suit_storage_unit/inherit,
+/obj/structure/sign/poster/contraband/lusty_xenomorph{
+	pixel_x = -30;
+	pixel_y = 0
+	},
+/obj/item/clothing/suit/space/hardsuit/esh,
+/obj/item/clothing/mask/gas,
+/obj/item/tank/jetpack/carbondioxide,
+/turf/open/floor/plasteel/tech,
+/area/ship/bridge)
 "AG" = (
 /obj/structure/table/optable,
 /obj/effect/decal/cleanable/blood/old{
@@ -4848,7 +4850,7 @@ Ae
 es
 yn
 Ae
-ey
+At
 Gl
 vi
 up
