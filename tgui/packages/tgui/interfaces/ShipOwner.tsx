@@ -158,6 +158,15 @@ const ShipOwnerContent = (_, context: any) => {
                           })
                         }
                       />
+                      <Button
+                        content="Message"
+                        color="blue"
+                        onClick={() =>
+                          act('sendMessage', {
+                            ref: app.ref,
+                          })
+                        }
+                      />
                     </>
                   )) || (
                     <>
