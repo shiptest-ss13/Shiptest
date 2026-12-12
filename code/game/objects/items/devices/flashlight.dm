@@ -298,6 +298,13 @@
 	fuel = 0
 	grind_results = list(/datum/reagent/sulfur = 2)
 
+/obj/item/flashlight/flare/burnt/projectile_flare
+	desc = "A burnt out red flare."
+	icon = 'icons/obj/ammunition/ammo_bullets.dmi'
+	icon_state = "flare-empty"
+	fuel = 0
+	grind_results = list(/datum/reagent/sulfur = 2)
+
 /obj/item/flashlight/flare/Initialize(mapload)
 	. = ..()
 	if(randomize_fuel)
@@ -391,6 +398,29 @@
 
 /obj/item/flashlight/flare/get_temperature()
 	return on * heat
+
+/obj/item/flashlight/flare/projectile_flare
+	name = "flare"
+	desc = "A small flare shot from a flare gun. Burns fiercely to light the surrounding area."
+	w_class = WEIGHT_CLASS_SMALL
+	light_range = 10
+	icon_state = "small_flare"
+	light_color = LIGHT_COLOR_FLARE
+	light_power = 0.6
+	toggle_on_sound = null
+	on = TRUE
+
+	///can this light ignite itself?
+	self_lighting = FALSE
+	/// Do we randomize the fuel when initialized
+	randomize_fuel = TRUE
+
+	trash_type = /obj/item/flashlight/flare/burnt/projectile_flare
+
+//destroy it if its turned off or extinguished
+/obj/item/flashlight/flare/projectile_flare/turn_off()
+	new trash_type(loc)
+	qdel(src)
 
 /obj/item/flashlight/flare/candle
 	name = "red candle"
