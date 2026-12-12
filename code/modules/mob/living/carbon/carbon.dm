@@ -1325,10 +1325,10 @@
 	if(dna)
 		dna.features[FEATURE_FLAVORTEXT] = flavor_text
 		dna.features[FEATURE_FLAVORTEXT_PORTRAIT] = new_portrait
-		dna.features["flavor_source"] = new_source
+		dna.features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE] = new_source
 
 /mob/living/carbon/proc/flavor_text_callback(user, new_text)
-	set_flavor_text(new_text, dna.features[FEATURE_FLAVORTEXT_PORTRAIT], dna.features["flavor_source"])
+	set_flavor_text(new_text, dna.features[FEATURE_FLAVORTEXT_PORTRAIT], dna.features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE])
 
 /mob/living/carbon/verb/change_flavor_text()
 	set name = "Change Flavor Text"
