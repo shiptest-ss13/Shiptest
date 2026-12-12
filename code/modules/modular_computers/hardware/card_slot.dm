@@ -33,7 +33,8 @@
 	return ..()
 
 /obj/item/computer_hardware/card_slot/Destroy()
-	try_eject()
+	if(stored_card || stored_card2)
+		try_eject(forced = TRUE)
 	return ..()
 
 /obj/item/computer_hardware/card_slot/GetAccess()
