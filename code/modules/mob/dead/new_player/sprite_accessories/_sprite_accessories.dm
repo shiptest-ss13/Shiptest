@@ -30,8 +30,8 @@
 	var/gender_specific
 
 	/// (UNDERWEAR ONLY) If true, ignores color preferences for this article of underwear, used for pre-colored sprites
-	// it may occur to you this isn't really needed when color_src is RIGHT THERE
-	// AND WE COULD JUST USE THAT INSTEAD, but for compatablity reasons we will keep this affront to god
+	// it may occur to you this var isn't really needed when color_src is RIGHT THERE
+	// AND WE COULD JUST USE THAT INSTEAD, but for compatablity reasons we will keep this questionable choice
 	var/use_static
 
 	/// This is the species feature that this accessory will get its color from.
