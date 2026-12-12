@@ -15,8 +15,8 @@
 		. = amount
 	if(ckey || stat)
 		return
-	//if(AIStatus == AI_IDLE)
-	//	toggle_ai(AI_ON)
+	if(amount > 0)
+		ai_controller?.wake_up()
 
 /mob/living/basic/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(forced)
