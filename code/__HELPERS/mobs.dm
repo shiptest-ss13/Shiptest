@@ -22,119 +22,61 @@
 			return "000000"
 
 /proc/random_underwear(gender)
-	if(!GLOB.underwear_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/underwear, GLOB.underwear_list)
-	return pick(GLOB.underwear_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS])
 
 /proc/random_undershirt()
-	if(!GLOB.undershirt_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
-	return pick(GLOB.undershirt_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO])
 
 /proc/random_socks()
-	if(!GLOB.socks_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
-	return pick(GLOB.socks_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS])
 
 /proc/random_backpack()
 	return pick(GLOB.backpacklist)
 
 /proc/random_features()
-	if(!GLOB.face_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/face_markings, GLOB.face_markings_list)
-	if(!GLOB.horns_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/horns, GLOB.horns_list)
-	if(!GLOB.ears_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ears, GLOB.horns_list)
-	if(!GLOB.frills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/frills, GLOB.frills_list)
-	if(!GLOB.spines_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spines, GLOB.spines_list)
-	if(!GLOB.body_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/body_markings, GLOB.body_markings_list)
-	if(!GLOB.wings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.wings_list)
-	if(!GLOB.moth_wings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_wings, GLOB.moth_wings_list)
-	if(!GLOB.moth_fluff_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_fluff, GLOB.moth_fluff_list)
-	if(!GLOB.moth_markings_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, GLOB.moth_markings_list)
-	if(!GLOB.moth_antennae_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_antennae, GLOB.moth_antennae_list)
-	if(!GLOB.moth_head_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_head, GLOB.moth_head_list)
-	if(!GLOB.ipc_screens_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_screens, GLOB.ipc_screens_list)
-	if(!GLOB.ipc_antennas_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_antennas, GLOB.ipc_antennas_list)
-	if(!GLOB.ipc_chassis_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/body/ipc_chassis, GLOB.ipc_chassis_list)
-	if(!GLOB.spider_legs_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_legs, GLOB.spider_legs_list)
-	if(!GLOB.spider_spinneret_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_spinneret, GLOB.spider_spinneret_list)
-	if(!GLOB.kepori_feathers_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_feathers_list)
-	if(!GLOB.kepori_tail_feathers_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_tail_feathers_list)
-	if(!GLOB.vox_head_quills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_head_quills, GLOB.vox_head_quills_list)
-	if(!GLOB.vox_neck_quills_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_neck_quills, GLOB.vox_neck_quills_list)
-	if(!GLOB.elzu_horns_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/elzu_horns, GLOB.elzu_horns_list)
 	//For now we will always return none for ears.
 	//if you don't keep this alphabetised I'm going to personally steal your shins and sell them online
 	return list(
-		"body_markings" = pick(GLOB.body_markings_list),
-		"ears" = "None",
-		"elzu_horns" = pick(GLOB.elzu_horns_list),
-		"ethcolor" = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)],
-		"flavor_text" = "",
-		"flavor_portrait" = "",
-		"flavor_portrait_source" = "",
-		"frills" = pick(GLOB.frills_list),
-		"horns" = pick(GLOB.horns_list),
-		"ipc_antenna" = pick(GLOB.ipc_antennas_list),
-		"ipc_brain" = pick(GLOB.ipc_brain_list),
-		"ipc_chassis" = pick(GLOB.ipc_chassis_list),
-		"ipc_screen" = pick(GLOB.ipc_screens_list),
-		"kepori_body_feathers" = pick(GLOB.kepori_body_feathers_list),
-		"kepori_head_feathers" = pick(GLOB.kepori_head_feathers_list),
-		"kepori_feathers" = pick(GLOB.kepori_feathers_list),
-		"kepori_tail_feathers" = pick(GLOB.kepori_tail_feathers_list),
-		"mcolor" = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
-		"mcolor2" = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
-		"moth_fluff" = pick(GLOB.moth_fluff_list),
-		"moth_markings" = pick(GLOB.moth_markings_list),
-		"moth_wings" = pick(GLOB.moth_wings_list),
-		"face_markings" = pick(GLOB.face_markings_list),
-		"spider_legs" = pick(GLOB.spider_legs_list),
-		"spider_spinneret" = pick(GLOB.spider_spinneret_list),
-		"spines" = pick(GLOB.spines_list),
-		"vox_head_quills" = pick(GLOB.vox_head_quills_list),
-		"vox_neck_quills" = pick(GLOB.vox_neck_quills_list),
-		"wings" = "None",
+		FEATURE_BODY_MARKINGS = pick(GLOB.mutant_bodypart_list[FEATURE_BODY_MARKINGS]),
+		FEATURE_EARS = "None",
+		FEATURE_ELZU_HORNS = pick(GLOB.mutant_bodypart_list[FEATURE_ELZU_HORNS]),
+		FEATURE_ELZU_COLOR = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)],
+		FEATURE_FLAVORTEXT = "",
+		FEATURE_FLAVORTEXT_PORTRAIT = "",
+		FEATURE_FLAVORTEXT_PORTRAIT_SOURCE = "",
+		FEATURE_FRILLS = pick(GLOB.mutant_bodypart_list[FEATURE_FRILLS]),
+		FEATURE_HORNS = pick(GLOB.mutant_bodypart_list[FEATURE_HORNS]),
+		FEATURE_IPC_ANTENNA = pick(GLOB.mutant_bodypart_list[FEATURE_IPC_ANTENNA]),
+		FEATURE_IPC_BRAIN = pick(GLOB.mutant_bodypart_list[FEATURE_IPC_BRAIN]),
+		FEATURE_IPC_CHASSIS = pick(GLOB.mutant_bodypart_list[FEATURE_IPC_CHASSIS]),
+		FEATURE_IPC_SCREEN = pick(GLOB.mutant_bodypart_list[FEATURE_IPC_SCREEN]),
+		FEATURE_KEPORI_BODY_FEATHERS = pick(GLOB.mutant_bodypart_list[FEATURE_KEPORI_BODY_FEATHERS]),
+		FEATURE_KEPORI_HEAD_FEATHERS = pick(GLOB.mutant_bodypart_list[FEATURE_KEPORI_HEAD_FEATHERS]),
+		FEATURE_KEPORI_FEATHERS = pick(GLOB.mutant_bodypart_list[FEATURE_KEPORI_FEATHERS]),
+		FEATURE_KEPORI_TAIL_FEATHERS = pick(GLOB.mutant_bodypart_list[FEATURE_KEPORI_TAIL_FEATHERS]),
+		FEATURE_MUTANT_COLOR = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
+		FEATURE_MUTANT_COLOR2 = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F"),
+		FEATURE_MOTH_FLUFF = pick(GLOB.mutant_bodypart_list[FEATURE_MOTH_FLUFF]),
+		FEATURE_MOTH_MARKINGS = pick(GLOB.mutant_bodypart_list[FEATURE_MOTH_MARKINGS]),
+		FEATURE_MOTH_WINGS = pick(GLOB.mutant_bodypart_list[FEATURE_MOTH_WINGS]),
+		FEATURE_FACE_MARKINGS = pick(GLOB.mutant_bodypart_list[FEATURE_FACE_MARKINGS]),
+		FEATURE_SPIDER_LEGS = pick(GLOB.mutant_bodypart_list[FEATURE_SPIDER_LEGS]),
+		FEATURE_SPIDER_SPINNERET = pick(GLOB.mutant_bodypart_list[FEATURE_SPIDER_SPINNERET]),
+		FEATURE_SPINES = pick(GLOB.mutant_bodypart_list[FEATURE_SPINES]),
+		FEATURE_VOX_HEAD_QUILLS = pick(GLOB.mutant_bodypart_list[FEATURE_VOX_HEAD_QUILLS]),
+		FEATURE_VOX_NECK_QUILLS = pick(GLOB.mutant_bodypart_list[FEATURE_VOX_NECK_QUILLS]),
+		FEATURE_WINGS = "None",
+		FEATURE_HAIR_GRADIENT = "None",
 	)
 
 /proc/random_hairstyle(gender)
-	switch(gender)
-		if(MALE)
-			return pick(GLOB.hairstyles_male_list)
-		if(FEMALE)
-			return pick(GLOB.hairstyles_female_list)
-		else
-			return pick(GLOB.hairstyles_list)
+	return pick(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE])
 
 /proc/random_facial_hairstyle(gender)
-	switch(gender)
-		if(MALE)
-			return pick(GLOB.facial_hairstyles_male_list)
-		if(FEMALE)
-			return pick(GLOB.facial_hairstyles_female_list)
-		else
-			return pick(GLOB.facial_hairstyles_list)
+	//inherits behavior lf gendered system where female gender always got returned an empty list
+	if(gender == FEMALE)
+		return GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]["Shaved"]
+	return pick(GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE])
 
 /proc/random_unique_name(gender, attempts_to_find_unique_name=10)
 	for(var/i in 1 to attempts_to_find_unique_name)

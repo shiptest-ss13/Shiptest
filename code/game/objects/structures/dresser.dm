@@ -75,7 +75,7 @@
 			return
 		switch(choice)
 			if("Underwear")
-				var/new_undies = input(user, "Select your underwear", "Changing")  as null|anything in GLOB.underwear_list
+				var/new_undies = input(user, "Select your underwear", "Changing")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS]
 				if(new_undies)
 					H.underwear = new_undies
 			if("Underwear Color")
@@ -83,7 +83,7 @@
 				if(new_underwear_color)
 					H.underwear_color = sanitize_hexcolor(new_underwear_color)
 			if("Undershirt")
-				var/new_undershirt = input(user, "Select your undershirt", "Changing") as null|anything in GLOB.undershirt_list
+				var/new_undershirt = input(user, "Select your undershirt", "Changing") as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO]
 				if(new_undershirt)
 					H.undershirt = new_undershirt
 			if("Undershirt Color")
@@ -91,7 +91,7 @@
 				if(new_undershirt_color)
 					H.undershirt_color = sanitize_hexcolor(new_undershirt_color)
 			if("Socks")
-				var/new_socks = input(user, "Select your socks", "Changing") as null|anything in GLOB.socks_list
+				var/new_socks = input(user, "Select your socks", "Changing") as null|anything in GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS]
 				if(new_socks)
 					H.socks= new_socks
 			if("Socks Color")

@@ -3,7 +3,10 @@
 //Start horns
 
 /datum/sprite_accessory/elzu_horns
-	icon = 'icons/mob/ethereal_parts.dmi'
+	icon = 'icons/mob/species/ethereal/horns.dmi'
+	feature_id = list(FEATURE_ELZU_HORNS)
+	allowed_species_list = list(/datum/species/elzuose)
+	state_prefix = "horns_"
 
 /datum/sprite_accessory/elzu_horns/none
 	name = "None"

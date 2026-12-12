@@ -1,15 +1,27 @@
 /datum/species/lizard
-	// Reptilian humanoids with scaled skin and tails.
 	name = "\improper Sarathi"
 	id = SPECIES_SARATHI
 	default_color = "00FF00"
 	species_age_max = 175
 	species_traits = list(MUTCOLORS, LIPS, EMOTE_OVERLAY, MUTCOLORS_SECONDARY)
 	inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID|MOB_REPTILE
-	mutant_bodyparts = list("face_markings", "frills", "horns", "spines", "body_markings")
+	mutant_bodyparts = list(\
+		FEATURE_FACE_MARKINGS,
+		FEATURE_FRILLS,
+		FEATURE_HORNS,
+		FEATURE_SPINES,
+		FEATURE_BODY_MARKINGS,
+	)
 	coldmod = 1.5
 	heatmod = 0.67
-	default_features = list("mcolor" = "0F0", "face_markings" = "None", "horns" = "None", "frills" = "None", "spines" = "None", "body_markings" = "None")
+	default_features = list(\
+		FEATURE_MUTANT_COLOR = "0F0",
+		FEATURE_FACE_MARKINGS = "None",
+		FEATURE_HORNS = "None",
+		FEATURE_FRILLS = "None",
+		FEATURE_SPINES = "None",
+		FEATURE_BODY_MARKINGS = "None",
+	)
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_PRIDE | MIRROR_MAGIC | RACE_SWAP | ERT_SPAWN
 	attack_verb = "slash"
 	attack_sound = 'sound/weapons/slash.ogg'

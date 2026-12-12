@@ -28,7 +28,7 @@
 		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/robot/surplus/human,
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/robot/surplus/human,
 	)
-	allowed_species = list(/datum/species/human, /datum/species/moth)
+	allowed_species_list = list(/datum/species/human, /datum/species/moth)
 
 /datum/sprite_accessory/body/prosthetic/sarathi
 	name = "Prosthetic Sarathi"
@@ -50,7 +50,7 @@
 		ORGAN_SLOT_LIVER = /obj/item/organ/liver/cybernetic,
 		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach/cybernetic,
 	)
-	allowed_species = list(/datum/species/lizard)
+	allowed_species_list = list(/datum/species/lizard)
 
 /datum/sprite_accessory/body/prosthetic/kepori
 	name = "Prosthetic Kepori"
@@ -72,7 +72,7 @@
 		ORGAN_SLOT_LIVER = /obj/item/organ/liver/cybernetic,
 		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach/cybernetic,
 	)
-	allowed_species = list(/datum/species/kepori)
+	allowed_species_list = list(/datum/species/kepori)
 	bodytype = BODYTYPE_KEPORI
 
 /datum/sprite_accessory/body/prosthetic/vox
@@ -95,7 +95,7 @@
 		ORGAN_SLOT_LIVER = /obj/item/organ/liver/cybernetic,
 		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach/cybernetic,
 	)
-	allowed_species = list(/datum/species/vox)
+	allowed_species_list = list(/datum/species/vox)
 	bodytype = BODYTYPE_VOX
 
 /datum/sprite_accessory/body/prosthetic/elzuouse

@@ -543,13 +543,13 @@
 	if(iscarbon(M) && M.stat != DEAD)
 		var/mob/living/carbon/C = M
 		var/holycheck = ishumanbasic(C)
-		if(reac_volume < 5 || !(holycheck || islizard(C) || isipc(C) || (ismoth(C) && C.dna.features["moth_wings"] != "Burnt Off"))) // implying xenohumans are holy //as with all things,
+		if(reac_volume < 5 || !(holycheck || islizard(C) || isipc(C) || (ismoth(C) && C.dna.features[FEATURE_MOTH_WINGS] != "Burnt Off"))) // implying xenohumans are holy //as with all things,
 			if(method == INGEST && show_message)
 				to_chat(C, span_notice("<i>You feel nothing but a terrible aftertaste.</i>"))
 			return ..()
 		if(C.dna.species.has_innate_wings)
 			to_chat(C, span_userdanger("A terrible pain travels down your back as your wings change shape!"))
-			C.dna.features["moth_wings"] = "None"
+			C.dna.features[FEATURE_MOTH_WINGS] = "None"
 		else
 			to_chat(C, span_userdanger("A terrible pain travels down your back as wings burst out!"))
 		C.dna.species.GiveSpeciesFlight(C)
@@ -1042,7 +1042,7 @@
 	switch(random)
 		if(1)
 			to_chat(user, span_danger("Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a dragon without the cool abilities."))
-			H.dna.features = list("mcolor" = "A02720", "face_markings" = "None", "horns" = "Curled", "ears" = "None", "wings" = "None", "frills" = "None", "spines" = "Long", "body_markings" = "Dark Tiger Body")
+			H.dna.features = list(FEATURE_MUTANT_COLOR = "A02720", FEATURE_FACE_MARKINGS = "None", FEATURE_HORNS = "Curled", FEATURE_EARS = "None", FEATURE_WINGS = "None", FEATURE_FRILLS = "None", FEATURE_SPINES = "Long", FEATURE_BODY_MARKINGS = "Dark Tiger Body")
 			H.eye_color = "fee5a3"
 			H.set_species(/datum/species/lizard)
 		if(2)

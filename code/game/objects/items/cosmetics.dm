@@ -130,7 +130,7 @@
 						return
 					if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 						return
-					var/new_style = input(user, "Select a facial hairstyle", "Grooming")  as null|anything in GLOB.facial_hairstyles_list
+					var/new_style = input(user, "Select a facial hairstyle", "Grooming")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The mask is in the way!"))
 						return
@@ -174,18 +174,18 @@
 						shave(H, location)
 
 		else if(location == BODY_ZONE_HEAD)
-			if("moth_fluff" in H.dna.species.mutant_bodyparts)
+			if(FEATURE_MOTH_FLUFF in H.dna.species.mutant_bodyparts)
 				if(user.a_intent == INTENT_HELP)
 					if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 						return
-					var/new_style = input(user, "Select a fluff style", "Grooming")  as null|anything in GLOB.moth_fluff_list
+					var/new_style = input(user, "Select a fluff style", "Grooming")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_MOTH_FLUFF]
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The headgear is in the way!"))
 						return
 					user.visible_message(span_notice("[user] tries to change [H]'s fluff style using [src]."), span_notice("You try to change [H]'s fluff style using [src]."))
 					if(new_style && do_after(user, 60, target = H))
 						user.visible_message(span_notice("[user] successfully changes [H]'s fluff style using [src]."), span_notice("You successfully change [H]'s fluff style using [src]."))
-						H.dna.features["moth_fluff"] = new_style
+						H.dna.features[FEATURE_MOTH_FLUFF] = new_style
 						H.update_body()
 						return
 
@@ -193,7 +193,7 @@
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The headgear is in the way!"))
 						return
-					if(H.dna.features["moth_fluff"] == "Shaved")
+					if(H.dna.features[FEATURE_MOTH_FLUFF] == "Shaved")
 						to_chat(user, span_warning("There is not enough fluff left to shave!"))
 						return
 
@@ -203,7 +203,7 @@
 						if(do_after(user, 5, target = H))
 							user.visible_message(span_notice("[user] shaves [user.p_their()] fluff off with [src]."), \
 												span_notice("You finish shaving your fluff off with [src]."))
-							H.dna.features["moth_fluff"] = "Shaved"
+							H.dna.features[FEATURE_MOTH_FLUFF] = "Shaved"
 							H.update_body()
 							playsound(loc, 'sound/items/welder2.ogg', 20, TRUE)
 					else
@@ -215,7 +215,7 @@
 								user.visible_message(span_warning("[user] shaves [H]'s fluff off with [src]!"), \
 													span_notice("You shave [H]'s fluff off."))
 
-								H.dna.features["moth_fluff"] = "Shaved"
+								H.dna.features[FEATURE_MOTH_FLUFF] = "Shaved"
 								H.update_body()
 								playsound(loc, 'sound/items/welder2.ogg', 20, TRUE)
 
@@ -226,7 +226,7 @@
 						return
 					if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 						return
-					var/new_style = input(user, "Select a hairstyle", "Grooming")  as null|anything in GLOB.hairstyles_list
+					var/new_style = input(user, "Select a hairstyle", "Grooming")  as null|anything in GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
 					if(!get_location_accessible(H, location))
 						to_chat(user, span_warning("The headgear is in the way!"))
 						return

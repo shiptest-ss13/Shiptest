@@ -3,45 +3,8 @@
 //////////////////////////
 
 /proc/make_datum_references_lists()
-	//hair
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/hair, GLOB.hairstyles_list, GLOB.hairstyles_male_list, GLOB.hairstyles_female_list)
-	//facial hair
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/facial_hair, GLOB.facial_hairstyles_list, GLOB.facial_hairstyles_male_list, GLOB.facial_hairstyles_female_list)
-	//underwear
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/underwear, GLOB.underwear_list)
-	//undershirt
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/undershirt, GLOB.undershirt_list)
-	//socks
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/socks, GLOB.socks_list)
-	//bodypart accessories (blizzard intensifies)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body_markings, GLOB.body_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/face_markings, GLOB.face_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/horns,GLOB.horns_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ears, GLOB.ears_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.wings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings_open, GLOB.wings_open_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/frills, GLOB.frills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spines, GLOB.spines_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spines_animated, GLOB.animated_spines_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.r_wings_list,roundstart = TRUE)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_wings, GLOB.moth_wings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_antennae, GLOB.moth_antennae_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, GLOB.moth_markings_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_fluff, GLOB.moth_fluff_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_head, GLOB.moth_head_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_screens, GLOB.ipc_screens_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/ipc_antennas, GLOB.ipc_antennas_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body, GLOB.alternative_body_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/body/ipc_chassis, GLOB.ipc_chassis_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_legs, GLOB.spider_legs_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/spider_spinneret, GLOB.spider_spinneret_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_feathers, GLOB.kepori_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_body_feathers, GLOB.kepori_body_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_head_feathers, GLOB.kepori_head_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/kepori_tail_feathers, GLOB.kepori_tail_feathers_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_head_quills, GLOB.vox_head_quills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/vox_neck_quills, GLOB.vox_neck_quills_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/elzu_horns,GLOB.elzu_horns_list)
+	//all sprite features, all non-fixed, non-clothing things that add overlays to the base sprite, like frills, socks, wings, and hair
+	init_all_sprite_accessories()
 
 	//Species
 	for(var/spath in subtypesof(/datum/species))
@@ -58,11 +21,6 @@
 	for(var/path in subtypesof(/datum/surgery))
 		GLOB.surgeries_list += new path()
 	sortList(GLOB.surgeries_list, /proc/cmp_typepaths_asc)
-
-	// Hair Gradients - Initialise all /datum/sprite_accessory/hair_gradient into an list indexed by gradient-style name
-	for(var/path in subtypesof(/datum/sprite_accessory/hair_gradient))
-		var/datum/sprite_accessory/hair_gradient/H = new path()
-		GLOB.hair_gradients_list[H.name] = H
 
 	//Materials
 	for(var/path in subtypesof(/datum/material))
@@ -102,3 +60,40 @@
 			L+= path
 		return L
 
+/proc/init_all_sprite_accessories()
+	for(var/datum/sprite_accessory/cur_accessory_path as anything in subtypesof(/datum/sprite_accessory))
+		// a lot of legacy code relies on this global list being initalized instead of just a path
+		// hence i'm keeping the behavior here
+		var/datum/sprite_accessory/new_accessory = new cur_accessory_path()
+
+		///if what we're iterating is a list, use this
+		var/list/feature_list = new_accessory.feature_id
+
+		//Likely a parent type if it has no name
+		if(!new_accessory::name)
+			continue
+		//if locked is TRUE, it means the accessory should not be in the setup menu, unlike old system, we still add them to the global list
+		// reason is if something wanted to use the accessory, it wouldn't work as it wouldn't appear as theres nothing in the list
+
+		//Broken or unset
+		if(!new_accessory::feature_id)
+			stack_trace("[new_accessory::name] ([new_accessory]) has no feature_id set. Probably fix this.")
+			continue
+
+		//iterate through every feature this accessory belongs to, and adds it to each one's global list
+		for(var/cur_feature in feature_list)
+			if(!GLOB.mutant_bodypart_list[cur_feature])
+				//creates a new assoc val with the list
+				GLOB.mutant_bodypart_list[cur_feature] = list()
+
+			// the list in the global assoc that's the one need
+			var/list/our_bodypart_list = GLOB.mutant_bodypart_list[cur_feature]
+
+			// if no icon state, we assume it is a 'none' option; selecting the absence of a feature
+			if(new_accessory.icon_state)
+				our_bodypart_list[new_accessory.name] = new_accessory
+			else
+				our_bodypart_list += new_accessory.name
+
+/proc/get_feature_list_from_global_mutant_bodypart_list(feature_to_look_for)
+	return GLOB.mutant_bodypart_list[feature_to_look_for]

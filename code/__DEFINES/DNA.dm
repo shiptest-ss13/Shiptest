@@ -101,7 +101,7 @@
 #define TR_KEEPSTAMINADAMAGE (1<<11)
 #define TR_KEEPAI (1<<12)
 
-//species traits for mutantraces
+// Defines for species_traits
 #define MUTCOLORS 1
 #define HAIR 2
 #define FACEHAIR 3
@@ -224,3 +224,66 @@ GLOBAL_LIST_INIT(organ_process_order, list(
 	ORGAN_SLOT_XENO_ACIDGLAND,
 	ORGAN_SLOT_XENO_NEUROTOXINGLAND,
 	ORGAN_SLOT_XENO_EGGSAC,))
+
+
+//species feature defines, used to replace the mass of text features everywhere
+
+
+
+//this is mostly used to make sure hair gets a global var
+#define FEATURE_HAIRSTYLE "hairstyle"
+#define FEATURE_HAIR_GRADIENT "grad_style"
+#define FEATURE_FACIAL_HAIRSTYLE "facial_hairstyle"
+//same with underwear
+#define FEATURE_UNDERWEAR_LEGS "underwear"
+#define FEATURE_UNDERWEAR_SOCKS "socks"
+#define FEATURE_UNDERWEAR_TORSO "undershirt"
+
+#define FEATURE_EARS "ears"
+#define FEATURE_WINGS "wings"
+#define FEATURE_WINGS_OPEN "wingsopen"
+#define FEATURE_HORNS "horns"
+#define FEATURE_FRILLS "frills"
+#define FEATURE_SPINES "spines"
+#define FEATURE_SPINES_ANIMATED "spinesanimated"
+#define FEATURE_FACE_MARKINGS "face_markings"
+#define FEATURE_BODY_MARKINGS "body_markings"
+#define FEATURE_MOTH_HEAD "moth_head"
+#define FEATURE_MOTH_WINGS "moth_wings"
+#define FEATURE_MOTH_FLUFF "moth_fluff"
+#define FEATURE_MOTH_MARKINGS "moth_markings"
+#define FEATURE_MOTH_ANTENNAE "moth_antennae"
+#define FEATURE_SPIDER_LEGS "spider_legs"
+#define FEATURE_SPIDER_SPINNERET "spider_spinneret"
+#define FEATURE_SPIDER_MANDIBLES "spider_mandibles"
+#define FEATURE_IPC_SCREEN "ipc_screen"
+#define FEATURE_IPC_ANTENNA "ipc_antenna"
+#define FEATURE_ALT_BODY "alt_body"
+#define FEATURE_IPC_CHASSIS "ipc_chassis"
+#define FEATURE_IPC_BRAIN "ipc_brain"
+#define FEATURE_KEPORI_FEATHERS "kepori_feathers"
+#define FEATURE_KEPORI_HEAD_FEATHERS "kepori_head_feathers"
+#define FEATURE_KEPORI_BODY_FEATHERS "kepori_body_feathers"
+#define FEATURE_KEPORI_TAIL_FEATHERS "kepori_tail_feathers"
+#define FEATURE_VOX_HEAD_QUILLS "vox_head_quills"
+#define FEATURE_VOX_NECK_QUILLS "vox_neck_quills"
+#define FEATURE_ELZU_HORNS "elzu_horns"
+
+//the ones below are not used by sprite accessories directly
+// this is mainly for organizing savefiles/non-accessory preference features
+
+#define FEATURE_MOTH_BODYFLUFF_COLOR "moth_bodyfluff_color"
+#define FEATURE_MOTH_WINGS_COLOR "moth_wings_color"
+#define FEATURE_MOTH_FLUFF_COLOR "moth_neckfluff_color"
+#define FEATURE_MOTH_MARKINGS_COLOR	"moth_markings_color"
+#define FEATURE_MOTH_ANTENNAE_COLOR	"moth_antennae_color"
+
+#define FEATURE_ELZU_COLOR "ethcolor"
+#define FEATURE_HAIR_GRADIENT_COLOR "grad_color"
+
+#define FEATURE_MUTANT_COLOR "mcolor"
+#define FEATURE_MUTANT_COLOR2 "mcolor2"
+
+#define FEATURE_FLAVORTEXT "flavor_text"
+#define FEATURE_FLAVORTEXT_PORTRAIT "flavor_portrait"
+#define FEATURE_FLAVORTEXT_PORTRAIT_SOURCE "flavor_portrait_source"

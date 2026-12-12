@@ -1010,14 +1010,14 @@
 	if(overlay_icon_state) // throwing rye into a volcano for this
 		if(!furred_limb) //skip it if it is the digitigrade clawed type
 			if(overlay_use_primary_color)
-				draw_color_overlay = source.dna.features["mcolor"]
+				draw_color_overlay = source.dna.features[FEATURE_MUTANT_COLOR]
 			else
-				draw_color_overlay = source.dna.features["mcolor2"]
+				draw_color_overlay = source.dna.features[FEATURE_MUTANT_COLOR2]
 	if(overlay2_icon_state)
 		if(overlay2_use_primary_color)
-			draw_color_overlay_secondary = source.dna.features["mcolor"]
+			draw_color_overlay_secondary = source.dna.features[FEATURE_MUTANT_COLOR]
 		else
-			draw_color_overlay_secondary = source.dna.features["mcolor2"]
+			draw_color_overlay_secondary = source.dna.features[FEATURE_MUTANT_COLOR2]
 
 	use_damage_color = spec.use_damage_color
 
@@ -1028,7 +1028,7 @@
 		draw_color = source.hair_color
 		return
 	if(limb_id == SPECIES_MOTH) // this is a terrible and bad solution and should be replaced
-		draw_color = source.dna.features["moth_bodyfluff_color"]
+		draw_color = source.dna.features[FEATURE_MOTH_BODYFLUFF_COLOR]
 		return
 	if(spec.fixed_mut_color)
 		draw_color = spec.fixed_mut_color
@@ -1038,9 +1038,9 @@
 		return
 
 	if(draw_color_use_secondary)
-		draw_color = source.dna.features["mcolor2"]
+		draw_color = source.dna.features[FEATURE_MUTANT_COLOR2]
 	else
-		draw_color = source.dna.features["mcolor"]
+		draw_color = source.dna.features[FEATURE_MUTANT_COLOR]
 
 //to update the bodypart's icon when not attached to a mob
 /obj/item/bodypart/proc/update_icon_dropped()

@@ -6,7 +6,9 @@
 /datum/sprite_accessory/body/ipc_chassis // Used for changing limb icons, doesn't need to hold the actual icon. That's handled in ipc.dm
 	icon = null
 	icon_state = "who cares fuck you" // In order to pull the chassis correctly, we need AN icon_state(see line 36-39). It doesn't have to be useful, because it isn't used.
-	color_src = 0
+	//we want this to be selectable by all bodytypes, but
+	feature_id = list(FEATURE_IPC_CHASSIS, FEATURE_ALT_BODY)
+	color_src = null
 	/// Associated list of bodyparts by zone.
 	replacement_bodyparts = list(
 		BODY_ZONE_HEAD = /obj/item/bodypart/head/ipc,
@@ -20,7 +22,7 @@
 //Tails
 
 /datum/sprite_accessory/body/ipc_tail
-	allowed_species = list(/datum/species/ipc)
+	allowed_species_list = list(/datum/species/ipc)
 
 /datum/sprite_accessory/body/ipc_tail/plug
 	name = "Power Plug"

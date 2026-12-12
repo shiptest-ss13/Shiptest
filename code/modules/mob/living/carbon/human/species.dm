@@ -240,7 +240,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 /datum/species/New()
 	wings_icons = string_list(wings_icons)
 	if(prosthetic_style)
-		prosthetic_style = GLOB.alternative_body_list[prosthetic_style::name]
+		prosthetic_style = GLOB.mutant_bodypart_list[FEATURE_ALT_BODY][prosthetic_style::name]
 		if(!prosthetic_style)
 			stack_trace("[type] had a defined prosthetic_style but could not find a valid datum!")
 	return ..()
@@ -503,10 +503,10 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		QDEL_NULL(fly)
 		if(C.movement_type & FLYING)
 			ToggleFlight(C)
-	if(C.dna && C.dna.species && (C.dna.features["wings"] == wings_icon))
-		if("wings" in C.dna.species.mutant_bodyparts)
-			C.dna.species.mutant_bodyparts -= "wings"
-		C.dna.features["wings"] = "None"
+	if(C.dna && C.dna.species && (C.dna.features[FEATURE_WINGS] == wings_icon))
+		if(FEATURE_WINGS in C.dna.species.mutant_bodyparts)
+			C.dna.species.mutant_bodyparts -= FEATURE_WINGS
+		C.dna.features[FEATURE_WINGS] = "None"
 		C.update_body()
 
 	C.remove_movespeed_modifier(/datum/movespeed_modifier/species)
@@ -548,7 +548,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			facialhair_hidden = TRUE
 
 	if(H.facial_hairstyle && (FACEHAIR in species_traits) && !facialhair_hidden)
-		S = GLOB.facial_hairstyles_list[H.facial_hairstyle]
+		S = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE][H.facial_hairstyle]
 		if(S)
 
 			var/mutable_appearance/facial_overlay = mutable_appearance(S.icon, S.icon_state, -HAIR_LAYER)
@@ -556,7 +556,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(!forced_colour)
 				if(hair_color)
 					if(hair_color == "mutcolor")
-						facial_overlay.color = "#" + H.dna.features["mcolor"]
+						facial_overlay.color = "#" + H.dna.features[FEATURE_MUTANT_COLOR]
 					else if(hair_color == "fixedmutcolor")
 						facial_overlay.color = "#[fixed_mut_color]"
 					else
@@ -588,7 +588,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				hair_overlay.icon_state = "debrained"
 
 		else if(H.hairstyle && (HAIR in species_traits))
-			S = GLOB.hairstyles_list[H.hairstyle]
+			S = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE][H.hairstyle]
 			if(S)
 
 				var/hair_state = S.icon_state
@@ -600,7 +600,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				if(!forced_colour)
 					if(hair_color)
 						if(hair_color == "mutcolor")
-							hair_overlay.color = "#" + H.dna.features["mcolor"]
+							hair_overlay.color = "#" + H.dna.features[FEATURE_MUTANT_COLOR]
 						else if(hair_color == "fixedmutcolor")
 							hair_overlay.color = "#[fixed_mut_color]"
 						else
@@ -612,7 +612,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 					grad_style = H.grad_style
 					grad_color = H.grad_color
 					if(grad_style)
-						var/datum/sprite_accessory/gradient = GLOB.hair_gradients_list[grad_style]
+						var/datum/sprite_accessory/gradient = GLOB.mutant_bodypart_list[FEATURE_HAIR_GRADIENT][grad_style]
 						var/icon/temp = icon(gradient.icon, gradient.icon_state)
 						var/icon/temp_hair = icon(hair_file, hair_state)
 						temp.Blend(temp_hair, ICON_ADD)
@@ -716,7 +716,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	//Underwear, Undershirts & Socks
 	if(!(NO_UNDERWEAR in species_traits))
 		if(H.underwear)
-			var/datum/sprite_accessory/underwear/underwear = GLOB.underwear_list[H.underwear]
+			var/datum/sprite_accessory/underwear/underwear = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_LEGS][H.underwear]
 			if(underwear)
 				var/mutable_appearance/underwear_overlay
 				var/icon_state = underwear.icon_state
@@ -733,7 +733,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				standing += underwear_overlay
 
 		if(H.undershirt)
-			var/datum/sprite_accessory/undershirt/undershirt = GLOB.undershirt_list[H.undershirt]
+			var/datum/sprite_accessory/undershirt/undershirt = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_TORSO][H.undershirt]
 			if(undershirt)
 				var/mutable_appearance/undershirt_overlay
 				var/icon_file = undershirt.icon
@@ -747,7 +747,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				standing += undershirt_overlay
 
 		if(H.socks && H.num_legs >= 2 && !(NOSOCKS in species_traits))
-			var/datum/sprite_accessory/socks/socks = GLOB.socks_list[H.socks]
+			var/datum/sprite_accessory/socks/socks = GLOB.mutant_bodypart_list[FEATURE_UNDERWEAR_SOCKS][H.socks]
 			if(socks)
 				var/mutable_appearance/socks_overlay
 				var/icon_state = socks.icon_state
@@ -785,6 +785,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/list/relevent_layers = list(BODY_BEHIND_LAYER, BODY_ADJ_LAYER, BODY_ADJ_HIGH_LAYER, BODY_FRONT_LAYER)
 	var/list/standing	= list()
 
+	//Removes overlays replated to mutant bodyparts
 	H.remove_overlay(BODY_BEHIND_LAYER)
 	H.remove_overlay(BODY_ADJ_LAYER)
 	H.remove_overlay(BODY_ADJ_HIGH_LAYER)
@@ -792,6 +793,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 	if(!mutant_bodyparts)
 		return
+
+	//Calculates if certain bodyparts are even visible, eg ears while having a hardsuit helmet on.
+	// If the bodypart determined to not be visible, it is removed from the list of parts 'bodyparts_to_add' to render
 
 	var/obj/item/bodypart/head/HD = H.get_bodypart(BODY_ZONE_HEAD)
 
@@ -801,54 +805,54 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 	var/horn_visiblity = ((H?.head?.flags_inv & HIDEHORNS) || (H?.wear_mask?.flags_inv & HIDEHORNS) || (H?.wear_neck?.flags_inv & HIDEHORNS))
 
-	if("spines" in mutant_bodyparts)
-		if(!H.dna.features["spines"] || H.dna.features["spines"] == "None" || tail_visibility)
-			bodyparts_to_add -= "spines"
+	if(FEATURE_SPINES in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_SPINES] || H.dna.features[FEATURE_SPINES] == "None" || tail_visibility)
+			bodyparts_to_add -= FEATURE_SPINES
 
-	if("face_markings" in mutant_bodyparts) //Take a closer look at that snout! //technically
+	if(FEATURE_FACE_MARKINGS in mutant_bodyparts) //Take a closer look at that snout! //technically
 		if((H.wear_mask?.flags_inv & HIDEFACE) || (H.head?.flags_inv & HIDEFACE) || !HD)
-			bodyparts_to_add -= "face_markings"
+			bodyparts_to_add -= FEATURE_FACE_MARKINGS
 
-	if("horns" in mutant_bodyparts)
-		if(!H.dna.features["horns"] || H.dna.features["horns"] == "None" || horn_visiblity || !HD)
-			bodyparts_to_add -= "horns"
+	if(FEATURE_HORNS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_HORNS] || H.dna.features[FEATURE_HORNS] == "None" || horn_visiblity || !HD)
+			bodyparts_to_add -= FEATURE_HORNS
 
-	if("frills" in mutant_bodyparts)
-		if(!H.dna.features["frills"] || H.dna.features["frills"] == "None" || head_visibility || !HD)
-			bodyparts_to_add -= "frills"
+	if(FEATURE_FRILLS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_FRILLS] || H.dna.features[FEATURE_FRILLS] == "None" || head_visibility || !HD)
+			bodyparts_to_add -= FEATURE_FRILLS
 
-	if("ears" in mutant_bodyparts)
-		if(!H.dna.features["ears"] || H.dna.features["ears"] == "None" || head_visibility || !HD)
-			bodyparts_to_add -= "ears"
-			bodyparts_to_add -= "ears"
+	if(FEATURE_EARS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_EARS] || H.dna.features[FEATURE_EARS] == "None" || head_visibility || !HD)
+			bodyparts_to_add -= FEATURE_EARS
+			bodyparts_to_add -= FEATURE_EARS
 
-	if("ipc_screen" in mutant_bodyparts)
-		if(!H.dna.features["ipc_screen"] || H.dna.features["ipc_screen"] == "None" || (H.wear_mask && (H.wear_mask.flags_inv & HIDEEYES)) || !HD || !(HD.bodytype & BODYTYPE_BOXHEAD))
-			bodyparts_to_add -= "ipc_screen"
+	if(FEATURE_IPC_SCREEN in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_IPC_SCREEN] || H.dna.features[FEATURE_IPC_SCREEN] == "None" || (H.wear_mask && (H.wear_mask.flags_inv & HIDEEYES)) || !HD || !(HD.bodytype & BODYTYPE_BOXHEAD))
+			bodyparts_to_add -= FEATURE_IPC_SCREEN
 
-	if("ipc_antenna" in mutant_bodyparts)
-		if(!H.dna.features["ipc_antenna"] || H.dna.features["ipc_antenna"] == "None" || head_visibility || !HD)
-			bodyparts_to_add -= "ipc_antenna"
+	if(FEATURE_IPC_ANTENNA in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_IPC_ANTENNA] || H.dna.features[FEATURE_IPC_ANTENNA] == "None" || head_visibility || !HD)
+			bodyparts_to_add -= FEATURE_IPC_ANTENNA
 
-	if("spider_mandibles" in mutant_bodyparts)
-		if(!H.dna.features["spider_mandibles"] || H.dna.features["spider_mandibles"] == "None" || H.head && (H.head.flags_inv & HIDEFACE) || (H.wear_mask && (H.wear_mask.flags_inv & HIDEFACE)) || !HD) //|| HD.status == BODYTYPE_ROBOTIC removed from here
-			bodyparts_to_add -= "spider_mandibles"
+	if(FEATURE_SPIDER_MANDIBLES in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_SPIDER_MANDIBLES] || H.dna.features[FEATURE_SPIDER_MANDIBLES] == "None" || H.head && (H.head.flags_inv & HIDEFACE) || (H.wear_mask && (H.wear_mask.flags_inv & HIDEFACE)) || !HD) //|| HD.status == BODYTYPE_ROBOTIC removed from here
+			bodyparts_to_add -= FEATURE_SPIDER_MANDIBLES
 
-	if("kepori_tail_feathers" in mutant_bodyparts)
-		if(!H.dna.features["kepori_tail_feathers"] || H.dna.features["kepori_tail_feathers"] == "None")
-			bodyparts_to_add -= "kepori_tail_feathers"
+	if(FEATURE_KEPORI_TAIL_FEATHERS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_KEPORI_TAIL_FEATHERS] || H.dna.features[FEATURE_KEPORI_TAIL_FEATHERS] == "None")
+			bodyparts_to_add -= FEATURE_KEPORI_TAIL_FEATHERS
 
-	if("kepori_feathers" in mutant_bodyparts)
-		if(!H.dna.features["kepori_feathers"] || H.dna.features["kepori_feathers"] == "None" || head_visibility || !HD) //HD.status == BODYTYPE_ROBOTIC) and here too
-			bodyparts_to_add -= "kepori_feathers"
+	if(FEATURE_KEPORI_FEATHERS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_KEPORI_FEATHERS] || H.dna.features[FEATURE_KEPORI_FEATHERS] == "None" || head_visibility || !HD) //HD.status == BODYTYPE_ROBOTIC) and here too
+			bodyparts_to_add -= FEATURE_KEPORI_FEATHERS
 
-	if("vox_head_quills" in mutant_bodyparts)
-		if(!H.dna.features["vox_head_quills"] || H.dna.features["vox_head_quills"] == "None" || head_visibility || !HD)
-			bodyparts_to_add -= "vox_head_quills"
+	if(FEATURE_VOX_HEAD_QUILLS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_VOX_HEAD_QUILLS] || H.dna.features[FEATURE_VOX_HEAD_QUILLS] == "None" || head_visibility || !HD)
+			bodyparts_to_add -= FEATURE_VOX_HEAD_QUILLS
 
-	if("vox_neck_quills" in mutant_bodyparts)
-		if(!H.dna.features["vox_neck_quills"] || H.dna.features["vox_neck_quills"] == "None")
-			bodyparts_to_add -= "vox_neck_quills"
+	if(FEATURE_VOX_NECK_QUILLS in mutant_bodyparts)
+		if(!H.dna.features[FEATURE_VOX_NECK_QUILLS] || H.dna.features[FEATURE_VOX_NECK_QUILLS] == "None")
+			bodyparts_to_add -= FEATURE_VOX_NECK_QUILLS
 
 	////PUT ALL YOUR WEIRD ASS REAL-LIMB HANDLING HERE
 
@@ -861,7 +865,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		if((!H.wear_suit) || (H.wear_suit.supports_variations & DIGITIGRADE_VARIATION) || !(H.wear_suit.body_parts_covered & LEGS) || (H.wear_suit.supports_variations & DIGITIGRADE_VARIATION_NO_NEW_ICON) || (H.wear_suit.supports_variations & DIGITIGRADE_VARIATION_SAME_ICON_FILE)) //Checks suit compatability
 			suit_compatible = TRUE
 
-		var/show_digitigrade = suit_compatible && (uniform_compatible || H.wear_suit?.flags_inv & HIDEJUMPSUIT) //If the uniform is hidden, it doesnt matter if its compatible
+		//If the uniform is hidden, it doesnt matter if its compatible or not
+		var/show_digitigrade = suit_compatible && (uniform_compatible || H.wear_suit?.flags_inv & HIDEJUMPSUIT)
 		var/obj/item/bodypart/body_part
 		for(var/zone in H.bodyparts)
 			body_part = H.bodyparts[zone]
@@ -880,91 +885,59 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(!bodyparts_to_add)
 		return
 
-	var/g = (H.gender == FEMALE) ? "f" : "m"
+	//ideally we shouldnt be using gender variation, but for as long as we do, this handles it
+	var/gender = (H.gender == FEMALE) ? "f" : "m"
 
 	for(var/layer in relevent_layers)
 		var/layertext = mutant_bodyparts_layertext(layer)
 
 		var/obj/item/bodypart/tail/our_tail = H.get_bodypart(BODY_ZONE_TAIL)
-		for(var/bodypart in bodyparts_to_add)
-			var/datum/sprite_accessory/S
-			switch(bodypart)
-				if("spines")
-					S = our_tail?.wagging ? GLOB.animated_spines_list[H.dna.features["spines"]] : GLOB.spines_list[H.dna.features["spines"]] // FUCK
-				if("face_markings")
-					S = GLOB.face_markings_list[H.dna.features["face_markings"]]
-				if("frills")
-					S = GLOB.frills_list[H.dna.features["frills"]]
-				if("horns")
-					S = GLOB.horns_list[H.dna.features["horns"]]
-				if("ears")
-					S = GLOB.ears_list[H.dna.features["ears"]]
-				if("body_markings")
-					S = GLOB.body_markings_list[H.dna.features["body_markings"]]
-				if("wings")
-					S = GLOB.wings_list[H.dna.features["wings"]]
-				if("wingsopen")
-					S = GLOB.wings_open_list[H.dna.features["wings"]]
-				if("moth_wings")
-					S = GLOB.moth_wings_list[H.dna.features["moth_wings"]]
-				if("moth_fluff")
-					S = GLOB.moth_fluff_list[H.dna.features["moth_fluff"]]
-				if("moth_markings")
-					S = GLOB.moth_markings_list[H.dna.features["moth_markings"]]
-				if("moth_antennae")
-					S = GLOB.moth_antennae_list[H.dna.features["moth_antennae"]]
-				if("moth_head")
-					S = GLOB.moth_head_list[H.dna.features["moth_head"]]
-				if("ipc_screen")
-					S = GLOB.ipc_screens_list[H.dna.features["ipc_screen"]]
-				if("ipc_antenna")
-					S = GLOB.ipc_antennas_list[H.dna.features["ipc_antenna"]]
-				if("ipc_chassis")
-					S = GLOB.ipc_chassis_list[H.dna.features["ipc_chassis"]]
-				if("ipc_brain")
-					S = GLOB.ipc_brain_list[H.dna.features["ipc_brain"]]
-				if("spider_legs")
-					S = GLOB.spider_legs_list[H.dna.features["spider_legs"]]
-				if("spider_spinneret")
-					S = GLOB.spider_spinneret_list[H.dna.features["spider_spinneret"]]
-				if("kepori_body_feathers")
-					S = GLOB.kepori_body_feathers_list[H.dna.features["kepori_body_feathers"]]
-				if("kepori_head_feathers")
-					S = GLOB.kepori_head_feathers_list[H.dna.features["kepori_head_feathers"]]
-				if("kepori_tail_feathers")
-					S = GLOB.kepori_tail_feathers_list[H.dna.features["kepori_tail_feathers"]]
-				if("kepori_feathers")
-					S = GLOB.kepori_feathers_list[H.dna.features["kepori_feathers"]]
-				if("vox_head_quills")
-					S = GLOB.vox_head_quills_list[H.dna.features["vox_head_quills"]]
-				if("vox_neck_quills")
-					S = GLOB.vox_neck_quills_list[H.dna.features["vox_neck_quills"]]
-				if("elzu_horns")
-					S = GLOB.elzu_horns_list[H.dna.features["elzu_horns"]]
-			if(!S || S.icon_state == "none")
+		for(var/bodypart_iteration as anything in bodyparts_to_add)
+			var/datum/sprite_accessory/bodypart_sprite
+
+			//we already handled this in handle_body()
+			if(bodypart_iteration == FEATURE_UNDERWEAR_LEGS || bodypart_iteration == FEATURE_UNDERWEAR_SOCKS || bodypart_iteration == FEATURE_UNDERWEAR_TORSO)
 				continue
 
-			var/mutable_appearance/accessory_overlay = mutable_appearance(S.icon, layer = -layer)
+			//handled elsewhere and not really a sprite accessory
+			if(bodypart_iteration == FEATURE_IPC_BRAIN)
+				continue
 
-			accessory_overlay.alpha = S.image_alpha
+			//edge case
+			if(bodypart_iteration == FEATURE_SPINES)
+				//bodypart_sprite = our_tail?.wagging ? GLOB.animated_spines_list[H.dna.features[FEATURE_SPINES]] : GLOB.spines_list[H.dna.features[FEATURE_SPINES]] // FUCK
+				bodypart_sprite = our_tail?.wagging ? GLOB.mutant_bodypart_list[FEATURE_SPINES_ANIMATED][H.dna.features[bodypart_iteration]] : GLOB.mutant_bodypart_list[FEATURE_SPINES][H.dna.features[bodypart_iteration]]
 
-			var/used_color_src = S.color_src
+			if(!bodypart_sprite)
+				//could maybe make a proc? get_spriteacc_from_glob_featurelist(bodypart_iteration, H.dna.features[bodypart_iteration])
+				bodypart_sprite = GLOB.mutant_bodypart_list[bodypart_iteration][H.dna.features[bodypart_iteration]]
 
-			var/icon_state_name = S.icon_state
-			if(S.synthetic_icon_state)
-				var/obj/item/bodypart/attachment_point = H.get_bodypart(S.body_zone)
+			if(!bodypart_sprite || bodypart_sprite.icon_state == "none")
+				continue
+
+			var/mutable_appearance/accessory_overlay = mutable_appearance(bodypart_sprite.icon, layer = -layer)
+
+			accessory_overlay.alpha = bodypart_sprite.image_alpha
+
+			var/used_color_src = bodypart_sprite.color_src
+
+			var/icon_state_name = bodypart_sprite.icon_state
+			if(bodypart_sprite.synthetic_icon_state)
+				var/obj/item/bodypart/attachment_point = H.get_bodypart(bodypart_sprite.body_zone)
 				if(attachment_point && IS_ROBOTIC_LIMB(attachment_point))
-					icon_state_name = S.synthetic_icon_state
-					if(S.synthetic_color_src)
-						used_color_src = S.synthetic_color_src
+					icon_state_name = bodypart_sprite.synthetic_icon_state
+					if(bodypart_sprite.synthetic_color_src)
+						used_color_src = bodypart_sprite.synthetic_color_src
 
-			if(S.gender_specific)
-				accessory_overlay.icon_state = "[g]_[bodypart]_[icon_state_name]_[layertext]"
+			if(bodypart_sprite.gender_specific)
+				//accessory_overlay.icon_state = "[gender]_[bodypart_iteration]_[icon_state_name]_[layertext]"
+				accessory_overlay.icon_state = "[gender]_[bodypart_sprite.state_prefix][icon_state_name]_[layertext]"
 			else
-				accessory_overlay.icon_state = "m_[bodypart]_[icon_state_name]_[layertext]"
+				//accessory_overlay.icon_state = "[bodypart_iteration]_[icon_state_name]_[layertext]"
+				accessory_overlay.icon_state = "[bodypart_sprite.state_prefix][icon_state_name]_[layertext]"
 
-			if(S.center)
-				accessory_overlay = center_image(accessory_overlay, S.dimension_x, S.dimension_y)
+			if(bodypart_sprite.center)
+				accessory_overlay = center_image(accessory_overlay, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
 
 			if(!(HAS_TRAIT(H, TRAIT_HUSK)))
 				if(!forced_colour)
@@ -973,25 +946,25 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
 							else
-								accessory_overlay.color = "#[H.dna.features["mcolor"]]"
+								accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 						if(MUTCOLORS_SECONDARY)
-							accessory_overlay.color = "#[H.dna.features["mcolor2"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR2]]"
 						if(SKINCOLORS)
 							accessory_overlay.color = "#[(skintone2hex(H.skin_tone))]"
 						if(NECKFLUFFCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_neckfluff_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_FLUFF_COLOR]]"
 						if(WINGCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_wings_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_WINGS_COLOR]]"
 						if(ANTENNAECOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_antennae_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_ANTENNAE_COLOR]]"
 						if(MARKINGCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_markings_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_MARKINGS_COLOR]]"
 						if(BODYFLUFFCOLORS)
-							accessory_overlay.color = "#[H.dna.features["moth_bodyfluff_color"]]"
+							accessory_overlay.color = "#[H.dna.features[FEATURE_MOTH_BODYFLUFF_COLOR]]"
 
 						if(HAIR)
 							if(hair_color == "mutcolor")
-								accessory_overlay.color = "#[H.dna.features["mcolor"]]"
+								accessory_overlay.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 							else if(hair_color == "fixedmutcolor")
 								accessory_overlay.color = "#[fixed_mut_color]"
 							else
@@ -1004,33 +977,34 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 					accessory_overlay.color = forced_colour
 			standing += accessory_overlay
 
-			if(S.primary_color_overlay)
-				var/mutable_appearance/primary_color_overlay_mut = mutable_appearance(S.icon, layer = -layer)
-				if(S.gender_specific)
-					primary_color_overlay_mut.icon_state = "[g]_[bodypart]_secondary_[S.icon_state]_[layertext]"
+			if(bodypart_sprite.primary_color_overlay)
+				var/mutable_appearance/primary_color_overlay_mut = mutable_appearance(bodypart_sprite.icon, layer = -layer)
+				if(bodypart_sprite.gender_specific)
+					primary_color_overlay_mut.icon_state = "[gender]_[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 				else
-					primary_color_overlay_mut.icon_state = "m_[bodypart]_secondary_[S.icon_state]_[layertext]"
+					primary_color_overlay_mut.icon_state = "[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 
-				if(S.center)
-					primary_color_overlay_mut = center_image(primary_color_overlay_mut, S.dimension_x, S.dimension_y)
-				primary_color_overlay_mut.color = "#[H.dna.features["mcolor"]]"
+				if(bodypart_sprite.center)
+					primary_color_overlay_mut = center_image(primary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
+				primary_color_overlay_mut.color = "#[H.dna.features[FEATURE_MUTANT_COLOR]]"
 				standing += primary_color_overlay_mut
 
-			if(S.secondary_color_overlay)
-				var/mutable_appearance/secondary_color_overlay_mut = mutable_appearance(S.icon, layer = -layer)
-				if(S.gender_specific)
-					secondary_color_overlay_mut.icon_state = "[g]_[bodypart]_secondary_[S.icon_state]_[layertext]"
+			if(bodypart_sprite.secondary_color_overlay)
+				var/mutable_appearance/secondary_color_overlay_mut = mutable_appearance(bodypart_sprite.icon, layer = -layer)
+				if(bodypart_sprite.gender_specific)
+					secondary_color_overlay_mut.icon_state = "[gender]_[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 				else
-					secondary_color_overlay_mut.icon_state = "m_[bodypart]_secondary_[S.icon_state]_[layertext]"
+					secondary_color_overlay_mut.icon_state = "[bodypart_sprite.state_prefix]secondary_[bodypart_sprite.icon_state]_[layertext]"
 
-				if(S.center)
-					secondary_color_overlay_mut = center_image(secondary_color_overlay_mut, S.dimension_x, S.dimension_y)
-				secondary_color_overlay_mut.color = "#[H.dna.features["mcolor2"]]"
+				if(bodypart_sprite.center)
+					secondary_color_overlay_mut = center_image(secondary_color_overlay_mut, bodypart_sprite.dimension_x, bodypart_sprite.dimension_y)
+				secondary_color_overlay_mut.color = "#[H.dna.features[FEATURE_MUTANT_COLOR2]]"
 				standing += secondary_color_overlay_mut
 
 		H.overlays_standing[layer] = standing.Copy()
 		standing = list()
 
+	//Applies the custom parts to the body
 	H.apply_overlay(BODY_BEHIND_LAYER)
 	H.apply_overlay(BODY_ADJ_LAYER)
 	H.apply_overlay(BODY_ADJ_HIGH_LAYER)
@@ -2259,7 +2233,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		else
 			var/list/wings = list()
 			for(var/W in wings_icons)
-				var/datum/sprite_accessory/S = GLOB.wings_list[W]	//Gets the datum for every wing this species has, then prompts user with a radial menu
+				var/datum/sprite_accessory/S = GLOB.mutant_bodypart_list[FEATURE_WINGS][W]	//Gets the datum for every wing this species has, then prompts user with a radial menu
 				var/image/img = image(icon = 'icons/mob/clothing/wings.dmi', icon_state = "m_wingsopen_[S.icon_state]_BEHIND")	//Process the HUD elements
 				img.transform *= 0.5
 				img.pixel_x = -32
@@ -2275,9 +2249,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(isnull(fly))
 		fly = new
 		fly.Grant(H)
-	if(H.dna.features["wings"] != wings_icon)
-		mutant_bodyparts |= "wings"
-		H.dna.features["wings"] = wings_icon
+	if(H.dna.features[FEATURE_WINGS] != wings_icon)
+		mutant_bodyparts |= FEATURE_WINGS
+		H.dna.features[FEATURE_WINGS] = wings_icon
 		H.update_body()
 
 /datum/species/proc/HandleFlight(mob/living/carbon/human/H)
@@ -2374,7 +2348,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			return 'icons/mob/species/kepori/kepori_gloves.dmi'
 		if("glasses")
 			return 'icons/mob/species/kepori/kepori_glasses.dmi'
-		if("ears")
+		if(FEATURE_EARS)
 			return 'icons/mob/species/kepori/kepori_ears.dmi'
 		if("shoes")
 			return 'icons/mob/species/kepori/kepori_shoes.dmi'

@@ -3,7 +3,10 @@
 //Start wings
 /datum/sprite_accessory/moth_wings
 	icon = 'icons/mob/species/moth/moth_wings.dmi'
+	feature_id = list(FEATURE_MOTH_WINGS)
+	allowed_species_list = list(/datum/species/moth)
 	color_src = null
+	state_prefix = "wings_"
 
 /datum/sprite_accessory/moth_wings/none
 	name = "None"
@@ -56,7 +59,7 @@
 
 /datum/sprite_accessory/moth_wings/small
 	name = "Tiny"
-	icon_state = "small"
+	icon_state = "moth_tiny"
 	color_src = WINGCOLORS
 
 /datum/sprite_accessory/moth_wings/rosy
@@ -70,7 +73,10 @@
 //Start markings
 /datum/sprite_accessory/moth_markings
 	icon = 'icons/mob/species/moth/moth_markings.dmi'
+	feature_id = list(FEATURE_MOTH_MARKINGS)
+	allowed_species_list = list(/datum/species/moth)
 	color_src = null
+	state_prefix = "moth_markings_"
 
 /datum/sprite_accessory/moth_markings/none
 	name = "None"
@@ -94,7 +100,10 @@
 //Moth fluff, the bit around the neck
 /datum/sprite_accessory/moth_fluff
 	icon = 'icons/mob/species/moth/moth_fluff.dmi'
+	feature_id = list(FEATURE_MOTH_FLUFF)
+	allowed_species_list = list(/datum/species/moth)
 	color_src = null
+	state_prefix = "moth_fluff_"
 
 /datum/sprite_accessory/moth_fluff/plain
 	name = "Plain"
@@ -150,7 +159,10 @@
 //Moth Antennae
 /datum/sprite_accessory/moth_antennae
 	icon = 'icons/mob/species/moth/moth_antennae.dmi'
+	feature_id = list(FEATURE_MOTH_ANTENNAE)
+	allowed_species_list = list(/datum/species/moth)
 	color_src = null
+	state_prefix = "moth_antennae_"
 
 /datum/sprite_accessory/moth_antennae/none
 	name = "Tucked Away"
@@ -206,7 +218,10 @@
 //Moth head types
 /datum/sprite_accessory/moth_head
 	icon = 'icons/mob/species/moth/moth_head.dmi'
+	feature_id = list(FEATURE_MOTH_HEAD)
+	allowed_species_list = list(/datum/species/moth)
 	color_src = BODYFLUFFCOLORS
+	state_prefix = "moth_head_"
 
 /datum/sprite_accessory/moth_head/flat
 	name = "Flat"

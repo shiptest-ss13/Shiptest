@@ -124,7 +124,7 @@
 	update_appearance()
 
 /obj/item/clothing/head/wig/update_icon_state()
-	var/datum/sprite_accessory/S = GLOB.hairstyles_list[hairstyle]
+	var/datum/sprite_accessory/S = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE][hairstyle]
 	if(!S)
 		icon = 'icons/obj/clothing/hats.dmi'
 		icon_state = "pwig"
@@ -136,7 +136,7 @@
 /obj/item/clothing/head/wig/worn_overlays(isinhands = FALSE, file2use)
 	. = ..()
 	if(!isinhands)
-		var/datum/sprite_accessory/S = GLOB.hairstyles_list[hairstyle]
+		var/datum/sprite_accessory/S = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE][hairstyle]
 		if(!S)
 			return
 		var/mutable_appearance/M = mutable_appearance(S.icon, S.icon_state,layer = -HAIR_LAYER)
@@ -145,7 +145,7 @@
 		. += M
 
 /obj/item/clothing/head/wig/attack_self(mob/user)
-	var/new_style = input(user, "Select a hairstyle", "Wig Styling")  as null|anything in (GLOB.hairstyles_list - "Bald")
+	var/new_style = input(user, "Select a hairstyle", "Wig Styling")  as null|anything in (GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE] - "Bald")
 	var/newcolor = adjustablecolor ? input(usr,"","Choose Color",color) as color|null : null
 	if(!user.canUseTopic(src, BE_CLOSE))
 		return
@@ -171,7 +171,7 @@
 		update_appearance()
 
 /obj/item/clothing/head/wig/random/Initialize(mapload)
-	hairstyle = pick(GLOB.hairstyles_list - "Bald") //Don't want invisible wig
+	hairstyle = pick(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE] - "Bald") //Don't want invisible wig
 	add_atom_colour("#[random_color_natural()]", FIXED_COLOUR_PRIORITY)
 	. = ..()
 
@@ -183,7 +183,7 @@
 	custom_price = 100
 
 /obj/item/clothing/head/wig/natural/Initialize(mapload)
-	hairstyle = pick(GLOB.hairstyles_list - "Bald")
+	hairstyle = pick(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE] - "Bald")
 	. = ..()
 
 /obj/item/clothing/head/wig/natural/visual_equipped(mob/living/carbon/human/user, slot)
