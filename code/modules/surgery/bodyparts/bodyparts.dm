@@ -20,8 +20,10 @@
 
 	///Whether the clothing being worn forces the limb into being "squished" to plantigrade/standard humanoid compliance
 	var/plantigrade_forced = FALSE
-	///Whether the limb is of the digitigrade_clawed type
-	var/digitigrade_clawed = FALSE
+	///Whether the limb is of the furred_limb type
+	var/furred_limb = FALSE
+	///Color for the fur
+	var/fur_color
 	///Whether the limb is husked
 	var/is_husked = FALSE
 	///This is effectively the icon_state prefix for limbs.
@@ -1006,7 +1008,7 @@
 		limb_gender = (source.gender == FEMALE) ? "f" : "m" // need to make this its own setting later
 
 	if(overlay_icon_state) // throwing rye into a volcano for this
-		if(!digitigrade_clawed) //skip it if it is the digitigrade clawed type
+		if(!furred_limb) //skip it if it is the digitigrade clawed type
 			if(overlay_use_primary_color)
 				draw_color_overlay = source.dna.features[FEATURE_MUTANT_COLOR]
 			else
@@ -1107,7 +1109,7 @@
 		limb.icon_state += "_[limb_gender]"
 	if(bodytype & BODYTYPE_DIGITIGRADE && !plantigrade_forced)
 		limb.icon_state += "_digitigrade"
-		if(digitigrade_clawed)
+		if(furred_limb)
 			limb.icon_state += "_clawed"
 
 	if(!icon_exists(limb.icon, limb.icon_state))
@@ -1132,7 +1134,10 @@
 		if(draw_color)
 			limb.color = "#[draw_color]"
 			if(aux_zone)
-				aux.color = "#[draw_color]"
+				if(furred_limb)
+					aux.color = "#[fur_color]"
+				else
+					aux.color = "#[draw_color]"
 
 		if(overlay_icon_state)
 			var/image/overlay = image(limb.icon, "[limb.icon_state]_overlay", -bodypart_layer, image_dir)
