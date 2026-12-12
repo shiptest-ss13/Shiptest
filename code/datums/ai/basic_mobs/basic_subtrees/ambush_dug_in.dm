@@ -118,7 +118,7 @@
 			waiting_with_us += ally
 		else if(ally_controller.blackboard[BB_BASIC_MOB_SPEARHEAD])
 			spearhead = ally // one of ours who'll take the brunt of it is going in, so we go with them
-		else if(!covering_us && is_covering_fire(ally_controller, ally, target, their_turf))
+		else if(!covering_us && ai_is_covering_fire(ally_controller, ally, target, their_turf))
 			covering_us = ally
 	if(!spearhead && length(waiting_with_us) + 1 < group_charge_size)
 		if(!covering_us)
@@ -133,12 +133,6 @@
 	for(var/mob/living/ally as anything in waiting_with_us)
 		start_group_charge(ally.ai_controller)
 	return TRUE
-
-// whether ally's shooting at target right now, with a clear line on them rather than into their cover, so they're too busy to pick off any of us going in
-/datum/ai_planning_subtree/ambush_dug_in/proc/is_covering_fire(datum/ai_controller/ally_controller, mob/living/ally, atom/target, turf/their_turf)
-	if(ally_controller.blackboard[BB_BASIC_MOB_LAST_FIRED_AT] != target || world.time - ally_controller.blackboard[BB_BASIC_MOB_LAST_FIRED_TIME] > AI_COVERING_FIRE_TIME)
-		return FALSE
-	return ally_controller.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] == TRUE && their_turf && !cover_between(their_turf, ally)
 
 /datum/ai_planning_subtree/ambush_dug_in/proc/start_group_charge(datum/ai_controller/controller)
 	end_ambush(controller)

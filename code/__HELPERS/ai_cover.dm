@@ -672,3 +672,22 @@
 	var/atom/blocker = get_shot_blocker(start, finish, pass_flags = get_ai_shot_pass_flags(shooter))
 	blockers_by_shooter[shooter_ref] = list(world.time, start, finish, blocker ? WEAKREF(blocker) : null)
 	return blocker
+
+// whether ally's shooting at target right now, with a clear line on them rather than into their cover, so they're too busy to pick off any of us going in
+/proc/ai_is_covering_fire(datum/ai_controller/ally_controller, mob/living/ally, atom/target, turf/their_turf)
+	if(ally_controller.blackboard[BB_BASIC_MOB_LAST_FIRED_AT] != target || world.time - ally_controller.blackboard[BB_BASIC_MOB_LAST_FIRED_TIME] > AI_COVERING_FIRE_TIME)
+		return FALSE
+	return ally_controller.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] == TRUE && their_turf && !cover_between(their_turf, ally)
+
+// ally keeping target busy, so we can step back for a moment
+/proc/ai_find_covering_ally(mob/living/source, atom/target)
+	if(QDELETED(target))
+		return null
+	var/turf/their_turf = get_turf(target)
+	for(var/mob/living/ally as anything in get_ai_allies_in_earshot(source))
+		var/datum/ai_controller/ally_controller = ally.ai_controller
+		if(ally_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET] != target)
+			continue
+		if(ai_is_covering_fire(ally_controller, ally, target, their_turf) || (ally_controller.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] == TRUE && ally.Adjacent(target)))
+			return ally
+	return null

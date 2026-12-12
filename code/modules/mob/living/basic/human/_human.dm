@@ -65,6 +65,10 @@
 	/// Typepath of the grenade we throw, for grenadiers, and how many we carry. Any we've not thrown we can drop when we die, at weapon_drop_chance each
 	var/obj/item/grenade/grenade_type
 	var/grenade_count = 0
+	/// The medical supplies on the mob for healing
+	var/list/medical_supplies
+	/// Variance in how many medical supplies a mob has
+	var/medical_supplies_variance = 1
 	///Steals the armor datum from this type of armor. Only if we've no mob_spawner to be armoured by the outfit of, or we're armored_all_over, see human_armor.dm
 	var/obj/item/clothing/armor_base
 	/// If TRUE, armor_base covers us all over even though we've a mob_spawner, rather than what our corpse wears, like armour that isn't part of the outfit
@@ -180,6 +184,7 @@
 /mob/living/basic/human/Initialize(mapload)
 	. = ..()
 	RegisterSignal(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, PROC_REF(on_pre_melee))
+	RegisterSignal(src, COMSIG_BASICMOB_PRE_RANGED_ATTACK, PROC_REF(on_pre_ranged_attack))
 	// what we wear and carry slows us as much as it would a player: a hardsuit, or a heavy gun held ready
 	var/move_delay = speed
 	var/obj/item/gun/gun_type = get_gun_type()
@@ -216,6 +221,7 @@
 		flash_protection = max(flash_protection, hardsuit_helmet_flash_protection(armor_base)) // the hardsuit we're armoured as, if our outfit doesn't say
 	if(length(loot))
 		AddElement(/datum/element/death_drops, string_list(loot))
+	vary_medical_supplies()
 	setup_blood()
 	AddComponent(/datum/component/footstep, FOOTSTEP_MOB_SHOE)
 	setup_melee()

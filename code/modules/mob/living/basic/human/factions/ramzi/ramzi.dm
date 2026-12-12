@@ -19,6 +19,7 @@
 	throw_back_chance = 10
 	armor_base = /obj/item/clothing/suit/armor/vest/syndie
 	aim_spread = 3
+	medical_supplies = list(/obj/item/stack/medical/bruise_pack = 1, /obj/item/stack/medical/mesh = 1)
 
 /mob/living/basic/human/ramzi/space
 	in_hardsuit = TRUE
@@ -118,6 +119,7 @@
 	desc = "A deserter from the Gorlex Marauders turned pirate. They clutch a bonesaw, its blade whirring away amidst the backdrop of their maroon smock."
 	mob_spawner = /obj/effect/mob_spawn/human/corpse/ramzi/doctor
 	armor_base = /obj/item/clothing/suit/ramzi/smock //i am a surgeon
+	medical_supplies = list(/obj/item/stack/medical/bruise_pack = 4, /obj/item/stack/medical/mesh = 4)
 
 	l_hand = /obj/item/circular_saw //WHIRR
 	sharpness = SHARP_EDGED
