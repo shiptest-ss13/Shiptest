@@ -480,6 +480,17 @@
 	amount_per_transfer_from_this = 15
 	list_reagents = list(/datum/reagent/medicine/epinephrine = 2.5, /datum/reagent/medicine/chitosan = 5, /datum/reagent/iron = 3.5, /datum/reagent/medicine/salglu_solution = 4)
 
+/obj/item/reagent_containers/hypospray/medipen/stimpack/regenchem
+	name = "WR-493-B autoinjector"
+	desc = "An autoinjector containing a small quantity of highly potent regenerative agent. Side effects include weakness of connective tissue, muscle, bone, skin and scales. A warning label reads:<b>USE NO MORE THAN THREE.</b>"
+	icon_state = "oxapen"
+	item_state = "oxapen"
+	base_icon_state = "oxapen"
+	custom_price = 100
+	volume = 5
+	amount_per_transfer_from_this = 5
+	list_reagents = list(/datum/reagent/medicine/regenchem = 5)
+
 //A vial-loaded hypospray. Cartridge-based!
 /obj/item/hypospray/mkii
 	name = "hypospray mk.II"
