@@ -228,27 +228,6 @@
 ///Our trail from home out to BB_BASIC_MOB_GUARD_ANCHOR, put by while BB_BASIC_MOB_HOME_TRAIL leads back to the anchor instead
 #define BB_BASIC_MOB_GUARD_HOME_TRAIL "BB_basic_guard_home_trail"
 
-// Cover
-///Where we're taking cover. While set, the cover subtree is in charge of where we stand
-#define BB_BASIC_MOB_TAKING_COVER_TURF "BB_basic_taking_cover_turf"
-///Where we're stepping out of cover to fire from, while we do
-#define BB_BASIC_MOB_PEEK_TURF "BB_basic_peek_turf"
-///Where we were firing from before we got out of sight to reload, so we can go back
-#define BB_BASIC_MOB_RELOAD_LEFT_FROM "BB_basic_reload_left_from"
-///Somewhere we thought was cover, until we got shot there, so we don't go back to it
-#define BB_BASIC_MOB_BAD_COVER_TURF "BB_basic_bad_cover_turf"
-///When we last checked our cover was still safe, and from where, so we don't trace every shot line every time we plan
-#define BB_BASIC_MOB_COVER_CHECKED_AT "BB_basic_cover_checked_at"
-#define BB_BASIC_MOB_COVER_CHECKED_FROM "BB_basic_cover_checked_from"
-///Where we're fighting from, behind cover like sandbags or out of sight of a target dug in behind theirs
-#define BB_BASIC_MOB_FIGHTING_COVER_TURF "BB_basic_fighting_cover_turf"
-///Until when we're keeping out of sight of a target dug in behind cover we can't match, rather than walking back into their line of fire
-#define BB_BASIC_MOB_HIDING_FROM_ENTRENCHED_UNTIL "BB_basic_hiding_from_entrenched_until"
-///When we next look for somewhere to fight from
-#define BB_BASIC_MOB_NEXT_COVER_SEARCH "BB_basic_next_cover_search"
-///When we next look for somewhere to hide, after looking and finding nowhere
-#define BB_BASIC_MOB_NEXT_HIDE_SEARCH "BB_basic_next_hide_search"
-
 // Shooting
 ///When we'll top up our magazine, now that the fighting's died down
 #define BB_BASIC_MOB_TACTICAL_RELOAD_AT "BB_basic_tactical_reload_at"
@@ -302,40 +281,6 @@
 #define BB_BASIC_MOB_REPOSITION_FAILED_UNTIL "BB_basic_reposition_failed_until"
 ///When we give up getting to BB_BASIC_MOB_REPOSITION_TURF, like if there's no way there after all
 #define BB_BASIC_MOB_REPOSITION_GIVE_UP_AT "BB_basic_reposition_give_up_at"
-
-// Searching for someone we've lost, or only heard
-///Where we heard a noise with nobody to blame, like an explosion, near as we can tell, until when we look for it, and until when we look around once we're there
-#define BB_BASIC_MOB_NOISE_TURF "BB_basic_noise_turf"
-#define BB_BASIC_MOB_NOISE_UNTIL "BB_basic_noise_until"
-#define BB_BASIC_MOB_NOISE_LOOK_UNTIL "BB_basic_noise_look_until"
-///What we're breaking through to get to a noise we've no other way to
-#define BB_BASIC_MOB_NOISE_SMASH_TARGET "BB_basic_noise_smash_target"
-///A cardboard box we saw move, and how suspicious of it we are, 1 staring at it, 2 going to look at it, 3 sure someone is in it, and since when, see /datum/ai_planning_subtree/investigate_box
-#define BB_BASIC_MOB_SUSPICIOUS_BOX "BB_basic_suspicious_box"
-#define BB_BASIC_MOB_BOX_STAGE "BB_basic_box_stage"
-#define BB_BASIC_MOB_BOX_STAGE_SINCE "BB_basic_box_stage_since"
-///Where we stand to get a good look at BB_BASIC_MOB_SUSPICIOUS_BOX, and since when we've been stood there
-#define BB_BASIC_MOB_BOX_LOOK_TURF "BB_basic_box_look_turf"
-#define BB_BASIC_MOB_BOX_INSPECT_SINCE "BB_basic_box_inspect_since"
-///Other boxes that moved along with BB_BASIC_MOB_SUSPICIOUS_BOX, within AI_BOX_GROUP_RANGE of it, as list(box = TRUE), which we're as suspicious of as it
-#define BB_BASIC_MOB_BOX_GROUP "BB_basic_box_group"
-///Boxes we looked into and decided were nothing, as list(box = until when we pay them no mind)
-#define BB_BASIC_MOB_IGNORED_BOXES "BB_basic_ignored_boxes"
-///TRUE once we've called out searching for our target, so we only say it once each time we lose them
-#define BB_BASIC_MOB_SEARCH_CALLED_OUT "BB_basic_search_called_out"
-///TRUE while all we know about our target is gunfire we heard
-#define BB_BASIC_MOB_HEARD_TARGET "BB_basic_heard_target"
-///Where we're sweeping around while looking for someone we only heard, how far out, how many more spots we'll check, and when we stop looking around the current one.
-#define BB_BASIC_MOB_SWEEP_CENTER "BB_basic_sweep_center"
-#define BB_BASIC_MOB_SWEEP_RADIUS "BB_basic_sweep_radius"
-#define BB_BASIC_MOB_SWEEP_SPOTS_LEFT "BB_basic_sweep_spots_left"
-#define BB_BASIC_MOB_SWEEP_PAUSE_UNTIL "BB_basic_sweep_pause_until"
-///The search style we picked when we lost sight of our target, kept until we find them or give up
-#define BB_BASIC_MOB_PICKED_SEARCH_STYLE "BB_basic_picked_search_style"
-///How we're searching right now, after anything that changes our mind, so allies can tell who's already gone after them
-#define BB_BASIC_MOB_ACTIVE_SEARCH_STYLE "BB_basic_active_search_style"
-///Where we're moving up to, to keep one of ours who's gone after our target in sight while we cover them
-#define BB_BASIC_MOB_OVERWATCH_TURF "BB_basic_overwatch_turf"
 
 // Getting about: paths, obstacles, hazards, breaching and waiting out
 ///Until when we won't step aside again for one of ours who wants past, as a world.time
@@ -423,35 +368,6 @@
 #define BB_BASIC_MOB_FRIENDLY_FIRE_STEP "BB_basic_friendly_fire_step"
 ///When one of ours last hit us, so being hit again soon after has us leave our cover to get out of their way
 #define BB_BASIC_MOB_LAST_HIT_BY_ALLY_AT "BB_basic_last_hit_by_ally_at"
-
-// Explosives and grenades
-///The live explosive we're running from, like a primed grenade
-#define BB_BASIC_MOB_FLEEING_EXPLOSIVE "BB_basic_fleeing_explosive"
-///Percent chance we throw a grenade by us back rather than running from it, and TRUE while we're going to
-#define BB_BASIC_MOB_THROW_BACK_CHANCE "BB_basic_throw_back_chance"
-#define BB_BASIC_MOB_THROWING_BACK "BB_basic_throwing_back"
-///When we'll have got over the surprise of a grenade landing by us enough to grab it, as a world.time
-#define BB_BASIC_MOB_THROW_BACK_AT "BB_basic_throw_back_at"
-///Whether the explosive we're fleeing was thrown by our side, so we got clear without calling it, and call it if someone picks it up to throw it back
-#define BB_BASIC_MOB_FLEEING_OUR_OWN "BB_basic_fleeing_our_own"
-///What grenade we throw, how many we've got left, and when we can next throw one
-#define BB_BASIC_MOB_GRENADE_TYPE "BB_basic_grenade_type"
-#define BB_BASIC_MOB_GRENADES_LEFT "BB_basic_grenades_left"
-#define BB_BASIC_MOB_NEXT_GRENADE "BB_basic_next_grenade"
-///When we next weigh up throwing a grenade, now there's reason to, and where we're throwing it once we have
-#define BB_BASIC_MOB_GRENADE_DECISION_AT "BB_basic_grenade_decision_at"
-#define BB_BASIC_MOB_GRENADE_AIM "BB_basic_grenade_aim"
-///Somewhere we're moving to so we can throw from there, as we're too close, too far or have no clear throw from where we are, and when we give up getting there
-#define BB_BASIC_MOB_GRENADE_SPOT "BB_basic_grenade_spot"
-#define BB_BASIC_MOB_GRENADE_SPOT_UNTIL "BB_basic_grenade_spot_until"
-///Who we're fighting that's stayed put, where, and since when, so we can tell when they're holding a spot and a grenade could be used
-#define BB_BASIC_MOB_ENEMY_HELD_BY "BB_basic_enemy_held_by"
-#define BB_BASIC_MOB_ENEMY_HELD_TURF "BB_basic_enemy_held_turf"
-#define BB_BASIC_MOB_ENEMY_HELD_SINCE "BB_basic_enemy_held_since"
-///Mid-throw: when we prime the grenade, the primed one in our hand, and when we let it go
-#define BB_BASIC_MOB_GRENADE_PRIME_AT "BB_basic_grenade_prime_at"
-#define BB_BASIC_MOB_HELD_GRENADE "BB_basic_held_grenade"
-#define BB_BASIC_MOB_GRENADE_THROW_AT "BB_basic_grenade_throw_at"
 
 // Morale and chatter
 ///When we'll next try a taunt
