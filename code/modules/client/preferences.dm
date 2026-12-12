@@ -2791,12 +2791,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	character.set_flavor_text(features[FEATURE_FLAVORTEXT], features[FEATURE_FLAVORTEXT_PORTRAIT], features[FEATURE_FLAVORTEXT_PORTRAIT_SOURCE]) //Let's update their flavor_text at least initially
 
-	if(loadout) //I have been told not to do this because it's too taxing on performance, but hey, I did it anyways! //I hate you old me //don't be mean
-		for(var/gear in equipped_gear)
-			var/datum/gear/G = GLOB.gear_datums[gear]
-			if(G?.slot)
-				if(!character.equip_to_slot_or_del(G.spawn_item(character, character), G.slot))
-					continue
+	if(loadout)
+		equip_loadout_items(character)
 
 	var/datum/species/chosen_species
 	chosen_species = pref_species.type
@@ -2894,6 +2890,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				character.grant_partial_language(lang_type, understanding)
 			if(0 to POINT_DISCOUNT_THRESHOLD_LOW)
 				character.remove_language(lang_type)
+
+//Making this a proc makes spawning people's loadout a bit easier
+/datum/preferences/proc/equip_loadout_items(mob/living/carbon/human/character)
+	//I have been told not to do this because it's too taxing on performance, but hey, I did it anyways! //I hate you old me //don't be mean - Mark Suckerberg
+	for(var/gear in equipped_gear)
+		var/datum/gear/cur_gear = GLOB.gear_datums[gear]
+		if(cur_gear?.slot)
+			if(!character.equip_to_slot_or_del(cur_gear.spawn_item(character, character), cur_gear.slot))
+				continue
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)
