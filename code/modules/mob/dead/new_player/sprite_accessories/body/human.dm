@@ -55,4 +55,4 @@
 		BODY_ZONE_L_ARM = /obj/item/bodypart/l_arm/furred,
 		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/furred,
 	)
-	allowed_species = list(/datum/species/human)
+	allowed_species_list = list(/datum/species/human)
