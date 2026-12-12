@@ -15,7 +15,6 @@
 	var/burn = min(heal_burn || 0, get_burn_to_heal())
 	if(brute + burn <= 0)
 		return
-	// straight to our health, as adjustBruteLoss() and adjustFireLoss() scale by the server's damage multiplier, which shouldn't shrink what a pack heals
 	adjust_health(-(brute + burn), updating_health = FALSE, forced = TRUE)
 	if(brute > 0)
 		forget_noted_damage(BRUTE, brute)
@@ -23,7 +22,7 @@
 		forget_noted_damage(BURN, burn)
 	updatehealth()
 
-// remove healed damaged from noted damage, for replaying on the body later
+// remove healed damage from noted damage, for replaying on the body later
 /mob/living/basic/human/proc/forget_noted_damage(damage_type, amount)
 	amount = forget_noted_of_kind(damage_type, amount)
 	if(amount > 0 && damage_type == BRUTE)
@@ -60,13 +59,14 @@
 			zones[zone] -= from_zone
 	return max(0, amount)
 
-/mob/living/basic/human/proc/rate_medical_supply(obj/item/stack/medical/supply_type, desperate = FALSE)
+// calculate how much of a healing item we'd use/get value from from 0 to 1
+/mob/living/basic/human/proc/rate_medical_supply(obj/item/stack/medical/supply_type, minimum_used = 0.5)
 	if(!ispath(supply_type, /obj/item/stack/medical))
 		return 0
 	var/heal_brute = initial(supply_type.heal_brute) || 0
 	var/heal_burn = initial(supply_type.heal_burn) || 0
 	var/healing = get_healing_from(heal_brute, heal_burn)
-	if(healing <= 0 || (!desperate && healing < (heal_brute + heal_burn) / 2))
+	if(healing <= 0 || healing < (heal_brute + heal_burn) * minimum_used)
 		return 0
 	return healing
 
@@ -78,13 +78,13 @@
 		medical_supplies[supply_type] = max(1, medical_supplies[supply_type] + rand(-medical_supplies_variance, medical_supplies_variance))
 
 // pick the best one for the job
-/mob/living/basic/human/proc/pick_medical_supply(desperate = FALSE)
+/mob/living/basic/human/proc/pick_medical_supply(minimum_used = 0.5)
 	var/best_type
 	var/best_healing = 0
 	for(var/obj/item/stack/medical/supply_type as anything in medical_supplies)
 		if(medical_supplies[supply_type] <= 0)
 			continue
-		var/healing = rate_medical_supply(supply_type, desperate)
+		var/healing = rate_medical_supply(supply_type, minimum_used)
 		if(healing > best_healing)
 			best_type = supply_type
 			best_healing = healing
@@ -116,7 +116,9 @@
 	return TRUE
 
 /mob/living/basic/human/proc/can_keep_patching_up()
-	if(client || !ai_controller || ai_controller.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] != TRUE)
+	if(!client && HAS_TRAIT(src, TRAIT_FLOORED))
+		return FALSE
+	if(client ||!ai_controller || ai_controller.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] != TRUE)
 		return TRUE
 	return !!ai_find_covering_ally(src, ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
 

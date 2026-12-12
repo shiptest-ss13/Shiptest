@@ -2,13 +2,17 @@
 	blocking_conditions = AI_CONDITION_UNSAFE_SPOT | AI_CONDITION_SEEKING_SAFETY
 	var/calm_health_fraction = 0.85
 	var/fighting_health_fraction = 0.5
+	// how much value a mob needs to get out a healing item before it uses it
+	var/calm_minimum_used = 0.5
+	var/fighting_minimum_used = 0
+	var/topping_up_minimum_used = 1
 	// wait until we've calmed down before we start healing
 	var/minimum_delay = 2 SECONDS
 	var/random_delay = 3 SECONDS
 	// mid-fight, we're quicker about it
 	var/fighting_delay = 1 SECONDS
 	var/fighting_random_delay = 2 SECONDS
-	// during a fight think we've found a break
+	// how long without seeing an enemy, or out of range before we think we're in a break
 	var/lull_time = 6 SECONDS
 	var/lull_distance = 10
 	var/retreat_range = 7
@@ -26,17 +30,22 @@
 /datum/ai_planning_subtree/patch_up/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()
 	var/mob/living/basic/human/patient = controller.pawn
-	if(!istype(patient) || !length(patient.medical_supplies))
+	if(!istype(patient))
+		return
+	if(!length(patient.medical_supplies))
+		forget(controller)
 		return
 	if(patient.is_patching_up())
 		return SUBTREE_RETURN_FINISH_PLANNING // hold still while we finish
 	var/conditions = controller.get_conditions()
 	var/fighting = !!(conditions & AI_CONDITION_HAS_TARGET)
 	var/health_fraction = patient.health / patient.maxHealth
-	if(health_fraction >= (fighting ? fighting_health_fraction : calm_health_fraction) || patient.is_incapacitated() || HAS_TRAIT(patient, TRAIT_FLOORED))
+	var/topping_up = health_fraction >= (fighting ? fighting_health_fraction : calm_health_fraction)
+	if((topping_up && isnull(controller.blackboard[BB_BASIC_MOB_PATCH_UP_AT])) || patient.is_incapacitated() || HAS_TRAIT(patient, TRAIT_FLOORED))
 		forget(controller)
 		return
-	var/obj/item/stack/medical/supply_type = patient.pick_medical_supply(desperate = fighting)
+	var/minimum_used = topping_up ? topping_up_minimum_used : (fighting ? fighting_minimum_used : calm_minimum_used)
+	var/obj/item/stack/medical/supply_type = patient.pick_medical_supply(minimum_used)
 	if(!supply_type)
 		forget(controller)
 		return
@@ -46,7 +55,7 @@
 		var/mob/living/covering_us = ai_find_covering_ally(patient, target)
 		if(conditions & AI_CONDITION_TARGET_SEEN)
 			controller.clear_blackboard_key(BB_BASIC_MOB_PATCH_UP_AT)
-			if(!isnull(ai_post_radius(controller)))
+			if(topping_up || !isnull(ai_post_radius(controller)))
 				forget(controller)
 				return
 			if(!covering_us && get_dist(patient, target) < solo_minimum_target_distance)
@@ -80,7 +89,7 @@
 	var/turf/last_turf = controller.blackboard[BB_BASIC_MOB_LAST_KNOWN_TURF]
 	return last_turf && get_dist(patient, last_turf) > lull_distance
 
-// fall back to heal, only as far as a step or two if nobody's covering us
+// fall back to heal
 /datum/ai_planning_subtree/patch_up/proc/fall_back(datum/ai_controller/controller, mob/living/patient, atom/target, mob/living/covering_us)
 	if(world.time < controller.blackboard[BB_BASIC_MOB_NEXT_PATCH_UP_RETREAT])
 		return
@@ -90,7 +99,7 @@
 		AI_LOG_DECISION(controller, "patch_up: couldn't get out of [target]'s sight in time, fighting on")
 		give_up_retreat(controller)
 		return
-	if(!spot || get_turf(patient) == spot) // nowhere yet, or we got there and they can still see us
+	if(!spot || get_turf(patient) == spot)
 		if(covering_us)
 			spot = find_hiding_spot(patient, get_turf(target), retreat_range, out_of_sight = TRUE, prefer = AI_HIDE_FAR_FROM_THREAT)
 		else
@@ -126,6 +135,6 @@
 	var/mob/living/basic/human/patient = controller.pawn
 	if(!istype(patient) || patient.is_patching_up() || !LAZYACCESS(patient.medical_supplies, supply_type))
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
-	controller.ai_movement.stop_moving_towards(controller) // a step would only cancel it
+	controller.ai_movement.stop_moving_towards(controller)
 	INVOKE_ASYNC(patient, TYPE_PROC_REF(/mob/living/basic/human, patch_up), supply_type)
 	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
