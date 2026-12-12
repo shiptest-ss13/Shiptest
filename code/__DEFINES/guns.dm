@@ -240,7 +240,6 @@
 #define FIREMODE_FULLAUTO "auto"
 #define FIREMODE_AIMED "aim"
 #define FIREMODE_OTHER "other"
-#define FIREMODE_OTHER_TWO "other2"
 
 #define GUN_CLICK_BUFFER_WINDOW (0.2 SECONDS) //Fire click within this time of the cooldown reset will be buffered instead of thrown away
 

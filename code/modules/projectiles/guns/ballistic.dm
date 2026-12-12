@@ -58,6 +58,7 @@
 	var/always_chambers = FALSE // when we load the gun, should it instantly chamber the next round?
 	var/casing_ejector = TRUE // whether the gun ejects the chambered casing
 	var/doesnt_keep_bullet = FALSE // doesn't ever keep ammo when loading a new round into the chamber. Mainly for BOLT_TYPE_NO_BOLT guns.
+	var/direct_unload = FALSE // whether pulling a bullet out should put it in your hand like a mag - think like bows or rocket launchers
 
 	// OPERATION - BALLISTIC //
 	var/semi_auto = TRUE // do we need to rack after each shot?
@@ -390,16 +391,6 @@
 	. = ..() //The gun actually firing
 	postfire_empty_checks(.)
 
-// ejects the provided casing from the gun into the world
-/obj/item/gun/ballistic/proc/eject_casing(mob/user, obj/item/ammo_casing/casing, was_shot = TRUE)
-	if(casing.caseless && was_shot) //early return for caseless calibers if we shot them
-		return
-	casing.forceMove(drop_location())
-	var/angle_of_movement = (rand(-3000, 3000) / 100) + dir2angle(turn(user.dir, 180))
-	casing.eject_bounce(angle_of_movement, rand(350, 450) / 100, rand(400, 450) / 100, rand(20, 24) / 100, casing.bounce_sfx_override)
-	SSblackbox.record_feedback("tally", "station_mess_created", 1, casing.name)
-	return
-
 //ATTACK HAND IGNORING PARENT RETURN VALUE
 /obj/item/gun/ballistic/attack_hand(mob/user)
 	if(user.is_holding(src) && loc == user)
@@ -411,7 +402,10 @@
 			else
 				chambered = null
 			for(var/obj/item/ammo_casing/CB in get_ammo_list(count_chambered, TRUE))
-				eject_casing(user, CB, FALSE)
+				if(direct_unload)
+					user.put_in_hands(CB)
+				else
+					CB.on_eject(user, FALSE)
 				num_unloaded++
 			if (num_unloaded)
 				to_chat(user, span_notice("You unload [num_unloaded] [cartridge_wording]\s from [src]."))
