@@ -9,44 +9,72 @@
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST|MOB_REPTILE
 	health = 200
 	maxHealth = 200
-	speed = 1.2
+	speed = 2
 	melee_damage_lower = 30
 	melee_damage_upper = 30
 	wound_bonus = 5
 	bare_wound_bonus = 20
 	sharpness = SHARP_POINTY
+	friendly_verb_continuous = "sniffs"
+	friendly_verb_simple = "sniff"
+	speak_emote = list("galumphs")
+	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
 	faction = list(FACTION_MINING)
+	move_resist = MOVE_FORCE_STRONG
+	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
 	attack_verb_continuous = "chomps"
 	attack_verb_simple = "chomp"
 	attack_sound = 'sound/weapons/bladeslice.ogg'
-	minimum_survivable_temperature = 0
-	maximum_survivable_temperature = 1000
+	habitable_atmos = IMMUNE_ATMOS_REQS
+	minimum_survivable_temperature = TCMB
+	maximum_survivable_temperature = T0C + 1500
 	mob_size = MOB_SIZE_LARGE
-	speak_emote = list("galumphs")
 	ai_controller = /datum/ai_controller/basic_controller/ikmeiezkeer
+	leash_distance = 8 // chases you off rather than hunting you down
+	/// How close someone can come to its home before it warns them off
+	var/territory_range = 4
+	/// Emotes it warns people off with
+	var/list/territory_warnings = list("thumps its tail.", "lets out a loud, hissing roar!", "puffs itself up and stamps the ground.")
 
-/mob/living/basic/ikmiezkeer/Initialize(mapload)
+	/mob/living/basic/ikmiezkeer/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
+	AddElement(/datum/element/ai_reacts_to_harm)
 	setup_ai()
 
-/datum/ai_controller/basic_controller/ikmeiezkeer
-	blackboard = list(
-		BB_TARGETTING_DATUM = new /datum/targetting_datum/basic,
-	)
-	interrupt_keys = list(
-		BB_BASIC_MOB_CURRENT_TARGET,
-		BB_BASIC_MOB_TARGET_IN_SIGHT,
-		BB_BASIC_MOB_LAST_SHOT_TIME,
-	)
-	ai_movement = /datum/ai_movement/jps
-	idle_behavior = /datum/idle_behavior/idle_random_walk
-	sensors = list(
-		/datum/ai_sensor/update_combat_targets,
-		/datum/ai_sensor/track_target,
-	)
-	planning_subtrees = list(
-		/datum/ai_planning_subtree/return_home,
-		/datum/ai_planning_subtree/search_lost_target,
-		/datum/ai_planning_subtree/basic_melee_attack_subtree,
-	)
+/mob/living/basic/ikmiezkeer/apply_ai_vars()
+	. = ..()
+	set_ai_var_key(BB_TERRITORY_RANGE, territory_range || null)
+	set_ai_var_key(BB_TERRITORY_WARNINGS, length(territory_warnings) ? string_list(territory_warnings) : null)
+
+/mob/living/basic/ikmiezkeer/get_live_ai_vars()
+	var/static/list/live_ai_vars
+	if(!live_ai_vars)
+		live_ai_vars = ..() + list(NAMEOF(src, territory_range), NAMEOF(src, territory_warnings))
+	return live_ai_vars
+
+// immediately hostile variant
+/mob/living/basic/ikmiezkeer/hostile
+	ai_controller = /datum/ai_controller/basic_controller/lumpbeast/hostile
+	leash_distance = null
+
+/obj/projectile/lumpbeast_fireball
+	name = "fireball"
+	icon_state = "fireball"
+	damage = 15
+	damage_type = BURN
+	flag = "fire"
+	speed = 1.2
+	range = 9
+	light_system = MOVABLE_LIGHT
+	light_range = 2
+	light_color = LIGHT_COLOR_FIRE
+	var/fire_stacks = 3
+
+/obj/projectile/lumpbeast_fireball/on_hit(atom/target, blocked = FALSE)
+	. = ..()
+	if(!isliving(target))
+		return
+	var/mob/living/living_target = target
+	living_target.adjust_fire_stacks(fire_stacks)
+	living_target.ignite_mob()
