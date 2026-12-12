@@ -5026,7 +5026,7 @@
 "vZ" = (
 /obj/effect/turf_decal/corner/transparent/bar/diagonal,
 /obj/structure/table,
-/obj/item/candle{
+/obj/item/flashlight/flare/candle{
 	pixel_y = 12;
 	pixel_x = 9
 	},
@@ -6181,11 +6181,22 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/jungle/airbase/tower)
 "BH" = (
-/obj/structure/closet/secure_closet/medical2,
 /obj/effect/turf_decal/corner/opaque/cybersunteal{
 	dir = 9
 	},
 /obj/machinery/light/broken/directional/west,
+/obj/structure/closet/secure_closet/medical{
+	populate = 0
+	},
+/obj/item/reagent_containers/blood/random,
+/obj/item/reagent_containers/blood/random,
+/obj/item/reagent_containers/blood/random,
+/obj/item/reagent_containers/blood/random,
+/obj/item/reagent_containers/blood/random,
+/obj/item/reagent_containers/syringe/charcoal,
+/obj/item/reagent_containers/syringe/epinephrine,
+/obj/item/reagent_containers/syringe,
+/obj/item/reagent_containers/syringe,
 /turf/open/floor/plasteel/patterned/grid{
 	color = "#777777"
 	},
@@ -8596,7 +8607,7 @@
 /turf/open/floor/plasteel/jungleplanet,
 /area/ruin/jungle/airbase/dorms)
 "Ml" = (
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0
 	},
 /obj/item/defibrillator,
@@ -8969,12 +8980,6 @@
 /obj/item/ammo_casing/spent/pistol_brass,
 /turf/open/floor/concrete/reinforced/jungleplanet/lit,
 /area/overmap_encounter/planetoid/jungle/explored)
-"NM" = (
-/mob/living/basic/human/ramzi/ranged/sniper{
-	wander = 0
-	},
-/turf/open/floor/plasteel/mono/dark/jungleplanet/lit,
-/area/ruin/jungle/airbase)
 "NN" = (
 /obj/machinery/modular_computer/console/preset/command{
 	dir = 8
@@ -9501,7 +9506,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/jungle/airbase)
 "Qr" = (
-/obj/structure/closet/secure_closet/medical1{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0
 	},
 /obj/effect/turf_decal/corner/opaque/cybersunteal{
@@ -11602,7 +11607,7 @@
 	},
 /obj/structure/table,
 /obj/item/storage/ration/beef_strips,
-/obj/item/candle{
+/obj/item/flashlight/flare/candle{
 	pixel_y = 12;
 	pixel_x = 9
 	},
@@ -13765,7 +13770,7 @@ bd
 Rd
 lq
 lq
-NM
+lq
 xI
 Wo
 kj

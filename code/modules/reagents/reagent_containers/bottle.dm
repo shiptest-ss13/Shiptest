@@ -17,13 +17,13 @@
 	cap_on = TRUE
 	drop_sound = 'sound/items/handling/beaker_drop.ogg'
 	pickup_sound =  'sound/items/handling/beaker_pickup.ogg'
-	custom_materials = list(/datum/material/glass = 200)
+	custom_materials = list(/datum/material/glass = 300)
 	var/label = null
 
-	/obj/item/reagent_containers/glass/bottle/examine(mob/user)
-		. = ..()
-		if(!isnull(label))
-			. += custom_boxed_message("red_box center", span_red((span_bold(label))))
+/obj/item/reagent_containers/glass/bottle/examine(mob/user)
+	. = ..()
+	if(!isnull(label))
+		. += custom_boxed_message("red_box center", span_red((span_bold(label))))
 
 /obj/item/reagent_containers/glass/bottle/epinephrine
 	name = "epinephrine bottle"
@@ -52,7 +52,7 @@
 	name = "rezadone bottle"
 	desc = "A small bottle of rezadone."
 	list_reagents = list(/datum/reagent/medicine/rezadone = 30)
-	label = "A label states: Dermal-Restoring Antibiotic - Dose of 10 units at once for extreme infection. Dose of 5u at once for dermal husking. Keep under 30 units."
+	label = "A label states: Dermal-Restoring Regenerative Compound - Dose of 5u at once for dermal husking. Keep under 30 units."
 
 /obj/item/reagent_containers/glass/bottle/morphine
 	name = "morphine bottle"

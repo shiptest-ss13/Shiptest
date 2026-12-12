@@ -138,9 +138,11 @@
 		return
 
 	var/atom/movable/thrown_thing
-	var/obj/item/I = get_active_held_item()
+	var/obj/item/held_item = get_active_held_item()
+	// read before the throw lets go of the grab
+	var/atom/movable/neck_grabbed = grab_state >= GRAB_NECK ? pulling : null
 
-	if(!I)
+	if(!held_item)
 		if(pulling && isliving(pulling) && grab_state >= GRAB_AGGRESSIVE)
 			var/mob/living/throwable_mob = pulling
 			if(!throwable_mob.buckled)
@@ -150,20 +152,18 @@
 					to_chat(src, span_notice("You gently let go of [throwable_mob]."))
 					return
 	else
-		thrown_thing = I.on_thrown(src, target)
+		thrown_thing = held_item.on_thrown(src, target)
 
 	if(thrown_thing)
 		if(isliving(thrown_thing))
-			var/turf/start_T = get_turf(loc) //Get the start and target tile for the descriptors
-			var/turf/end_T = get_turf(target)
-			if(start_T && end_T)
-				log_combat(src, thrown_thing, "thrown", addition="grab from tile in [AREACOORD(start_T)] towards tile at [AREACOORD(end_T)]")
+			var/turf/start_turf = get_turf(loc) //Get the start and target tile for the descriptors
+			var/turf/end_turf = get_turf(target)
+			if(start_turf && end_turf)
+				log_combat(src, thrown_thing, "thrown", addition="grab from tile in [AREACOORD(start_turf)] towards tile at [AREACOORD(end_turf)]")
 		do_attack_animation(target, no_effect = 1)
 		playsound(loc, 'sound/weapons/punchmiss.ogg', 50, TRUE, -1)
 
-		var/power_throw = 0
-		if(pulling && grab_state >= GRAB_NECK)
-			power_throw++
+		var/power_throw = (thrown_thing == neck_grabbed) ? 1 : 0
 		visible_message(
 			span_danger("[src] throws [thrown_thing][power_throw ? " really hard!" : "."]"),
 			span_danger("You throw [thrown_thing][power_throw ? " really hard!" : "."]"),
@@ -256,6 +256,15 @@
 			return
 
 		paper_note.show_through_camera(usr)
+
+	if(href_list["flavor_more"])
+		var/datum/component/flavor_text/ft = GetComponent(/datum/component/flavor_text)
+
+		if(!ft)
+			return
+
+		ft.ui_interact(usr)
+		return
 
 /mob/living/carbon/on_fall()
 	. = ..()
@@ -1242,11 +1251,6 @@
 		total_bleed_rate += limb.get_part_bleed_rate()
 	return total_bleed_rate
 
-/mob/living/carbon/proc/update_flavor_text_feature(new_text)
-	if(!dna)
-		return
-	dna.features["flavor_text"] = new_text
-
 /// Returns whether or not the carbon should be able to be shocked
 /mob/living/carbon/proc/should_electrocute(power_source)
 	if (ismecha(loc))
@@ -1296,6 +1300,42 @@
 		set_lying_angle(pick(90, 270))
 	else
 		set_lying_angle(new_lying_angle)
+
+/mob/living/carbon/proc/set_flavor_text(new_text, new_portrait, new_source)
+	if(!new_text)
+		return
+
+	AddComponent(/datum/component/flavor_text, new_text, new_portrait, new_source)
+
+	flavor_text = new_text
+	flavor_text_html = parsemarkdown_basic(new_text)
+
+	var/list/split = splittext(flavor_text, "\n")
+	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
+
+	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+
+	if(findtext(new_portrait, /datum/component/flavor_text::flavortext_regex))
+		//TODO: remove once I decide whether to stick to the TGUI interface or not
+		flavor_text_html = "<div width=50%>[flavor_text_html]</div><img src='[new_portrait]' style='float: right' width=50%></img>"
+
+	if(dna)
+		dna.features["flavor_text"] = flavor_text
+		dna.features["flavor_portrait"] = new_portrait
+		dna.features["flavor_source"] = new_source
+
+/mob/living/carbon/proc/flavor_text_callback(user, new_text)
+	set_flavor_text(new_text, dna.features["flavor_portrait"], dna.features["flavor_source"])
+
+/mob/living/carbon/verb/change_flavor_text()
+	set name = "Change Flavor Text"
+	set category = "IC"
+	set desc = "Temporarily change your character's flavor text."
+
+	tgui_markdown(usr, "Flavor Text", CALLBACK(src, PROC_REF(flavor_text_callback)), flavor_text, MAX_FLAVOR_LEN, "A snippet of text shown when others examine you, describing what you may look like. This can also be used for OOC notes. The first line (up to 100 characters) will be shown directly on examine, while the rest will need to be opened in a separate window. THIS CHANGE IS TEMPORARY.", "Enter flavortext for [real_name].")
 
 /mob/living/carbon/proc/get_eye_scars()
 	var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)

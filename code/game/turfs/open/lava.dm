@@ -12,10 +12,7 @@
 	light_color = LIGHT_COLOR_LAVA
 	bullet_bounce_sound = 'sound/items/welder2.ogg'
 
-	footstep = FOOTSTEP_LAVA
-	barefootstep = FOOTSTEP_LAVA
-	clawfootstep = FOOTSTEP_LAVA
-	heavyfootstep = FOOTSTEP_LAVA
+	turf_footstep_type = FOOTSTEP_LAVA
 
 	var/particle_emitter = /obj/effect/particle_emitter/lava
 	var/particle_prob = 15
@@ -167,9 +164,7 @@
 	return TRUE
 
 /turf/open/lava/proc/is_safe()
-	if(HAS_TRAIT(src, TRAIT_LAVA_STOPPED))
-		return TRUE
-	return FALSE
+	return HAS_TRAIT(src, TRAIT_LAVA_STOPPED)
 
 /turf/open/lava/proc/burn_stuff(AM, seconds_per_tick = 1)
 	. = 0
@@ -267,14 +262,18 @@
 	light_color = LIGHT_COLOR_PURPLE
 	particle_emitter = null
 
-/turf/open/lava/plasma/attackby(obj/item/I, mob/user, params)
-	var/obj/item/reagent_containers/glass/C = I
-	if(C.reagents.total_volume >= C.volume)
-		to_chat(user, span_danger("[C] is full."))
-		return
-	C.reagents.add_reagent(/datum/reagent/toxin/plasma, rand(5, 10))
-	user.visible_message(span_notice("[user] scoops some plasma from the [src] with \the [C]."), span_notice("You scoop out some plasma from the [src] using \the [C]."))
-	return TRUE
+/turf/open/lava/plasma/attackby(obj/item/attacking_item, mob/user, params)
+	if(istype(attacking_item, /obj/item/stack/rods))
+		return ..()
+	if(istype(attacking_item, /obj/item/reagent_containers/glass))
+		var/obj/item/reagent_containers/glass/chugjug = attacking_item
+		if(chugjug.reagents.total_volume >= chugjug.volume)
+			to_chat(user, span_danger("[chugjug] is full."))
+			return
+		chugjug.reagents.add_reagent(/datum/reagent/toxin/plasma, rand(5, 10))
+		user.visible_message(span_notice("[user] scoops some plasma from the [src] with \the [chugjug]."), span_notice("You scoop out some plasma from the [src] using \the [chugjug]."))
+		return TRUE
+	return FALSE
 
 /turf/open/lava/plasma/burn_stuff(AM)
 	. = 0

@@ -128,7 +128,7 @@ GLOBAL_LIST_INIT(common_loot, list( //common: basic items
 		/obj/item/reagent_containers/syringe = 1,
 		/obj/item/reagent_containers/glass/beaker = 1,
 		/obj/item/reagent_containers/glass/rag = 1,
-		/obj/item/reagent_containers/hypospray/medipen/pumpup = 2,
+		/obj/item/reagent_containers/hypospray/medipen/crapstims = 2,
 		) = 1,
 
 	list(//food
@@ -144,6 +144,7 @@ GLOBAL_LIST_INIT(common_loot, list( //common: basic items
 		/obj/item/grenade/smokebomb = 1,
 		/obj/item/spacecash/bundle/pocketchange = 1,
 		/obj/item/stack/tape = 1,
+		/obj/item/toy/stressball = 1,
 
 		//light sources
 		/obj/item/flashlight = 1,

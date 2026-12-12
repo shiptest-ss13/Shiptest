@@ -34,7 +34,6 @@
 		visible_message(span_danger("[user] [response_harm_continuous] [src]!"),\
 						span_userdanger("[user] [response_harm_continuous] you!"), null, COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_danger("You [response_harm_simple] [src]!"))
-		playsound(loc, attacked_sound, 25, TRUE, -1)
 
 		var/skilled_attacker = user.mind?.has_skill(/datum/skill/hand_to_hand)
 		var/damage_roll = rand()
@@ -45,6 +44,10 @@
 			user.get_ability_modifier(ABILITY_STR),
 			skilled_attacker ? user.get_ability_modifier(ABILITY_FIN) : 0,
 		) + user.physiology.punch_mod
+		if(user.mind?.has_martialart(MARTIALART_BERSERK))
+			playsound(loc, 'sound/weapons/melee/slam.ogg', 25, TRUE, -1)
+		else
+			playsound(loc, attacked_sound, 25, TRUE, -1)
 
 		attack_threshold_check(damage)
 		log_combat(user, src, "attacked")

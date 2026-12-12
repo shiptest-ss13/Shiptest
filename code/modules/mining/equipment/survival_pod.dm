@@ -2,7 +2,6 @@
 /area/survivalpod
 	name = "\improper Emergency Shelter"
 	icon_state = "away"
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	requires_power = FALSE
 	has_gravity = STANDARD_GRAVITY
 	area_flags = UNIQUE_AREA
@@ -313,7 +312,6 @@
 						/obj/item/shield/changeling,
 						/obj/item/lava_staff,
 						/obj/item/melee/sword/energy_katana,
-						/obj/item/hierophant_club,
 						/obj/item/gun/energy/minigun,
 						/obj/item/gun/ballistic/automatic/hmg/python,
 						/obj/item/stack/telecrystal/twenty,

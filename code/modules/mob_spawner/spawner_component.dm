@@ -113,13 +113,20 @@
 	for(var/mob_index in 1 to to_spawn)
 		if(length(spawned_mobs) >= max_mobs)
 			return
-		if(spawn_distance_max > 1)
+		if(spawn_distance_max >= 1)
 			var/origin = spot
 			var/list/peel = turf_peel(spawn_distance_max, spawn_distance_min, origin, view_based = TRUE)
 			if(length(peel))
-				spot = pick(peel)
+				var/turf/picked = pick(peel)
+				for(var/turf/possible_spot in peel)
+					if(isopenturf(possible_spot))
+						picked = possible_spot
+						break
+				spot = picked
 			else
-				spot = pick(circleviewturfs(origin, spawn_distance_max))
+				var/list/fallback_spots = circleviewturfs(origin, spawn_distance_max)
+				if(length(fallback_spots))
+					spot = pick(fallback_spots)
 		var/chosen_mob_type = pick_weight(mob_types)
 		var/mob/living/L = new chosen_mob_type(spot)
 		L.flags_1 |= (P.flags_1 & ADMIN_SPAWNED_1)

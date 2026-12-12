@@ -2,6 +2,7 @@
 	name = "laser"
 	icon_state = "laser"
 	pass_flags = PASSTABLE | PASSGLASS | PASSGRILLE
+	projectile_piercing = PASSWEAKSTRUCTURE
 	damage = 25
 	armour_penetration = -5
 	damage_type = BURN
@@ -28,7 +29,7 @@
 	light_range = 1.5
 	light_power = 1
 	light_color = COLOR_SOFT_RED
-	ricochets_max = 50	//Honk!
+	ricochets_max = 50
 	ricochet_chance = 90
 	ricochet_incidence_leeway = 75
 	reflectable = REFLECT_NORMAL
@@ -101,6 +102,7 @@
 	damage = 35
 	armour_penetration = 0
 	speed = 0.8
+	pass_flags = PASSTABLE | PASSGRILLE
 
 /obj/projectile/beam/laser/eoehoma/wasp
 	damage = 30
@@ -164,6 +166,8 @@
 	icon_state = "heavylaser"
 	damage = 40
 	speed = 1
+
+	pass_flags = PASSTABLE | PASSGRILLE
 
 /obj/projectile/beam/laser/eoehoma/heavy/on_hit(atom/target, blocked = FALSE)
 	..()
@@ -231,6 +235,8 @@
 	damage = 25
 	armour_penetration = 20
 
+	pass_flags = PASSTABLE | PASSGRILLE
+
 /obj/projectile/beam/laser/heavylaser
 	name = "heavy laser"
 	icon_state = "eoehoma_laser_heavy"
@@ -238,6 +244,8 @@
 	tracer_type = /obj/effect/projectile/tracer/heavy_laser
 	muzzle_type = /obj/effect/projectile/muzzle/heavy_laser
 	impact_type = /obj/effect/projectile/impact/heavy_laser
+
+	pass_flags = PASSTABLE | PASSGRILLE
 
 /obj/projectile/beam/laser/heavylaser/assault
 	armour_penetration = 20
@@ -326,10 +334,14 @@
 	damage = 20
 	armour_penetration = 40
 
+	pass_flags = PASSTABLE | PASSGRILLE
+
 /obj/projectile/beam/scatter
 	name = "laser pellet"
 	icon_state = "eoehoma_laser_light"
 	damage = 10
+
+	pass_flags = PASSTABLE | PASSGRILLE
 
 /obj/projectile/beam/xray
 	name = "\improper X-ray beam"
