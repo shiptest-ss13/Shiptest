@@ -62,7 +62,7 @@
 		/datum/ai_planning_subtree/basic_melee_attack_subtree,
 	)
 
-/datum/ai_controller/basic_controller/lumpbeast/hostile
+/datum/ai_controller/basic_controller/lumpbeast/frilled/hostile
 	blackboard = list(
 		BB_TARGETTING_DATUM = new /datum/targetting_datum/basic,
 		BB_BASIC_MOB_PREFERS_MELEE = TRUE,
@@ -74,13 +74,13 @@
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/return_home,
 		/datum/ai_planning_subtree/melee_when_adjacent,
-		/datum/ai_planning_subtree/basic_ranged_attack_subtree/lumpbe/ast,
+		/datum/ai_planning_subtree/basic_ranged_attack_subtree/lumpbeast,
 		/datum/ai_planning_subtree/basic_melee_attack_subtree,
 	)
 
 // edit this one for lumpbeast guard behaviour
 /datum/ai_sensor/guard_territory/lumpbeast
-	warning_time = 4 SECONDS
+	warning_time = 5 SECONDS
 	snap_range = 1
 	edge_leeway = 2
 	leave_time = 3 SECONDS

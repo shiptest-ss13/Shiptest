@@ -34,9 +34,9 @@
 	/// How close someone can come to its home before it warns them off
 	var/territory_range = 4
 	/// Emotes it warns people off with
-	var/list/territory_warnings = list("thumps its tail.", "lets out a loud, hissing roar!", "puffs itself up and stamps the ground.")
+	var/list/territory_warnings = list("thumps its tail!", "lets out a loud, hissing roar!", "puffs itself up and stamps the ground.")
 
-	/mob/living/basic/ikmiezkeer/Initialize(mapload)
+/mob/living/basic/ikmiezkeer/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/ai_reacts_to_harm)
@@ -55,12 +55,43 @@
 
 // immediately hostile variant
 /mob/living/basic/ikmiezkeer/hostile
-	ai_controller = /datum/ai_controller/basic_controller/lumpbeast/hostile
+	ai_controller = /datum/ai_controller/basic_controller/ikmeiezkeer/hostile
 	leash_distance = null
+
+/mob/living/basic/ikmiezkeer/frilled
+	name = "frilled ikmiezkeer"
+	desc = "behold! a lumpbeast."
+	icon_state = "frilled_lumpbeast"
+	icon_living = "frilled_lumpbeast"
+	icon_dead = "frilled_lumpbeast_dead"
+	health = 160
+	maxHealth = 160
+	speed = 2
+	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
+	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
+	guaranteed_butcher_results = null
+	ai_controller = /datum/ai_controller/basic_controller/ikmeiezkeer/frilled
+	leash_distance = 12 // hunts you down
+	/// How close someone can come to its home before it warns them off
+	territory_range = 7
+	/// Emotes it warns people off with
+	territory_warnings = list("thumps its tail!", "strikes its teeth together, making sparks!", "flares its frills.")
+
+/mob/living/basic/ikmiezkeer/frilled/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/ranged_attacks/windup, \
+		projectile_type = /obj/projectile/lumpbeast_fireball, \
+		projectile_sound = 'sound/magic/fireball.ogg', \
+		cooldown_time = 7 SECONDS, \
+		spread = 4, \
+		windup_time = 1.2 SECONDS, \
+		windup_message = "rears back, its frills flaring!", \
+		windup_sound = 'sound/magic/demon_dies.ogg')
+	setup_ai()
 
 /obj/projectile/lumpbeast_fireball
 	name = "fireball"
-	icon_state = "fireball"
+	icon_state = "lumpfire"
 	damage = 15
 	damage_type = BURN
 	flag = "fire"
@@ -78,3 +109,7 @@
 	var/mob/living/living_target = target
 	living_target.adjust_fire_stacks(fire_stacks)
 	living_target.ignite_mob()
+
+/mob/living/basic/ikmiezkeer/frilled/hostile
+	ai_controller = /datum/ai_controller/basic_controller/lumpbeast/frilled/hostile
+	leash_distance = null
