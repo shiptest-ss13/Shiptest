@@ -2,7 +2,7 @@
 	desc = "You should make a bug report NOW."
 	category = SKILL_CAT_LANGUAGE
 	ability_costs = list(ABILITY_INT = 2)
-	incompatible = list(/datum/skill/polyglot)
+	incompatible = list(/datum/skill/linguist)
 	var/datum/language/lang_type
 
 /datum/skill/language/New()

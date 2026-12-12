@@ -189,7 +189,7 @@
 	limp_slowdown = 2.25
 	limp_chance = 50
 	threshold_penalty = 15
-	treatable_tools = list(TOOL_BONESET, TOOL_WRENCH)
+	treatable_tools = list(TOOL_WRENCH)
 	wound_flags = NONE
 	status_effect_type = /datum/status_effect/wound/blunt/bone/moderate
 
@@ -231,8 +231,6 @@
 		remove_wound()
 
 /datum/wound/blunt/bone/moderate/treat(obj/item/treatment, mob/user)
-	if((limb.biological_state & BIO_BONE) && treatment.tool_behaviour == TOOL_BONESET)
-		return boneset_limb(treatment, user)
 	if((limb.biological_state & BIO_METAL) && treatment.tool_behaviour == TOOL_WRENCH)
 		return wrench_limb(treatment, user)
 
@@ -240,31 +238,50 @@
 	if(user.pulling != victim || user.zone_selected != limb.body_zone || user.a_intent == INTENT_GRAB)
 		return FALSE
 
+	var/skilled = user.mind?.has_skill(/datum/skill/first_aid)
+
 	if(user.grab_state == GRAB_PASSIVE)
 		to_chat(user, span_warning("You must have [victim] in an aggressive grab to manipulate [victim.p_their()] [lowertext(name)]!"))
 		return TRUE
 
 	if(user.grab_state >= GRAB_AGGRESSIVE)
-		user.visible_message(
-			span_danger("[user] begins twisting and straining [victim]'s dislocated [limb.name]!"),
-			span_notice("You begin twisting and straining [victim]'s dislocated [limb.name]..."),
-			ignored_mobs = victim,
-		)
-		to_chat(victim, span_userdanger("[user] begins twisting and straining your dislocated [limb.name]!"))
+		if(!skilled)
+			user.visible_message(
+				span_danger("[user] begins twisting and straining [victim]'s dislocated [limb.name]!"),
+				span_notice("You begin twisting and straining [victim]'s dislocated [limb.name]..."),
+				ignored_mobs = victim,
+			)
+			to_chat(victim, span_userdanger("[user] begins twisting and straining your dislocated [limb.name]!"))
+		else
+			user.visible_message(
+				span_notice("[user] begins to carefully set [victim]'s dislocated [limb.name] back into place..."),
+				span_notice("You begin to set [victim]'s dislocated [limb.name] back into place..."),
+				ignored_mobs = victim,
+			)
+			to_chat(victim, span_userdanger("[user] begins to carefully set your dislocated [limb.name] back into place..."))
 
 		if(!LAZYACCESS(modifiers, RIGHT_CLICK))
-			chiropractice(user)
+			chiropractice(user, skilled)
 		else
-			malpractice(user)
+			malpractice(user, skilled)
 		return TRUE
 
 /// If someone is snapping our dislocated joint back into place by hand with an aggro grab and help intent
-/datum/wound/blunt/bone/moderate/proc/chiropractice(mob/living/carbon/human/user)
+/datum/wound/blunt/bone/moderate/proc/chiropractice(mob/living/carbon/human/user, skilled = FALSE)
 	var/time = base_treat_time
 	if(!do_after(user, time, target=victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 		return
 
-	if(prob(65))
+	if(skilled)
+		user.visible_message(
+			span_danger("[user] carefully sets [victim]'s dislocated [limb.name] back into place!"),
+			span_notice("You carefully set [victim]'s dislocated [limb.name] back into place!"),
+			ignored_mobs = victim,
+		)
+		to_chat(victim, span_userdanger("[user] carefully sets your dislocated [limb.name] back into place!"))
+		victim.force_pain_noise(40)
+		qdel(src)
+	else if(prob(40))
 		user.visible_message(
 			span_danger("[user] snaps [victim]'s dislocated [limb.name] back into place!"),
 			span_notice("You snap [victim]'s dislocated [limb.name] back into place!"),
@@ -272,7 +289,7 @@
 		)
 		to_chat(victim, span_userdanger("[user] snaps your dislocated [limb.name] back into place!"))
 		victim.force_pain_noise(80)
-		limb.receive_damage(brute = 5, wound_bonus = CANT_WOUND)
+		limb.receive_damage(brute = rand(5, 15), wound_bonus = CANT_WOUND)
 		qdel(src)
 	else
 		user.visible_message(
@@ -284,14 +301,14 @@
 		limb.receive_damage(brute = 10, wound_bonus = CANT_WOUND)
 		chiropractice(user)
 
-/// If someone is snapping our dislocated joint into a fracture by hand with an aggro grab and harm or disarm intent
-/datum/wound/blunt/bone/moderate/proc/malpractice(mob/living/carbon/human/user)
+/// If someone is snapping our dislocated joint into a fracture by hand with right click
+/datum/wound/blunt/bone/moderate/proc/malpractice(mob/living/carbon/human/user, skilled = FALSE)
 	var/time = base_treat_time
 
 	if(!do_after(user, time, target=victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 		return
 
-	if(prob(65))
+	if(skilled || prob(65))
 		user.visible_message(
 			span_danger("[user] snaps [victim]'s dislocated [limb.name] with a sickening crack!"),
 			span_danger("You snap [victim]'s dislocated [limb.name] with a sickening crack!"),
@@ -309,39 +326,6 @@
 		to_chat(victim, span_userdanger("[user] wrenches your dislocated [limb.name] around painfully!"))
 		limb.receive_damage(brute = 10, wound_bonus = 10)
 		malpractice(user)
-
-/datum/wound/blunt/bone/moderate/proc/boneset_limb(obj/item/treatment, mob/user)
-	if(victim == user)
-		victim.visible_message(
-			span_danger("[user] begins resetting [victim.p_their()] [limb.name] with [treatment]."),
-			span_warning("You begin resetting your [limb.name] with [treatment]..."),
-		)
-	else
-		user.visible_message(
-			span_danger("[user] begins resetting [victim]'s [limb.name] with [treatment]."),
-			span_notice("You begin resetting [victim]'s [limb.name] with [treatment]..."),
-		)
-
-	if(!do_after(user, base_treat_time * (user == victim ? 1.5 : 1), target = victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
-		return TRUE
-
-	if(victim == user)
-		limb.receive_damage(brute = 5, wound_bonus = CANT_WOUND)
-		victim.visible_message(
-			span_danger("[user] finishes resetting [victim.p_their()] [limb.name]!"),
-			span_userdanger("You reset your [limb.name]!"),
-		)
-	else
-		limb.receive_damage(brute = 5, wound_bonus = CANT_WOUND)
-		user.visible_message(
-			span_danger("[user] finishes resetting [victim]'s [limb.name]!"),
-			span_nicegreen("You finish resetting [victim]'s [limb.name]!"),
-			ignored_mobs = victim,
-		)
-		to_chat(victim, span_userdanger("[user] resets your [limb.name]!"))
-
-	qdel(src)
-	return TRUE
 
 /datum/wound/blunt/bone/moderate/proc/wrench_limb(obj/item/wrench, mob/user)
 	if(!victim)

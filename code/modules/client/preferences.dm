@@ -2846,14 +2846,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		character.physiology.abilities = abilities.Copy()
 		if(!character.mind)
 			character.mind_initialize()
-		character.mind.skills |= skills
-		var/datum/skill/skill
 		for(var/skill_type in skills)
-			skill = SSskills.all_skills[skill_type]
-			if(!skill)
-				stack_trace("Invalid skill [skill_type]!")
-				continue
-			skill.on_apply(character)
+			character.mind.add_skill(skill_type)
+		if(CONFIG_GET(flag/roundstart_traits))
+			SSquirks.AssignQuirks(character, character.client, TRUE)
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)

@@ -3,8 +3,8 @@
 	desc = "You're adept at using your tail as a weapon. In combat, Right Click will perform a tail whip attack, dealing damage with a high chance to knock down weakened targets. Requires a strong tail."
 	category = SKILL_CAT_COMBAT
 	ability_costs = list(
-		ABILITY_STR = 1,
-		ABILITY_FIN = 3,
+		ABILITY_STR = 2,
+		ABILITY_FIN = 2,
 	)
 
 /datum/skill/tail_attack/can_select(datum/preferences/user_pref)

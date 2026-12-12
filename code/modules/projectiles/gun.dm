@@ -753,7 +753,7 @@
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
 	if(user.mind?.has_skill(/datum/skill/gunslinger))
 		recoil_bonus += gunslinger_recoil_bonus
-	recoil_bonus += clamp(0.5 + weapon_weight - user.get_ability(ABILITY_STR) / 2, -3, 3)
+	recoil_bonus += clamp(1 + weapon_weight * 2 - user.get_ability(ABILITY_STR) / 2, -6, 6)
 	recoil_bonus *= user.recoil_effect
 	return clamp(recoil_bonus, min_recoil, INFINITY)
 
@@ -803,6 +803,13 @@
 
 /obj/item/gun/proc/simulate_recoil(mob/living/user, recoil_bonus = 0, firing_angle)
 	var/total_recoil = calculate_recoil(user, recoil_bonus)
+	if(total_recoil > user.get_ability(ABILITY_STR) * 2) // this is for wazei-marz specifically
+		user.visible_message(
+			span_warning("[user] falls over from the recoil!"),
+			span_userdanger("The force of the recoil sends you flying!"),
+		)
+		user.throw_at(get_step(user, turn(user.dir, 180)), 1, 4, user, FALSE)
+		user.Knockdown(2 SECONDS)
 
 	var/actual_angle = firing_angle + rand(-recoil_deviation, recoil_deviation) + 180
 	if(actual_angle > 360)

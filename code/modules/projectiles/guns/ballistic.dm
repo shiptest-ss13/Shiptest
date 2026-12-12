@@ -64,7 +64,7 @@
 	var/bolt_type = BOLT_TYPE_STANDARD // bolt type of the gun - see gun.dm
 	var/bolt_locked = FALSE // is the bolt locked (locking bolt/open bolt)
 	var/bolt_wording = "bolt" // word to refer to the bolt by
-	var/rack_delay = 5 // cooldown between racks
+	var/rack_delay = 0.5 SECONDS // cooldown between racks
 	var/recent_rack = 0 // timer for above
 	var/cartridge_wording = "bullet" // name of what we are loading. bullet, shell, rocket, etc
 	var/ammo_counter = FALSE // can you see the ammo count on examine?
@@ -433,7 +433,7 @@
 
 	if (recent_rack > world.time)
 		return
-	recent_rack = world.time + rack_delay
+	recent_rack = world.time + rack_delay * (1 - user.get_ability_modifier(ABILITY_FIN) / 8)
 	if(bolt_type == BOLT_TYPE_CLIP)
 		rack(user, FALSE)
 		update_appearance()

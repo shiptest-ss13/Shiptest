@@ -36,6 +36,7 @@
 #define SURGICAL_TOOL (1<<12)	//Tool commonly used for surgery: won't attack targets in an active surgical operation on help intent (in case of mistakes)
 #define NO_PIXEL_RANDOM_DROP (1<<13) //if dropped, it wont have a randomized pixel_x/pixel_y
 #define HAND_ITEM (1<<14) /// If an item is just your hand (circled hand, slapper) and shouldn't block things like riding
+#define PRESERVE_THROUGH_OUTFITS (1<<15) /// Prevents admin equipment changes from deleting this item
 
 // Flags for the clothing_flags var on /obj/item/clothing
 

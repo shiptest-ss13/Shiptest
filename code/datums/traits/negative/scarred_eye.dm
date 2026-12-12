@@ -24,6 +24,7 @@
 	var/mob/living/carbon/human/human_holder = quirk_holder
 	if(scarred_side == SCAR_DOUBLE)
 		var/obj/item/clothing/glasses/blindfold/white/blindfold = new(get_turf(human_holder))
+		blindfold.item_flags |= PRESERVE_THROUGH_OUTFITS
 		var/slot_equipped = human_holder.equip_in_one_of_slots(blindfold, eyepatch_slots, qdel_on_fail = FALSE)
 		if(!slot_equipped)
 			slot_equipped = "ON THE FLOOR!!"

@@ -171,6 +171,20 @@
 /datum/mind/proc/set_original_character(new_original_character)
 	original_character = WEAKREF(new_original_character)
 
+/datum/mind/proc/add_skill(skill_type)
+	var/datum/skill/new_skill = SSskills.all_skills[skill_type]
+	if(!new_skill)
+		CRASH("Invalid skill [skill_type]")
+	skills.Add(skill_type)
+	new_skill.on_apply(current)
+
+/datum/mind/proc/remove_skill(skill_type)
+	var/datum/skill/new_skill = SSskills.all_skills[skill_type]
+	if(!new_skill)
+		CRASH("Invalid skill [skill_type]")
+	skills.Remove(skill_type)
+	new_skill.on_remove(current)
+
 /datum/mind/proc/has_skill(skill_type)
 	if(skill_type in skills)
 		return TRUE
