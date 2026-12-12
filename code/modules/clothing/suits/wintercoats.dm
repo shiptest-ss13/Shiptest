@@ -15,7 +15,6 @@
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/exo/large
 	allowed = list(	/obj/item/flashlight,
 					/obj/item/tank/internals/emergency_oxygen,
-					/obj/item/tank/internals/plasmaman,
 					/obj/item/toy,
 					/obj/item/storage/fancy/cigarettes,
 					/obj/item/lighter,
@@ -103,7 +102,6 @@
 				/obj/item/storage/fancy/cigarettes,
 				/obj/item/lighter,
 				/obj/item/tank/internals/emergency_oxygen,
-				/obj/item/tank/internals/plasmaman,
 				)
 
 /obj/item/clothing/head/hooded/winterhood/science
@@ -117,7 +115,6 @@
 	allowed = list(
 				/obj/item/flashlight,
 				/obj/item/tank/internals/emergency_oxygen,
-				/obj/item/tank/internals/plasmaman,
 				/obj/item/t_scanner,
 				/obj/item/construction/rcd,
 				/obj/item/pipe_dispenser,
@@ -155,7 +152,6 @@
 				/obj/item/storage/bag/plants,
 				/obj/item/toy,
 				/obj/item/tank/internals/emergency_oxygen,
-				/obj/item/tank/internals/plasmaman,
 				/obj/item/storage/fancy/cigarettes,
 				/obj/item/lighter,
 				)

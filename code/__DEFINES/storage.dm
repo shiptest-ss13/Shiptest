@@ -114,5 +114,4 @@ GLOBAL_LIST_INIT(default_weight_class_to_volume, list(
 	/obj/item/storage/fancy/cigarettes,	\
 	/obj/item/lighter,	\
 	/obj/item/tank/internals/emergency_oxygen,	\
-	/obj/item/tank/internals/plasmaman	\
 )

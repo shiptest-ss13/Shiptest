@@ -41,15 +41,6 @@
 
 	roll_sleeves = TRUE
 
-/obj/item/clothing/under/plasmaman/ngr
-	name = "\improper NGR phorid envirosuit"
-	desc = "A button-up envirosuit with use intended for phorids of the New Gorlex Republic. Ensures they don't die of combustion."
-	icon_state = "ngr_envirosuit"
-	item_state = "ngr_envirosuit"
-	icon = 'icons/obj/clothing/faction/ngr/uniforms.dmi'
-	mob_overlay_icon = 'icons/mob/clothing/faction/ngr/uniforms.dmi'
-
-
 ////////////////////
 //Unarmored suits//
 ///////////////////
@@ -211,14 +202,6 @@
 	mob_overlay_icon = 'icons/mob/clothing/faction/ngr/suits.dmi'
 	jetpack = null
 	supports_variations = DIGITIGRADE_VARIATION
-
-/obj/item/clothing/head/helmet/space/plasmaman/ngr
-	name = "NGR phorid envirosuit helmet"
-	desc = "An envirohelmet designed for phorids of the New Gorlex Republic, with intimidating blood-red stripes."
-	icon_state = "ngr_envirohelm"
-	item_state = "ngr_envirohelm"
-	icon = 'icons/obj/clothing/faction/ngr/head.dmi'
-	mob_overlay_icon = 'icons/mob/clothing/faction/ngr/head.dmi'
 
 /obj/item/clothing/suit/space/hardsuit/ngrheavy
 	name = "NGR Heavy EOD hardsuit"
