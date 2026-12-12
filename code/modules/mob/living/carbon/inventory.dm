@@ -192,20 +192,22 @@
  *
  * This handles creating an alert and adding an overlay to it
  */
-/mob/living/carbon/verb/give(mob/living/carbon/target in oview(1))
+/mob/living/carbon/verb/give()
 	set category = "IC"
 	set name = "Give"
+
+	var/datum/status_effect/offering/existing_offer = has_status_effect(STATUS_EFFECT_OFFERING)
+	if(existing_offer)
+		remove_status_effect(STATUS_EFFECT_OFFERING)
+		to_chat(src, span_notice("You stop offering [existing_offer.offered_item]."))
+		return
 
 	var/obj/item/offered_item = get_active_held_item()
 	if(!offered_item)
 		to_chat(src, span_warning("You're not holding anything to give!"))
 		return
 
-	if(has_status_effect(STATUS_EFFECT_OFFERING))
-		to_chat(src, span_warning("You're already offering up something!"))
-		return
-
-	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior
+	if(offered_item.on_offered(src)) // see if the item interrupts with its own behavior.
 		return
 
 	//WS End
@@ -223,11 +225,10 @@
  * * I - The item being given by the offerer
  */
 /mob/living/carbon/proc/take(mob/living/carbon/offerer, obj/item/I)
-	clear_alert("[offerer]")
 	if(get_dist(src, offerer) > 1)
 		to_chat(src, span_warning("[offerer] is out of range!"))
 		return
-	if(!I || offerer.get_active_held_item() != I)
+	if(!I || !offerer.is_holding(I))
 		to_chat(src, span_warning("[offerer] is no longer holding the item they were offering!"))
 		return
 	if(!get_empty_held_indexes())

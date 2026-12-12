@@ -186,23 +186,6 @@
 		qdel(N)
 		to_chat(user, span_warning("You don't have any free hands to make a circle with."))
 
-/datum/emote/living/carbon/slap
-	key = "slap"
-	key_third_person = "slaps"
-	hands_use_check = TRUE
-	mob_type_allowed_typecache = list(/mob/living/carbon)
-
-/datum/emote/living/carbon/slap/run_emote(mob/user, params, type_override, intentional)
-	. = ..()
-	if(!.)
-		return
-	var/obj/item/slapper/N = new(user)
-	if(user.put_in_hands(N))
-		to_chat(user, span_notice("You ready your slapping hand."))
-	else
-		qdel(N)
-		to_chat(user, span_warning("You're incapable of slapping in your current state."))
-
 /datum/emote/living/carbon/noogie
 	key = "noogie"
 	key_third_person = "noogies"
@@ -219,6 +202,22 @@
 		qdel(noogie)
 		to_chat(user, span_warning("You're incapable of noogie'ing in your current state."))
 
+/datum/emote/living/carbon/hand
+	key = "hand"
+	key_third_person = "hands"
+	hands_use_check = TRUE
+	mob_type_allowed_typecache = list(/mob/living/carbon)
+
+/datum/emote/living/carbon/hand/run_emote(mob/user, params, type_override, intentional)
+	. = ..()
+	if(!.)
+		return
+	var/obj/item/hand/N = new(user)
+	if(user.put_in_hands(N))
+		to_chat(user, span_notice("You ready your hand."))
+	else
+		qdel(N)
+		to_chat(user, span_warning("You're incapable of using your hand in your current state."))
 
 //
 //items that are spawned directly from emotes.
@@ -307,96 +306,6 @@
 
 	iteration++
 	noogie_loop(user, target, iteration)
-
-/obj/item/slapper
-	name = "slapper"
-	desc = "This is how real men fight."
-	icon_state = "latexballon"
-	item_state = "nothing"
-	force = 0
-	throwforce = 0
-	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
-	attack_verb = list("slapped")
-	hitsound = 'sound/effects/snap.ogg'
-	/// How many smaller table smacks we can do before we're out
-	var/table_smacks_left = 3
-
-/obj/item/slapper/attack(mob/living/M, mob/living/carbon/human/user)
-	var/obj/item/bodypart/tail/target_tail = M.get_bodypart(BODY_ZONE_TAIL)
-	if(target_tail)
-		target_tail.set_wag(FALSE)
-	user.do_attack_animation(M)
-
-	var/slap_volume = 50
-	var/datum/status_effect/offering/kiss_check = M.has_status_effect(STATUS_EFFECT_OFFERING)
-	if(kiss_check && istype(kiss_check.offered_item, /obj/item/kisser) && (user in kiss_check.possible_takers))
-		user.visible_message(span_danger("[user] scoffs at [M]'s advance, winds up, and smacks [M.p_them()] hard to the ground!"),
-			span_notice("The nerve! You wind back your hand and smack [M] hard enough to knock [M.p_them()] over!"),
-			span_hear("You hear someone get the everloving shit smacked out of them!"), ignored_mobs = M)
-		to_chat(M, span_userdanger("You see [user] scoff and pull back [user.p_their()] arm, then suddenly you're on the ground with an ungodly ringing in your ears!"))
-		slap_volume = 120
-		SEND_SOUND(M, sound('sound/weapons/flash_ring.ogg'))
-		shake_camera(M, 2, 2)
-		M.Paralyze(2.5 SECONDS)
-		M.confused += 7
-		M.adjustStaminaLoss(40)
-	else if(user.zone_selected == BODY_ZONE_HEAD || user.zone_selected == BODY_ZONE_PRECISE_MOUTH)
-		user.visible_message(span_danger("[user] slaps [M] in the face!"),
-			span_notice("You slap [M] in the face!"),
-			span_hear("You hear a slap."))
-	else
-		user.visible_message(span_danger("[user] slaps [M]!"),
-			span_notice("You slap [M]!"),
-			span_hear("You hear a slap."))
-	playsound(M, 'sound/weapons/slap.ogg', slap_volume, TRUE, -1)
-	return
-
-/obj/item/slapper/on_offered(mob/living/carbon/offerer)
-	. = TRUE
-
-	if(!(locate(/mob/living/carbon) in orange(1, offerer)))
-		visible_message(span_danger("[offerer] raises [offerer.p_their()] arm, looking around for a high-five, but there's no one around!"), \
-			span_warning("You post up, looking for a high-five, but finding no one within range!"), null, 2)
-		return
-
-	offerer.visible_message(span_notice("[offerer] raises [offerer.p_their()] arm, looking for a high-five!"), \
-		span_notice("You post up, looking for a high-five!"), null, 2)
-	offerer.apply_status_effect(STATUS_EFFECT_OFFERING, src, /atom/movable/screen/alert/give/highfive)
-
-/// Yeah broh! This is where we do the high-fiving (or high-tenning :o)
-/obj/item/slapper/on_offer_taken(mob/living/carbon/offerer, mob/living/carbon/taker)
-	. = TRUE
-
-	var/open_hands_taker
-	var/slappers_giver
-	for(var/i in taker.held_items) // see how many hands the taker has open for high'ing
-		if(isnull(i))
-			open_hands_taker++
-
-	if(!open_hands_taker)
-		to_chat(taker, span_warning("You can't high-five [offerer] with no open hands!"))
-		SEND_SIGNAL(taker, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_five_full_hand) // not so successful now!
-		return
-
-	for(var/i in offerer.held_items)
-		var/obj/item/slapper/slap_check = i
-		if(istype(slap_check))
-			slappers_giver++
-
-	if(slappers_giver >= 2) // we only check this if it's already established the taker has 2+ hands free
-		offerer.visible_message(span_notice("[taker] enthusiastically high-tens [offerer]!"), span_nicegreen("Wow! You're high-tenned [taker]!"), span_hear("You hear a sickening sound of flesh hitting flesh!"), ignored_mobs=taker)
-		to_chat(taker, span_nicegreen("You give high-tenning [offerer] your all!"))
-		playsound(offerer, 'sound/weapons/slap.ogg', 100, TRUE, 1)
-		SEND_SIGNAL(offerer, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_ten)
-		SEND_SIGNAL(taker, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_ten)
-	else
-		offerer.visible_message(span_notice("[taker] high-fives [offerer]!"), span_nicegreen("All right! You're high-fived by [taker]!"), span_hear("You hear a sickening sound of flesh hitting flesh!"), ignored_mobs=taker)
-		to_chat(taker, span_nicegreen("You high-five [offerer]!"))
-		playsound(offerer, 'sound/weapons/slap.ogg', 50, TRUE, -1)
-		SEND_SIGNAL(offerer, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_five)
-		SEND_SIGNAL(taker, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_five)
-	qdel(src)
-
 
 /obj/item/kisser
 	name = "kiss"
@@ -646,3 +555,138 @@
 		log_combat(owner, sucker, "bopped", src.name, "(setup)")
 		to_chat(sucker, span_userdanger("[owner] bops you with [owner.p_their()] [src.name]!"))
 	qdel(src)
+
+/obj/item/hand
+	name = "hand"
+	desc = "It's your own open hand. You could <b>help</b> someone up, <b>harmfully</b> slap them, or <b>offer</b> a high five. You could also prank someone by switching off from your active hand while offering a high five..."
+	icon_state = "latexballon"
+	item_state = "nothing"
+	force = 0
+	throwforce = 0
+	item_flags = DROPDEL | ABSTRACT | HAND_ITEM | NOBLUDGEON
+
+	var/mob/living/carbon/owner
+	var/atom/movable/screen/alert/help_up_hand/help_up_alert
+
+/obj/item/hand/Initialize()
+	. = ..()
+	owner = loc
+	if(!istype(owner))
+		qdel(src)
+	return
+
+/obj/item/hand/Destroy()
+	if(help_up_alert)
+		help_up_alert.owner.clear_alert("help_up_[owner.tag]")
+	. = ..()
+
+/obj/item/hand/attack(mob/living/target_mob, mob/living/user, params)
+	. = TRUE
+
+	if(user.a_intent == INTENT_HELP)
+		try_help(target_mob, user)
+	else if(user.a_intent == INTENT_HARM)
+		do_slap(target_mob, user)
+
+/obj/item/hand/on_offered(mob/living/carbon/offerer)
+	. = TRUE
+
+	if(help_up_alert)
+		to_chat(offerer, span_warning("You can't offer a high five while you're trying to help someone up!"))
+		return
+
+	var/hands_equipped = 0
+
+	for(var/i in offerer.held_items)
+		var/obj/item/hand/hand_check = i
+		if(istype(hand_check))
+			hands_equipped++
+
+	var/can_high_ten = hands_equipped >= 2
+	var/high_what = can_high_ten ? "high-ten" : "high-five"
+
+	offerer.visible_message(span_notice("[offerer] raises [offerer.p_their()] arm, looking for a [high_what]!"), span_notice("You post up, looking for a [high_what]!"))
+
+	offerer.apply_status_effect(STATUS_EFFECT_OFFERING, src, /atom/movable/screen/alert/give/highfive)
+
+/// Yeah broh! This is where we do the high-fiving (or high-tenning :o)
+/obj/item/hand/on_offer_taken(mob/living/carbon/offerer, mob/living/carbon/taker)
+	. = TRUE
+
+	var/hands_equipped = 0
+
+	for(var/i in offerer.held_items)
+		var/obj/item/hand/hand_check = i
+		if(istype(hand_check))
+			hands_equipped++
+
+	if(hands_equipped >= 2)
+		offerer.visible_message(span_notice("[taker] enthusiastically high-tens [offerer]!"), span_nicegreen("Wow! You high-tenned [taker]!"), span_hear("You hear a sickening sound of flesh hitting flesh!"), ignored_mobs=taker)
+		to_chat(taker, span_nicegreen("You give high-tenning [offerer] your all!"))
+		playsound(offerer, 'sound/weapons/slap.ogg', 100, TRUE, 1)
+		SEND_SIGNAL(offerer, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_ten)
+		SEND_SIGNAL(taker, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_ten)
+	else
+		offerer.visible_message(span_notice("[taker] high-fives [offerer]!"), span_nicegreen("All right! You're high-fived by [taker]!"), span_hear("You hear a sickening sound of flesh hitting flesh!"), ignored_mobs=taker)
+		to_chat(taker, span_nicegreen("You high-five [offerer]!"))
+		playsound(offerer, 'sound/weapons/slap.ogg', 50, TRUE, -1)
+		SEND_SIGNAL(offerer, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_five)
+		SEND_SIGNAL(taker, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/high_five)
+
+/obj/item/hand/proc/try_help(mob/living/carbon/help_target, mob/living/carbon/helper)
+	if(!istype(help_target) || help_target == helper)
+		return
+
+	var/datum/status_effect/offering/existing_offer = helper.has_status_effect(STATUS_EFFECT_OFFERING)
+	if(existing_offer && existing_offer.offered_item == src)
+		to_chat(helper, span_warning("You can't help somebody up with the same hand you're using to offer a high five!"))
+		return
+
+	if(helper.body_position == LYING_DOWN)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down!"))
+		return
+
+	if(help_target.body_position != LYING_DOWN && !help_target.buckled)
+		to_chat(helper, span_warning("[help_target] is already standing up!"))
+		return
+
+	if(help_up_alert)
+		help_up_alert.owner.clear_alert("help_up_[helper.tag]")
+		help_up_alert = null
+
+	helper.visible_message("[helper] extends their hand to [help_target], ready to pull them to their feet.", span_notice("You extend your hand to [help_target], ready to pull them to their feet!"), ignored_mobs = list(help_target))
+	help_target.show_message(span_notice("[helper] extends their hand to you, ready to pull you to your feet!"), MSG_VISUAL)
+
+	help_up_alert = help_target.throw_alert("help_up_[helper.tag]", /atom/movable/screen/alert/help_up_hand)
+	help_up_alert.setup(help_target, helper, src)
+	return
+
+/obj/item/hand/proc/do_slap(mob/living/target, mob/living/carbon/human/user)
+	var/obj/item/bodypart/tail/target_tail = target.get_bodypart(BODY_ZONE_TAIL)
+	if(target_tail)
+		target_tail.set_wag(FALSE)
+	user.do_attack_animation(target)
+
+	var/slap_volume = 50
+	var/datum/status_effect/offering/kiss_check = target.has_status_effect(STATUS_EFFECT_OFFERING)
+	if(kiss_check && istype(kiss_check.offered_item, /obj/item/kisser) && (user in kiss_check.possible_takers))
+		user.visible_message(span_danger("[user] scoffs at [target]'s advance, winds up, and smacks [target.p_them()] hard to the ground!"),
+			span_notice("The nerve! You wind back your hand and smack [target] hard enough to knock [target.p_them()] over!"),
+			span_hear("You hear someone get the everloving shit smacked out of them!"), ignored_mobs = target)
+		to_chat(target, span_userdanger("You see [user] scoff and pull back [user.p_their()] arm, then suddenly you're on the ground with an ungodly ringing in your ears!"))
+		slap_volume = 120
+		SEND_SOUND(target, sound('sound/weapons/flash_ring.ogg'))
+		shake_camera(target, 2, 2)
+		target.Paralyze(2.5 SECONDS)
+		target.confused += 7
+		target.adjustStaminaLoss(40)
+	else if(user.zone_selected == BODY_ZONE_HEAD || user.zone_selected == BODY_ZONE_PRECISE_MOUTH)
+		user.visible_message(span_danger("[user] slaps [target] in the face!"),
+			span_notice("You slap [target] in the face!"),
+			span_hear("You hear a slap."))
+	else
+		user.visible_message(span_danger("[user] slaps [target]!"),
+			span_notice("You slap [target]!"),
+			span_hear("You hear a slap."))
+	playsound(target, 'sound/weapons/slap.ogg', slap_volume, TRUE, -1)
+	return

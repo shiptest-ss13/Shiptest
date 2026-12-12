@@ -234,3 +234,17 @@
 	description = span_nicegreen("I rooted recently, it feels good to charge naturally.")
 	mood_change = 5
 	timeout = 5 MINUTES
+
+/datum/mood_event/help_up
+	description = "Helping them up felt good!"
+	mood_change = 1
+	timeout = 1 MINUTES
+
+/datum/mood_event/help_up/add_effects(mob/other_person, was_helper)
+	if(!other_person)
+		return
+
+	if(was_helper)
+		description = span_nicegreen("It was nice to help up [other_person].")
+	else
+		description = span_nicegreen("[other_person] helped me up, how nice of them!")
