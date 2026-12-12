@@ -318,7 +318,7 @@
 	.["head"] = head
 	.["mask"] = mask
 	.["neck"] = neck
-	.[FEATURE_EARS] = ears
+	.["ears"] = ears
 	.["glasses"] = glasses
 	.["id"] = id
 	.["l_pocket"] = l_pocket

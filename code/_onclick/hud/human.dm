@@ -234,9 +234,9 @@
 	toggleable_inventory += inv_box
 
 	inv_box = new /atom/movable/screen/inventory()
-	inv_box.name = FEATURE_EARS
+	inv_box.name = "ears"
 	inv_box.icon = ui_style
-	inv_box.icon_state = FEATURE_EARS
+	inv_box.icon_state = "ears"
 	inv_box.screen_loc = ui_ears
 	inv_box.slot_id = ITEM_SLOT_EARS
 	inv_box.hud = src

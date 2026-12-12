@@ -709,9 +709,9 @@
 	new /obj/item/reagent_containers/food/drinks/bottle/vodka/badminka(src)
 	new /obj/item/reagent_containers/hypospray/medipen/combat_drug(src)
 	new /obj/item/grenade/syndieminibomb(src)
-
+//cruft, remove if given the chance
 /obj/item/storage/backpack/henchmen
-	name = FEATURE_WINGS
+	name = "wings"
 	desc = "Granted to the henchmen who deserve it. This probably doesn't include you."
 	icon_state = "henchmen"
 	item_state = "henchmen"

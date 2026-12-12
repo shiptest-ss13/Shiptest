@@ -63,7 +63,6 @@
 	body_zone = BODY_ZONE_HEAD
 	icon = 'icons/mob/species/kepori/kepori_parts.dmi'
 	state_prefix = "kepori_head_feathers_"
-	//b
 
 /datum/sprite_accessory/kepori_head_feathers/none
 	name = "None"

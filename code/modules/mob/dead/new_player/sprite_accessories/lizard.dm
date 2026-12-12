@@ -144,7 +144,7 @@
 
 /datum/sprite_accessory/frills/ears
 	name = "Ears"
-	icon_state = FEATURE_EARS
+	icon_state = "ears"
 
 /datum/sprite_accessory/frills/ears_long
 	name = "Ears (Long)"

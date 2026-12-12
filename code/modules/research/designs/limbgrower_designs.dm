@@ -102,7 +102,7 @@
 
 /datum/design/ears
 	name = "Ears"
-	id = FEATURE_EARS
+	id = "ears"
 	build_type = LIMBGROWER
 	reagents_list = list(/datum/reagent/medicine/synthflesh = 10)
 	build_path = /obj/item/organ/ears

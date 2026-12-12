@@ -154,7 +154,7 @@
 			options = typesof(/obj/item/clothing/head)
 		if("glasses")
 			options = typesof(/obj/item/clothing/glasses)
-		if(FEATURE_EARS)
+		if("ears")
 			options = typesof(/obj/item/radio/headset)
 
 		if("neck")

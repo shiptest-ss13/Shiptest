@@ -214,7 +214,7 @@
 	if(href_list["remove_inv"])
 		var/remove_from = href_list["remove_inv"]
 		switch(remove_from)
-			if(FEATURE_EARS)
+			if("ears")
 				if(!ears)
 					to_chat(usr, span_warning("There is nothing to remove from its [remove_from]!"))
 					return
@@ -234,7 +234,7 @@
 			to_chat(usr, span_warning("You have nothing in your hand to put on its [add_to]!"))
 			return
 		switch(add_to)
-			if(FEATURE_EARS)
+			if("ears")
 				if(ears)
 					to_chat(usr, span_warning("It's already wearing something!"))
 					return
