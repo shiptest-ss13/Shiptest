@@ -373,7 +373,7 @@
 	..()
 	update_pull_movespeed()
 	update_pull_hud_icon()
-	if(a_intent == INTENT_HARM)
+	if(a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		face_mouse = TRUE
 
 /mob/living/verb/stop_pulling1()
