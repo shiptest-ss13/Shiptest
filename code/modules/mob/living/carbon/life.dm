@@ -397,7 +397,7 @@
 	for(var/obj/item/bodypart/limb in damaged_organic_parts)
 		organic_damage += limb.brute_dam + limb.burn_dam
 
-	if(round(organic_damage, DAMAGE_PRECISION) > 20)
+	if(round(organic_damage, DAMAGE_PRECISION) > ORGANIC_PASSIVE_REGEN_THRESHOLD)
 		return // stop here if the damage is too high
 
 	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
