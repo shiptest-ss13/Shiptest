@@ -310,6 +310,10 @@
 	name = "Messy"
 	icon_state = "hair_messy"
 
+/datum/sprite_accessory/hair/messylong
+	name = "Messy (long)"
+	icon_state = "hair_messylong"
+
 /datum/sprite_accessory/hair/messychop
 	name = "Messy Chop"
 	icon_state = "hair_messychop"

@@ -490,7 +490,8 @@
 	if(is_blind() && !blind_examine_check(examinify)) //blind people see things differently (through touch)
 		return
 
-	face_atom(examinify)
+	if(examinify != src)
+		face_atom(examinify)
 
 	var/list/result
 	if(client)
