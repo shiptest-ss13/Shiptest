@@ -509,11 +509,7 @@
 	else
 		result = examinify.examine(src) // if a tree is examined but no client is there to see it, did the tree ever really exist?
 
-	if(length(result))
-		for(var/i in 1 to (length(result) - 1))
-			result[i] += "\n"
-
-	to_chat(src, boxed_message(span_infoplain("[result.Join()]")))
+	to_chat(src, boxed_message(span_infoplain("[result.Join("\n")]")))
 
 	SEND_SIGNAL(src, COMSIG_MOB_EXAMINATE, examinify)
 

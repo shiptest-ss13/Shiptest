@@ -2,12 +2,11 @@
 	name = "Scarred Eye"
 	desc = "An accident in your past has cost you one of your eyes, but you got a cool eyepatch. Yarr!"
 	//icon = FA_ICON_EYE_SLASH
-	value = -1
 	gain_text = span_danger("After all this time, your eye still stings a bit...")
 	lose_text = span_notice("Your peripherial vision grows by about thirty percent.")
 	medical_record_text = "Patient has severe scarring on one of their eyes, resulting in partial vision loss."
 	//hardcore_value = 2
-	quirk_flags = QUIRK_HUMAN_ONLY|QUIRK_CHANGES_APPEARANCE
+	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_CHANGES_APPEARANCE | QUIRK_NEGATIVE
 	var/static/list/eyepatch_slots = list(
 		"on your eyes." = ITEM_SLOT_EYES,
 		"in your left pocket." = ITEM_SLOT_LPOCKET,

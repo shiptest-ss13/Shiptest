@@ -386,7 +386,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	list_reagents = list(/datum/reagent/drug/retukemi = 50)
 
 /obj/item/clothing/mask/cigarette/rollie/mindbreaker
-	list_reagents = list(/datum/reagent/toxin/mindbreaker = 35, /datum/reagent/drug/retukemi = 15)
+	list_reagents = list(/datum/reagent/drug/lsd = 35, /datum/reagent/drug/retukemi = 15)
 
 /obj/item/clothing/mask/cigarette/rollie/anomalous
 	list_reagents = list(/datum/reagent/drug/retukemi = 15)

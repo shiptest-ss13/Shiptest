@@ -31,7 +31,8 @@
 
 /obj/item/food/grown/berries/examine_more(mob/user)
 	. = ..()
-	. += span_info("\The [src] looks [examine_more_string]")
+	if(user.mind?.has_skill(/datum/skill/foraging))
+		. += span_info("\The [src] looks [examine_more_string]")
 
 // Poison Berries
 /obj/item/seeds/berry/poison

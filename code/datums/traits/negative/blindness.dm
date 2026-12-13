@@ -1,11 +1,11 @@
 /datum/quirk/blindness
 	name = "Blind"
-	desc = "You are completely blind, nothing can counteract this."
-	value = -4
+	desc = "You are completely blind, nothing can counteract this. Refunds 4 INT from your total skill costs."
 	gain_text = span_danger("You can't see anything.")
 	lose_text = span_notice("You miraculously gain back your vision.")
 	medical_record_text = "Patient has permanent blindness."
-	quirk_flags = parent_type::quirk_flags | QUIRK_CHANGES_APPEARANCE
+	quirk_flags = parent_type::quirk_flags | QUIRK_CHANGES_APPEARANCE | QUIRK_NEGATIVE
+	int_cost_reduction = 4
 
 /datum/quirk/blindness/add()
 	quirk_holder.become_blind(ROUNDSTART_TRAIT)

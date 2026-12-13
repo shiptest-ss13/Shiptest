@@ -77,7 +77,6 @@
 		TOOL_SCREWDRIVER = 40)
 	time = 10 SECONDS
 	chems_needed = list(/datum/reagent/medicine/synthflesh)
-	experience_given = MEDICAL_SKILL_ORGAN_FIX
 	// Need this many units of Synthflesh at the end of the repair step to succeed
 	var/synthflesh_needed = 8
 

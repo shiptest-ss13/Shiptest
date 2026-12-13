@@ -39,13 +39,12 @@
 		AddComponent(/datum/component/mood)
 
 /mob/living/carbon/human/Destroy()
-	QDEL_NULL(physiology)
 	QDEL_LIST(bioware)
 	GLOB.human_list -= src
 	if(blood_particle)
 		QDEL_NULL(blood_particle)
-	return ..()
-
+	. = ..()
+	QDEL_NULL(physiology) // this MUST be done last to avoid runtime errors
 
 /mob/living/carbon/human/prepare_data_huds()
 	//Update med hud images...

@@ -597,11 +597,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	pronouns = sanitize_pronouns(pronouns)
 	custom_limbs = sanitize_custom_limbs(custom_limbs, FALSE)
 	abilities = sanitize_abilities(abilities)
-	if(SSskills.initialized)
-		skills = sanitize_skills(skills)
-		update_skill_costs()
-	else
-		SSskills.defer_pref_update(src)
 
 	if(!real_name)
 		real_name = random_unique_name(gender)
@@ -697,6 +692,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	features["flavor_portrait_source"]	= sanitize_text(features["flavor_portrait_source"], initial(features["flavor_portrait_source"]))
 
 	all_quirks = SANITIZE_LIST(all_quirks)
+
+	if(SSskills.initialized)
+		skills = sanitize_skills(skills)
+		update_skill_costs()
+	else
+		SSskills.defer_pref_update(src)
 
 //Make sure all quirks are compatible
 	check_quirk_compatibility()

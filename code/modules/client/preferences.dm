@@ -1404,22 +1404,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		dat += "<center><a href='byond://?_src_=prefs;preference=trait;task=close'>Done</a></center>"
 		dat += "<hr>"
 		dat += "<center><b>Current quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
-		dat += "<center>[GetPositiveQuirkCount()] / [MAX_QUIRKS] max positive quirks<br>\
-		<b>Quirk balance remaining:</b> [GetQuirkBalance()]</center><br>"
 		for(var/quirk_index in SSquirks.quirks)
 			var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_index]
 			var/has_quirk
-			var/quirk_cost = initial(quirk_datum.value)
 			for(var/quirk_owned in all_quirks)
 				if(quirk_owned == initial(quirk_datum.name))
 					has_quirk = TRUE
-			if(has_quirk)
-				quirk_cost *= -1 //invert it.
-			if(quirk_cost > 0)
-				quirk_cost = "+[quirk_cost]"
 			var/font_color = "#AAAAFF"
-			if(initial(quirk_datum.value) != 0)
-				font_color = initial(quirk_datum.value) > 0 ? "#AAFFAA" : "#FFAAAA"
+			if(quirk_datum.quirk_flags & QUIRK_NEGATIVE)
+				font_color = "#FFAAAA"
 			if(quirk_conflicts[initial(quirk_datum.name)])
 				if(!has_quirk)
 					dat += "<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [initial(quirk_datum.desc)] \
@@ -1432,10 +1425,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					save_preferences()
 			else
 				if(has_quirk)
-					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"] ([quirk_cost] pts.)</a> \
+					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"]</a> \
 					<b><font color='[font_color]'>[initial(quirk_datum.name)]</font></b> - [initial(quirk_datum.desc)]<br>"
 				else
-					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"] ([quirk_cost] pts.)</a> \
+					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"]</a> \
 					<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [initial(quirk_datum.desc)]<br>"
 		dat += "<br><center><a href='byond://?_src_=prefs;preference=trait;task=reset'>Reset Quirks</a></center>"
 
@@ -1483,7 +1476,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 /datum/preferences/proc/handle_quirk_conflict(change_type, additional_argument, mob/user)
 	var/list/all_quirks_new = list()
 	all_quirks_new += all_quirks
-	var/balance
 	var/datum/species/target_species
 	if(change_type == "species")
 		if(additional_argument)
@@ -1492,63 +1484,24 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			return
 	for(var/quirk_name in all_quirks)
 		var/datum/quirk/quirk_type = SSquirks.quirks[quirk_name]
-		balance -= initial(quirk_type.value)
 		switch(change_type)
 			if("species")
 				if((quirk_name in SSquirks.species_blacklist) && (target_species.id in SSquirks.species_blacklist[quirk_name]))
 					all_quirks_new -= quirk_name
-					balance += initial(quirk_type.value)
 			if("mood")
 				if(quirk_type::quirk_flags & QUIRK_MOODLET_BASED)
 					all_quirks_new -= quirk_name
-					balance += initial(quirk_type.value)
 			if("blacklist")
 				for(var/blacklist in SSquirks.quirk_blacklist)
 					for(var/quirk_blacklisted in all_quirks_new)
 						if((quirk_blacklisted in blacklist) && (quirk_name in blacklist) && !(quirk_name == quirk_blacklisted))
 							all_quirks_new -= quirk_name
-							balance += initial(quirk_type.value)
-	if(balance < 0)
-		var/list/positive_quirks = list()
-		for(var/quirk_owned in all_quirks_new)
-			var/datum/quirk/quirk_owned_datum = SSquirks.quirks[quirk_owned]
-			var/quirk_value = initial(quirk_owned_datum.value)
-			if(quirk_value > 0)
-				positive_quirks |= quirk_owned_datum
-		positive_quirks = sortList(positive_quirks, /proc/cmp_quirk_value_dsc)
-		var/counter = 1
-		while(balance < 0)
-			var/datum/quirk/positive_quirk = positive_quirks[counter]
-			if(balance >= initial(positive_quirk.value) || (balance < initial(positive_quirk.value) && counter == length(positive_quirks)))
-				all_quirks_new -= initial(positive_quirk.name)
-				balance += initial(positive_quirk.value)
-				positive_quirks -= positive_quirk
-				counter = counter == 1 ? 1 : counter - 1
-			else
-				counter++
-			if((length(positive_quirks) < 1) && (balance < 0))
-				stack_trace("Client [user?.client?.ckey] has a negative balance without positive quirks.")
-				all_quirks_new = list()
-				alert(user, "Something went very wrong with your quirks, they have been reset.")
 	if(change_type == "blacklist" || ((target_species.id == pref_species.id) && change_type == "species") || (change_type = "mood" && CONFIG_GET(flag/disable_human_mood)))
 		all_quirks = all_quirks_new
 		save_character()
 	if(all_quirks_new != all_quirks)
 		to_chat(user, span_danger("Your quirks have been altered."))
 		return all_quirks_new
-
-/datum/preferences/proc/GetQuirkBalance()
-	var/bal = 0
-	for(var/V in all_quirks)
-		var/datum/quirk/T = SSquirks.quirks[V]
-		bal -= initial(T.value)
-	return bal
-
-/datum/preferences/proc/GetPositiveQuirkCount()
-	. = 0
-	for(var/q in all_quirks)
-		if(SSquirks.quirk_points[q] > 0)
-			.++
 
 /datum/preferences/proc/ability_points_available()
 	var/points_remaining = ABILITY_POINTS_TOTAL
@@ -1568,6 +1521,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		ab_costs = skill.get_costs(src)
 		for(var/ability in ab_costs)
 			cached_skill_costs[ability] += ab_costs[ability]
+	var/datum/quirk/quirk
+	for(var/quirk_name in all_quirks)
+		quirk = SSquirks.quirks[quirk_name]
+		if(!quirk)
+			stack_trace("Invalid quirk [quirk_name] found in quirks list!")
+			continue
+		if(quirk.int_cost_reduction)
+			cached_skill_costs[ABILITY_INT] -= quirk.int_cost_reduction
 
 /datum/preferences/proc/sanitize_abilities(list/abilities_list)
 	var/list/new_abilities_list = list()
@@ -1697,22 +1658,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				var/quirk = href_list["trait"]
 				if(!SSquirks.quirks[quirk])
 					return
-				var/value = SSquirks.quirk_points[quirk]
-				var/balance = GetQuirkBalance()
 				if(quirk in all_quirks)
-					if(balance + value < 0)
-						to_chat(user, span_warning("Refunding this would cause you to go below your balance!"))
-						return
 					all_quirks -= quirk
 				else
-					var/is_positive_quirk = SSquirks.quirk_points[quirk] > 0
-					if(is_positive_quirk && GetPositiveQuirkCount() >= MAX_QUIRKS)
-						to_chat(user, span_warning("You can't have more than [MAX_QUIRKS] positive quirks!"))
-						return
-					if(balance - value < 0)
-						to_chat(user, span_warning("You don't have enough balance to gain this quirk!"))
-						return
 					all_quirks += quirk
+				update_skill_costs()
 				SetQuirks(user)
 			if("reset")
 				all_quirks = list()

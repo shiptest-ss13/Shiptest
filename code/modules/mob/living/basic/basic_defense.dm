@@ -44,7 +44,7 @@
 			user.get_ability_modifier(ABILITY_STR),
 			skilled_attacker ? user.get_ability_modifier(ABILITY_FIN) : 0,
 		) + user.physiology.punch_mod
-		if(user.mind?.has_martialart(MARTIALART_BERSERK))
+		if(damage > 13)
 			playsound(loc, 'sound/weapons/melee/slam.ogg', 25, TRUE, -1)
 		else
 			playsound(loc, attacked_sound, 25, TRUE, -1)

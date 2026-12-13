@@ -156,6 +156,8 @@
 	var/t_He = p_they(TRUE)
 	var/t_Has = p_have()
 
+	var/skilled = user.mind?.has_skill(/datum/skill/examination)
+
 	var/any_bodypart_damage = FALSE
 	var/obj/item/bodypart/limb
 	for(var/zone in bodyparts)
@@ -165,30 +167,61 @@
 		if(limb.is_pseudopart)
 			continue
 		var/limb_max_damage = limb.max_damage
-		var/status = ""
+		var/list/status = list()
 		var/brutedamage = round(limb.brute_dam/limb_max_damage*100)
 		var/burndamage = round(limb.burn_dam/limb_max_damage*100)
-		switch(brutedamage)
-			if(10 to 35)
-				status = limb.light_brute_msg
-			if(36 to 65)
-				status = limb.medium_brute_msg
-			if(66 to 100)
-				status += limb.heavy_brute_msg
+		if(skilled)
+			switch(brutedamage)
+				if(5 to 10)
+					status += "barely [limb.light_brute_msg]"
+				if(10 to 20)
+					status += "slightly [limb.light_brute_msg]"
+				if(20 to 40)
+					status += "mildly [limb.medium_brute_msg]"
+				if(40 to 60)
+					status += "moderately [limb.medium_brute_msg]"
+				if(60 to 80)
+					status += "severely [limb.heavy_brute_msg]"
+				if(80 to 100)
+					status += "devastatingly [limb.heavy_brute_msg]"
+				if(100 to INFINITY)
+					status += "completely mutilated"
 
-		if(burndamage >= 10 && status)
-			status += " and "
-		switch(burndamage)
-			if(10 to 35)
-				status += limb.light_burn_msg
-			if(36 to 65)
-				status += limb.medium_burn_msg
-			if(66 to 100)
-				status += limb.heavy_burn_msg
+			switch(burndamage)
+				if(5 to 10)
+					status += "barely [limb.light_burn_msg]"
+				if(10 to 20)
+					status += "slightly [limb.light_burn_msg]"
+				if(20 to 40)
+					status += "mildly [limb.medium_burn_msg]"
+				if(40 to 60)
+					status += "moderately [limb.medium_burn_msg]"
+				if(60 to 80)
+					status += "severely [limb.heavy_burn_msg]"
+				if(80 to 100)
+					status += "devastatingly [limb.heavy_burn_msg]"
+				if(100 to INFINITY)
+					status += (IS_ROBOTIC_LIMB(limb)) ? "melted to slag" : "charred to a crisp"
+		else
+			switch(brutedamage)
+				if(10 to 35)
+					status += limb.light_brute_msg
+				if(36 to 65)
+					status += limb.medium_brute_msg
+				if(66 to 100)
+					status += limb.heavy_brute_msg
 
-		if(status)
+			switch(burndamage)
+				if(10 to 35)
+					status += limb.light_burn_msg
+				if(36 to 65)
+					status += limb.medium_burn_msg
+				if(66 to 100)
+					status += limb.heavy_burn_msg
+
+		if(status.len > 0)
 			any_bodypart_damage = TRUE
-			msg += "\t<span class='warning'>[t_His] [limb.name] is [status].</span>"
+			msg += "\t<span class='warning'>[t_His] [limb.name] is [english_list(status)].</span>"
 
 		for(var/thing in limb.wounds)
 			any_bodypart_damage = TRUE

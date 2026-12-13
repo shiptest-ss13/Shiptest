@@ -300,6 +300,13 @@
 		overdoser.adjustToxLoss(2, 0)
 	..()
 
+/datum/reagent/drug/lsd
+	name = "Lysergic Acid Diethylamide"
+	description = "A powerful hallucinogen. Not a thing to be messed with."
+	color = "#B31008" // rgb: 139, 166, 233
+	metabolization_rate = 0.1 * REAGENTS_METABOLISM
+	taste_description = "sourness"
+
 /datum/reagent/drug/finobranc
 	name = "Finobranc"
 	description = "A stimulant native to Sol. The seeds of the plant that serves as a precursor have spread throughout the frontier."
@@ -313,7 +320,7 @@
 	..()
 	var/datum/component/mood/mood = L.GetComponent(/datum/component/mood)
 	if(mood)
-		mood.mood_modifier += 1
+		mood.mood_modifier *= 2
 	if(ishuman(L))
 		var/mob/living/carbon/human/drugged = L
 		drugged.physiology.do_after_speed -= 0.4
@@ -322,7 +329,7 @@
 	..()
 	var/datum/component/mood/mood = L.GetComponent(/datum/component/mood)
 	if(mood)
-		mood.mood_modifier -= 1
+		mood.mood_modifier *= 1
 	if(ishuman(L))
 		var/mob/living/carbon/human/drugged = L
 		drugged.physiology.do_after_speed += 0.4
