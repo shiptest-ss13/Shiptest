@@ -82,10 +82,10 @@
 	AddComponent(/datum/component/appearance_on_aggro, overlay_icon = icon, overlay_state = "[initial(icon_state)]_attack")
 	AddComponent(/datum/component/light_on_aggro, 6, 0.4, LIGHT_COLOR_INTENSE_RED)
 	AddComponent(/datum/component/aggro_speech, phrase_list = aggro_quips, phrase_chance = 30)
+	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
 	if(!ranged_attacker)
 		return
 	AddComponent(/datum/component/ranged_attacks, calibre, null, firing_sound, spread = firing_spread)
-	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
 
 /mob/living/basic/hivebot/death(gibbed)
 	do_sparks(n = 3, c = TRUE, source = src)

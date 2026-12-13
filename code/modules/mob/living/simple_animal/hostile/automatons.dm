@@ -386,7 +386,6 @@
 	move_to_delay = 2
 	examine_text = "Printed on a side of the shell casing, you see a bold, yellow trefoil:<span style='color:yellow;font-size:30px'>☢️</span>."
 	var/effectrange = 1
-	var/death_effectrange = 3
 //Explosion characteristics nullified (This isn't meant to explode)
 	explodes = FALSE
 
@@ -402,11 +401,7 @@
 
 /mob/living/simple_animal/hostile/automated/walkmine/radmine/death()
 	visible_message(span_warning("[src] breaks apart, causing a glowing metallic powder to spill from the carcass of the machine."))
-	var/turf/death_spot = get_turf(src)
-	var/list/cancer_circle = view(death_effectrange, death_spot)
-
-	for(var/obj/irradiate in cancer_circle)
-		radiation_pulse(irradiate, 750, log=FALSE, can_contaminate=TRUE)
+	radiation_pulse(get_turf(src), 750, log=FALSE, can_contaminate=TRUE)
 
 	REMOVE_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
 	. = ..()

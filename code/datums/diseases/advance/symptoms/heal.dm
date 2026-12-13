@@ -469,9 +469,9 @@
 			return FALSE
 		if(1 to RAD_MOB_SAFE)
 			return 0.25
-		if(RAD_BURN_THRESHOLD to RAD_MOB_SAFE)
+		if(RAD_MOB_SAFE to RAD_MOB_SICKNESS)
 			return 0.5
-		if(RAD_MOB_SAFE to RAD_MOB_KNOCKDOWN)
+		if(RAD_MOB_SICKNESS to RAD_MOB_KNOCKDOWN)
 			return 0.75
 		else
 			return 1

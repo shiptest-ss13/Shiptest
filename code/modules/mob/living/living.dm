@@ -1217,10 +1217,9 @@
 	var/blocked = getarmor(null, "rad")
 	var/incoming_damage = 0
 
-	//if(blocked != 100) //If the radiation isn't fully blocked
 	if(amount > RAD_BURN_THRESHOLD)
-		incoming_damage = round((RAD_BURN_CURVE(amount) * (100-blocked)/100), 0.1)
-	apply_damage((incoming_damage / ((100-blocked)/100)), BURN, null, blocked) //incoming damage is divided by the armor to avoid stacking the armor negation twice
+		incoming_damage = round(RAD_BURN_CURVE(amount) * max(0, 100 - blocked) / 100, 0.1)
+	apply_damage(incoming_damage, BURN) // armour is already applied above
 
 	if(COOLDOWN_FINISHED(src, rad_burn_msg_cooldown))
 		//inconsequential radiation burn warning
@@ -1246,7 +1245,7 @@
 
 		COOLDOWN_START(src, rad_burn_msg_cooldown, 10 SECONDS)
 
-	if(src.mob_biotypes & MOB_ROBOTIC)
+	if(!(mob_biotypes & MOB_ROBOTIC))
 		apply_effect((amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION), EFFECT_IRRADIATE, blocked)
 
 /mob/living/anti_magic_check(magic = TRUE, holy = FALSE, tinfoil = FALSE, chargecost = 1, self = FALSE)
