@@ -9,7 +9,7 @@
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST|MOB_REPTILE
 	health = 200
 	maxHealth = 200
-	speed = 2
+	speed = 3
 	melee_damage_lower = 30
 	melee_damage_upper = 30
 	wound_bonus = 5
@@ -66,7 +66,7 @@
 	icon_dead = "frilled_lumpbeast_dead"
 	health = 160
 	maxHealth = 160
-	speed = 2
+	speed = 3
 	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
 	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
 	guaranteed_butcher_results = null
