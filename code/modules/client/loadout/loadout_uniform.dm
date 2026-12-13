@@ -347,3 +347,7 @@
 /datum/gear/uniform/pencilskirt
 	display_name = "pencil skirt (colorable)"
 	path = /obj/item/clothing/under/shorts/pencilskirt
+
+/datum/gear/uniform/leatherskirt
+	display_name = "leather skirt (colorable)"
+	path = /obj/item/clothing/under/shorts/leatherskirt

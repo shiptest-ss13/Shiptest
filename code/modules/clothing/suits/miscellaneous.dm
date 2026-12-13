@@ -530,6 +530,37 @@
 	icon_state = "bikernavy"
 	current_skin = "Navy Biker Jacket"
 
+/obj/item/clothing/suit/toggle/croppedbiker
+	name = "Cropped Biker Jacket"
+	desc = "A well made leather jacket for the high-speed biker. Probably not that protective, actually.."
+	icon_state = "biker"
+	base_icon_state = "biker"
+	unique_reskin = list(
+		"Cropped Brown Biker Jacket" = "croppedbiker",
+		"Cropped White Biker Jacket" = "croppedbikerwhite",
+		"Cropped Black Biker Jacket" = "croppedbikerblack",
+		"Cropped Navy Biker Jacket" = "croppedbikernavy",
+	)
+	togglename = "zipper"
+	body_parts_covered = CHEST|ARMS
+	cold_protection = CHEST|ARMS
+	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
+
+/obj/item/clothing/suit/toggle/croppedbiker/white
+	name = "Cropped White Biker Jacket"
+	icon_state = "croppedbikerwhite"
+	current_skin = "Cropped White Biker Jacket"
+
+/obj/item/clothing/suit/toggle/croppedbiker/black
+	name = "Cropped Black Biker Jacket"
+	icon_state = "croppedbikerblack"
+	current_skin = "Cropped Black Biker Jacket"
+
+/obj/item/clothing/suit/toggle/croppedbiker/navy
+	name = "Cropped Navy Biker Jacket"
+	icon_state = "croppedbikernavy"
+	current_skin = "Cropped Navy Biker Jacket"
+
 /obj/item/clothing/suit/jacket/militaryponcho
 	name = "military poncho"
 	desc = "A large poncho with sleeves. Keeps wind and rain out well."
