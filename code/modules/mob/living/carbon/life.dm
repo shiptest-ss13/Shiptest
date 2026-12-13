@@ -36,11 +36,9 @@
 
 		if(stat != DEAD)
 			var/bprv = handle_bodyparts(seconds_per_tick, times_fired)
-			if(bprv & BODYPART_LIFE_UPDATE_HEALTH)
+			if(bprv & BODYPART_LIFE_UPDATE_HEALTH || handle_passive_healing(seconds_per_tick, times_fired))
 				update_stamina() //needs to go before updatehealth to remove stamcrit
 				updatehealth()
-
-			handle_passive_healing(seconds_per_tick, times_fired)
 
 			handle_brain_damage(seconds_per_tick, times_fired)
 
@@ -385,25 +383,29 @@
 	var/passive_heal_chance_per_second = nutrition > NUTRITION_LEVEL_STARVING ? ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL : ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING
 
 	if(!SPT_PROB(passive_heal_chance_per_second, seconds_per_tick))
-		return
+		return // stop right here if we didnt roll it
 
 	var/list/damaged_organic_parts = get_damaged_bodyparts(TRUE, TRUE, FALSE, BODYTYPE_ORGANIC)
 
 	if(!damaged_organic_parts.len)
-		return
+		return // stop here if we have no damaged organic body parts
 
 	var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
 	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
 
-	if(limb.brute_dam && limb.burn_dam)
+	if(limb.brute_dam && limb.burn_dam) // return true in here if we actually did some healing
 		if(prob(50))
-			. = limb.heal_damage(brute = passive_heal_amount)
+			limb.heal_damage(brute = passive_heal_amount, updating_health = FALSE)
+			return TRUE
 		else
-			. = limb.heal_damage(burn = passive_heal_amount)
+			limb.heal_damage(burn = passive_heal_amount, updating_health = FALSE)
+			return TRUE
 	else if(limb.brute_dam)
-		. = limb.heal_damage(brute = passive_heal_amount)
+		limb.heal_damage(brute = passive_heal_amount, updating_health = FALSE)
+		return TRUE
 	else if(limb.burn_dam)
-		. = limb.heal_damage(burn = passive_heal_amount)
+		limb.heal_damage(burn = passive_heal_amount, updating_health = FALSE)
+		return TRUE
 
 /*
 Alcohol Poisoning Chart
