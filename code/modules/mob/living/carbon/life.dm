@@ -36,10 +36,12 @@
 
 		if(stat != DEAD)
 			var/bprv = handle_bodyparts(seconds_per_tick, times_fired)
-			if(bprv & BODYPART_LIFE_UPDATE_HEALTH || handle_passive_healing(seconds_per_tick, times_fired))
+			var/did_passive_healing = handle_passive_healing(seconds_per_tick, times_fired)
+			if(bprv & BODYPART_LIFE_UPDATE_HEALTH || did_passive_healing)
 				update_stamina() //needs to go before updatehealth to remove stamcrit
 				updatehealth()
 
+		if(stat != DEAD)
 			handle_brain_damage(seconds_per_tick, times_fired)
 
 		//someone please refactor this into a status effect so i can kill myself
@@ -398,21 +400,20 @@
 	if(round(organic_damage, DAMAGE_PRECISION) > 20)
 		return // stop here if the damage is too high
 
-	var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
 	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
 
 	if(limb.brute_dam && limb.burn_dam) // return true in here if we actually did some healing
 		if(prob(50))
-			limb.heal_damage(brute = passive_heal_amount, updating_health = FALSE)
+			limb.heal_damage(brute = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
 			return TRUE
 		else
-			limb.heal_damage(burn = passive_heal_amount, updating_health = FALSE)
+			limb.heal_damage(burn = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
 			return TRUE
 	else if(limb.brute_dam)
-		limb.heal_damage(brute = passive_heal_amount, updating_health = FALSE)
+		limb.heal_damage(brute = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
 		return TRUE
 	else if(limb.burn_dam)
-		limb.heal_damage(burn = passive_heal_amount, updating_health = FALSE)
+		limb.heal_damage(burn = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
 		return TRUE
 
 /*
