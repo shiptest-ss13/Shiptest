@@ -395,7 +395,7 @@
 	for(var/obj/item/bodypart/limb in damaged_organic_parts)
 		organic_damage += limb.brute_dam + limb.burn_dam
 
-	if(organic_damage > 20)
+	if(round(organic_damage, DAMAGE_PRECISION) > 20)
 		return // stop here if the damage is too high
 
 	var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
