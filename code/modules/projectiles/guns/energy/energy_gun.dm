@@ -57,6 +57,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/mini,
+		/obj/item/stock_parts/cell/gun/mini/empty,
 	)
 
 	autowiki_hidden = TRUE
