@@ -533,8 +533,8 @@
 /obj/item/clothing/suit/toggle/croppedbiker
 	name = "Cropped Biker Jacket"
 	desc = "A well made leather jacket for the high-speed biker. Probably not that protective, actually.."
-	icon_state = "biker"
-	base_icon_state = "biker"
+	icon_state = "croppedbiker"
+	base_icon_state = "croppedbiker"
 	unique_reskin = list(
 		"Cropped Brown Biker Jacket" = "croppedbiker",
 		"Cropped White Biker Jacket" = "croppedbikerwhite",
