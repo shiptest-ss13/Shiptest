@@ -152,8 +152,9 @@
 
 // Average 11 minutes 7 seconds to heal 10 damage, 16 minutes 40 seconds if you're starving
 #define ORGANIC_PASSIVE_REGEN_AMOUNT 0.1 // Amount of brute and burn damage healed when a limb rolls to passive regen
-#define ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL 15 // Chance of an organic limb rolling passive regen when not starving
-#define ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING 10 // Chance of an organic limb rolling passive regen when not starving
+#define ORGANIC_PASSIVE_REGEN_THRESHOLD 15 // Max amount of damage a carbon can have before they cannot passive regen. Includes oxy, tox, as well as brute and burn on organic limbs only
+#define ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL 15 // Chance of a carbon rolling passive regen on an organic limb when not starving
+#define ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING 10 // Chance of a carbon rolling passive regen on an organic limb when starving
 
 #define STAMINA_REGEN_BLOCK_TIME (10 SECONDS)
 
