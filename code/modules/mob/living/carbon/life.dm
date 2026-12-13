@@ -383,12 +383,20 @@
 	var/passive_heal_chance_per_second = nutrition > NUTRITION_LEVEL_STARVING ? ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL : ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING
 
 	if(!SPT_PROB(passive_heal_chance_per_second, seconds_per_tick))
-		return // stop right here if we didnt roll it
+		return // stop here if we didnt roll it
 
 	var/list/damaged_organic_parts = get_damaged_bodyparts(TRUE, TRUE, FALSE, BODYTYPE_ORGANIC)
 
 	if(!damaged_organic_parts.len)
 		return // stop here if we have no damaged organic body parts
+
+	var/organic_damage = getToxLoss() + getOxyLoss()
+
+	for(var/obj/item/bodypart/limb in damaged_organic_parts)
+		organic_damage += limb.brute_dam + limb.burn_dam
+
+	if(organic_damage > 20)
+		return // stop here if the damage is too high
 
 	var/passive_heal_amount = ORGANIC_PASSIVE_REGEN_AMOUNT * seconds_per_tick
 	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
