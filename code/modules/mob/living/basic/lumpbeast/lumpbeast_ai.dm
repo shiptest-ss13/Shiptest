@@ -97,7 +97,7 @@
 	return ..()
 
 /datum/ai_behavior/basic_ranged_attack/lumpbeast
-	required_distance = 5
+	required_distance = 7
 	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT | AI_BEHAVIOR_MOVE_AND_PERFORM | AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION
 
 /datum/ai_behavior/basic_ranged_attack/lumpbeast/perform(seconds_per_tick, datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)

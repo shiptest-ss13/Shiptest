@@ -32,7 +32,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	var/mob_types = list( // weighted list of mobs to roll from
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 20,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20)
+		/mob/living/basic/ikmiezkeer/frilled/hostile = 20)
 	var/spawn_text = "emerges from" // text for spawn message
 	var/faction = list(FACTION_HOSTILE, FACTION_MINING) // factions spawned mobs have
 	var/spawn_sound = list('sound/effects/break_stone.ogg') // sound for spawning
@@ -173,7 +173,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 20,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20)
+		/mob/living/basic/ikmiezkeer/frilled/hostile = 20)
 
 // class 2
 /obj/structure/vein/lavaland/classtwo
@@ -189,7 +189,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/ikmiezkeer/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 1,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 5,
 		)
@@ -217,7 +217,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/ikmiezkeer/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 5,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 10,
 		)
@@ -243,7 +243,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/ikmiezkeer/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 5,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 10,
 		)

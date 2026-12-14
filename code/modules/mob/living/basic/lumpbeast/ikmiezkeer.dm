@@ -1,6 +1,6 @@
 /mob/living/basic/ikmiezkeer
 	name = "common ikmiezkeer"
-	desc = "behold! a lumpbeast."
+	desc = "A large amphibious lizard native to the coasts of Kalixis. The Ikmiezkeer has one of the strongest bites of any quadruped in the frontier, and they're known for being quite territorial. Their large bodies store hefty supplies of fat and nutrients."
 	icon = 'icons/mob/beasts/lumpbeasts.dmi'
 	icon_state = "lumpbeast"
 	icon_living = "lumpbeast"
@@ -12,7 +12,7 @@
 	speed = 3
 	melee_damage_lower = 30
 	melee_damage_upper = 30
-	wound_bonus = 5
+	wound_bonus = -5
 	bare_wound_bonus = 20
 	sharpness = SHARP_POINTY
 	friendly_verb_continuous = "sniffs"
@@ -21,7 +21,7 @@
 	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
 	faction = list(FACTION_MINING)
 	move_resist = MOVE_FORCE_STRONG
-	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
+	butcher_results = list(/obj/item/food/meat/slab/ikmiezkeer = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
 	attack_verb_continuous = "chomps"
 	attack_verb_simple = "chomp"
 	attack_sound = 'sound/weapons/bladeslice.ogg'
@@ -34,7 +34,7 @@
 	/// How close someone can come to its home before it warns them off
 	var/territory_range = 4
 	/// Emotes it warns people off with
-	var/list/territory_warnings = list("thumps its tail!", "lets out a loud, hissing roar!", "puffs itself up and stamps the ground.")
+	var/list/territory_warnings = list("thumps its tail.", "lets out a loud, hissing roar.", "puffs itself up and stamps the ground.")
 
 /mob/living/basic/ikmiezkeer/Initialize(mapload)
 	. = ..()
@@ -60,22 +60,22 @@
 
 /mob/living/basic/ikmiezkeer/frilled
 	name = "frilled ikmiezkeer"
-	desc = "behold! a lumpbeast."
+	desc = "A large lizard native to the deserts of Kalixis. The frilled ikmiezkeer retains its fire-fuel organ, and can spit fireballs at clueless prey or rivals that wander into its territory. Their large bodies store hefty supplies of fat and nutrients."
 	icon_state = "frilled_lumpbeast"
 	icon_living = "frilled_lumpbeast"
 	icon_dead = "frilled_lumpbeast_dead"
 	health = 160
 	maxHealth = 160
 	speed = 3
-	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
-	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
+	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 80, "acid" = 10)
+	butcher_results = list(/obj/item/food/meat/slab/ikmiezkeer = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2, /obj/item/mob_trophy/pristine_frill = 1)
 	guaranteed_butcher_results = null
 	ai_controller = /datum/ai_controller/basic_controller/ikmeiezkeer/frilled
 	leash_distance = 12 // hunts you down
 	/// How close someone can come to its home before it warns them off
-	territory_range = 7
+	territory_range = 6
 	/// Emotes it warns people off with
-	territory_warnings = list("thumps its tail!", "strikes its teeth together, making sparks!", "flares its frills.")
+	territory_warnings = list("thumps its tail.", "strikes its teeth together, making sparks.", "flares its frills.")
 
 /mob/living/basic/ikmiezkeer/frilled/Initialize(mapload)
 	. = ..()
@@ -85,7 +85,7 @@
 		cooldown_time = 7 SECONDS, \
 		spread = 4, \
 		windup_time = 1.2 SECONDS, \
-		windup_message = "rears back, its frills flaring!", \
+		windup_message = "strikes its teeth together, its frills flaring!", \
 		windup_sound = 'sound/magic/demon_dies.ogg')
 	setup_ai()
 
@@ -95,7 +95,7 @@
 	damage = 15
 	damage_type = BURN
 	flag = "fire"
-	speed = 1.2
+	speed = 1
 	range = 9
 	light_system = MOVABLE_LIGHT
 	light_range = 2

@@ -62,6 +62,12 @@
 	desc = "A carefully-preserved freezing organ, dropped by chilling beings."
 	icon_state = "ice_wing"
 
+//frilled ikmiezkeer
+/obj/item/mob_trophy/pristine_frill
+	name = "pristine frill"
+	desc = "A section of ikmiezkeer frill, perfectly pristine and prized for its uses in clothing."
+	icon_state = "pristine_frill"
+
 //forgotten watcher
 /obj/item/mob_trophy/watcher_wing_forgotten
 	name = "forgotten watcher wing"

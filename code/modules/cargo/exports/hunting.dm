@@ -67,6 +67,7 @@
 		/obj/item/mob_trophy/magma_wing,
 		/obj/item/mob_trophy/tail_spike,
 		/obj/item/mob_trophy/ice_wing
+		/obj/item/mob_trophy/pristine_frill
 	)
 
 /datum/export/hunting/trophy/mega
