@@ -103,7 +103,7 @@
 		for(var/obj/item/ammo_casing/casing_to_eject in get_ammo_list(FALSE, TRUE))
 			if(!casing_to_eject)
 				continue
-			eject_casing(user, casing_to_eject)
+			casing_to_eject.on_eject(user, FALSE)
 			num_unloaded++
 		chamber_round(FALSE)
 		return num_unloaded
@@ -138,7 +138,7 @@
 			to_chat(user, "<span class='warning'>There's nothing in the gate to eject from [src]!</span>")
 		return FALSE
 	playsound(src, eject_sound, eject_sound_volume, eject_sound_vary)
-	eject_casing(user, casing_to_eject)
+	casing_to_eject.on_eject(user, FALSE)
 	if(!gate_loaded)
 		magazine.stored_ammo[casing_index] = null
 		chamber_round(FALSE)

@@ -96,6 +96,7 @@
 		/obj/item/stock_parts/cell/gun/empty,
 		/obj/item/stock_parts/cell/gun/upgraded/empty,
 	)
+	weapon_weight = WEAPON_MEDIUM
 
 // turns out shrinking an industrial laser to this size is kinda dangerous
 /obj/item/gun/energy/laser/e50/clip/underbarrel/process_fire(atom/target, mob/living/user, message, params, zone_override, bonus_spread)
