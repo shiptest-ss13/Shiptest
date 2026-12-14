@@ -342,13 +342,19 @@
 	if((areatemp < minbodytemp) || (areatemp > maxbodytemp))
 		. = FALSE
 
+/mob/living/simple_animal/life_can_slow_down()
+	if((AIStatus != AI_IDLE && AIStatus != AI_Z_OFF) || !SSai_controllers.dormant_enabled)
+		return FALSE
+	return !ai_anything_near(src, LAZYACCESS(SSmobs.players_by_virtual_z, "[virtual_z()]"), SSai_controllers.dormant_wake_range)
+
 /mob/living/simple_animal/handle_environment(datum/gas_mixture/environment, seconds_per_tick, times_fired)
+	var/tick_scale = seconds_per_tick / SSMOBS_DT
 	var/atom/A = loc
 	if(isturf(A))
 		var/areatemp = get_temperature(environment)
 		if(abs(areatemp - bodytemperature) > 5)
 			var/diff = areatemp - bodytemperature
-			diff = diff / 5
+			diff = diff / 5 * min(tick_scale, 5)
 			adjust_bodytemperature(diff)
 
 	if(!environment_air_is_safe() && unsuitable_atmos_damage)
@@ -359,7 +365,7 @@
 		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
 
 	if(!environment_pressure_is_safe())
-		adjustHealth(unsuitable_atmos_damage)
+		adjustHealth(unsuitable_atmos_damage * tick_scale)
 		if(unsuitable_atmos_damage > 0)
 			throw_alert("pressure", /atom/movable/screen/alert/badpressure, 2)
 	else
@@ -526,7 +532,7 @@
 			return new childspawn(target)
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
-	if(incapacitated())
+	if(is_incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))
 		return FALSE
 	if(be_close && !in_range(M, src))
@@ -642,7 +648,7 @@
 /mob/living/simple_animal/user_buckle_mob(mob/living/M, mob/user, check_loc = FALSE)
 	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
 	if(riding_datum)
-		if(user.incapacitated())
+		if(user.is_incapacitated())
 			return
 		for(var/atom/movable/A in get_turf(src))
 			if(A != src && A != M && A.density)

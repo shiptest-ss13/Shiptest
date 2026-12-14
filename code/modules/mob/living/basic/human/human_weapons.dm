@@ -224,11 +224,10 @@
 	var/list/pattern
 	var/list/modes = gun.gun_firemodes
 	// a gun that never set its own modes has every one of them, which isn't it being automatic
-	if(!(FIREMODE_OTHER_TWO in modes))
-		if(FIREMODE_FULLAUTO in modes)
-			pattern = list(AI_AUTOMATIC_BURST_SHOTS, gun.fire_delay)
-		else if(FIREMODE_BURST in modes)
-			pattern = list(gun.burst_size, gun.burst_delay)
+	if(FIREMODE_FULLAUTO in modes)
+		pattern = list(AI_AUTOMATIC_BURST_SHOTS, gun.fire_delay)
+	else if(FIREMODE_BURST in modes)
+		pattern = list(gun.burst_size, gun.burst_delay)
 	if(!pattern && (istype(gun, /obj/item/gun/ballistic/automatic/pistol) || istype(gun, /obj/item/gun/ballistic/revolver) || (istype(gun, /obj/item/gun/energy) && gun.w_class <= WEIGHT_CLASS_SMALL)))
 		pattern = list(AI_HANDGUN_VOLLEY_SHOTS, gun.fire_delay) // a single-shot handgun, fired as quick as its trigger allows
 	qdel(gun)
@@ -247,7 +246,7 @@
 	var/list/modes = gun.gun_firemodes
 	var/list/pattern
 	// a gun that never set its own modes has every one of them, so it can fire single
-	if(!(FIREMODE_SEMIAUTO in modes) && !(FIREMODE_OTHER_TWO in modes))
+	if(!(FIREMODE_SEMIAUTO in modes))
 		if(FIREMODE_BURST in modes)
 			pattern = list(gun.burst_size, gun.burst_delay)
 		else if(FIREMODE_FULLAUTO in modes)

@@ -321,7 +321,7 @@ update_label()
 				return ..()
 
 		var/popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset")
-		if(user.incapacitated())
+		if(user.is_incapacitated())
 			return
 		if(popup_input == "Forge/Reset" && !forged)
 			var/input_name = stripped_input(user, "What name would you like to put on this card? Leave blank to randomise.", "Agent card name", registered_name ? registered_name : (ishuman(user) ? user.real_name : user.name), MAX_NAME_LEN)
@@ -586,16 +586,3 @@ update_label()
 	name = "\improper SolGov commander keycard"
 	desc = "A SolGov keycard with no proper access to speak of. This one indicates a Commander."
 	assignment = "Commander"
-
-/obj/item/card/id/suns
-	name = "\improper SUNS keycard"
-	desc = "A keycard belonging to the Student-Union Association of Naturalistic Sciences."
-	assignment = "Student"
-	icon_state = "suns"
-	uses_overlays = FALSE
-
-/obj/item/card/id/suns/command
-	name = "\improper SUNS command keycard"
-	desc = "A keycard belonging to the Student-Union Association of Naturalistic Sciences. This one has a gold stripe, indicating a command member."
-	assignment = "Academic Staff"
-	icon_state = "sunscommand"

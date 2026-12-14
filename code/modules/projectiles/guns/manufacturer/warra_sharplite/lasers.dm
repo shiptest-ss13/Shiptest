@@ -47,6 +47,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/sharplite/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite/mini,
+		/obj/item/stock_parts/cell/gun/sharplite/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite, /obj/item/ammo_casing/energy/laser/sharplite/efficent)
 
@@ -84,6 +85,8 @@
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite,
 		/obj/item/stock_parts/cell/gun/sharplite/plus,
+		/obj/item/stock_parts/cell/gun/sharplite/empty,
+		/obj/item/stock_parts/cell/gun/sharplite/plus/empty,
 	)
 	force = 10
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite/hos, /obj/item/ammo_casing/energy/laser/sharplite/hos, /obj/item/ammo_casing/energy/ion/hos)
@@ -96,6 +99,9 @@
 
 /obj/item/gun/energy/sharplite/yari/empty_cell
 	spawn_no_ammo = TRUE
+
+/obj/item/gun/energy/sharplite/yari/no_cell
+	default_ammo_type = FALSE
 
 /obj/item/gun/energy/sharplite/yari/brazil
 	name = "modified antique laser gun"
@@ -159,6 +165,9 @@
 
 /obj/item/gun/energy/sharplite/rush/empty_cell
 	spawn_no_ammo = TRUE
+
+/obj/item/gun/energy/sharplite/rush/no_cell
+	default_ammo_type = FALSE
 
 /obj/item/gun/energy/sharplite/surge
 	name = "SL L201 “Surge” Marksman Plasma Rifle"
@@ -345,6 +354,9 @@
 /obj/item/gun/energy/sharplite/amperage/empty_cell
 	spawn_no_ammo = TRUE
 
+/obj/item/gun/energy/sharplite/amperage/no_cell
+	default_ammo_type = FALSE
+
 /obj/item/gun/energy/sharplite/amperage/zeta
 	autowiki_hidden = TRUE //not obtainable afaik
 	name = "\improper SL X-45"
@@ -501,6 +513,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/sharplite/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite/mini,
+		/obj/item/stock_parts/cell/gun/sharplite/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite/hos, /obj/item/ammo_casing/energy/laser/sharplite/hos, /obj/item/ammo_casing/energy/trap)
 	ammo_x_offset = 1

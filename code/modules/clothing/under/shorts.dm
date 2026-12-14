@@ -7,6 +7,8 @@
 	icon = 'icons/obj/clothing/under/shorts_pants.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/under/shorts_pants.dmi'
 	icon_state = "greyshorts"
+	greyscale_icon_state = "shorts"
+	greyscale_colors = list(list(14, 11), list(0, 0), list(0, 0))
 	unique_reskin = list("red athletic shorts" = "redshorts",
 						"green athletic shorts" = "greenshorts",
 						"blue athletic shorts" = "blueshorts",
@@ -93,6 +95,7 @@
 	name = "short skirt"
 	desc = "a shorter skirt."
 	icon_state = "shortskirt"
+	greyscale_colors = list(list(15, 10), list(0, 0), list(0, 0))
 	unique_reskin = list("black short skirt" = "shortskirt",
 						"selago short skirt" = "shortskirtwhite",
 						"burgundy short skirt" = "shortskirtred",
@@ -196,22 +199,22 @@
 /obj/item/clothing/under/shorts/pencilskirt/navy
 	name = "navy pencil skirt"
 	icon_state = "pencilskirtnavy"
-	current_skin = "white pencil skirt"
+	current_skin = "navy pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/tan
 	name = "tan pencil skirt"
 	icon_state = "pencilskirttan"
-	current_skin = "white pencil skirt"
+	current_skin = "tan pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/brown
 	name = "brown pencil skirt"
 	icon_state = "pencilskirtbrown"
-	current_skin = "white pencil skirt"
+	current_skin = "brown pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/olive
 	name = "olive pencil skirt"
 	icon_state = "pencilskirtolive"
-	current_skin = "white pencil skirt"
+	current_skin = "olive pencil skirt"
 
 /obj/item/clothing/under/shorts/cargo
 	name = "cargo shorts"
@@ -226,6 +229,7 @@
 						"navy cargo pants" = "shortcargonavy",
 						"camo cargo pants" = "shortcargocamo"
 						)
+	greyscale_colors = list(list(14, 9), list(0, 0), list(0, 0))
 	supports_variations = DIGITIGRADE_VARIATION
 
 /obj/item/clothing/under/shorts/cargo/grey
