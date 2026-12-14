@@ -53,6 +53,7 @@
 		/obj/item/mob_trophy/goliath_tentacle,
 		/obj/item/mob_trophy/watcher_wing,
 		/obj/item/mob_trophy/brimdemon_fang,
+		/obj/item/mob_trophy/pristine_frill,
 		/obj/item/mob_trophy/lobster_claw
 	)
 
@@ -67,7 +68,6 @@
 		/obj/item/mob_trophy/magma_wing,
 		/obj/item/mob_trophy/tail_spike,
 		/obj/item/mob_trophy/ice_wing
-		/obj/item/mob_trophy/pristine_frill
 	)
 
 /datum/export/hunting/trophy/mega
