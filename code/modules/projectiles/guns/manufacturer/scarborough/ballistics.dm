@@ -970,7 +970,7 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 
 /obj/item/gun/ballistic/automatic/hmg/anaconda
 	name = "\improper HMG-RC Anaconda"
-	desc = "A supposedly fake HMG constructed by the Ramzi Clique, with official sources at Scarborough denying its existence. What appears infront of you is a horrifyingly large HMG chambered in 6.5mm CLIP, clearly borrowing parts off a Python, Boomslang, and Taipan."
+	desc = "A supposedly fake HMG constructed by the Ramzi Clique, with official sources at Scarborough denying its existence. What appears infront of you is a horrifyingly heavy gun chambered in 6.5mm CLIP, clearly borrowing parts off a Python, Boomslang, and Taipan."
 	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
 	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
 	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
@@ -1019,13 +1019,13 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 
 
 /obj/item/ammo_box/magazine/anaconda_box
-	name = "Anaconda drum magazine (5.56x42mm CLIP)"
-	desc = "A 50 round drum magazine for Anaconda. Who the hell fit this in?"
+	name = "Anaconda drum magazine (6.5mm CLIP)"
+	desc = "A 40 round drum magazine for Anaconda. Who the hell fit this in?"
 	base_icon_state = "python_mag"
 	icon_state = "python_mag-1"
 	ammo_type = /obj/item/ammo_casing/a65clip
 	caliber = "6.5mm CLIP"
-	max_ammo = 50
+	max_ammo = 40
 	w_class = WEIGHT_CLASS_NORMAL
 
 /obj/item/ammo_box/magazine/anaconda_box/update_icon_state()
