@@ -888,7 +888,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		/obj/item/stack/ore/bluespace_crystal = 1)
 
 	mob_types = list(
-		/mob/living/basic/bear/cave = 60,
+		/mob/living/basic/ikmiezkeer/hostile = 60,
 		/mob/living/simple_animal/hostile/carp = 40,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 20,
 		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 10,
@@ -910,7 +910,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	max_mobs = 3
 	spawn_time = 10 SECONDS
 	mob_types = list(
-		/mob/living/basic/bear/cave = 50,
+		/mob/living/basic/ikmiezkeer/hostile = 50,
 		/mob/living/simple_animal/hostile/carp = 30,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 30,
 		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 15,
@@ -932,9 +932,9 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	max_mobs = 3
 	spawn_time = 8 SECONDS
 	mob_types = list(
-		/mob/living/basic/bear/cave = 10,
+		/mob/living/basic/ikmiezkeer/hostile = 40,
 		/mob/living/simple_animal/hostile/carp = 20,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 10,
-		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 40,
+		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 10,
 		/mob/living/simple_animal/hostile/poison/giant_spider/hunter = 25,
 		/mob/living/simple_animal/hostile/poison/giant_spider/hunter/viper = 5)

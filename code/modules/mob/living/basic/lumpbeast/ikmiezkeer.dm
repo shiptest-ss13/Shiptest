@@ -18,7 +18,7 @@
 	friendly_verb_continuous = "sniffs"
 	friendly_verb_simple = "sniff"
 	speak_emote = list("galumphs")
-	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
+	armor = list("melee" = 20, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
 	faction = list(FACTION_MINING)
 	move_resist = MOVE_FORCE_STRONG
 	butcher_results = list(/obj/item/food/meat/slab/ikmiezkeer = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2)
@@ -67,7 +67,7 @@
 	health = 160
 	maxHealth = 160
 	speed = 3
-	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 10, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 80, "acid" = 10)
+	armor = list("melee" = 20, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 80, "acid" = 10)
 	butcher_results = list(/obj/item/food/meat/slab/ikmiezkeer = 3, /obj/item/stack/sheet/sinew = 2, /obj/item/stack/sheet/bone = 2, /obj/item/mob_trophy/pristine_frill = 1)
 	guaranteed_butcher_results = null
 	ai_controller = /datum/ai_controller/basic_controller/ikmeiezkeer/frilled
