@@ -105,6 +105,7 @@
 		/obj/item/clothing/under/suit/burgundy = 1,
 		/obj/item/clothing/under/suit/burgundy/skirt = 1,
 		/obj/item/clothing/under/suit/charcoal = 1,
+		/obj/item/clothing/under/suit/unbuttoned = 1,
 		/obj/item/clothing/under/suit/charcoal/skirt = 1,
 		/obj/item/clothing/under/suit/white = 1,
 		/obj/item/clothing/under/suit/sl = 1,

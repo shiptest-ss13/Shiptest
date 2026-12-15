@@ -175,6 +175,10 @@
 	display_name = "skirt, charcoal"
 	path = /obj/item/clothing/under/suit/charcoal/skirt
 
+/datum/gear/uniform/suit/unbuttoned
+	display_name = "suit, unbuttoned"
+	path = /obj/item/clothing/under/suit/unbuttoned
+
 /datum/gear/uniform/suit/white_skirt
 	display_name = "suitskirt, white shirt"
 	path = /obj/item/clothing/under/suit/black/skirt
