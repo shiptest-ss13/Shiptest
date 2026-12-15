@@ -234,8 +234,8 @@ EMPTY_GUN_HELPER(revolver/viper)
 
 	icon_state = "tsuchinoko"
 	item_state = "tsuchinoko"
-	spread = 5
-	spread_unwielded = 10
+	spread = 3
+	spread_unwielded = 7
 	recoil = 3
 	recoil_unwielded = 6
 	obj_flags = UNIQUE_RENAME
