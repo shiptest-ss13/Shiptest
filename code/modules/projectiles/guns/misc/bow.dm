@@ -24,6 +24,7 @@
 	trigger_guard = TRIGGER_GUARD_ALLOW_ALL
 	has_safety = FALSE
 	safety = FALSE
+	direct_unload = TRUE
 	gun_firemodes = list(FIREMODE_SEMIAUTO) // like I fucking guess bro
 	default_firemode = FIREMODE_SEMIAUTO
 	casing_ejector = FALSE
@@ -40,8 +41,7 @@
 	wield_slowdown = 0.1
 
 	unique_reskin = list( "Default" = "bow", "Dark" = "bow_dark")
-	unique_reskin_changes_base_icon_state = TRUE
-	unique_reskin_changes_inhand = TRUE
+	unique_reskin_flags = UNIQUE_RESKIN_CHANGES_BASE_ICON | UNIQUE_RESKIN_CHANGES_INHAND
 
 	valid_attachments = list(/obj/item/attachment/ammo_counter)
 	slot_available = list(ATTACHMENT_SLOT_RAIL = 1)
@@ -142,11 +142,6 @@
 
 /obj/item/gun/ballistic/bow/shoot_with_empty_chamber(mob/living/user)
 	return // no clicking sounds please
-
-// this makes the arrow not DELETE ITSELF for caseless reasons. joys
-/obj/item/gun/ballistic/bow/eject_casing(mob/user, obj/item/ammo_casing/casing)
-	if(!user.put_in_hands(casing))
-		casing.forceMove(drop_location())
 
 // QUIVER (in dire need of a resprite!) //
 

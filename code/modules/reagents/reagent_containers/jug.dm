@@ -11,7 +11,7 @@
 	volume = 150
 	amount_per_transfer_from_this = 25
 	possible_transfer_amounts = list(25,50,75,100,150)
-	custom_materials = list(/datum/material/plastic=1000)
+	custom_materials = list(/datum/material/plastic=3000)
 	fill_icon_thresholds = null
 	can_have_cap = TRUE
 	cap_on = TRUE
@@ -176,6 +176,10 @@
 /obj/item/reagent_containers/glass/chem_jug/thermite // not giving this its own "elemental" jug sprite.
 	name = "chemical jug (thermite)"
 	list_reagents = list(/datum/reagent/thermite = 150)
+
+/obj/item/reagent_containers/glass/chem_jug/synthflesh
+	name = "chemical jug (synthflesh)"
+	list_reagents = list(/datum/reagent/medicine/synthflesh = 150)
 
 /obj/item/reagent_containers/glass/chem_jug/hexacrete
 	name = "chemical jug (hexacrete)"
