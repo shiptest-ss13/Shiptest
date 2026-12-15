@@ -987,6 +987,7 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	recoil = 3.5
 	recoil_unwielded = 10
 	show_magazine_on_sprite = TRUE
+	wear_rate = 2 //6.5 LMG. Yes
 
 	has_bipod = TRUE
 	fire_sound = 'sound/weapons/gun/hmg/hmg.ogg'
