@@ -47,6 +47,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/sharplite/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite/mini,
+		/obj/item/stock_parts/cell/gun/sharplite/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite, /obj/item/ammo_casing/energy/laser/sharplite/efficent)
 
@@ -84,6 +85,8 @@
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite,
 		/obj/item/stock_parts/cell/gun/sharplite/plus,
+		/obj/item/stock_parts/cell/gun/sharplite/empty,
+		/obj/item/stock_parts/cell/gun/sharplite/plus/empty,
 	)
 	force = 10
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite/hos, /obj/item/ammo_casing/energy/laser/sharplite/hos, /obj/item/ammo_casing/energy/ion/hos)
@@ -510,6 +513,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/sharplite/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/sharplite/mini,
+		/obj/item/stock_parts/cell/gun/sharplite/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/sharplite/hos, /obj/item/ammo_casing/energy/laser/sharplite/hos, /obj/item/ammo_casing/energy/trap)
 	ammo_x_offset = 1

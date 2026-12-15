@@ -62,3 +62,15 @@
   thearbiber:
   - rscadd: funnel neck jackets
   - rscadd: kepori track jacket support
+2026-12-14:
+  AnomalousPotato:
+  - rscadd: You can now use a scope in hand to zoom.
+  - code_imp: Binocular zooming has been refactored into a zoom component, also added
+      to scopes.
+  - rscadd: Slow, passive healing over time for low levels of damage on organic limbs.
+  cablefish:
+  - rscadd: You can rack the Swiss Cheese DMA unit now.
+  - rscadd: Rocket launchers now put the rocket in your hand when unloaded instead
+      of throwing it on the ground.
+  - bugfix: The underbarrel e50 will no longer complain about not being wielded while
+      shooting.
