@@ -224,6 +224,21 @@ EMPTY_GUN_HELPER(revolver/viper)
 /obj/item/gun/ballistic/revolver/viper/indie/no_mag
 	spawn_no_ammo = TRUE
 
+/obj/item/gun/ballistic/revolver/viper/ramzi
+	name = "Tsuchinoko-24"
+	desc = "A hilariously oversized and reinforced Viper, easily weighing twice as much. The gigantic cylinder seems to be fitted for 6.5 CLIP rounds. An overwhelming sense of dread swells in your wrist."
+
+	icon_state = "tsuchinoko"
+	item_state = "tsuchinoko"
+	spread = 5
+	spread_unwielded = 10
+	recoil = 4
+	obj_flags = UNIQUE_RENAME
+	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/rev65
+	allowed_ammo_types = list(
+		/obj/item/ammo_box/magazine/internal/cylinder/rev65,
+	)
+
 /obj/item/gun/ballistic/automatic/pistol/rattlesnake
 	name = "MP-84 \"Rattlesnake\""
 	desc = "A machine pistol, once used by Syndicate infiltrators and special forces during the ICW. Still used by specialists in former Syndicate factions. Chambered in 9mm."
@@ -939,6 +954,43 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	icon_state = "[base_icon_state]-[!!ammo_count()]"
 
 /obj/item/ammo_box/magazine/python_box/empty
+	start_empty = TRUE
+
+/obj/item/gun/ballistic/automatic/hmg/python
+	name = "\improper HMG-RC Anaconda"
+	desc = "A supposedly fake HMG constructed by the Ramzi Clique, with official sources at Scarborough denying its existence. What appears infront of you is a horrifyingly large HMG chambered in 6.5mm CLIP, clearly borrowing parts off a Python, Boomslang, and Taipan."
+	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
+	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
+	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
+	mob_overlay_icon = 'icons/obj/guns/manufacturer/scarborough/onmob.dmi'
+
+	icon_state = "anaconda"
+	item_state = "anaconda"
+	fire_delay = 0.25 SECONDS //huge
+	wield_slowdown = HMG_SLOWDOWN
+	wield_delay = 1 SECONDS
+	recoil = 3 //technically the same as the rottie but any higher and its unusable. Its the 6.5 fuck you ramzi admin gun. It should be usable.
+	recoil_unwielded = 10
+
+	deploy_recoil_bonus = -2
+	deploy_spread_bonus = -6
+
+
+/obj/item/ammo_box/magazine/anaconda_box
+	name = "Anaconda drum magazine (5.56x42mm CLIP)"
+	desc = "A 50 round drum magazine for Anaconda. Who the hell fit this in?"
+	base_icon_state = "python_mag"
+	icon_state = "python_mag-1"
+	ammo_type = /obj/item/ammo_casing/a65clip
+	caliber = "6.5mm CLIP"
+	max_ammo = 50
+	w_class = WEIGHT_CLASS_NORMAL
+
+/obj/item/ammo_box/magazine/anaconda_box/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]-[!!ammo_count()]"
+
+/obj/item/ammo_box/magazine/anaconda_box/empty
 	start_empty = TRUE
 
 /obj/item/gun/ballistic/automatic/assault/hydra/dmr
