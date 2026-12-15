@@ -612,6 +612,7 @@
 	microwaved_type = /obj/item/food/meat/cube/ikmiezkeer
 	tastes = list("fatty lizard" = 2, "gamey lizard" = 1, "raw lizard fat" = 3)
 	foodtypes = MEAT | RAW
+	gender = PLURAL
 
 //Cooked cutlets
 
