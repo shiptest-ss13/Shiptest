@@ -59,7 +59,9 @@
 		return FALSE
 	if(!visibility_checks(user, guest, silent))
 		return FALSE
-	var/given_name = input(user, "What name do you want to give to [guest]?", "Guestbook Name", guest.get_visible_name())
+	var/face_name = guest.get_face_name("ForgetMeNot") // shouldn't ever be "ForgetMeNot" as visibility_checks() returns false if you can't see their face
+	var/default_input = LAZYACCESS(known_names, face_name) || guest.name
+	var/given_name = input(user, "What name do you want to give to \the [guest]?", "Guestbook Name", replacetext(default_input, "\improper", "")) // lol inputs can't handle macros
 	if(!given_name)
 		if(!silent)
 			to_chat(user, span_warning("Nevermind."))
@@ -71,7 +73,6 @@
 		return FALSE
 	if(!visibility_checks(user, guest, silent))
 		return FALSE
-	var/face_name = guest.get_face_name("ForgetMeNot")
 	if(LAZYACCESS(known_names, face_name))
 		if(!rename_guest(user, guest, face_name, given_name, silent))
 			return FALSE
@@ -80,7 +81,7 @@
 			return FALSE
 	return TRUE
 
-/datum/guestbook/proc/add_guest(mob/user, mob/living/carbon/guest, real_name, given_name, silent = TRUE)
+/datum/guestbook/proc/add_guest(mob/user, mob/living/carbon/human/guest, real_name, given_name, silent = TRUE)
 	//Already exists, should be handled by rename_guest()
 	var/existing_name = LAZYACCESS(known_names, real_name)
 	if(existing_name)
@@ -89,7 +90,7 @@
 		return FALSE
 	LAZYADDASSOC(known_names, real_name, given_name)
 	if(!silent)
-		to_chat(user, span_notice("You memorize the face of [guest] as \"[given_name]\"."))
+		to_chat(user, span_notice("You memorize the face of \the [guest] as \"[given_name]\"."))
 	return TRUE
 
 /datum/guestbook/proc/rename_guest(mob/user, mob/living/carbon/guest, real_name, given_name, silent = TRUE)

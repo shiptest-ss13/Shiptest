@@ -8,6 +8,7 @@
 		light_color = COLOR_ICEPLANET_LIGHT;						\
 	}																\
 	/turf/open/floor/##turf_type/iceplanet/lit {					\
+		can_emit_planet_daylight = TRUE;								\
 		light_power = 0.8;											\
 		light_range = 2;											\
 	}																\
@@ -30,9 +31,7 @@
 	floor_variance = 75
 	flags_1 = NONE
 	planetary_atmos = TRUE
-	footstep = FOOTSTEP_SNOW
-	barefootstep = FOOTSTEP_SNOW
-	clawfootstep = FOOTSTEP_SNOW
+	turf_footstep_type = FOOTSTEP_SNOW
 	layer = SNOW_TURF_LAYER
 	bullet_sizzle = TRUE
 	bullet_bounce_sound = null
@@ -101,9 +100,7 @@
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 	base_icon_state = "icemoon_ground"
 	flags_1 = NONE
-	footstep = FOOTSTEP_ICE
-	barefootstep = FOOTSTEP_ICE
-	clawfootstep = FOOTSTEP_ICE
+	turf_footstep_type = FOOTSTEP_ICE
 	layer = STONE_TURF_LAYER
 	planetary_atmos = TRUE
 	bullet_sizzle = TRUE
@@ -145,10 +142,7 @@
 	base_icon_state = "icemoon_ground_cracked"
 	smoothing_flags = null
 	layer = MID_TURF_LAYER
-	footstep = FOOTSTEP_CONCRETE
-	barefootstep = FOOTSTEP_HARD_BAREFOOT
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_CONCRETE
 	dug = TRUE
 
 /turf/open/floor/plating/asteroid/icerock/smooth
@@ -157,10 +151,7 @@
 	base_icon_state = "icemoon_ground_smooth"
 	smoothing_flags = null
 	layer = MID_TURF_LAYER
-	footstep = FOOTSTEP_CONCRETE
-	barefootstep = FOOTSTEP_HARD_BAREFOOT
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_CONCRETE
 	dug = TRUE
 
 /turf/open/floor/plating/asteroid/iceberg
@@ -174,9 +165,7 @@
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 	base_icon_state = "iceberg_"
 	flags_1 = NONE
-	footstep = FOOTSTEP_ICE
-	barefootstep = FOOTSTEP_ICE
-	clawfootstep = FOOTSTEP_ICE
+	turf_footstep_type = FOOTSTEP_ICE
 	planetary_atmos = TRUE
 	broken_states = list("iceberg")
 	burnt_states = list("iceberg")
@@ -209,6 +198,7 @@
 
 
 /turf/open/floor/plating/ice/icemoon
+	can_emit_planet_daylight = TRUE
 	baseturfs = /turf/open/floor/plating/ice/icemoon
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 	planetary_atmos = TRUE

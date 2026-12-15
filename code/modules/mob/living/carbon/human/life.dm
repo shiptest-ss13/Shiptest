@@ -39,10 +39,11 @@
 			handle_heart(seconds_per_tick, times_fired)
 			handle_liver(seconds_per_tick, times_fired)
 
-		//Body temperature stability and damage
-		dna.species.handle_body_temperature(src, seconds_per_tick, times_fired)
+		if(!is_mindless_corpse())
+			//Body temperature stability and damage
+			dna.species.handle_body_temperature(src, seconds_per_tick, times_fired)
 
-		dna.species.spec_life(src, seconds_per_tick, times_fired) // for mutantraces
+			dna.species.spec_life(src, seconds_per_tick, times_fired) // for mutantraces
 
 	else
 		for(var/i in all_wounds)

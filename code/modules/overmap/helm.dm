@@ -123,6 +123,8 @@
 		qdel(current_ship)
 		return
 
+	calibrating = FALSE
+
 	if(jump_coords)
 		current_ship.move_overmaps(jump_destination, jump_coords["x"], jump_coords["y"])
 	else
@@ -138,7 +140,6 @@
 	jump_destination = null
 	jump_state = JUMP_STATE_OFF
 	jump_coords = null
-	calibrating = FALSE
 
 /obj/machinery/computer/helm/proc/jump_announcement(message, quote, title = "Attention:", mob/living/target)
 	if(!message)
@@ -241,11 +242,14 @@
 
 		objects |= object.contents
 
+		var/datum/overmap/dynamic/planet_object = object
+		var/hidden = HAS_TRAIT(object, TRAIT_CLOAKED)
 		var/list/other_data = list(
 			name = object.name,
 			candock = available_dock,
 			object_class = object.ship_class,
-			hidden = HAS_TRAIT(object, TRAIT_CLOAKED),
+			hidden = hidden,
+			time_of_day = (!hidden && istype(planet_object) && planet_object.time_of_day) ? initial(planet_object.time_of_day.name) : null,
 			ref = REF(object)
 		)
 		.["otherInfo"] += list(other_data)
@@ -462,6 +466,7 @@
 			current_ship.calculate_avg_fuel()
 			if(current_ship.avg_fuel_amnt < 25 && tgui_alert(usr, "Ship only has ~[round(current_ship.avg_fuel_amnt)]% fuel remaining! Are you sure you want to undock?", name, list("Yes", "No")) != "Yes")
 				return
+			current_ship.is_player_ship = TRUE
 			current_ship.Undock()
 
 /obj/machinery/computer/helm/ui_close(mob/user)

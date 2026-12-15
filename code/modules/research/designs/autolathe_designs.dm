@@ -989,14 +989,6 @@
 	build_path = /obj/item/storage/box/ammo/c9mm_surplus
 	category = list("initial", "Security", "Ammo")
 
-/datum/design/c556mmHITP_surplus
-	name = "Ammo Box (surplus 5.56mm HITP caseless)"
-	id = "c556mmHITP-surplus"
-	build_type = AUTOLATHE | PROTOLATHE
-	materials = list(/datum/material/iron = 16000)
-	build_path = /obj/item/storage/box/ammo/c556mm_surplus
-	category = list("initial", "Security", "Ammo")
-
 /datum/design/buckshot_surplus
 	name = "Surplus Buckshot"
 	id = "buckshot-surplus"
@@ -1143,6 +1135,14 @@
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/glass = 100)
 	build_path = /obj/item/disk/holodisk
+	category = list("initial", "Misc")
+
+/datum/design/holodisk
+	name = "Handheld Catalog"
+	id = "catalog"
+	build_type = AUTOLATHE
+	materials = list(/datum/material/iron = 2000, /datum/material/glass = 2000)
+	build_path = /obj/item/catalog_handheld
 	category = list("initial", "Misc")
 
 /datum/design/circuit
@@ -1453,6 +1453,7 @@
 	id = "space_heater"
 	build_path = /obj/item/circuitboard/machine/space_heater
 	build_type = AUTOLATHE
+	materials = list(/datum/material/glass = 500)
 	category = list ("initial", "Machinery")
 	departmental_flags = ALL
 
@@ -1462,6 +1463,7 @@
 	id = "ship_gravity"
 	build_type = AUTOLATHE
 	build_path = /obj/item/circuitboard/machine/ship_gravity
+	materials = list(/datum/material/glass = 500)
 	category = list("initial", "Machinery")
 
 /datum/design/chem_pack

@@ -4040,7 +4040,8 @@
 /mob/living/simple_animal/hostile/asteroid/wolf/hound{
 	name = "Gniesbert";
 	desc = "A shit dog";
-	environment_smash = 0
+	environment_smash = 0;
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/light/small/directional/north,
 /obj/machinery/light_switch{

@@ -32,7 +32,19 @@
 /obj/machinery/mech_bay_recharge_port/Destroy()
 	if (recharge_console && recharge_console.recharge_port == src)
 		recharge_console.recharge_port = null
+	set_recharging_mech(null)
 	return ..()
+
+/obj/machinery/mech_bay_recharge_port/proc/set_recharging_mech(obj/mecha/new_mech)
+	if(recharging_mech)
+		UnregisterSignal(recharging_mech, COMSIG_QDELETING)
+	recharging_mech = new_mech
+	if(recharging_mech)
+		RegisterSignal(recharging_mech, COMSIG_QDELETING, PROC_REF(on_recharging_mech_qdel))
+
+/obj/machinery/mech_bay_recharge_port/proc/on_recharging_mech_qdel(datum/source)
+	SIGNAL_HANDLER
+	set_recharging_mech(null)
 
 /obj/machinery/mech_bay_recharge_port/setDir(new_dir)
 	. = ..()
@@ -53,7 +65,7 @@
 	if(machine_stat & NOPOWER || !recharge_console)
 		return
 	if(!recharging_mech)
-		recharging_mech = locate(/obj/mecha) in recharging_turf
+		set_recharging_mech(locate(/obj/mecha) in recharging_turf)
 		if(recharging_mech)
 			recharge_console.update_appearance()
 	if(recharging_mech && recharging_mech.cell)
@@ -64,7 +76,7 @@
 		else
 			recharge_console.update_appearance()
 		if(recharging_mech.loc != recharging_turf)
-			recharging_mech = null
+			set_recharging_mech(null)
 			recharge_console.update_appearance()
 
 

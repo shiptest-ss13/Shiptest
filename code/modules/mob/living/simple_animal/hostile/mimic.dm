@@ -208,7 +208,7 @@ GLOBAL_LIST_INIT(protected_objects, list(/obj/structure/table, /obj/structure/ca
 	var/obj/item/gun/ballistic/Pewgun
 	var/obj/item/gun/energy/Zapgun
 
-/mob/living/simple_animal/hostile/mimic/copy/ranged/CopyObject(obj/O, mob/living/creator, destroy_original = 0)
+/mob/living/simple_animal/hostile/mimic/copy/ranged/CopyObject(obj/copied_obj, mob/living/creator, destroy_original = 0)
 	if(..())
 		emote_see = list("aims menacingly")
 		obj_damage = 0
@@ -216,27 +216,28 @@ GLOBAL_LIST_INIT(protected_objects, list(/obj/structure/table, /obj/structure/ca
 		ranged = 1
 		retreat_distance = 1 //just enough to shoot
 		minimum_distance = 6
-		var/obj/item/gun/G = O
-		melee_damage_upper = G.force
-		melee_damage_lower = G.force - max(0, (G.force / 2))
-		move_to_delay = 2 * G.w_class + 1
-		projectilesound = G.fire_sound
-		TrueGun = G
-		if(istype(G, /obj/item/gun/ballistic))
-			Pewgun = G
-			var/obj/item/ammo_box/magazine/M = Pewgun.default_ammo_type
-			casingtype = initial(M.ammo_type)
-		if(istype(G, /obj/item/gun/energy))
-			Zapgun = G
+		var/obj/item/gun/copied_gun = copied_obj
+		melee_damage_upper = copied_gun.force
+		melee_damage_lower = copied_gun.force - max(0, (copied_gun.force / 2))
+		move_to_delay = 2 * copied_gun.w_class + 1
+		projectilesound = copied_gun.fire_sound
+		TrueGun = copied_gun
+		if(istype(copied_gun, /obj/item/gun/ballistic))
+			Pewgun = copied_gun
+			var/obj/item/ammo_box/magazine/mag_type = Pewgun.default_ammo_type
+			casingtype = initial(mag_type.ammo_type)
+		if(istype(copied_gun, /obj/item/gun/energy))
+			Zapgun = copied_gun
 			var/selectfiresetting = Zapgun.select
-			var/obj/item/ammo_casing/energy/E = Zapgun.ammo_type[selectfiresetting]
-			projectiletype = initial(E.projectile_type)
+			var/obj/item/ammo_casing/energy/casing_type = Zapgun.ammo_type[selectfiresetting]
+			if(casing_type)
+				projectiletype = initial(casing_type.projectile_type)
 
 /mob/living/simple_animal/hostile/mimic/copy/ranged/OpenFire(the_target)
 	if(Zapgun)
 		if(Zapgun.cell)
 			var/obj/item/ammo_casing/energy/shot = Zapgun.ammo_type[Zapgun.select]
-			if(Zapgun.cell.charge >= shot.e_cost)
+			if(shot && Zapgun.cell.charge >= shot.e_cost)
 				Zapgun.cell.use(shot.e_cost)
 				Zapgun.update_appearance()
 				..()

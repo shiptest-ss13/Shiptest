@@ -155,7 +155,12 @@
 	turns_per_move = 3
 	butcher_results = list(/obj/item/food/meat/slab/chicken = 2)
 	var/egg_type = /obj/item/food/egg
-	food_type = list(/obj/item/food/grown/wheat)
+	food_type = list(
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/corn,
+		) //domesticated version requires handfeeding grains
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -167,7 +172,7 @@
 	health = 15
 	maxHealth = 15
 	ventcrawler = VENTCRAWLER_ALWAYS
-	var/eggsleft = 0
+	var/eggsleft = 0 //farm chickens can still hatch chicks but don't start with any
 	var/eggsFertile = TRUE
 	var/body_color
 	var/icon_prefix = "chicken"
@@ -251,19 +256,34 @@
 	turns_per_move = 3
 	butcher_results = list(/obj/item/food/meat/slab/chicken = 2)
 	var/egg_type = /obj/item/food/egg
-	food_type = list(/obj/item/food/grown/wheat)
+	food_type = list(
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/berries,
+		/obj/item/food/grown/cherries,
+		/obj/item/food/grown/grapes,
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/peas,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/soybeans,
+		/obj/item/food/grown/bluecherries,
+		/obj/item/food/grown/grapes/green
+		) //can handfeed them anything either variant eats in the wild
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
 	response_disarm_simple = "gently push aside"
-	response_harm_continuous = "scratches"
-	response_harm_simple = "scratch"
+	response_harm_continuous = "kicks"
+	response_harm_simple = "kick"
 	attack_verb_continuous = "scratches"
 	attack_verb_simple = "scratch"
+	attack_sound = 'sound/weapons/slash.ogg'
 	health = 25
 	maxHealth = 25
-	var/eggsleft = 0
-	var/eggsFertile = TRUE
+	var/eggsleft = 2 //two eggs to start for wild ones sounds okay. they only lay more after foraging or being fed
+	var/max_eggs = 8 //feeding or foraging won't raise eggsleft past this
+	var/eggsFertile = FALSE //maybe infinitely proliferating  wild chickens is a bad idea
 	var/body_color
 	var/icon_prefix = "chicken"
 	pass_flags = PASSTABLE
@@ -271,10 +291,21 @@
 	var/list/feedMessages = list("It clucks happily.","It clucks happily.")
 	var/list/layMessage = EGG_LAYING_MESSAGES
 	var/list/validColors = list("brown","black","white")
-	var/static/chicken_count = 0
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	melee_damage_lower = 3
 	melee_damage_upper = 10
+	wanted_objects = list(
+		/obj/structure/flora/ash/garden,
+		/obj/item/food/grown/oat,
+		/obj/item/food/grown/berries,
+		/obj/item/food/grown/cherries,
+		/obj/item/food/grown/grapes,
+		/obj/item/food/grown/wheat,
+		/obj/item/food/grown/peas,
+		/obj/item/food/grown/rice,
+		/obj/item/food/grown/soybeans
+	)
+	COOLDOWN_DECLARE(forage_cooldown)
 
 	footstep_type = FOOTSTEP_MOB_CLAW
 
@@ -287,23 +318,99 @@
 	icon_dead = "[icon_prefix]_[body_color]_dead"
 	pixel_x = rand(-6, 6)
 	pixel_y = rand(0, 10)
-	++chicken_count
 
-/mob/living/simple_animal/hostile/retaliate/chicken/Destroy()
-	--chicken_count
+/mob/living/simple_animal/hostile/retaliate/chicken/ListTargets()
+	. = ..()
+	if(!length(.))
+		return garden_search()
+
+/mob/living/simple_animal/hostile/retaliate/chicken/proc/garden_search()
+	. = list()
+	if(eggsleft > 0)
+		return
+	var/atom/target_from = GET_TARGETS_FROM(src)
+	var/gardens_allowed = COOLDOWN_FINISHED(src, forage_cooldown)
+	for(var/atom/forage as anything in typecache_filter_list(range(vision_range, target_from), wanted_objects))
+		if(!gardens_allowed && istype(forage, /obj/structure/flora/ash/garden))
+			continue
+		if(can_see(target_from, forage, vision_range))
+			. += forage
+
+/mob/living/simple_animal/hostile/retaliate/chicken/CanAttack(atom/the_target)
+	var/static/list/ignored_forage = typecacheof(list(
+		/obj/item/food/grown/berries/poison,
+		/obj/item/food/grown/berries/death,
+		/obj/structure/flora/ash/garden/seaweed,
+	))
+	if(is_type_in_typecache(the_target, ignored_forage))
+		return FALSE
+	if(istype(the_target, /obj/structure/flora/ash/garden))
+		var/obj/structure/flora/ash/garden/garden = the_target
+		if(garden.harvested)
+			return FALSE
 	return ..()
 
-/mob/living/simple_animal/hostile/retaliate/chicken/attackby(obj/item/O, mob/user, params)
-	if(is_type_in_list(O, food_type))
-		if(!stat && eggsleft < 8)
-			var/feedmsg = "[user] feeds [O] to [name]! [pick(feedMessages)]"
+/mob/living/simple_animal/hostile/retaliate/chicken/AttackingTarget()
+	if(istype(target, /obj/structure/flora/ash/garden))
+		var/obj/structure/flora/ash/garden/garden = target
+		visible_message(span_notice("[src] pecks through [garden], searching for food!"), blind_message = span_hear("You hear something rustling through the undergrowth."))
+		LoseTarget()
+		garden.harvest()
+		COOLDOWN_START(src, forage_cooldown, 1 MINUTES)
+		return TRUE
+	if(isitem(target) && is_type_in_typecache(target, wanted_objects))
+		var/obj/item/found_food = target
+		visible_message(span_notice("[src] gobbles up [found_food]."), blind_message = span_hear("You hear something munching."))
+		playsound(src, 'sound/items/eatfood.ogg', 25, TRUE)
+		LoseTarget()
+		qdel(found_food)
+		eggsleft = min(eggsleft + 1, max_eggs)
+		return TRUE
+	return ..()
+
+/mob/living/simple_animal/hostile/retaliate/chicken/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
+	. = ..()
+	if(. > 0 && stat == CONSCIOUS && isobj(target))
+		LoseTarget()
+		FindTarget()
+
+/mob/living/simple_animal/hostile/retaliate/chicken/attackby(obj/item/fed_item, mob/user, params)
+	if(is_type_in_list(fed_item, food_type))
+		if(!stat && eggsleft < max_eggs)
+			var/feedmsg = "[user] feeds [fed_item] to [name]! [pick(feedMessages)]"
 			user.visible_message(feedmsg)
-			qdel(O)
-			eggsleft += rand(1, 4)
+			qdel(fed_item)
+			eggsleft = min(eggsleft + rand(1, 4), max_eggs)
 		else
 			to_chat(user, span_warning("[name] doesn't seem hungry!"))
 	else
 		..()
+
+/mob/living/simple_animal/hostile/retaliate/chicken/Life(seconds_per_tick = SSMOBS_DT, times_fired) //this code is nigh incomprehensible to me but it works.
+	. =..()
+	if(!.)
+		return
+	if(!stat && eggsleft > 0 && egg_type && SPT_PROB(1.5, seconds_per_tick))
+		lay_egg()
+	if(stat != CONSCIOUS || eggsleft > 0 || AIStatus != AI_IDLE || !COOLDOWN_FINISHED(src, forage_cooldown))
+		return
+	COOLDOWN_START(src, forage_cooldown, 1 MINUTES)
+	if(FindTarget())
+		toggle_ai(AI_ON)
+
+/mob/living/simple_animal/hostile/retaliate/chicken/proc/lay_egg()
+	var/nearby_eggs = 0
+	for(var/obj/item/food/egg/nearby_egg in range(2, src))
+		nearby_eggs++
+	if(nearby_eggs >= 3)
+		return
+	visible_message(span_alertalien("[src] [pick(layMessage)]"), blind_message = span_hear("You hear a soft rustle."))
+	eggsleft--
+	var/obj/item/new_egg = new egg_type(get_turf(src))
+	new_egg.pixel_x = new_egg.base_pixel_x + rand(-6, 6)
+	new_egg.pixel_y = new_egg.base_pixel_y + rand(-6, 6)
+	if(eggsFertile && prob(25))
+		START_PROCESSING(SSobj, new_egg)
 
 /mob/living/simple_animal/deer
 	name = "doe"
