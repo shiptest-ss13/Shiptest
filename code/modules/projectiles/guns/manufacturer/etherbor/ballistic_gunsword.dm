@@ -41,7 +41,7 @@
 	spread = 8
 	spread_unwielded = 12
 	recoil = 2
-	recoil_unwielded = 4
+	recoil_unwielded = 3
 	wield_slowdown = SMG_SLOWDOWN
 	wield_delay = 0.4 SECONDS
 
