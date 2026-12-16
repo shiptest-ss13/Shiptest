@@ -574,7 +574,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 4
 	},
-/obj/item/candle{
+/obj/item/flashlight/flare/candle{
 	pixel_y = 6;
 	pixel_x = 12
 	},
@@ -715,7 +715,7 @@
 /obj/effect/turf_decal/corner/opaque/blue/border{
 	dir = 1
 	},
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0;
 	anchored = 1
 	},
@@ -1630,6 +1630,9 @@
 	pixel_x = 7;
 	pixel_y = 3
 	},
+/obj/machinery/jukebox/boombox{
+	pixel_y = -3
+	},
 /obj/item/radio/intercom/directional/south,
 /turf/open/floor/plasteel/sepia,
 /area/ship/crew/ccommons)
@@ -2102,7 +2105,7 @@
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/security/armory)
 "rd" = (
-/obj/structure/closet/secure_closet/armory3{
+/obj/structure/closet/secure_closet/armory{
 	anchored = 1;
 	populate = 0;
 	req_access = null
@@ -2344,7 +2347,7 @@
 /area/ship/cargo)
 "sq" = (
 /obj/effect/turf_decal/industrial/outline/yellow,
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0;
 	anchored = 1;
 	req_access = null;
@@ -3512,7 +3515,8 @@
 /obj/item/gps{
 	pixel_x = -14;
 	pixel_y = 3;
-	gpstag = "!RESCUE-SHIP"
+	gpstag = "!RESCUE-SHIP";
+	gps_active = 1
 	},
 /obj/item/binoculars{
 	pixel_y = 5;
@@ -4021,7 +4025,7 @@
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "Di" = (
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0;
 	anchored = 1;
 	name = "medical locker"
@@ -6394,10 +6398,12 @@
 	dir = 8
 	},
 /obj/structure/sign/warning/fire{
-	pixel_x = -21
+	pixel_x = -21;
+	pixel_y = 3
 	},
 /obj/structure/sign/warning/nosmoking/circle{
-	pixel_x = -32
+	pixel_x = -32;
+	pixel_y = 3
 	},
 /obj/machinery/firealarm/directional/west{
 	pixel_y = 11
@@ -6482,7 +6488,7 @@
 	layer = 2.030
 	},
 /obj/effect/turf_decal/industrial/warning,
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "Xh" = (
@@ -6722,7 +6728,7 @@
 /obj/effect/turf_decal/industrial/warning{
 	dir = 8
 	},
-/obj/structure/closet/secure_closet/armory3{
+/obj/structure/closet/secure_closet/armory{
 	anchored = 1;
 	populate = 0;
 	pixel_x = -4;

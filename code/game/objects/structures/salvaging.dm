@@ -305,7 +305,7 @@
 	var/obj/projectile/projectile_being_shot = new projectile_to_shoot(get_turf(src))
 	projectile_being_shot.preparePixelProjectile(get_step(src, pick(GLOB.alldirs)), get_turf(src))
 	projectile_being_shot.firer = src
-	projectile_being_shot.fire(Get_Angle(src,target))
+	projectile_being_shot.fire(get_angle(src,target))
 
 /obj/structure/salvageable/server
 	name = "broken server"
@@ -542,6 +542,28 @@
 /obj/item/stack/ore/salvage/scrapbluespace/five
 	amount = 5
 
+/obj/item/stack/ore/salvage/scrapplasteel
+	name = "plasteel shreds"
+	desc = "Shattered plasteel still contains a fair amount of the plasma and iron composing it"
+	icon_state = "splasteel"
+	points = 16
+	material_flags = MATERIAL_NO_EFFECTS
+	custom_materials = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT, /datum/material/plasma=MINERAL_MATERIAL_AMOUNT)
+
+/obj/item/stack/ore/salvage/scrapplasteel/five
+	amount = 5
+
+/obj/item/stack/ore/salvage/scrapplastitanium
+	name = "ruined plastitanium hexacrystal"
+	desc = "The structure surrounding the lattice of this durable material has shattered, leaving nothing but scrap."
+	icon_state = "splastitanium"
+	points = 65
+	material_flags = MATERIAL_NO_EFFECTS
+	custom_materials = list(/datum/material/titanium=MINERAL_MATERIAL_AMOUNT, /datum/material/plasma=MINERAL_MATERIAL_AMOUNT)
+
+/obj/item/stack/ore/salvage/scrapplastitanium/five
+	amount = 5
+
 // gpu item. does nothing except sell for money
 /obj/item/gpu
 	name = "high power GPU"
@@ -573,7 +595,7 @@
 
 // common drop pool
 /obj/structure/rusted_gun_safe/proc/drop_common()
-	var/roll = rand(1,135)
+	var/roll = rand(1,145)
 	switch(roll)
 		if(1 to 5)
 			// e10
@@ -673,12 +695,15 @@
 			new /obj/item/gun/energy/sharplite/surge/resistor(loc)
 			new /obj/item/stock_parts/cell/gun/sharplite(loc)
 		if(116 to 120)
-			// pistole c
-			new /obj/item/gun/ballistic/automatic/pistol/solgov/old(loc)
+			// eiger
+			if(prob(10))
+				new /obj/item/gun/ballistic/automatic/pistol/solgov/old(loc)
+			else
+				new /obj/item/gun/ballistic/automatic/pistol/solgov(loc)
 			new /obj/item/ammo_box/magazine/pistol556mm(loc)
 		if(121 to 125)
-			// model h
-			new /obj/item/gun/ballistic/automatic/powered/gauss/modelh(loc)
+			// hasenmatt
+			new /obj/item/gun/ballistic/sol_gauss/modelh(loc)
 			new /obj/item/ammo_box/magazine/modelh(loc)
 		if(126 to 130)
 			// civvie thistle
@@ -688,10 +713,26 @@
 			// clip nettle
 			new /obj/item/gun/energy/clover/pistol(loc)
 			new /obj/item/stock_parts/cell/gun/mini(loc)
+		if(136 to 140)
+			// e20 and a conversion kit
+			new /obj/item/gun/energy/laser/e20(loc)
+			new /obj/item/stock_parts/cell/gun(loc)
+			new /obj/item/stock_parts/cell/gun(loc)
+			var/kit = pick(
+				/obj/item/attachment/e20mod/scatter,
+				/obj/item/attachment/e20mod/heavy,
+				/obj/item/attachment/e20mod/efficiency,
+				/obj/item/attachment/e20mod/pierce)
+			new kit(loc)
+		if(141 to 145)
+			// claris
+			new /obj/item/gun/ballistic/sol_gauss/claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
 
 // uncommon drop pool
 /obj/structure/rusted_gun_safe/proc/drop_uncommon()
-	var/roll = rand(1,110)
+	var/roll = rand(1,115)
 	switch(roll)
 		if(1 to 5)
 			// gaboon
@@ -707,9 +748,9 @@
 			new /obj/item/ammo_box/vickland_a8_50r(loc)
 			new /obj/item/ammo_box/vickland_a8_50r(loc)
 		if(16 to 20)
-			// skm-24
-			new /obj/item/gun/ballistic/automatic/assault/skm(loc)
-			new /obj/item/ammo_box/magazine/skm_762_40(loc)
+			// fa2
+			new /obj/item/gun/ballistic/automatic/assault/fa2(loc)
+			new /obj/item/ammo_box/magazine/fa2_762_40(loc)
 		if(21 to 25)
 			// normal hydra
 			new /obj/item/gun/ballistic/automatic/assault/hydra(loc)
@@ -741,7 +782,7 @@
 		if(61 to 65)
 			// sarissa
 			new /obj/item/gun/energy/sharplite/sarissa(loc)
-			new /obj/item/stock_parts/cell/gun/sharplite(loc)
+			new /obj/item/stock_parts/cell/gun/sharplite/heavy(loc)
 		if(66 to 70)
 			// cobra
 			new /obj/item/gun/ballistic/automatic/smg/cobra(loc)
@@ -761,7 +802,7 @@
 		if(86 to 90)
 			// clip faveleira
 			new /obj/item/gun/energy/clover/faveleira/clip(loc)
-			new /obj/item/stock_parts/cell/gun/upgraded(loc)
+			new /obj/item/stock_parts/cell/gun/heavy(loc)
 		if(91 to 95)
 			// shillelagh
 			new /obj/item/gun/energy/clover(loc)
@@ -778,10 +819,15 @@
 			// director
 			new /obj/item/gun/ballistic/cs_gauss/vector/export(loc)
 			new /obj/item/ammo_box/magazine/cs_gauss/rifle(loc)
+		if(111 to 115)
+			// rutli
+			new /obj/item/gun/ballistic/sol_gauss/rutli(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
+			new /obj/item/ammo_box/amagpellet_claris(loc)
 
 // rare drop pool
 /obj/structure/rusted_gun_safe/proc/drop_rare()
-	var/roll = rand(1,50)
+	var/roll = rand(1,55)
 	switch(roll)
 		if(1 to 5)
 			// invictus
@@ -801,8 +847,8 @@
 			new /obj/item/ammo_box/magazine/cm40_762_40_box(loc)
 		if(21 to 25)
 			// hydra SAW
-			new /obj/item/gun/ballistic/automatic/assault/hydra/lmg/extended(loc)
-			new /obj/item/ammo_box/magazine/m556_42_hydra/extended(loc)
+			new /obj/item/gun/ballistic/automatic/hmg/python(loc)
+			new /obj/item/ammo_box/magazine/python_box(loc)
 		if(26 to 30)
 			// VG-A5
 			new /obj/item/gun/energy/kalix/pgf/nock(loc)
@@ -818,13 +864,17 @@
 			new /obj/item/stock_parts/cell/gun/large(loc)
 		if(41 to 45)
 			// atelier
-			new /obj/item/gun/ballistic/automatic/powered/gauss/rail_cannon(loc)
+			new /obj/item/gun/ballistic/sol_gauss/rail_cannon(loc)
 			new /obj/item/storage/box/ammo/ferrorods(loc)
 		if(46 to 50)
 			// opportunist
 			new /obj/item/gun/energy/cybersun/lorentz/opportunist(loc)
 			new /obj/item/stock_parts/cell/gun/cybersun(loc)
-
+		if(51 to 55)
+			// swiss cheese
+			new /obj/item/gun/ballistic/automatic/assault/swiss_cheese(loc)
+			new /obj/item/ammo_box/magazine/swiss
+			new /obj/item/ammo_box/magazine/swiss
 
 // weird drop pool
 /obj/structure/rusted_gun_safe/proc/drop_weird()

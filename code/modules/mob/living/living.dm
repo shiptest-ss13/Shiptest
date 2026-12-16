@@ -352,8 +352,8 @@
 		set_pull_offsets(M, state)
 	else
 		// We already know it's an object since it's not a mob so no need to typecheck
-		var/obj/O = AM
-		if (O.density || O.drag_slowdown)
+		var/obj/pulled_obj = AM
+		if (!iscarbon(src) && (pulled_obj.density || pulled_obj.drag_slowdown)) // carbons face what they drag while moving instead
 			face_mouse = FALSE
 
 //mob verbs are a lot faster than object verbs
@@ -373,7 +373,7 @@
 	..()
 	update_pull_movespeed()
 	update_pull_hud_icon()
-	if(a_intent == INTENT_HARM)
+	if(a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		face_mouse = TRUE
 
 /mob/living/verb/stop_pulling1()
@@ -383,7 +383,7 @@
 
 //same as above
 /mob/living/pointed(atom/A as mob|obj|turf in view(client.view, src))
-	if(incapacitated())
+	if(is_incapacitated())
 		return FALSE
 
 	return ..()
@@ -405,7 +405,7 @@
 		to_chat(src, span_notice("You have given up life and succumbed to death."))
 	death()
 
-/mob/living/incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, ignore_stasis = FALSE)
+/mob/living/is_incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, ignore_stasis = FALSE)
 	if(HAS_TRAIT(src, TRAIT_INCAPACITATED) || (!ignore_restraints && (HAS_TRAIT(src, TRAIT_RESTRAINED) || (!ignore_grab && pulledby && pulledby.grab_state >= GRAB_AGGRESSIVE))) || (!ignore_stasis && IS_IN_STASIS(src)))
 		return TRUE
 
@@ -522,6 +522,8 @@
 		layer = LYING_MOB_LAYER //so mob lying always appear behind standing mobs
 	ADD_TRAIT(src, TRAIT_PULL_BLOCKED, LYING_DOWN_TRAIT)
 	density = FALSE // We lose density and stop bumping passable dense things.
+	if(HAS_TRAIT(src, TRAIT_FLIP_ON_LYING))
+		set_flipped(TRUE)
 	if(HAS_TRAIT(src, TRAIT_FLOORED) && !(dir & (NORTH|SOUTH)))
 		setDir(pick(NORTH, SOUTH)) // We are and look helpless.
 	if(rotate_on_lying)
@@ -534,6 +536,8 @@
 		layer = initial(layer)
 	density = initial(density) // We were prone before, so we become dense and things can bump into us again.
 	REMOVE_TRAIT(src, TRAIT_PULL_BLOCKED, LYING_DOWN_TRAIT)
+	if(HAS_TRAIT(src, TRAIT_FLIP_ON_LYING))
+		set_flipped(FALSE)
 	remove_offsets(LYING_DOWN_TRAIT)
 
 
@@ -717,7 +721,7 @@
 		if(mind)
 			for(var/S in mind.spell_list)
 				var/obj/effect/proc_holder/spell/spell = S
-				spell.updateButtonIcon()
+				spell.UpdateButtons()
 		if(excess_healing)
 			INVOKE_ASYNC(src, PROC_REF(emote), "gasp")
 			log_combat(src, src, "revived")
@@ -812,7 +816,8 @@
 
 /mob/living/Move(atom/newloc, direct, glide_size_override)
 	if(lying_angle != 0)
-		lying_angle_on_movement(direct)
+		if(!HAS_TRAIT(src, TRAIT_FLIP_ON_LYING))
+			lying_angle_on_movement(direct)
 	if (buckled && buckled.loc != newloc) //not updating position
 		if (!buckled.anchored)
 			return buckled.Move(newloc, direct, glide_size)
@@ -834,8 +839,11 @@
 			var/mob/living/L = pulledby
 			L.set_pull_offsets(src, pulledby.grab_state)
 
-	if(active_storage && !(CanReach(active_storage.parent,view_only = TRUE)))
-		active_storage.close(src)
+	if(active_storage)
+		if(!CanReach(active_storage.parent, view_only = TRUE))
+			active_storage.close(src)
+		else
+			active_storage.update_open_slowdown(src)
 
 	if(body_position == LYING_DOWN && !buckled && prob(getBruteLoss()*200/maxHealth))
 		makeTrail(newloc, T, old_direction)
@@ -937,7 +945,7 @@
 		..(pressure_difference, direction, pressure_resistance_prob_delta)
 
 /mob/living/can_resist()
-	return !((next_move > world.time) || incapacitated(ignore_restraints = TRUE, ignore_stasis = TRUE))
+	return !((next_move > world.time) || is_incapacitated(ignore_restraints = TRUE, ignore_stasis = TRUE))
 
 /mob/living/verb/resist()
 	set name = "Resist"
@@ -1010,8 +1018,7 @@
 /mob/living/proc/resist_restraints()
 	return
 
-/mob/living/proc/get_visible_name()
-	return name
+
 
 /mob/living/update_gravity(has_gravity)
 	. = ..()
@@ -1166,7 +1173,7 @@
 	return
 
 /mob/living/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
-	if(incapacitated())
+	if(is_incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))
 		return FALSE
 	if(be_close && !in_range(M, src))
@@ -1233,6 +1240,10 @@
 
 /mob/living/proc/fakefire()
 	return
+
+/// Whether being chilled down to floor_temperature would hurt us
+/mob/living/proc/hurt_by_chill(floor_temperature)
+	return TRUE
 
 /mob/living/proc/unfry_mob() //Callback proc to tone down spam from multiple sizzling frying oil dipping.
 	REMOVE_TRAIT(src, TRAIT_OIL_FRIED, "cooking_oil_react")
@@ -1462,8 +1473,8 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 	L.put_in_hands(holder)
 
 /mob/living/proc/set_name()
-	numba = rand(1, 1000)
-	name = "[name] ([numba])"
+	mob_id = rand(1, 1000)
+	name = "[name] ([mob_id])"
 	real_name = name
 
 /mob/living/proc/mob_try_pickup(mob/living/user)
@@ -1611,6 +1622,18 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 		update_transform()
 		lying_prev = lying_angle
 
+/**
+* Flips a mob over by mirroring their sprite upside-down, for species that look funny if you rotate them 90 degrees for lying down.
+*
+* arguments:
+* * new_flipped (bool) The new flipped state for the mob, either true or false
+ */
+/mob/living/proc/set_flipped(new_flipped)
+	if(new_flipped == flipped)
+		return
+	. = new_flipped
+	flipped = new_flipped
+	update_transform(do_flip = TRUE)
 
 /**
  * add_body_temperature_change Adds modifications to the body temperature
@@ -1663,7 +1686,7 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 
 ///Checks if the user is incapacitated or on cooldown.
 /mob/living/proc/can_look_up()
-	return !(incapacitated(ignore_restraints = TRUE))
+	return !(is_incapacitated(ignore_restraints = TRUE))
 
 /**
  * look_up Changes the perspective of the mob to any openspace turf above the mob
@@ -1834,7 +1857,8 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 			else // Forcing to a lying position.
 				ADD_TRAIT(src, TRAIT_FLOORED, BUCKLED_TRAIT)
 				set_body_position(LYING_DOWN)
-				set_lying_angle(buckled.buckle_lying)
+				if(!HAS_TRAIT(src, TRAIT_FLIP_ON_LYING))
+					set_lying_angle(buckled.buckle_lying)
 	else
 		//REMOVE_TRAIT(src, TRAIT_IMMOBILIZED, BUCKLED_TRAIT)      // WS Edit - Can use buttons in chairs again
 		REMOVE_TRAIT(src, TRAIT_FLOORED, BUCKLED_TRAIT)
@@ -1950,6 +1974,9 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 	. = body_position
 	body_position = new_value
 	SEND_SIGNAL(src, COMSIG_LIVING_SET_BODY_POSITION, new_value, .)
+	if(isliving(pulledby))
+		var/mob/living/puller = pulledby
+		puller.update_pull_movespeed() // update puller pullspeed if pullee position changes
 	if(new_value == LYING_DOWN) // From standing to lying down.
 		if(has_gravity() && m_intent != MOVE_INTENT_WALK)
 			playsound(src, "bodyfall", 50, TRUE) // Will play the falling sound if not walking
@@ -1962,7 +1989,7 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 /// Proc to append behavior to the condition of being floored. Called when the condition starts.
 /mob/living/proc/on_floored_start()
 	if(body_position == STANDING_UP) //force them on the ground
-		set_lying_angle(pick(90, 270))
+		set_lying_angle()
 		set_body_position(LYING_DOWN)
 		on_fall()
 

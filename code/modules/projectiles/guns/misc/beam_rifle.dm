@@ -32,10 +32,13 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/large
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/large,
+		/obj/item/stock_parts/cell/gun/large/empty,
 	)
 	gun_firemodes = list(FIREMODE_AIMED)
 	default_firemode = FIREMODE_AIMED
 	var/delay = 25
+
+	autowiki_hidden = TRUE
 
 /obj/item/gun/energy/beam_rifle/debug
 	autowiki_hidden = TRUE //not obtainable afaik

@@ -365,6 +365,8 @@ SUBSYSTEM_DEF(air)
 	while(border.len)
 		var/obj/machinery/atmospherics/borderline = border[border.len]
 		border.len--
+		if(QDELETED(borderline))
+			continue
 
 		var/list/result = borderline.pipeline_expansion(net)
 		if(!length(result))

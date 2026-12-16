@@ -70,6 +70,8 @@
 /obj/effect/decal/cleanable/dirt/Initialize()
 	. = ..()
 	var/turf/T = get_turf(src)
+	if(!T)
+		return
 	if(T.tiled_dirt)
 		smoothing_flags = SMOOTH_BITMASK
 		QUEUE_SMOOTH(src)
@@ -244,6 +246,12 @@
 /obj/effect/decal/cleanable/wrapping
 	name = "wrapping shreds"
 	desc = "Torn pieces of cardboard and paper, left over from a package."
+	icon = 'icons/obj/objects.dmi'
+	icon_state = "paper_shreds"
+
+/obj/effect/decal/cleanable/paper
+	name = "paper shreds"
+	desc = "Torn pieces of paper."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "paper_shreds"
 

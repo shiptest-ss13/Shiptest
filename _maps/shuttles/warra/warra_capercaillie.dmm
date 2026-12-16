@@ -395,7 +395,7 @@
 "ds" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
 /obj/effect/turf_decal/corner/transparent/white/mono,
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0;
 	anchored = 1;
 	name = "medical locker";
@@ -721,10 +721,10 @@
 /obj/item/storage/backpack/security,
 /obj/item/storage/backpack/satchel/sec,
 /obj/item/storage/backpack/messenger/sec,
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant/security{
 	pixel_x = -4
 	},
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant/security{
 	pixel_x = 4
 	},
 /obj/item/clothing/under/warra/security{
@@ -1572,7 +1572,7 @@
 "mk" = (
 /obj/effect/turf_decal/corner/opaque/vired/full,
 /obj/effect/turf_decal/industrial/outline,
-/obj/structure/closet/secure_closet/armory2{
+/obj/structure/closet/secure_closet/armory{
 	anchored = 1;
 	populate = 0;
 	name = "ammunition locker";
@@ -2354,7 +2354,7 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
-/obj/machinery/fax/warra,
+/obj/machinery/fax/tricorp,
 /obj/machinery/airalarm/directional/west,
 /obj/machinery/light/small/directional/south,
 /obj/effect/decal/cleanable/dirt,
@@ -3787,7 +3787,7 @@
 	pixel_y = 8
 	},
 /obj/item/storage/belt/janitor,
-/obj/item/clothing/under/warra/janitor,
+/obj/item/clothing/under/warra/assistant/janitor,
 /obj/item/clothing/gloves/color/black{
 	pixel_y = -10
 	},

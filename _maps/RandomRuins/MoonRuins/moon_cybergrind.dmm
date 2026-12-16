@@ -12,7 +12,7 @@
 /obj/effect/decal/cleanable/robot_debris,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/pistol_steel,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "ac" = (
 /obj/effect/turf_decal/box/white,
@@ -108,7 +108,7 @@
 	pixel_x = -5;
 	pixel_y = 6
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "ag" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -120,7 +120,7 @@
 	icon_state = "xtracks";
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ai" = (
 /obj/structure/table/chem,
@@ -128,7 +128,7 @@
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "an" = (
 /obj/effect/turf_decal/corner/opaque/black{
@@ -172,7 +172,7 @@
 "aw" = (
 /obj/effect/turf_decal/siding/wood/walnut,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "ax" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
@@ -187,7 +187,7 @@
 /obj/machinery/light/directional/west{
 	light_on = 0
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "aC" = (
 /turf/open/floor/grass{
@@ -257,7 +257,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "aO" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -296,7 +296,7 @@
 "aU" = (
 /obj/structure/table/glass,
 /obj/machinery/computer/security/telescreen/entertainment/wall/beige/directional/west,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "aY" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -453,7 +453,7 @@
 	pixel_x = 0;
 	pixel_y = 8
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "bz" = (
 /obj/effect/turf_decal/corner/opaque/white/half,
@@ -486,9 +486,7 @@
 /area/ruin/moon/cybergrind/lab)
 "bD" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/simple_animal/hostile/viscerator{
-	faction = list("hostile")
-	},
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/cybergrind/northhallway)
 "bE" = (
@@ -548,7 +546,7 @@
 /obj/item/ammo_casing/spent/pistol_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/slug/buck,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "ce" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/bordercorner,
@@ -571,7 +569,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "cj" = (
 /obj/machinery/door/airlock/external{
@@ -616,12 +614,17 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
 	},
-/obj/item/ammo_box/magazine/m57_39_asp,
-/obj/item/ammo_box/magazine/m57_39_asp,
-/obj/item/ammo_box/magazine/m57_39_asp,
-/obj/item/storage/toolbox/ammo/c556,
-/obj/item/storage/toolbox/ammo/c57,
-/obj/item/storage/toolbox/ammo/frag,
+/obj/item/storage/box/ammo/c320,
+/obj/item/storage/box/ammo/c320,
+/obj/item/stock_parts/cell/gun/cybersun,
+/obj/item/stock_parts/cell/gun/cybersun,
+/obj/item/stock_parts/cell/gun/cybersun,
+/obj/item/grenade/lorentz,
+/obj/item/grenade/lorentz,
+/obj/item/grenade/lorentz,
+/obj/item/grenade/lorentz,
+/obj/item/storage/box/ammo/c215,
+/obj/item/storage/box/ammo/c215,
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/cybergrind/secdorm)
 "cs" = (
@@ -671,7 +674,7 @@
 /obj/machinery/modular_computer/console/preset/civilian{
 	dir = 1
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "cH" = (
 /obj/machinery/door/airlock{
@@ -750,7 +753,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "0-2"
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -930,7 +933,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "dq" = (
 /obj/effect/turf_decal/corner/opaque/white/three_quarters{
@@ -954,7 +957,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "dv" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -981,7 +984,7 @@
 /obj/effect/turf_decal/trimline/opaque/syndiered/line{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/white,
@@ -1023,7 +1026,7 @@
 	},
 /obj/machinery/light/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "dG" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -1053,7 +1056,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "dM" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -1110,10 +1113,10 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
-/obj/item/gun/ballistic/automatic/pistol/asp/no_mag,
 /obj/machinery/light/directional/west{
 	light_on = 0
 	},
+/obj/item/gun/energy/cybersun/lorentz/opportunist,
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/cybergrind/secdorm)
 "dT" = (
@@ -1210,7 +1213,7 @@
 	pixel_x = -5;
 	pixel_y = 3
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "eo" = (
 /obj/structure/platform/ship_three/corner{
@@ -1237,7 +1240,6 @@
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
 	dir = 8
 	},
-/obj/item/ammo_box/magazine/m556_42_hydra/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/hangar)
 "eu" = (
@@ -1301,7 +1303,7 @@
 	icon_state = "gib5-old";
 	dir = 1
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "eP" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -1340,7 +1342,7 @@
 /obj/item/ammo_casing/spent/pistol_steel,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "eT" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -1350,6 +1352,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/moon/cybergrind/hangar)
 "eW" = (
@@ -1363,7 +1366,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "eY" = (
 /obj/effect/decal/cleanable/blood/old,
@@ -1483,7 +1486,7 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/centralhallway)
 "fo" = (
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "fp" = (
 /obj/effect/turf_decal/corner/opaque/white/half,
@@ -1511,7 +1514,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "fs" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -1557,7 +1560,7 @@
 	pixel_y = -2
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "fB" = (
 /obj/effect/decal/cleanable/blood/squirt,
@@ -1565,7 +1568,7 @@
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/slug/buck,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "fC" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -1657,7 +1660,7 @@
 	name = "Mr. Duffel";
 	pixel_x = 11
 	},
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "fN" = (
 /obj/item/ammo_casing/spent/rifle_steel,
@@ -1698,7 +1701,7 @@
 	pixel_x = 32;
 	pixel_y = 0
 	},
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "fS" = (
 /obj/effect/turf_decal/atmos/air,
@@ -1784,7 +1787,7 @@
 	},
 /obj/effect/decal/cleanable/blood/old,
 /obj/machinery/firealarm/directional/west,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "gd" = (
 /obj/effect/turf_decal/industrial/warning/corner{
@@ -1811,7 +1814,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "gp" = (
 /obj/effect/turf_decal/corner/opaque/white/three_quarters,
@@ -1840,7 +1843,7 @@
 	pixel_x = -1;
 	pixel_y = 3
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "gs" = (
 /obj/machinery/door/airlock/command{
@@ -1917,9 +1920,10 @@
 	},
 /obj/effect/decal/cleanable/robot_debris,
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
 /turf/open/floor/plating,
 /area/ruin/moon/cybergrind/northhallway)
 "gy" = (
@@ -1963,15 +1967,15 @@
 /obj/machinery/light/directional/north{
 	light_on = 0
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "gG" = (
 /obj/effect/turf_decal/siding/wood/walnut,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "gJ" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -1987,7 +1991,7 @@
 /obj/item/ammo_casing/spent/pistol_steel,
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "gK" = (
 /obj/structure/cable/cyan{
@@ -2077,9 +2081,9 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/observatory)
 "gW" = (
-/obj/machinery/porta_turret/ruin/hardliners{
-	faction = list("hostile");
-	dir = 8
+/obj/machinery/porta_turret/ruin/cybersun{
+	dir = 4;
+	faction = list("hostile")
 	},
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/moon/cybergrind/decontam)
@@ -2362,7 +2366,7 @@
 	pixel_x = 16;
 	pixel_y = 1
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "hN" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -2403,7 +2407,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "hX" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -2450,11 +2454,11 @@
 	dir = 8
 	},
 /obj/machinery/airalarm/directional/east,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "ic" = (
 /obj/machinery/modular_computer/console/preset/civilian,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "ih" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
@@ -2486,6 +2490,7 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/medbay)
 "in" = (
+/obj/item/ammo_box/magazine/cs_gauss/pistol/empty,
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/cybergrind/simdomeengi)
 "io" = (
@@ -2775,7 +2780,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/blood/squirt{
@@ -2817,7 +2822,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "jn" = (
 /obj/effect/decal/cleanable/blood/tracks{
@@ -2828,7 +2833,6 @@
 	color = "#FFFFFF"
 	},
 /obj/machinery/door/firedoor/heavy,
-/mob/living/simple_animal/hostile/automated/hopper/coalition,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/northhallway)
 "jo" = (
@@ -2866,7 +2870,7 @@
 /obj/effect/turf_decal/siding/wood/mahogany{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "jv" = (
 /obj/machinery/door/airlock/external{
@@ -2942,7 +2946,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/dark,
@@ -3143,7 +3147,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ki" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
@@ -3185,7 +3189,7 @@
 "ko" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
 /obj/effect/turf_decal/trimline/opaque/syndiered/line,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3216,7 +3220,7 @@
 /obj/machinery/light/directional/east{
 	light_on = 0
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ku" = (
 /obj/structure/cable/cyan{
@@ -3260,7 +3264,7 @@
 	dir = 8
 	},
 /obj/machinery/airalarm/directional/south,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "kC" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -3352,12 +3356,12 @@
 	pixel_x = 0;
 	pixel_y = 7
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ld" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/item/stack/ore/salvage/scrapmetal,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "le" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
@@ -3496,7 +3500,7 @@
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/blood/squirt{
@@ -3516,7 +3520,7 @@
 /area/ruin/moon/cybergrind/cargo)
 "lJ" = (
 /obj/item/ammo_casing/spent/rifle_steel,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "lL" = (
 /obj/machinery/door/airlock/public{
@@ -3530,7 +3534,7 @@
 /area/ruin/moon/cybergrind/hangar)
 "lM" = (
 /obj/structure/aquarium/prefilled,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "lO" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -3582,10 +3586,10 @@
 	},
 /obj/machinery/computer/security/telescreen/entertainment/wall/beige/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "ma" = (
-/obj/item/ammo_box/magazine/m10mm_ringneck/empty,
+/obj/item/ammo_box/magazine/cs_gauss/pistol/empty,
 /turf/open/floor/plating/asteroid/desert,
 /area/ruin/moon/cybergrind/terrarium/simdome)
 "md" = (
@@ -3612,7 +3616,7 @@
 /obj/machinery/modular_computer/console/preset/command{
 	dir = 8
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "mf" = (
 /obj/effect/turf_decal/corner/opaque/white/half,
@@ -3639,9 +3643,9 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/item/ammo_box/magazine/m22lr_himehabu/empty,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/obj/item/stock_parts/cell/gun/cybersun/mini/empty,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "mm" = (
 /obj/structure/flora/rock/pile,
@@ -3702,7 +3706,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "mE" = (
 /obj/effect/turf_decal/corner/opaque/black/three_quarters{
@@ -3828,7 +3832,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "nf" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -3838,7 +3842,7 @@
 	pixel_x = 0;
 	pixel_y = 7
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ng" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -3897,11 +3901,12 @@
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/ammo_box/magazine/cs_gauss/pistol/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/centralhallway)
 "no" = (
@@ -4063,7 +4068,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "nK" = (
 /obj/structure/reagent_dispensers/fueltank,
@@ -4130,7 +4135,7 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /obj/effect/mob_spawn/human/corpse/cybersun/director,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "nR" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -4156,7 +4161,7 @@
 	color = "#FFFFFF"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/porta_turret/ruin/hardliners/heavy{
+/obj/machinery/porta_turret/ruin/cybersun/heavy{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -4186,7 +4191,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "od" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -4284,7 +4289,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "oB" = (
 /obj/structure/dresser,
@@ -4310,7 +4315,7 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/firealarm/directional/south,
-/turf/open/floor/suns/hatch/ebony,
+/turf/open/floor/fancy/hatch/ebony,
 /area/ruin/moon/cybergrind/directors)
 "oJ" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/end{
@@ -4404,7 +4409,7 @@
 "oV" = (
 /obj/structure/chair/office/light,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "oX" = (
 /obj/effect/turf_decal/corner/opaque/black{
@@ -4502,7 +4507,7 @@
 "pi" = (
 /obj/effect/decal/cleanable/glass,
 /obj/item/shard,
-/obj/item/gun/ballistic/automatic/assault/hydra/dmr/no_mag,
+/obj/item/gun/ballistic/cs_gauss/vector/no_mag,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/aicore)
 "pl" = (
@@ -4553,7 +4558,7 @@
 /area/ruin/moon/cybergrind/northhallway)
 "pt" = (
 /obj/structure/dresser/wall/directional/east,
-/turf/open/floor/suns/hatch/ebony,
+/turf/open/floor/fancy/hatch/ebony,
 /area/ruin/moon/cybergrind/directors)
 "pu" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -4601,7 +4606,7 @@
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "pE" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -4645,6 +4650,13 @@
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/moon/cybergrind/secdorm)
+"pH" = (
+/obj/effect/turf_decal/corner/opaque/black{
+	dir = 9
+	},
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
+/turf/open/floor/plasteel/tech,
+/area/ruin/moon/cybergrind/simdomeengi)
 "pJ" = (
 /obj/effect/turf_decal/siding/wood/corner/walnut{
 	dir = 8
@@ -4659,7 +4671,7 @@
 	dir = 10
 	},
 /obj/machinery/firealarm/directional/east,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "pK" = (
 /obj/machinery/advanced_airlock_controller/directional/north,
@@ -4704,7 +4716,7 @@
 	icon_state = "plate_shard4"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "pO" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
@@ -4714,7 +4726,7 @@
 "pQ" = (
 /obj/structure/table/reinforced,
 /obj/item/documents/syndicate/cybersun,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "pT" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -4791,7 +4803,7 @@
 /obj/item/ammo_casing/spent/pistol_steel,
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "qh" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -4800,7 +4812,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "qm" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -4978,7 +4990,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "ri" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -5011,7 +5023,7 @@
 	pixel_x = -6;
 	pixel_y = 9
 	},
-/turf/open/floor/plasteel/mono/white/beachplanet/lit,
+/turf/open/floor/plasteel/mono/white/beachplanet,
 /area/ruin/moon/cybergrind/lab)
 "rn" = (
 /obj/machinery/power/apc/auto_name/directional/west,
@@ -5106,7 +5118,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/cybergrind/cargo)
 "rS" = (
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "rT" = (
 /obj/effect/turf_decal/corner/opaque/white/full,
@@ -5344,7 +5356,7 @@
 	pixel_x = -7;
 	pixel_y = 1
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "sC" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -5362,7 +5374,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "sD" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -5386,7 +5398,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "sL" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -5396,7 +5408,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "sN" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/end{
@@ -5428,12 +5440,12 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "sP" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/machinery/light/directional/south,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "sU" = (
 /obj/structure/platform/ship_three/corner{
@@ -5702,7 +5714,7 @@
 /obj/effect/decal/cleanable/blood/gibs{
 	icon_state = "floor4-old"
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "tT" = (
 /obj/machinery/door/firedoor/heavy,
@@ -5731,7 +5743,7 @@
 /obj/machinery/modular_computer/console/preset/civilian{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "ub" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -5742,7 +5754,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "uf" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/end{
@@ -5885,7 +5897,7 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "uB" = (
 /obj/effect/decal/cleanable/glass,
@@ -5893,7 +5905,7 @@
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
-/obj/item/ammo_box/magazine/m556_42_hydra/empty,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/aicore)
 "uC" = (
@@ -6001,9 +6013,9 @@
 	color = "#FFFFFF"
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/porta_turret/ruin/hardliners{
-	faction = list("hostile");
-	dir = 4
+/obj/machinery/porta_turret/ruin/cybersun{
+	dir = 4;
+	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/reception)
@@ -6267,7 +6279,7 @@
 	pixel_x = -5;
 	pixel_y = 6
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/atrium)
 "vC" = (
 /obj/effect/turf_decal/corner/opaque/black{
@@ -6278,7 +6290,6 @@
 	icon_state = "0-8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/simple_animal/hostile/automated/agrav/cybersun,
 /turf/open/floor/plasteel/tech,
 /area/ruin/moon/cybergrind/simdomeengi)
 "vF" = (
@@ -6289,7 +6300,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "vI" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
@@ -6303,7 +6314,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "vM" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -6417,7 +6428,7 @@
 	pixel_x = -31;
 	pixel_y = 0
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "wf" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -6650,7 +6661,7 @@
 	icon_state = "plate_shard2"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "wP" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/line{
@@ -6702,7 +6713,7 @@
 	},
 /mob/living/simple_animal/hostile/human/shell,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "xa" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
@@ -6786,7 +6797,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "xm" = (
 /obj/structure/filingcabinet/double{
@@ -6797,7 +6808,7 @@
 	},
 /obj/item/folder/syndicate,
 /obj/item/folder/red,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "xn" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -6874,7 +6885,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "xG" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -7020,7 +7031,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 5
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "yt" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -7165,7 +7176,7 @@
 /obj/effect/turf_decal/trimline/opaque/syndiered/corner{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -7217,7 +7228,7 @@
 /obj/effect/decal/cleanable/blood/gibs{
 	icon_state = "floor3-old"
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "za" = (
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -7400,7 +7411,6 @@
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 1
 	},
-/obj/item/ammo_box/magazine/m556_42_hydra/empty,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -7465,6 +7475,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood/old,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/moon/cybergrind/observatory)
 "Ak" = (
@@ -7642,7 +7653,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 5
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "AP" = (
 /obj/machinery/power/terminal,
@@ -7669,7 +7680,7 @@
 /obj/effect/turf_decal/industrial/warning/fulltile{
 	color = "#FFFFFF"
 	},
-/obj/machinery/porta_turret/ruin/hardliners{
+/obj/machinery/porta_turret/ruin/cybersun/seeker{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -7821,7 +7832,7 @@
 	pixel_x = 32;
 	pixel_y = 0
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "BI" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -7937,7 +7948,7 @@
 /area/overmap_encounter/planetoid/moon/explored)
 "Cb" = (
 /obj/structure/table/reinforced,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Cd" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/line,
@@ -7976,7 +7987,7 @@
 /area/ruin/moon/cybergrind/secdorm)
 "Ch" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/blood/squirt,
@@ -8030,7 +8041,7 @@
 	},
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "Co" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -8052,7 +8063,7 @@
 /obj/machinery/modular_computer/console/preset/civilian{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Ct" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -8150,7 +8161,7 @@
 /area/ruin/moon/cybergrind/reception)
 "CH" = (
 /obj/structure/chair/bench/blue/directional/south,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "CK" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -8329,7 +8340,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "DN" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -8397,7 +8408,7 @@
 	dir = 5
 	},
 /obj/machinery/firealarm/directional/west,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "DW" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -8422,7 +8433,7 @@
 /area/ruin/moon/cybergrind/reception)
 "DZ" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
@@ -8497,7 +8508,7 @@
 	pixel_x = -32;
 	pixel_y = 0
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Et" = (
 /obj/structure/railing/thick{
@@ -8525,7 +8536,7 @@
 /area/ruin/moon/cybergrind/hangar)
 "Eu" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Ez" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -8659,14 +8670,14 @@
 	pixel_x = -12;
 	pixel_y = -3
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "EN" = (
 /obj/effect/decal/cleanable/blood/squirt,
 /obj/item/ammo_casing/spent/pistol_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "EP" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -8915,6 +8926,7 @@
 /obj/effect/decal/cleanable/blood/squirt{
 	dir = 9
 	},
+/obj/item/ammo_box/magazine/cs_gauss/rifle,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/aicore)
 "FZ" = (
@@ -8979,7 +8991,7 @@
 /area/ruin/moon/cybergrind/dormitory)
 "Gj" = (
 /obj/structure/fluff/hedge,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "Gl" = (
 /obj/effect/decal/cleanable/blood/old{
@@ -9128,6 +9140,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/medbay)
 "GO" = (
@@ -9142,7 +9155,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "GP" = (
 /obj/structure/table,
@@ -9154,7 +9167,7 @@
 	pixel_y = 2;
 	pixel_x = -5
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "GQ" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/bordercorner{
@@ -9288,7 +9301,7 @@
 "Hn" = (
 /obj/structure/table/glass,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "Hq" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -9328,7 +9341,7 @@
 "Hz" = (
 /obj/structure/table/glass,
 /obj/machinery/computer/security/telescreen/entertainment/wall/beige/directional/east,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "HB" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -9397,7 +9410,7 @@
 "HS" = (
 /obj/structure/table,
 /obj/machinery/light/directional/south,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "HV" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -9480,7 +9493,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 6
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Io" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -9548,7 +9561,7 @@
 /obj/structure/chair/stool{
 	dir = 8
 	},
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "IB" = (
 /obj/structure/cable/cyan{
@@ -9583,7 +9596,7 @@
 	light_on = 0
 	},
 /mob/living/simple_animal/hostile/human/shell,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "II" = (
 /obj/structure/cable/cyan{
@@ -9660,7 +9673,7 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/firealarm/directional/north,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Ja" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
@@ -9681,7 +9694,7 @@
 /obj/effect/decal/cleanable/blood/gibs{
 	icon_state = "floor4-old"
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Jc" = (
 /obj/effect/turf_decal/siding/wood/corner/mahogany,
@@ -9694,7 +9707,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Jd" = (
 /obj/structure/cable/cyan{
@@ -9761,7 +9774,7 @@
 	pixel_x = 0;
 	pixel_y = 32
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Jr" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -9829,7 +9842,7 @@
 /obj/structure/table/glass,
 /obj/item/reagent_containers/food/drinks/coffee/large,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "JN" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -9864,7 +9877,7 @@
 	dir = 9
 	},
 /obj/machinery/firealarm/directional/north,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "JQ" = (
 /obj/machinery/door/airlock/research{
@@ -9912,7 +9925,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Kb" = (
 /obj/machinery/atmospherics/components/binary/dp_vent_pump/high_volume/layer2{
@@ -9988,7 +10001,7 @@
 	pixel_y = -9;
 	pixel_x = -11
 	},
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Ki" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -10005,7 +10018,7 @@
 /area/ruin/moon/cybergrind/atrium)
 "Kj" = (
 /obj/structure/table/glass,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "Kk" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -10138,7 +10151,7 @@
 /obj/structure/chair/office/light{
 	dir = 1
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "KO" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -10176,7 +10189,7 @@
 "KT" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/structure/table/glass,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "KU" = (
 /mob/living/simple_animal/hostile/human/shell,
@@ -10200,7 +10213,7 @@
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden{
 	dir = 10
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -10211,7 +10224,7 @@
 /obj/machinery/light/directional/north{
 	light_on = 0
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "Lb" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border,
@@ -10311,7 +10324,7 @@
 	},
 /obj/machinery/light/directional/south,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/ebony,
+/turf/open/floor/fancy/hatch/ebony,
 /area/ruin/moon/cybergrind/directors)
 "Lr" = (
 /obj/structure/platform/ship_three{
@@ -10402,7 +10415,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "LF" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -10490,7 +10503,7 @@
 /obj/structure/table/glass,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "LT" = (
 /obj/effect/turf_decal/corner/opaque/white/half,
@@ -10517,7 +10530,7 @@
 "Mi" = (
 /obj/structure/table/chem,
 /obj/machinery/airalarm/directional/south,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "Mj" = (
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -10531,12 +10544,12 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
-/obj/item/ammo_box/magazine/m556_42_hydra/empty,
 /obj/effect/decal/cleanable/blood/tracks{
 	icon_state = "xttrails_1";
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/decontam)
 "Mn" = (
@@ -10568,7 +10581,7 @@
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line{
 	dir = 10
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -10584,26 +10597,26 @@
 	icon_state = "1-8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Mv" = (
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Mx" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /mob/living/simple_animal/hostile/human/shell,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "MB" = (
 /obj/structure/chair/stool{
 	dir = 1
 	},
 /mob/living/simple_animal/hostile/human/shell,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "MC" = (
 /obj/effect/turf_decal/corner/opaque/white/three_quarters,
@@ -10634,13 +10647,13 @@
 /obj/machinery/light/directional/west{
 	light_on = 0
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "MF" = (
 /obj/structure/chair/stool{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "MJ" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -10717,6 +10730,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/centralhallway)
 "Nc" = (
@@ -10753,7 +10767,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Nh" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -10858,8 +10872,8 @@
 /obj/effect/turf_decal/siding/wood/bamboo{
 	dir = 6
 	},
-/obj/item/gun/ballistic/automatic/pistol/himehabu/no_mag,
-/turf/open/floor/suns/hatch/bamboo,
+/obj/item/gun/energy/cybersun/troubleshooter/empty_cell,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "NC" = (
 /obj/effect/turf_decal/corner/opaque/black{
@@ -10939,7 +10953,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "NR" = (
 /obj/structure/closet/secure_closet/cabinet{
@@ -10988,7 +11002,7 @@
 	pixel_y = 10
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "NS" = (
 /obj/effect/mob_spawn/human/corpse/cybersun/dev,
@@ -11032,7 +11046,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/airalarm/directional/north,
-/turf/open/floor/suns/hatch/ebony,
+/turf/open/floor/fancy/hatch/ebony,
 /area/ruin/moon/cybergrind/directors)
 "NZ" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -11046,7 +11060,7 @@
 "Oa" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/airalarm/directional/west,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Oc" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/end{
@@ -11127,11 +11141,11 @@
 	pixel_y = -3
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "Of" = (
 /obj/structure/table/chem,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/atrium)
 "Oh" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -11237,7 +11251,7 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/firealarm/directional/east,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "OC" = (
 /obj/structure/flora/rock,
@@ -11334,7 +11348,7 @@
 /obj/machinery/light/directional/east{
 	light_on = 0
 	},
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "OW" = (
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -11355,7 +11369,7 @@
 	},
 /obj/effect/turf_decal/siding/wood/corner/mahogany,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Pc" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/line{
@@ -11399,12 +11413,12 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 10
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "Pf" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Pi" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -11435,7 +11449,7 @@
 /area/ruin/moon/cybergrind/medbay)
 "Pn" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/bordercorner,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -11447,7 +11461,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/tech,
@@ -11459,7 +11473,7 @@
 "Pq" = (
 /obj/structure/table/glass,
 /obj/item/reagent_containers/food/drinks/coffee/large,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "Pr" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/warning{
@@ -11527,7 +11541,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "PI" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -11555,7 +11569,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/dormitory)
 "PN" = (
 /obj/effect/decal/cleanable/blood/old,
@@ -11640,7 +11654,7 @@
 	dir = 8
 	},
 /obj/machinery/firealarm/directional/north,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "PY" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -11674,7 +11688,7 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/firealarm/directional/west,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Qc" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -11703,7 +11717,7 @@
 /obj/item/ammo_casing/spent/slug/buck,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "Qi" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -11732,7 +11746,7 @@
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/slug/buck,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "Qm" = (
 /obj/effect/turf_decal/corner/transparent/cybersunteal/border{
@@ -11760,7 +11774,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/mahogany,
+/turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/moon/cybergrind/directors)
 "Qr" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -11775,7 +11789,7 @@
 /obj/machinery/griddle{
 	name = "Ms. Flat Top"
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/atrium)
 "Qt" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -11916,7 +11930,7 @@
 /obj/item/storage/bag/tray{
 	pixel_y = 5
 	},
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "QT" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -12019,7 +12033,7 @@
 /area/ruin/moon/cybergrind/observatory)
 "Ro" = (
 /obj/structure/fluff/hedge,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Rp" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -12048,7 +12062,7 @@
 	pixel_x = 0;
 	pixel_y = 7
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Ru" = (
 /turf/open/floor/plasteel/stairs{
@@ -12196,7 +12210,7 @@
 	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "RX" = (
 /obj/structure/flora/tree/cactus,
@@ -12229,7 +12243,7 @@
 	},
 /obj/item/folder/syndicate,
 /obj/item/folder/red,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Sb" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -12253,7 +12267,7 @@
 "Sf" = (
 /obj/structure/fluff/hedge,
 /obj/machinery/light/floor,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Sg" = (
 /obj/machinery/blackbox_recorder{
@@ -12350,6 +12364,7 @@
 	icon_state = "xtracks"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/medbay)
 "SF" = (
@@ -12357,7 +12372,7 @@
 /obj/machinery/light/directional/north{
 	light_on = 0
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "SK" = (
 /obj/machinery/power/smes/engineering,
@@ -12381,7 +12396,7 @@
 /area/ruin/moon/cybergrind/observatory)
 "SN" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "SO" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -12416,7 +12431,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "SR" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border{
@@ -12483,7 +12498,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
 /mob/living/simple_animal/hostile/human/shell,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Th" = (
 /obj/structure/platform/ship_three{
@@ -12598,6 +12613,7 @@
 /obj/effect/decal/cleanable/blood/squirt{
 	dir = 4
 	},
+/obj/item/ammo_box/magazine/cs_gauss/pistol/empty,
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/cybergrind/reception)
 "TE" = (
@@ -12638,7 +12654,7 @@
 /area/ruin/moon/cybergrind/reception)
 "TH" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
@@ -12663,7 +12679,7 @@
 /area/ruin/moon/cybergrind/reception)
 "TL" = (
 /obj/structure/table/glass,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "TO" = (
 /obj/effect/turf_decal/siding/wood/walnut,
@@ -12675,7 +12691,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "TQ" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -12694,7 +12710,7 @@
 	dir = 10
 	},
 /obj/structure/chair/sofa/red/corpo/left/directional/north,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "TS" = (
 /obj/effect/turf_decal/trimline/transparent/syndiered/line{
@@ -12740,7 +12756,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -12892,7 +12908,7 @@
 	light_on = 0
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "UB" = (
 /obj/effect/turf_decal/siding/wood/corner/bamboo,
@@ -12903,7 +12919,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/effect/mob_spawn/human/corpse/cybersun,
 /obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "UD" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -13060,7 +13076,7 @@
 	},
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Vq" = (
 /obj/effect/turf_decal/box/white,
@@ -13137,7 +13153,7 @@
 	icon_state = "4-8"
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "VD" = (
 /obj/effect/turf_decal/siding/wood/bamboo{
@@ -13147,7 +13163,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /mob/living/simple_animal/hostile/automated/agrav/cybersun,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "VF" = (
 /obj/machinery/door/firedoor/border_only{
@@ -13269,7 +13285,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "Wm" = (
 /obj/structure/cable/cyan{
@@ -13332,6 +13348,12 @@
 "Wr" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/ruin/moon/cybergrind/reception)
+"Wu" = (
+/obj/effect/turf_decal/corner/transparent/lightgrey/mono,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/ammo_box/magazine/cs_gauss/rifle/empty,
+/turf/open/floor/plasteel/mono/white,
+/area/ruin/moon/cybergrind/lab)
 "Wv" = (
 /obj/effect/turf_decal/trimline/opaque/cybersunteal/line,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -13457,7 +13479,7 @@
 	pixel_y = 7
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "WW" = (
 /obj/effect/turf_decal/corner/opaque/white/half{
@@ -13550,13 +13572,14 @@
 	pixel_y = -7
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Xp" = (
 /obj/effect/turf_decal/corner/opaque/black{
 	dir = 6
 	},
 /obj/machinery/airalarm/directional/east,
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun,
 /turf/open/floor/plasteel/tech,
 /area/ruin/moon/cybergrind/simdomeengi)
 "Xq" = (
@@ -13723,7 +13746,7 @@
 	icon_state = "2-8"
 	},
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "XW" = (
 /obj/effect/turf_decal/siding/wood/corner/bamboo{
@@ -13737,17 +13760,17 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/secdorm)
 "XZ" = (
 /obj/machinery/modular_computer/console/preset/command{
 	dir = 4
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "Yd" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/item/ammo_casing/spent/pistol_steel,
@@ -13765,7 +13788,7 @@
 	pixel_x = 7;
 	pixel_y = 5
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/reception)
 "Yj" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -13834,7 +13857,7 @@
 "YA" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "YC" = (
 /obj/machinery/door/airlock/engineering{
@@ -13911,12 +13934,12 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "YK" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/directors)
 "YL" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -14008,7 +14031,7 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	icon_state = "xtracks"
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -14023,7 +14046,7 @@
 /obj/effect/mob_spawn/human/corpse/cybersun/dev,
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ruin/moon/cybergrind/dormitory)
 "Zc" = (
 /obj/machinery/light/directional/south,
@@ -14086,13 +14109,13 @@
 /obj/machinery/light/directional/east,
 /obj/item/stack/ore/salvage/scrapmetal,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Zj" = (
 /obj/effect/turf_decal/siding/wood/bamboo,
-/obj/item/ammo_box/magazine/m22lr_himehabu/empty,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/bamboo,
+/obj/item/stock_parts/cell/gun/cybersun/mini/empty,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Zk" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/border,
@@ -14145,10 +14168,10 @@
 	icon_state = "gib5-old";
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/bamboo,
+/turf/open/floor/fancy/hatch/bamboo,
 /area/ruin/moon/cybergrind/directors)
 "Zv" = (
-/obj/item/gun/ballistic/automatic/pistol/ringneck/no_mag,
+/obj/item/gun/ballistic/cs_gauss/rectifier/no_mag,
 /turf/open/floor/plating/asteroid/desert,
 /area/ruin/moon/cybergrind/terrarium/simdome)
 "Zz" = (
@@ -14163,7 +14186,7 @@
 "ZB" = (
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/item/ammo_casing/spent/rifle_steel,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "ZC" = (
 /obj/machinery/door/firedoor/heavy,
@@ -14187,7 +14210,7 @@
 /obj/structure/sink/chem{
 	dir = 1
 	},
-/turf/open/floor/suns/dark/plain,
+/turf/open/floor/fancy/dark/plain,
 /area/ruin/moon/cybergrind/atrium)
 "ZF" = (
 /obj/effect/turf_decal/corner/transparent/lightgrey/mono,
@@ -14244,7 +14267,7 @@
 	},
 /obj/item/ammo_casing/spent/rifle_steel,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/suns/hatch/maple,
+/turf/open/floor/fancy/hatch/maple,
 /area/ruin/moon/cybergrind/atrium)
 "ZL" = (
 /obj/structure/flora/tree/palm{
@@ -15074,7 +15097,7 @@ LK
 XE
 xf
 xf
-iq
+pH
 iq
 in
 ep
@@ -17118,7 +17141,7 @@ Yx
 Yx
 Yx
 jk
-eq
+Qu
 eq
 jk
 Yx
@@ -18279,7 +18302,7 @@ kR
 wg
 EY
 aR
-pn
+Wu
 Cl
 Cl
 tg

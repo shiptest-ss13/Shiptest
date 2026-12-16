@@ -39,7 +39,8 @@
 		examine_list += span_notice("- You can switch firemodes on the [name] by pressing the Toggle Energy button.")
 	if(e_gun.cell)
 		examine_list += span_notice("- \The [name]'s cell has [gun_cell.percent()]% charge remaining.")
-		examine_list += span_notice("- \The [name] has [round(gun_cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode.")
+		if(shot)
+			examine_list += span_notice("- \The [name] has [round(gun_cell.charge/shot.e_cost)] shots remaining on <b>[shot.select_name]</b> mode.")
 	else
 		. += span_notice("- \The [name] doesn't seem to have a cell!")
 	if(!e_gun.internal_magazine)
@@ -61,6 +62,22 @@
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler/underbarrel, /obj/item/ammo_casing/energy/laser/underbarrel)
 	spawn_no_ammo = TRUE
 
+// not a proper attachhment yet, but.
+/obj/item/gun/energy/laser/e40_laser_secondary
+	name = "secondary e40 laser gun"
+	autowiki_hidden = TRUE //part of the E-40, not a weapon itself
+	desc = "The laser component of a E-40 Hybrid Rifle. You probably shouldn't see this. If you can though, you should probably know lorewise, this is primary, the ballistic compontent in universe is secondary. Unfortunately, we cannot simulate this, So codewise this is secondary."
+	fire_sound = 'sound/weapons/gun/laser/e40_las.ogg'
+	w_class = WEIGHT_CLASS_NORMAL
+	ammo_type = list(/obj/item/ammo_casing/energy/laser/assault)
+	fire_delay = 0.2 SECONDS
+	gun_firemodes = list(FIREMODE_FULLAUTO)
+	default_firemode = FIREMODE_FULLAUTO
+	latch_toggle_delay = 0.6 SECONDS
+	valid_attachments = list()
+
+	spread_unwielded = 20
+
 /obj/item/attachment/gun/energy/e50
 	name = "underbarrel energy cannon"
 	desc = "An aftermarket conversion of Eoehoma Firearms' E-50 emitter cannon stripped down in order to fit on the rail mounts on other weapons. This less than orthodox conversion strips out most of the E-50's safety mechanisms to cut down on weight and size, making it dangerously prone to overheating even at its reduced power. Heat insulated gloves are reccomended."
@@ -79,6 +96,7 @@
 		/obj/item/stock_parts/cell/gun/empty,
 		/obj/item/stock_parts/cell/gun/upgraded/empty,
 	)
+	weapon_weight = WEAPON_MEDIUM
 
 // turns out shrinking an industrial laser to this size is kinda dangerous
 /obj/item/gun/energy/laser/e50/clip/underbarrel/process_fire(atom/target, mob/living/user, message, params, zone_override, bonus_spread)

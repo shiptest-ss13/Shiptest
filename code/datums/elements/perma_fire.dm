@@ -5,6 +5,9 @@
 	. = ..()
 	if(!isliving(target))
 		return ELEMENT_INCOMPATIBLE
+	// skip if already attached
+	if(HAS_TRAIT_FROM(target, TRAIT_NO_EXTINGUISH, ELEMENT_TRAIT(type)))
+		return
 
 	RegisterSignal(target, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(add_fire_overlay))
 	target.update_appearance(UPDATE_OVERLAYS)

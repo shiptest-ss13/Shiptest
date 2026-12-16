@@ -542,13 +542,13 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/security/armory)
 "dq" = (
-/obj/item/clothing/suit/space/hardsuit/clip_patroller,
 /obj/machinery/suit_storage_unit/inherit/industrial/locked{
 	name = "sergeant's suit storage";
 	req_access = list(1)
 	},
 /obj/effect/turf_decal/industrial/warning/green/fulltile,
 /obj/item/clothing/mask/gas/clip,
+/obj/item/clothing/suit/space/hardsuit/clip_spotter,
 /turf/open/floor/plasteel/dark,
 /area/ship/storage/eva)
 "dt" = (
@@ -2533,7 +2533,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/starboard)
 "pu" = (
-/obj/structure/closet/secure_closet/armory1{
+/obj/structure/closet/secure_closet/armory{
 	populate = 0;
 	name = "minuteman's locker";
 	req_access = list(1);
@@ -3642,7 +3642,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/port)
 "vt" = (
-/obj/structure/closet/secure_closet/armory1{
+/obj/structure/closet/secure_closet/armory{
 	populate = 0;
 	name = "minuteman's locker";
 	req_access = list(1);

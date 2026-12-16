@@ -25,8 +25,10 @@
 		/datum/reagent/consumable/eggyolk = 5,
 		/datum/reagent/consumable/eggwhite = 4,
 	)
+	bite_consumption = 9 // send me a video of you taking 5 bites of a whole raw egg without spilling any and i'll revert this
+	eatverbs = list("gulp")
 	microwaved_type = /obj/item/food/boiledegg
-	foodtypes = MEAT | RAW
+	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/food/egg/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
@@ -98,9 +100,8 @@
 		/datum/reagent/consumable/eggyolk = 2,
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 	)
-	bite_consumption = 1
 	tastes = list("egg" = 4, "salt" = 1, "pepper" = 1)
-	foodtypes = MEAT | FRIED | BREAKFAST
+	foodtypes = EGG | BREAKFAST
 
 /obj/item/food/rawegg
 	name = "raw egg"
@@ -108,10 +109,9 @@
 	icon = 'icons/obj/food/egg.dmi'
 	icon_state = "rawegg"
 	food_reagents = list() //Receives all reagents from its whole egg counterpart
-	bite_consumption = 1
 	tastes = list("raw egg" = 6, "sliminess" = 1)
-	eatverbs = list("gulp down")
-	foodtypes = MEAT | RAW
+	eatverbs = list("gulp")
+	foodtypes = EGG | RAW
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/food/rawegg/make_grillable()
@@ -127,7 +127,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 1
 	)
 	tastes = list("egg" = 1)
-	foodtypes = MEAT | BREAKFAST
+	foodtypes = EGG | BREAKFAST
 	food_flags = FOOD_FINGER_FOOD // pretty sure I've seen people pop these in their mouths... right?
 	w_class = WEIGHT_CLASS_SMALL
 
@@ -140,10 +140,9 @@
 		/datum/reagent/consumable/nutriment/protein = 10,
 		/datum/reagent/consumable/nutriment/vitamin = 3
 	)
-	bite_consumption = 1
 	w_class = WEIGHT_CLASS_SMALL
 	tastes = list("egg" = 1, "cheese" = 1)
-	foodtypes = MEAT | BREAKFAST | DAIRY //yeah, I say this just about reaches the threshold of dairy foodgroup
+	foodtypes = EGG | BREAKFAST | DAIRY //yeah, I say this just about reaches the threshold of dairy foodgroup
 
 /obj/item/food/omelette/attackby(obj/item/W, mob/user, params)
 	if(istype(W, /obj/item/kitchen/fork))
@@ -176,7 +175,7 @@
 	)
 	w_class = WEIGHT_CLASS_SMALL
 	tastes = list("egg" = 1, "meat" = 1)
-	foodtypes = MEAT | BREAKFAST
+	foodtypes = EGG | BREAKFAST
 
 /obj/item/food/benedict
 	name = "eggs benedict"
@@ -190,7 +189,7 @@
 	)
 	w_class = WEIGHT_CLASS_SMALL
 	tastes = list("egg" = 1, "bacon" = 1, "bun" = 1)
-	foodtypes = MEAT | BREAKFAST | GRAIN
+	foodtypes = MEAT | BREAKFAST | GRAIN | EGG
 
 /obj/item/food/eggrolls
 	name = "tamagoyaki nigiri"
@@ -203,7 +202,7 @@
 		/datum/reagent/consumable/nutriment = 2
 	)
 	tastes = list("rice" = 1, "dried seaweed" = 1, "eggs" = 1)
-	foodtypes = BREAKFAST | FRIED
+	foodtypes = BREAKFAST | EGG
 
 /obj/item/food/eggwrap
 	name = "egg wrap"
@@ -216,7 +215,7 @@
 		/datum/reagent/consumable/nutriment/vitamin = 3
 	)
 	tastes = list("egg" = 1)
-	foodtypes = MEAT | VEGETABLES
+	foodtypes = EGG | VEGETABLES
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/food/chawanmushi
@@ -230,4 +229,22 @@
 		/datum/reagent/consumable/nutriment/vitamin = 1
 	)
 	tastes = list("custard" = 1)
-	foodtypes = MEAT | VEGETABLES
+	foodtypes = EGG | VEGETABLES
+
+/obj/item/food/egg/small //made this for the awebo bird but could be reused for other small birds added in the future?
+	name = "small egg"
+	desc = "An egg smaller than the average one sold in markets. Presumably from a bird smaller than a chicken."
+	icon = 'icons/obj/food/egg.dmi'
+	icon_state = "egg"
+	item_state = "egg"
+	food_reagents = list(
+		/datum/reagent/consumable/eggyolk = 3,
+		/datum/reagent/consumable/eggwhite = 2,
+	)
+	microwaved_type = /obj/item/food/boiledegg //cooking it completely changes the contents anyway so i think it's fine if it gets the same stats as usual once it's cooked. it's just a poor source of egg chems
+	foodtypes = EGG | RAW
+	w_class = WEIGHT_CLASS_TINY
+
+/obj/item/food/egg/small/Initialize()
+	. = ..()
+	transform = transform.Scale(0.5, 0.5) //this is lazy but i don't wanna sprite more stuff

@@ -17,7 +17,7 @@ GLOBAL_VAR_INIT(normal_looc_colour, "#6699CC")
 		if(!GLOB.looc_allowed)
 			to_chat(src, span_danger("LOOC is globally muted."))
 			return
-		if(prefs.muted & MUTE_OOC)
+		if(prefs.muted & MUTE_LOOC || prefs.muted & MUTE_OOC)
 			to_chat(src, span_danger("You cannot use LOOC (muted)."))
 			return
 	if(is_banned_from(ckey, "OOC"))
@@ -59,7 +59,7 @@ GLOBAL_VAR_INIT(normal_looc_colour, "#6699CC")
 
 	mob.log_talk(raw_msg, LOG_LOOC, tag = "(LOOC)")
 
-	var/list/heard = get_hearers_in_view(7, get_top_level_mob(mob))
+	var/list/heard = get_hearers_in_view(7, mob)
 	for(var/mob/hearer_mob in heard)
 		var/client/hearer = hearer_mob.client
 

@@ -79,7 +79,7 @@
 	if(!affecting) //missing limb? we select the first bodypart (you can never have zero, because of chest)
 		affecting = get_first_available_bodypart()
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
-	send_item_attack_message(I, user, affecting.name, affecting)
+	send_item_attack_message(I, user, affecting.plaintext_zone, affecting)
 
 	if(I.force)
 		var/attack_direction = get_dir(user, src)
@@ -105,7 +105,7 @@
 						update_inv_head()
 		return TRUE //successful attack
 
-/mob/living/carbon/send_item_attack_message(obj/item/I, mob/living/user, hit_area, obj/item/bodypart/hit_bodypart)
+/mob/living/carbon/send_item_attack_message(obj/item/I, mob/living/user, hit_area_text, obj/item/bodypart/hit_bodypart)
 	var/message_verb = "attacked"
 	if(length(I.attack_verb))
 		message_verb = "[pick(I.attack_verb)]"
@@ -147,8 +147,8 @@
 				extra_wound_details = ", [sharpness_text] at the remaining [tissue_text]"
 
 	var/message_hit_area = ""
-	if(hit_area)
-		message_hit_area = " in the [hit_area]"
+	if(hit_area_text)
+		message_hit_area = " in the [hit_area_text]"
 
 	var/attack_message = "[src] is [message_verb][message_hit_area] with [I][extra_wound_details]!"
 	var/attack_message_local = "You're [message_verb][message_hit_area] with [I][extra_wound_details]!"
@@ -605,7 +605,7 @@
 
 // Shake animation
 #define SHAKE_ANIMATION_OFFSET (4)
-	if (incapacitated())
+	if (is_incapacitated())
 		var/direction = prob(50) ? -1 : 1
 		animate(src, pixel_x = pixel_x + SHAKE_ANIMATION_OFFSET * direction, time = 1, easing = QUAD_EASING | EASE_OUT, flags = ANIMATION_PARALLEL)
 		animate(pixel_x = pixel_x - (SHAKE_ANIMATION_OFFSET * 2 * direction), time = 1)
@@ -742,15 +742,38 @@
 	if(!limb)
 		return
 
+//Return health excluding prosthetics / robotic limbs.
 /mob/living/carbon/get_organic_health()
 	. = health
-	var/obj/item/bodypart/limb
-	for (var/zone in bodyparts)
-		limb = bodyparts[zone]
+	for(var/zone in bodyparts)
+		var/obj/item/bodypart/limb = bodyparts[zone]
 		if(!limb)
 			continue
-		if(limb.bodytype != BODYPART_ORGANIC)
+		if(!IS_ORGANIC_LIMB(limb))
 			. += (limb.brute_dam * limb.body_damage_coeff) + (limb.burn_dam * limb.body_damage_coeff)
+
+//Return true if we have an organic limb.
+/mob/living/carbon/proc/check_organic_parts()
+	for(var/zone in bodyparts)
+		var/obj/item/bodypart/limb = bodyparts[zone]
+		if(!limb)
+			continue
+		if(IS_ORGANIC_LIMB(limb))
+			return TRUE
+
+/mob/living/carbon/proc/get_missing_organs(vitals, count, list/check_slot)
+	var/list/missing_organs = internal_organs_slot ^ dna.species.species_organs
+	if(vitals)
+		check_slot = list(ORGAN_SLOT_BRAIN, ORGAN_SLOT_HEART, ORGAN_SLOT_LUNGS, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH)
+	if(check_slot)
+		missing_organs &= check_slot
+	for(var/slot in missing_organs)
+		if(slot in internal_organs_slot)
+			missing_organs -= slot
+		else
+	if(count)
+		return length(missing_organs)
+	return missing_organs
 
 /mob/living/carbon/grabbedby(mob/living/carbon/user, supress_message = FALSE)
 	if(user != src)
@@ -873,8 +896,8 @@
 /mob/living/carbon/bullet_act(obj/projectile/P, def_zone, piercing_hit = FALSE)
 	if(check_concealment(P))
 		return BULLET_ACT_FORCE_PIERCE
-	var/armor = run_armor_check(def_zone, P.flag, P.armour_penetration, silent = TRUE)
 	var/limb_to_hit = run_zone(def_zone, P.get_accuracy(src))
+	var/armor = run_armor_check(limb_to_hit, P.flag, P.armour_penetration, silent = TRUE)
 	var/on_hit_state = P.on_hit(src, armor, piercing_hit, limb_to_hit)
 	if(!P.nodamage && on_hit_state != BULLET_ACT_BLOCK && !QDELETED(src)) //QDELETED literally just for the instagib rifle. Yeah.
 		var/attack_direction = get_dir(P.starting, src)
@@ -884,7 +907,7 @@
 		apply_effects(P.stun, P.knockdown, P.unconscious, P.irradiate, P.slur, P.stutter, P.eyeblur, P.drowsy, armor, P.stamina, P.jitter, P.paralyze, P.immobilize)
 
 		if(P.dismemberment)
-			check_projectile_dismemberment(P, def_zone)
+			check_projectile_dismemberment(P, limb_to_hit)
 
 	return on_hit_state ? BULLET_ACT_HIT : BULLET_ACT_BLOCK
 

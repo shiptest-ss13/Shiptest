@@ -337,10 +337,10 @@
 /area/ship/hallway/starboard)
 "cl" = (
 /obj/structure/closet/wall/directional/west,
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant{
 	pixel_x = -4
 	},
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant{
 	pixel_x = 4
 	},
 /obj/item/clothing/shoes/sneakers/black{
@@ -406,10 +406,10 @@
 /area/ship/engineering/atmospherics)
 "cC" = (
 /obj/structure/closet/wall/directional/east,
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant{
 	pixel_x = -4
 	},
-/obj/item/clothing/under/warra{
+/obj/item/clothing/under/warra/assistant{
 	pixel_x = 4
 	},
 /obj/item/clothing/shoes/sneakers/black{
@@ -1173,7 +1173,7 @@
 	},
 /obj/machinery/power/apc/auto_name/directional/west,
 /obj/structure/cable/white,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "hM" = (
 /obj/structure/cable/white{
@@ -2113,7 +2113,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "oW" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -2244,7 +2244,7 @@
 /obj/structure/platform/ship{
 	dir = 1
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "pJ" = (
 /obj/effect/turf_decal/siding/white,
@@ -2547,7 +2547,7 @@
 "sI" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
 /obj/effect/turf_decal/corner/transparent/white/mono,
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	anchored = 1;
 	populate = 0
 	},
@@ -3107,7 +3107,8 @@
 /obj/item/gps{
 	pixel_y = -11;
 	pixel_x = -6;
-	gpstag = "!MW-MAGPIE-CLASS"
+	gpstag = "!MW-MAGPIE-CLASS";
+	gps_active = 1
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo/office)
@@ -3268,7 +3269,8 @@
 	gender = "male";
 	melee_damage_lower = 10;
 	melee_damage_upper = 15;
-	name = "Lioples"
+	name = "Lioples";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/structure/flora/rock/jungle,
 /obj/item/stack/sheet/bone{
@@ -3608,7 +3610,7 @@
 	pixel_x = -5
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "Ag" = (
 /obj/effect/turf_decal/corner/transparent/blue/mono,
@@ -3871,7 +3873,7 @@
 /obj/structure/cable/white{
 	icon_state = "2-8"
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "BQ" = (
 /obj/effect/turf_decal/borderfloor{
@@ -4426,7 +4428,7 @@
 /turf/open/floor/plasteel,
 /area/ship/crew/canteen)
 "Fx" = (
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/stairs/left,
 /area/ship/cargo)
 "FE" = (
@@ -4538,7 +4540,7 @@
 /obj/structure/platform/ship/corner{
 	dir = 4
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "GE" = (
 /obj/effect/turf_decal/industrial/warning/fulltile,
@@ -4560,7 +4562,7 @@
 /obj/item/kirbyplants/fullysynthetic{
 	pixel_x = -15
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "GK" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/layer4,
@@ -4606,7 +4608,7 @@
 "HA" = (
 /obj/machinery/holopad,
 /obj/item/disk/holodisk/ship/magpie/caimannotice,
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "HD" = (
 /obj/effect/turf_decal/borderfloor/full{
@@ -4965,7 +4967,7 @@
 /obj/item/disk/holodisk{
 	pixel_y = -8
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "IL" = (
 /obj/structure/cable/white{
@@ -5480,7 +5482,7 @@
 /obj/structure/closet/wall/directional/south{
 	name = "custodial closet"
 	},
-/obj/item/clothing/under/warra/janitor,
+/obj/item/clothing/under/warra/assistant/janitor,
 /obj/item/clothing/shoes/jackboots{
 	pixel_y = -7
 	},
@@ -5822,7 +5824,7 @@
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/cargo/starboard)
 "NP" = (
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "NX" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
@@ -6035,7 +6037,7 @@
 	pixel_x = 7;
 	pixel_y = -6
 	},
-/obj/machinery/fax/warra,
+/obj/machinery/fax/tricorp,
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 5
 	},
@@ -7307,7 +7309,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 5
 	},
-/turf/open/floor/suns/hatch/walnut,
+/turf/open/floor/fancy/hatch/walnut,
 /area/ship/crew/office)
 "Zc" = (
 /obj/machinery/vending/snack/teal,

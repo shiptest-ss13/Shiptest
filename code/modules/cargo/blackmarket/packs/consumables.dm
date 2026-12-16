@@ -21,12 +21,21 @@
 	return new pillbottle(loc)
 
 /datum/blackmarket_item/consumable/floor_pill
-	name = "Strange Pill"
-	desc = "The Russian Roulette of the Maintenance Tunnels."
-	item = /obj/item/reagent_containers/pill/floorpill
+	name = "Bottle of Strange Pills"
+	desc = "We found like, five boxes of these stupid things in our warehouse. No idea where they came from. Had our lab guy look at some of em and they're all full of weird bullshit. We don't need em and I'm honestly sick of looking at em so I'll give em to you for real cheap. No promises they won't fuck you up."
+	item = /obj/item/storage/pill_bottle/floorpill/full
 
-	cost_min = 5
-	cost_max = 15
+	cost_min = 35
+	cost_max = 105
+	stock = INFINITY
+	availability_prob = 50
+
+/datum/blackmarket_item/consumable/unlabeled_medipen_pack
+	name = "Pack of Unlabeled Autoinjectors"
+	desc = "Uh, right. Got a bunch of these injector packets out of some drug runner we hit. No clue what they are but the boss says I gotta sell em anyway. I shot one up and it was fine so they're probably safe."
+	item = /obj/item/storage/medpack/gambling
+	cost_min = 40
+	cost_max = 80
 	stock = INFINITY
 	availability_prob = 50
 
@@ -84,7 +93,7 @@
 	return new trickwine(loc)
 
 /datum/blackmarket_item/consumable/stimpack
-	name = "Stimpack"
+	name = "Crisis Stimpack"
 	desc = "A quick inject medipen loaded with a cocktail of powerful stimulants. Side effects may include nasuea, heartburn, constipation, weight loss, increased blood pressure, kidney stones, liver damage, mood swings, mania, anemia, weight gain, total organ failure, runny nose and minor retinal irritation."
 	item = /obj/item/reagent_containers/hypospray/medipen/stimpack/crisis
 
@@ -92,6 +101,17 @@
 	stock_max = 6
 	cost_min = 250
 	cost_max = 500
+	availability_prob = 50
+
+/datum/blackmarket_item/consumable/synthflesh
+	name = "Jug of Synthflesh"
+	desc = "A 150u jug of synthflesh. That's like half a person in liquid form!"
+	item = /datum/reagent/medicine/synthflesh
+
+	cost_min = 400
+	cost_max = 600
+	stock_min = 2
+	stock_max = 4
 	availability_prob = 50
 
 /datum/blackmarket_item/consumable/dimorlin
@@ -196,6 +216,17 @@
 	stock_max = 20
 	availability_prob = 50
 
+/datum/blackmarket_item/consumable/chemshine
+	name = "Jug of Chemshine"
+	desc = "So, apparently engine fuel goes bad after a while. On the bright side, it's the perfect excuse to make it into Chemshine. Avoid open flames. Or impacts. Or breathing on it."
+	item = /obj/item/reagent_containers/food/drinks/bottle/chemshine
+
+	cost_min = 50
+	cost_max = 100
+	stock_min = 5
+	stock_max = 10
+	availability_prob = 25
+
 /datum/blackmarket_item/consumable/sutures
 	name = "Sutures"
 	desc = "A bundle of sutures for stitching up your latest bullet wound."
@@ -281,6 +312,36 @@
 	cost_max = 1200
 	stock_max = 8
 	availability_prob = 25
+	spawn_weighting = FALSE
+
+/datum/blackmarket_item/consumable/chrono
+	name = "Chrono Cocktail"
+	desc = "Man. Or Girl. Or They. I don't really know any more. We found these things from one of our usual dealers and he didn't even know what the hell they're supposed to do. Man knows all the drugs. Even the secret ones. No idea. So we got them for real cheap and now we're passin that saving onto you."
+	item = /obj/item/reagent_containers/hypospray/medipen/chrono
+	cost_min = 800
+	cost_max = 1600
+	stock_max = 8
+	availability_prob = 15
+	spawn_weighting = FALSE
+
+/datum/blackmarket_item/consumable/elaborate_suicide
+	name = "Perfect Kiss"
+	desc = "I was standing around thinking about the weather and one of my buds came by. He was totally armed but who gives a fuck. We went out even though it was totally fine where I was. Turns out he got a whole shipment of these things. Flat out? They kill you. But they don't kill you for a few minutes. You just keep rewinding back to where you started."
+	item = /obj/item/reagent_containers/hypospray/medipen/chrono/fatal
+	cost_min = 1500
+	cost_max = 1500
+	stock_max = 1
+	availability_prob = 5
+	spawn_weighting = FALSE
+
+/datum/blackmarket_item/consumable/assault_pack
+	name = "Assault Pack"
+	desc = "We got a hold of these off some researchers headin back to the Perch.. Don't tell the Watcher bout it though. They won't believe you anyways. Especially without bodies. These injectors though? I haven't seen someone go through as much as someone on this did since Krititirawk dosed up on shoalmix at the club."
+	item = /obj/item/reagent_containers/hypospray/medipen/assault_pack
+	cost_min = 800
+	cost_max = 2400
+	stock_max = 1
+	availability_prob = 10
 	spawn_weighting = FALSE
 
 /datum/blackmarket_item/consumable/mammoth

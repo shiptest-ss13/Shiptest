@@ -83,19 +83,6 @@
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/pulseslug
 	ammo_type = /obj/item/ammo_casing/shotgun/pulseslug
 
-/obj/item/storage/box/ammo/a12g_scatter
-	name = "box of scatter laser shells"
-	desc = "A box of 12-gauge scatter laser shells, designed for delivering laser projectiles at a high velocity."
-	icon_state = "12gbox-scatter"
-
-/obj/item/storage/box/ammo/a12g_scatter/PopulateContents()
-	var/static/items_inside = list(
-		/obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/scatter = 4)
-	generate_items_inside(items_inside,src)
-
-/obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/scatter
-	ammo_type = /obj/item/ammo_casing/shotgun/laserscatter
-
 /obj/item/storage/box/ammo/a12g_ion
 	name = "box of ion shells"
 	desc = "A box of 12-gauge ion shells, designed for delivering an electromagnetic payload."
@@ -212,3 +199,45 @@
 
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/teargas
 	ammo_type = /obj/item/ammo_casing/shotgun/fourbore/teargas
+
+/obj/item/ammo_box/magazine/ammo_stack/prefilled/needle
+	ammo_type = /obj/item/ammo_casing/needle
+	max_ammo = 20
+
+/obj/item/storage/box/ammo/needle
+	name = "box of 5.8x42mm needle flechettes"
+	desc = "A box of 5.8x42mm needle flechettes, likely to hit at all ranges."
+	icon_state = "needlebox"
+
+/obj/item/storage/box/ammo/needle/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/ammo_box/magazine/ammo_stack/prefilled/needle = 4)
+	generate_items_inside(items_inside,src)
+
+/obj/item/ammo_box/magazine/ammo_stack/prefilled/thorn
+	ammo_type = /obj/item/ammo_casing/thorn
+	max_ammo = 25
+
+/obj/item/storage/box/ammo/thorn
+	name = "box of 5.8x20mm thorn flechettes"
+	desc = "A box of 5.8x20mm thorn flechettes, likely to hit at all ranges."
+	icon_state = "thornbox"
+
+/obj/item/storage/box/ammo/thorn/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/ammo_box/magazine/ammo_stack/prefilled/thorn = 4)
+	generate_items_inside(items_inside,src)
+
+/obj/item/ammo_box/magazine/ammo_stack/prefilled/nail
+	ammo_type = /obj/item/ammo_casing/nail
+	max_ammo = 15
+
+/obj/item/storage/box/ammo/nail
+	name = "box of 7x55mm nail flechettes"
+	desc = "A box of 7x55mm nail flechettes, likely to hit at all ranges."
+	icon_state = "nailbox"
+
+/obj/item/storage/box/ammo/nail/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/ammo_box/magazine/ammo_stack/prefilled/nail = 4)
+	generate_items_inside(items_inside,src)

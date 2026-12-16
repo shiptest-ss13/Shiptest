@@ -61,7 +61,7 @@
 /area/ruin/lavaland/holdout/warehousea)
 "az" = (
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/carpet/nanoweave,
@@ -465,7 +465,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/dark,
@@ -815,6 +815,12 @@
 	},
 /turf/open/floor/plating/asteroid/purple/lit,
 /area/overmap_encounter/planetoid/lava/explored)
+"hp" = (
+/mob/living/basic/human/ramzi/ranged/cottonmouth{
+	wander = 0
+	},
+/turf/open/floor/plating/asteroid/dirt/grass/lavaland,
+/area/overmap_encounter/planetoid/lava/explored)
 "hx" = (
 /obj/effect/turf_decal/trimline/opaque/syndiered/filled/line{
 	dir = 4
@@ -885,7 +891,7 @@
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/holdout/mess)
 "hG" = (
-/mob/living/simple_animal/hostile/human/ramzi/melee/sledge/engi,
+/mob/living/basic/human/ramzi/melee/sledge/engi,
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ruin/lavaland/holdout/ramzihq)
 "hJ" = (
@@ -893,7 +899,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/mob/living/simple_animal/hostile/human/ramzi/ranged/runt,
+/mob/living/basic/human/ramzi/ranged/runt,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/mono/white,
 /area/overmap_encounter/planetoid/lava/explored)
@@ -1069,7 +1075,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/white,
@@ -1152,7 +1158,7 @@
 	dir = 10
 	},
 /obj/machinery/light/small/directional/north,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -1712,7 +1718,7 @@
 /turf/open/floor/engine/hull,
 /area/overmap_encounter/planetoid/lava/explored)
 "oV" = (
-/obj/structure/closet/syndicate/personal{
+/obj/structure/closet/syndicate{
 	name = "Sergeant's closet";
 	populate = 0;
 	anchored = 1
@@ -2396,7 +2402,7 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/item/stock_parts/subspace/ansible{
@@ -2477,7 +2483,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -2516,7 +2522,7 @@
 /obj/effect/turf_decal/siding/black{
 	dir = 5
 	},
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile");
 	name = "Ms. Viscerator"
 	},
@@ -2562,7 +2568,7 @@
 	icon_state = "computer-right";
 	dir = 1
 	},
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -2600,10 +2606,6 @@
 	},
 /turf/open/floor/concrete/pavement/lava,
 /area/ruin/lavaland/holdout/engineering)
-"wI" = (
-/obj/item/ammo_casing/spent/pistol_steel,
-/turf/open/floor/plating/asteroid/dirt/grass/lavaland,
-/area/ruin/lavaland/holdout/ramzihq)
 "wJ" = (
 /obj/effect/turf_decal/trimline/opaque/syndiered/filled/corner,
 /obj/effect/turf_decal/trimline/opaque/syndiered/filled/line{
@@ -3384,7 +3386,7 @@
 /obj/item/trash/energybar,
 /obj/item/trash/pistachios,
 /obj/item/trash/gummycarps,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/mono/white,
@@ -3591,7 +3593,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -3626,7 +3628,7 @@
 	pixel_x = 9
 	},
 /obj/item/shard,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/dark,
@@ -3688,7 +3690,7 @@
 	color = "#E6D2BA"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -3786,10 +3788,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/dark/lava,
 /area/ruin/lavaland/holdout/ramziflea)
-"Gu" = (
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroid/dirt/grass/lavaland,
-/area/ruin/lavaland/holdout/ramzihq)
 "Gv" = (
 /obj/structure/catwalk/over/plated_catwalk/white,
 /obj/structure/cable/yellow{
@@ -4117,7 +4115,7 @@
 	},
 /obj/item/stack/ore/salvage/scrapmetal,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/white,
@@ -4333,7 +4331,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/holdout/barracks)
 "KC" = (
-/mob/living/simple_animal/hostile/human/ramzi/ranged/officer/asp,
+/mob/living/basic/human/ramzi/ranged/officer/asp,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 9;
 	layer = 2.041
@@ -4468,7 +4466,7 @@
 	spawn_no_ammo = 1;
 	gun_wear = 815
 	},
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -4785,7 +4783,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -4820,7 +4818,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/dark,
@@ -4944,7 +4942,7 @@
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/holdout/mess)
 "Pc" = (
-/mob/living/simple_animal/hostile/human/ramzi/ranged/hydra/dmr/sentry/ballistic,
+/mob/living/basic/human/ramzi/ranged/hydra/dmr/sentry/ballistic,
 /obj/effect/turf_decal/trimline/opaque/red/end{
 	dir = 1
 	},
@@ -5204,7 +5202,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel,
@@ -5266,7 +5264,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel/white,
@@ -5486,7 +5484,7 @@
 	icon_state = "computer-middle";
 	dir = 1
 	},
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -5517,7 +5515,7 @@
 	},
 /obj/item/ammo_casing/spent/pistol_brass,
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -5857,12 +5855,6 @@
 	},
 /turf/open/floor/plasteel/mono/white/lavaland,
 /area/overmap_encounter/planetoid/lava/explored)
-"WL" = (
-/mob/living/simple_animal/hostile/human/ramzi/ranged/cottonmouth{
-	wander = 0
-	},
-/turf/open/floor/plating/asteroid/dirt/grass/lavaland,
-/area/ruin/lavaland/holdout/ramzihq)
 "WM" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/diagonal,
 /obj/effect/decal/cleanable/dirt,
@@ -5915,7 +5907,7 @@
 	id = "siege_electrical";
 	pixel_x = 3
 	},
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -6069,7 +6061,7 @@
 /area/ruin/lavaland/holdout/engineering)
 "Yu" = (
 /obj/effect/turf_decal/corner/transparent/syndiered/diagonal,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -6106,7 +6098,7 @@
 	color = "#E6D2BA";
 	dir = 10
 	},
-/turf/open/floor/suns/hatch{
+/turf/open/floor/fancy/hatch{
 	color = "#E6D2BA"
 	},
 /area/ruin/lavaland/holdout/office)
@@ -6133,7 +6125,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/hostile/viscerator{
+/mob/living/basic/viscerator{
 	faction = list("hostile")
 	},
 /turf/open/floor/plasteel,
@@ -6252,7 +6244,7 @@
 "ZC" = (
 /obj/structure/catwalk/over/plated_catwalk/white,
 /obj/effect/decal/cleanable/blood/squirt,
-/mob/living/simple_animal/hostile/human/ramzi/melee/sledge,
+/mob/living/basic/human/ramzi/melee/sledge,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -6673,9 +6665,9 @@ FN
 Vi
 Vi
 VW
-Gu
-Gu
-Gu
+WD
+WD
+WD
 Vi
 Sx
 dL
@@ -6732,9 +6724,9 @@ Vi
 Hy
 Vi
 Vi
-wI
-WL
-Gu
+oJ
+hp
+WD
 Vi
 dL
 dL

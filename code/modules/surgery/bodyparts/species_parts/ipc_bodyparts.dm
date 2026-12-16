@@ -1646,6 +1646,12 @@
 
 // Al'Sa Spotter
 
+/obj/item/bodypart/head/ipc/alsa/alt
+	icon_state = "altsa_head"
+	limb_id = "altsa"
+	eye_state_override = null
+	draw_eyes = FALSE
+
 /obj/item/bodypart/head/ipc/alsa
 	name = "\improper Al'sa 'Spotter' head"
 	examine_id = "\improper Al'sa 'Spotter'"
@@ -1687,6 +1693,12 @@
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ROBOTIC | BODYTYPE_DIGITIGRADE
 
 // Custom Al'Sa Spotter
+
+/obj/item/bodypart/head/ipc/customalsa/alt
+	icon_state = "altsac_head"
+	limb_id = "altsac"
+	eye_state_override = null
+	draw_eyes = FALSE
 
 /obj/item/bodypart/head/ipc/customalsa
 	name = "\improper Custom 3D Printed Al'sa 'Spotter' head"
@@ -1739,3 +1751,15 @@
 	overlay_use_primary_color = TRUE
 	overlay_icon_state = TRUE
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ROBOTIC | BODYTYPE_DIGITIGRADE
+
+// Custom Humaniform
+
+/obj/item/bodypart/head/ipc/chumaniform
+	name = "\improper Custom 'Humaniform' head"
+	examine_id = "\improper Custom 'Humaniform'"
+	icon_state = "chumanipc_head"
+	limb_id = "chumanipc"
+	draw_eyes = TRUE
+	overlay_use_primary_color = TRUE
+	overlay_icon_state = TRUE
+	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ROBOTIC

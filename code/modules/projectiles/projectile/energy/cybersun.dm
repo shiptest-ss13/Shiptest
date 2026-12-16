@@ -48,6 +48,8 @@
 	damage = 35
 	armour_penetration = 20
 
+	accuracy_mod = 2 //double accuracy against cover
+
 	range = 20
 
 	tracer_type = /obj/effect/projectile/tracer/ionization/sniper
@@ -59,7 +61,6 @@
 	icon_state = ""
 	pass_flags = PASSTABLE | PASSGRILLE
 
-	/* to set */
 	damage = 35
 	armour_penetration = 0
 	damage_type = BURN
@@ -96,14 +97,13 @@
 	name = "lorentz bolt"
 	icon_state = ""
 
-	/* to set */
-	damage = 10
+	damage = 12
 	armour_penetration = -5
 	damage_type = BURN
 	wound_bonus = -20
 	bare_wound_bonus = 10
 
-	range = 5
+	range = 6
 
 	flag = "laser"
 
@@ -123,8 +123,13 @@
 	if(damage < 0)
 		qdel(src)
 
+/obj/projectile/beam/lorentz/skirmish
+	damage = 40
+	range = 10
+
 /obj/projectile/beam/lorentz/mg
-	range = 12
+	damage = 30
+	range = 9
 
 /obj/projectile/beam/lorentz/heavy
 	damage = 75
@@ -132,12 +137,11 @@
 	range = 20
 	projectile_piercing = PASSGLASS
 
-
 /obj/projectile/beam/flare
 	name = "plasma flare"
 	icon_state = ""
 	pass_flags = PASSTABLE | PASSGRILLE
-	projectile_piercing = PASSGLASS
+	projectile_piercing = PASSGLASS | PASSSTRUCTURE
 
 	hitsound = 'sound/weapons/gun/cybersun/plasmaflareimpact.ogg'
 	hitsound_non_living = 'sound/weapons/gun/cybersun/plasmaflareimpact.ogg'
@@ -188,7 +192,7 @@
 
 /obj/projectile/beam/flare/heavy
 	pass_flags = PASSTABLE | PASSGRILLE
-	projectile_piercing = PASSGLASS | PASSCLOSEDTURF | PASSMOB
+	projectile_piercing = PASSGLASS | PASSCLOSEDTURF | PASSMOB | PASSDOOR | PASSSTRUCTURE
 	wall_damage_flags = PROJECTILE_BONUS_DAMAGE_WALLS | PROJECTILE_BONUS_DAMAGE_RWALLS | PROJECTILE_BONUS_DAMAGE_MINERALS
 	wall_damage_override = 1000
 	range = 12

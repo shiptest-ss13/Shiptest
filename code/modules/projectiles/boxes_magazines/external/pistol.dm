@@ -1,11 +1,11 @@
 /obj/item/ammo_box/magazine/m44
 	name = "pistol magazine (.44)"
-	desc = "A 10-round single-stack magazine for the Candor pistol. These rounds do moderate damage, but struggle against armor."
+	desc = "An 8-round single-stack magazine for the Candor pistol. These rounds do moderate damage, but struggle against armor."
 	icon_state = "candor_mag-8"
 	base_icon_state = "candor_mag"
 	ammo_type = /obj/item/ammo_casing/a44roum
 	caliber = ".44 Roumain"
-	max_ammo = 10
+	max_ammo = 8
 
 /obj/item/ammo_box/magazine/m44/empty
 	start_empty = TRUE
@@ -13,12 +13,12 @@
 
 /obj/item/ammo_box/magazine/m44/hp
 	name = "pistol magazine (.44 HP)"
-	desc= "A 10-round single-stack magazine for the Candor pistol. These hollow point rounds do incredible damage against soft targets, but are nearly ineffective against armored ones."
+	desc= "An 8-round single-stack magazine for the Candor pistol. These hollow point rounds do incredible damage against soft targets, but are nearly ineffective against armored ones."
 	ammo_type = /obj/item/ammo_casing/a44roum/hp
 
 /obj/item/ammo_box/magazine/m44/rubber
 	name = "pistol magazine (.44 rubber)"
-	desc = "A 10-round single-stack magazine for the Candor pistol. These rubber rounds trade lethality for a heavy impact which can incapacitate targets. Performs even worse against armor."
+	desc = "An 8-round single-stack magazine for the Candor pistol. These rubber rounds trade lethality for a heavy impact which can incapacitate targets. Performs even worse against armor."
 	ammo_type = /obj/item/ammo_casing/a44roum/rubber
 
 /obj/item/ammo_box/magazine/m44/update_icon_state()
@@ -26,12 +26,12 @@
 	icon_state = "[base_icon_state]-[min(ammo_count(), 8)]"
 
 /obj/item/ammo_box/magazine/pistol556mm
-	name = "Pistole C magazine (5.56mm HITP caseless)"
-	desc = "A 12-round, double-stack magazine for the Pistole C pistol. These rounds do okay damage with average performance against armor."
+	name = "Model 'Eiger' magazine (6mm HITP caseless)"
+	desc = "A 12-round, double-stack magazine for the Model 'Eiger' pistol. These rounds do okay damage with average performance against armor."
 	icon_state = "pistolec_mag-12" //ok i did it
 	base_icon_state = "pistolec_mag"
-	ammo_type = /obj/item/ammo_casing/caseless/c556mm
-	caliber = "5.56mm caseless"
+	ammo_type = /obj/item/ammo_casing/caseless/c6mm
+	caliber = "6mm caseless"
 	max_ammo = 12
 
 /obj/item/ammo_box/magazine/pistol556mm/update_icon_state()
@@ -52,7 +52,7 @@
 
 /obj/item/ammo_box/magazine/disposable
 	name = "part of a disposable gun"
-	desc = "You ripped out part of the gun, somehow, rendering it unusuable. I hope you're happy."
+	desc = "Somehow, you ripped out part of the gun, rendering it unusable. Good job!"
 	icon_state = "himehabu_mag-10"
 	base_icon_state = "himehabu_mag"
 	ammo_type = /obj/item/ammo_casing/c22lr

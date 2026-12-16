@@ -2,3 +2,5 @@
 #define DOAFTER_SOURCE_MECHADRILL "doafter_mechadrill"
 #define DOAFTER_SOURCE_SURVIVALPEN "doafter_survivalpen"
 #define DOAFTER_SOURCE_GETTING_UP "doafter_gettingup"
+#define DOAFTER_SOURCE_EATING "doafter_eating"
+#define DOAFTER_SOURCE_FORCEFEED "doafter_forcefeed"

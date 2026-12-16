@@ -9,6 +9,7 @@
 	integrity_failure = 0.25
 	obj_flags = parent_type::obj_flags | ELEVATED_SURFACE
 	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 0, "bomb" = 10, "bio" = 0, "rad" = 0, "fire" = 70, "acid" = 60)
+	anchored = TRUE
 
 	var/icon_door = null
 	var/icon_door_override = FALSE //override to have open overlay use icon different to its base's
@@ -123,6 +124,11 @@
 	. = ..()
 	if(wall_mounted)
 		return TRUE
+
+/obj/structure/closet/CanAStarPass(obj/item/card/id/ID, to_dir, atom/movable/requester)
+	if(ai_can_open_closet(requester, src))
+		return TRUE
+	return ..()
 
 /obj/structure/closet/proc/can_open(mob/living/user, force = FALSE)
 	if(force)
@@ -365,7 +371,7 @@
 /obj/structure/closet/MouseDrop_T(atom/movable/O, mob/living/user)
 	if(!istype(O) || O.anchored || istype(O, /atom/movable/screen))
 		return
-	if(!istype(user) || user.incapacitated() || user.body_position == LYING_DOWN)
+	if(!istype(user) || user.is_incapacitated() || user.body_position == LYING_DOWN)
 		return
 	if(!Adjacent(user) || !user.Adjacent(O))
 		return

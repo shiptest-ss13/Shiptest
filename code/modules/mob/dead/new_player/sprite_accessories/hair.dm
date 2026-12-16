@@ -258,6 +258,14 @@
 	name = "Keanu Hair"
 	icon_state = "hair_keanu"
 
+/datum/sprite_accessory/hair/knotlessbraids
+	name = "Knotless Braids"
+	icon_state = "hair_knotlessbraids"
+
+/datum/sprite_accessory/hair/knotlessbraidsloose
+	name = "Knotless Braids (Loose)"
+	icon_state = "hair_knotlessbraidsloose"
+
 /datum/sprite_accessory/hair/kusangi
 	name = "Kusanagi Hair"
 	icon_state = "hair_kusanagi"
@@ -301,6 +309,10 @@
 /datum/sprite_accessory/hair/messy
 	name = "Messy"
 	icon_state = "hair_messy"
+
+/datum/sprite_accessory/hair/messylong
+	name = "Messy (long)"
+	icon_state = "hair_messylong"
 
 /datum/sprite_accessory/hair/messychop
 	name = "Messy Chop"
@@ -494,6 +506,10 @@
 	name = "Sidecut"
 	icon_state = "hair_sidecut"
 
+/datum/sprite_accessory/hair/sidebang
+	name = "Sidebang"
+	icon_state = "hair_sidebang"
+
 /datum/sprite_accessory/hair/stride
 	name = "Stride"
 	icon_state = "hair_stride"
@@ -525,6 +541,10 @@
 /datum/sprite_accessory/hair/twintailslong
 	name = "Twintails (Long)"
 	icon_state = "hair_twintaillong"
+
+/datum/sprite_accessory/hair/twintailslow
+	name = "Twintails (Low)"
+	icon_state = "hair_twintailslow"
 
 /datum/sprite_accessory/hair/twintailsbang
 	name = "Twintail Bangs"
@@ -586,6 +606,10 @@
 	name = "Wavy (Alt Bangs)"
 	icon_state = "hair_wavyalt"
 
+/datum/sprite_accessory/hair/wavycurls
+	name = "Wavy (Curls)"
+	icon_state = "hair_wavycurls"
+
 /datum/sprite_accessory/hair/wavyshort
 	name = "Wavy (Short)"
 	icon_state = "hair_wavyshort"
@@ -645,3 +669,15 @@
 /datum/sprite_accessory/hair_gradient/splotches
 	name = "Splotches"
 	icon_state = "splotches"
+
+/datum/sprite_accessory/hair_gradient/splotches_fade
+	name = "Splotches (Faded)"
+	icon_state = "splotches_fade"
+
+/datum/sprite_accessory/hair_gradient/spots
+	name = "Spots"
+	icon_state = "spots"
+
+/datum/sprite_accessory/hair_gradient/spots_thin
+	name = "Spots (Thin)"
+	icon_state = "spots_thin"

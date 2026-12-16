@@ -30,7 +30,7 @@
 	break_sound = 'sound/effects/break_stone.ogg'
 	hitsound_type = PROJECTILE_HITSOUND_STONE
 
-	min_dam = 5
+	minimum_damage = 20
 	max_integrity = MINERAL_WALL_INTEGRITY
 	brute_mod = 1
 	burn_mod = 1
@@ -39,30 +39,6 @@
 	proj_bonus_damage_flags = PROJECTILE_BONUS_DAMAGE_MINERALS
 
 	overlay_layer = ON_EDGED_TURF_LAYER
-
-/turf/closed/mineral/Initialize(mapload, inherited_virtual_z)
-	. = ..()
-
-	var/area/overmap_encounter/selected_area = get_area(src)
-	if(!istype(selected_area))
-		return
-
-	RegisterSignal(src, COMSIG_OVERMAPTURF_UPDATE_LIGHT, PROC_REF(get_light))
-	if(istype(selected_area))
-		light_range = selected_area.light_range
-		light_range = selected_area.light_range
-		light_power = selected_area.light_power
-		update_light()
-
-/turf/closed/mineral/Destroy()
-	. = ..()
-	UnregisterSignal(src, COMSIG_OVERMAPTURF_UPDATE_LIGHT)
-
-/turf/closed/mineral/proc/get_light(obj/item/source, target_light, target_power, target_color,)
-	light_range = target_light
-	light_power = target_power
-	light_color = target_color
-	update_light()
 
 /turf/closed/mineral/proc/Spread_Vein()
 	var/spreadChance = initial(mineralType.spreadChance)
@@ -301,12 +277,14 @@
 	baseturfs = /turf/open/floor/plating/asteroid/iceberg/lit
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 	opacity = FALSE
+	can_emit_planet_daylight = TRUE
 	light_range = 2
 	light_power = 1
+	light_color = COLOR_ICEPLANET_LIGHT
 	mineralType = /obj/item/stack/ore/ice
 
 /turf/closed/mineral/random/snow/underground
-	baseturfs = /turf/open/floor/plating/asteroid/snow/icemoon
+	baseturfs = /turf/open/floor/plating/asteroid/snow
 	// abundant ore
 	mineralChance = 10
 	mineralSpawnChanceList = list(
@@ -324,37 +302,6 @@
 		/obj/item/stack/ore/uranium = 3, /obj/item/stack/ore/diamond = 1, /obj/item/stack/ore/gold = 8, /obj/item/stack/ore/titanium = 8,
 		/obj/item/stack/ore/plasma = 30, /obj/item/stack/ore/iron = 95)
 
-
-/turf/closed/mineral/random/labormineral/volcanic
-	turf_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
-	baseturfs = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
-	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
-	defer_change = 1
-	mineralSpawnChanceList = list(
-		/obj/item/stack/ore/uranium = 3, /obj/item/stack/ore/diamond = 1, /obj/item/stack/ore/gold = 8, /obj/item/stack/ore/titanium = 8,
-		/obj/item/stack/ore/plasma = 30, /obj/item/stack/ore/bluespace_crystal = 1,
-		/obj/item/stack/ore/iron = 95)
-
-// Subtypes for mappers placing ores manually.
-/turf/closed/mineral/random/labormineral/ice
-	name = "snowy mountainside"
-	icon = MAP_SWITCH('icons/turf/walls/mountain_wall.dmi', 'icons/turf/walls/mapping_wall.dmi')
-	smooth_icon = 'icons/turf/walls/mountain_wall.dmi'
-	base_icon_state = "mountain_wall"
-	smoothing_flags = SMOOTH_BITMASK | SMOOTH_BORDER | SMOOTH_CONNECTORS
-	connector_icon = 'icons/turf/connectors/mountain_wall_connector.dmi'
-	connector_icon_state = "mountain_wall_connector"
-	no_connector_typecache = list(/turf/closed/mineral/random/labormineral/ice)
-	defer_change = TRUE
-	turf_type = /turf/open/floor/plating/asteroid/snow/icemoon
-	baseturfs = /turf/open/floor/plating/asteroid/snow/icemoon
-	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
-	defer_change = TRUE
-	mineralSpawnChanceList = list(
-		/obj/item/stack/ore/uranium = 3, /obj/item/stack/ore/diamond = 1, /obj/item/stack/ore/gold = 8, /obj/item/stack/ore/titanium = 8,
-		/obj/item/stack/ore/plasma = 30, /obj/item/stack/ore/bluespace_crystal = 1,
-		/obj/item/stack/ore/iron = 95)
-
 /turf/closed/mineral/iron
 	mineralType = /obj/item/stack/ore/iron
 	scan_state = "rock_Iron"
@@ -368,8 +315,8 @@
 	connector_icon = 'icons/turf/connectors/icerock_wall_connector.dmi'
 	connector_icon_state = "icerock_wall_connector"
 	no_connector_typecache = list(/turf/closed/mineral/iron/ice, /turf/closed/mineral/plasma/ice)
-	turf_type = /turf/open/floor/plating/asteroid/snow/ice
-	baseturfs = /turf/open/floor/plating/asteroid/snow/ice
+	turf_type = /turf/open/floor/plating/asteroid/snow
+	baseturfs = /turf/open/floor/plating/asteroid/snow
 	initial_gas_mix = FROZEN_ATMOS
 	defer_change = TRUE
 
@@ -396,8 +343,8 @@
 	scan_state = "rock_Silver"
 
 /turf/closed/mineral/silver/ice/icemoon
-	turf_type = /turf/open/floor/plating/asteroid/snow/ice/icemoon
-	baseturfs = /turf/open/floor/plating/asteroid/snow/ice/icemoon
+	turf_type = /turf/open/floor/plating/asteroid/snow
+	baseturfs = /turf/open/floor/plating/asteroid/snow
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 
 /turf/closed/mineral/titanium
@@ -417,8 +364,8 @@
 	connector_icon = 'icons/turf/connectors/icerock_wall_connector.dmi'
 	connector_icon_state = "icerock_wall_connector"
 	no_connector_typecache = list(/turf/closed/mineral/plasma/ice, /turf/closed/mineral/iron/ice)
-	turf_type = /turf/open/floor/plating/asteroid/snow/ice
-	baseturfs = /turf/open/floor/plating/asteroid/snow/ice
+	turf_type = /turf/open/floor/plating/asteroid/snow
+	baseturfs = /turf/open/floor/plating/asteroid/snow
 	initial_gas_mix = FROZEN_ATMOS
 	defer_change = TRUE
 
@@ -541,8 +488,8 @@
 	icon_state = "rockwall_icemoon-0"
 	base_icon_state = "rockwall_icemoon"
 	smoothing_flags = SMOOTH_BITMASK | SMOOTH_BORDER
-	turf_type = /turf/open/floor/plating/asteroid/snow/ice
-	baseturfs = /turf/open/floor/plating/asteroid/snow/ice
+	turf_type = /turf/open/floor/plating/asteroid
+	baseturfs = /turf/open/floor/plating/asteroid
 	initial_gas_mix = FROZEN_ATMOS
 	defer_change = TRUE
 
@@ -663,6 +610,7 @@
 	defer_change = TRUE
 
 /turf/closed/mineral/random/whitesands/lit
+	can_emit_planet_daylight = TRUE
 	light_range = 2
 	light_power = 0.6
 	light_color = COLOR_VERY_LIGHT_GRAY

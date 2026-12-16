@@ -158,16 +158,6 @@
 
 	wear_modifier = 4
 
-/obj/item/ammo_casing/shotgun/laserscatter
-	name = "scatter plasma shell"
-	desc = "An advanced shotgun shell that uses a micro laser to replicate the effects of an EP weapon in a ballistic package."
-	icon_state = "laser"
-	projectile_type = /obj/projectile/beam/weak/shotgun/sharplite
-	pellets = 6
-	variance = 25
-
-	wear_modifier = 2
-
 /obj/item/ammo_casing/shotgun/pulseslug
 	name = "pulse slug"
 	desc = "A delicate device which can be loaded into a shotgun. The primer acts as a button which triggers the gain medium and fires a powerful \
@@ -253,5 +243,40 @@
 	projectile_type = /obj/projectile/bullet/slug/fourbore/teargas
 	transform = matrix(1, 0, 0, 0, 1, 0)
 
+
+	wear_modifier = 1
+
+/obj/item/ammo_casing/needle
+	name = "5.8x42mm needle flechette shell"
+	desc = "A 5.8x42mm needle flechette shell."
+	icon_state = "needleround"
+	projectile_type = /obj/projectile/bullet/slug/needle
+	pellets = 4
+	variance = 7
+	stack_size = 20
+	caliber = "needle"
+	wear_modifier = 1
+
+/obj/item/ammo_casing/thorn
+	name = "5.8x20mm thorn flechette shell"
+	desc = "A 5.8x20mm thorn flechette shell."
+	icon_state = "thornround"
+	pellets = 4
+	projectile_type = /obj/projectile/bullet/slug/thorn
+	variance = 10
+	stack_size = 25
+	caliber = "thorn"
+
+	wear_modifier = 1
+
+/obj/item/ammo_casing/nail
+	name = "7x55mm nail flechette shell"
+	desc = "A 7x55mm nail flechette shell."
+	icon_state = "nailround"
+	pellets = 3
+	projectile_type = /obj/projectile/bullet/slug/nail
+	variance = 5
+	stack_size = 15
+	caliber = "nail"
 
 	wear_modifier = 1

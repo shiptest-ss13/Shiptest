@@ -39,7 +39,7 @@
 /datum/blackmarket_item/ammo/a762_box
 	name = "7.62x40mm CLIP Ammo Box"
 	desc = "A 60 round ammo box of 7.62x40mm CLIP."
-	item = /datum/supply_pack/ammo/a762_ammo_box
+	item = /obj/item/storage/box/ammo/a762_40
 
 	cost_min = 250
 	cost_max = 600
@@ -65,6 +65,16 @@
 
 	cost_min = 200
 	cost_max = 400
+	stock = 4
+	availability_prob = 0
+
+/datum/blackmarket_item/ammo/swiss_cheese
+	name = "\"Swiss Cheese\" 4.73 Caseless Magazine"
+	desc = "A 45 round magazine for the \"Swiss Cheese\" Assault Rifle."
+	item = /obj/item/ammo_box/magazine/swiss
+
+	cost_min = 300
+	cost_max = 500
 	stock = 4
 	availability_prob = 0
 
@@ -133,16 +143,6 @@
 	stock_max = 4
 	availability_prob = 0
 
-/datum/blackmarket_item/ammo/pistole_c_mag
-	name = "5.56 Caseless Magazine"
-	desc = "A 12 round magazine for the Pistole Cheese."
-	item = /obj/item/ammo_box/magazine/pistol556mm
-
-	cost_min = 75
-	cost_max = 250
-	stock_max = 6
-	availability_prob = 0
-
 /datum/blackmarket_item/ammo/proto_gauss_mag
 	name = "Prototype Gauss Rifle Magazine"
 	desc = "A 25 round ferromagnetic pellet magazine for the prototype gauss rifle. Choking hazard, keep pellets away from children under the age of 5."
@@ -155,9 +155,9 @@
 	availability_prob = 0
 
 /datum/blackmarket_item/ammo/carbine_mag
-	name = "SKM-24v Magazine"
-	desc = "A 30 round magazine of 4.6x30mm for the SKM-24v. A hermit classic."
-	item = /obj/item/ammo_box/magazine/skm_46_30
+	name = "FA2-v Magazine"
+	desc = "A 30 round magazine of 4.6x30mm for the FA2-v. A hermit classic."
+	item = /obj/item/ammo_box/magazine/fa2_46_30
 
 	cost_min = 200
 	cost_max = 500
@@ -165,22 +165,22 @@
 	stock_max = 5
 	availability_prob = 40
 
-/datum/blackmarket_item/ammo/skm_extended
-	name = "Extended SKM Magazine"
-	desc = "An extended 40 round 7.62x40mm CLIP magazine for the SKM family of assault rifles. Extra curves mean extra ammo."
-	item = /obj/item/ammo_box/magazine/skm_762_40/extended
+/datum/blackmarket_item/ammo/fa2_extended
+	name = "Extended FA2 Magazine"
+	desc = "An extended 40 round 7.62x40mm CLIP magazine for the FA2 family of assault rifles. Extra curves mean extra ammo."
+	item = /obj/item/ammo_box/magazine/fa2_762_40/extended
 
 	cost_min = 900
 	cost_max = 2500
 	stock_max = 4
 	availability_prob = 40
 
-/datum/blackmarket_item/ammo/skm_drum
-	name = "SKM Drum Magazine"
+/datum/blackmarket_item/ammo/fa2_drum
+	name = "FA2 Drum Magazine"
 	desc = "Do you have too much ammo on your hands? Do you have someone you really hate? \
 	Do you want them to be absolutely suppressed for the next 15 seconds? \
-	This 75 round 7.62x40mm CLIP drum magazine is perfect for you! (SKM not included.)"
-	item = /obj/item/ammo_box/magazine/skm_762_40/drum
+	This 75 round 7.62x40mm CLIP drum magazine is perfect for you! (FA2 not included.)"
+	item = /obj/item/ammo_box/magazine/fa2_762_40/drum
 
 	cost_min = 1500
 	cost_max = 3500
@@ -205,6 +205,17 @@
 
 	cost_min = 800
 	cost_max = 1200
+	stock_min = 2
+	stock_max = 4
+	availability_prob = 40
+
+/datum/blackmarket_item/ammo/sharplite_superheavy_cell
+	name = "Sharplite Plus Cell"
+	desc = "A sharplite 'super' heavy cell. It's like a plus cell for the biggest of the sharplites."
+	item = /obj/item/stock_parts/cell/gun/sharplite/heavy/plus
+
+	cost_min = 1200
+	cost_max = 2000
 	stock_min = 2
 	stock_max = 4
 	availability_prob = 40
@@ -243,11 +254,22 @@
 
 /datum/blackmarket_item/ammo/advanced_weapon_cell
 	name = "Upgraded Eoehoma Power Cells"
-	desc = "These upgraded weapon powercells come with twice the capacity of the standard cells, and quality checked to make sure they won't explode!"
+	desc = "These upgraded weapon powercells come with (almost) twice the capacity of the standard cells, and quality checked to make sure they won't explode!"
 	item = /obj/item/stock_parts/cell/gun/upgraded
 
 	cost_min = 800
 	cost_max = 1200
+	stock_min = 2
+	stock_max = 4
+	availability_prob = 25
+
+/datum/blackmarket_item/ammo/advanced_weapon_cell
+	name = "Upgraded Clover Heavy Power Cells"
+	desc = "Clover Photonic's secret, limited-run big ass heavy power cells. They only make 'em for CLIP - good thing they lost a whole shipment of them."
+	item = /obj/item/stock_parts/cell/gun/heavy/upgraded
+
+	cost_min = 2000
+	cost_max = 2800
 	stock_min = 2
 	stock_max = 4
 	availability_prob = 25
@@ -309,7 +331,7 @@
 
 /datum/blackmarket_item/ammo/pounder_mag
 	name = "Pounder Pan Magazine"
-	desc = "A 50 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
+	desc = "A 100 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
 	item = /obj/item/ammo_box/magazine/c22lr_pounder_pan
 
 	cost_min = 150
@@ -433,6 +455,15 @@
 	stock_max = 6
 	availability_prob = 0
 
+/datum/blackmarket_item/ammo/flechette
+	name = "Ferromagnetic flechettes"
+	desc = "40 bundles of ferromagnetic flechettes."
+	item = /obj/item/storage/box/ammo/flechette
+	cost_min = 400
+	cost_max = 600
+	stock_min = 3
+	stock_max = 6
+	availability_prob = 0
 
 /datum/blackmarket_item/ammo/a4gflashbang
 	name = "4-Gauge Flashbang Shells"

@@ -54,10 +54,7 @@
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 	planetary_atmos = TRUE
 	attachment_holes = FALSE
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 	tiled_dirt = FALSE
 	var/smooth_icon = 'icons/turf/floors/ash.dmi'
 
@@ -95,10 +92,7 @@
 	layer = MID_TURF_LAYER
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_FLOOR_ASH_ROCKY)
 	canSmoothWith = list(SMOOTH_GROUP_FLOOR_ASH_ROCKY, SMOOTH_GROUP_CLOSED_TURFS)
-	footstep = FOOTSTEP_FLOOR
-	barefootstep = FOOTSTEP_HARD_BAREFOOT
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_FLOOR
 
 /turf/open/floor/plating/ashplanet/wateryrock
 	gender = PLURAL
@@ -106,10 +100,7 @@
 	smoothing_flags = NONE
 	icon_state = "wateryrock"
 	slowdown = 0
-	footstep = FOOTSTEP_FLOOR
-	barefootstep = FOOTSTEP_HARD_BAREFOOT
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_FLOOR
 
 /turf/open/floor/plating/ashplanet/wateryrock/Initialize(mapload, inherited_virtual_z)
 	icon_state = "[icon_state][rand(1, 9)]"
@@ -119,10 +110,7 @@
 	gender = PLURAL
 	name = "iron sand"
 	desc = "Like sand, but more <i>metal</i>."
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 
 /turf/open/floor/plating/ironsand/Initialize(mapload, inherited_virtual_z)
 	. = ..()
@@ -145,10 +133,7 @@
 	slowdown = 1
 	attachment_holes = FALSE
 	bullet_sizzle = TRUE
-	footstep = FOOTSTEP_ICE
-	barefootstep = FOOTSTEP_ICE
-	clawfootstep = FOOTSTEP_ICE
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ICE
 	flammability = -5
 
 /turf/open/floor/plating/ice/Initialize(mapload, inherited_virtual_z)
@@ -167,6 +152,7 @@
 	canSmoothWith = list(SMOOTH_GROUP_FLOOR_ICE)
 
 /turf/open/floor/plating/ice/lit
+	can_emit_planet_daylight = TRUE
 	light_range = 2
 	light_power = 1
 	light_color = LIGHT_COLOR_LIGHT_CYAN
@@ -180,16 +166,6 @@
 /turf/open/floor/plating/ice/burn_tile()
 	return
 
-/turf/open/floor/plating/ice/iceberg
-	name = "cracked ice floor"
-	desc = "A sheet of solid ice. It looks cracked, yet still slippery."
-
-/turf/open/floor/plating/ice/iceberg/lit
-	light_range = 2
-	light_power = 1
-/turf/open/floor/plating/ice/icemoon
-	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
-
 /turf/open/floor/plating/ice/airless
 	initial_gas_mix = AIRLESS_ATMOS
 
@@ -201,10 +177,7 @@
 	initial_gas_mix = FROZEN_ATMOS
 	attachment_holes = FALSE
 	planetary_atmos = TRUE
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 
 /turf/open/floor/plating/snowed/cavern
 	initial_gas_mix = "o2=0;n2=82;plasma=24;TEMP=120"
@@ -227,10 +200,7 @@
 	desc = "Upon closer examination, it's still dirt."
 	icon_state = "sand"
 	bullet_bounce_sound = null
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 	tiled_dirt = FALSE
 
 /turf/open/floor/plating/sandy_dirt/ship

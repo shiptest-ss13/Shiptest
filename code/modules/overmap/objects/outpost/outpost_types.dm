@@ -205,6 +205,7 @@
 	outpost_name = "Installation Trifuge"
 	outpost_administrator = "Caldwell"
 	// Uses "default" hangars (indie_space).
+	border_size = 1
 
 /datum/overmap/outpost/warra_ice
 	token_icon_state = "station_planet"
@@ -228,12 +229,22 @@
 		ZTRAIT_STATION = TRUE,
 		ZTRAIT_SUN_TYPE = AZIMUTH,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/icerock/temperate/lit
+		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/icerock/temperate/lit,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_WARRA_OUTPOST_LIGHTING,
+			ZTRAIT_LIGHT_POWER = 1,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
 	hangar_ztraits =  list(
 		ZTRAIT_SUN_TYPE = STATIC_EXPOSED,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/icerock/temperate/lit
+		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/icerock/temperate/lit,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_WARRA_OUTPOST_LIGHTING,
+			ZTRAIT_LIGHT_POWER = 1,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
 
 /datum/overmap/outpost/ngr_rock
@@ -256,13 +267,24 @@
 		ZTRAIT_STATION = TRUE,
 		ZTRAIT_SUN_TYPE = AZIMUTH,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/rockplanet/safe/lit
+		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/rockplanet/safe/lit,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_ROCKPLANET_LIGHT,
+			ZTRAIT_LIGHT_POWER = 0.6,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
 	hangar_ztraits =  list(
 		ZTRAIT_SUN_TYPE = STATIC_EXPOSED,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/rockplanet/safe/lit
+		ZTRAIT_BASETURF = /turf/open/floor/plating/asteroid/rockplanet/safe/lit,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_ROCKPLANET_LIGHT,
+			ZTRAIT_LIGHT_POWER = 0.6,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
+	border_size = 1
 
 /datum/overmap/outpost/clip_ocean
 	token_icon_state = "station_planet"
@@ -284,13 +306,24 @@
 		ZTRAIT_STATION = TRUE,
 		ZTRAIT_SUN_TYPE = AZIMUTH,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/water/beach/deep/outpost
+		ZTRAIT_BASETURF = /turf/open/water/beach/deep/outpost,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = "#97442f",
+			ZTRAIT_LIGHT_POWER = 0.9,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
 	hangar_ztraits =  list(
 		ZTRAIT_SUN_TYPE = STATIC_EXPOSED,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/water/beach/deep/outpost
+		ZTRAIT_BASETURF = /turf/open/water/beach/deep/outpost,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = "#97442f",
+			ZTRAIT_LIGHT_POWER = 0.9,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
+	border_size = 2
 
 /datum/overmap/outpost/cybersun_gas_giant
 	token_icon_state = "station_floating_gas_giant"
@@ -310,14 +343,26 @@
 		ZTRAIT_STATION = TRUE,
 		ZTRAIT_SUN_TYPE = AZIMUTH,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/cybersun_outpost_exterior
+		ZTRAIT_BASETURF = /turf/open/cybersun_outpost_exterior,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_CYBERSUN_OUTPOST_LIGHTING,
+			ZTRAIT_LIGHT_POWER = 0.4,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
 	hangar_ztraits =  list(
 		ZTRAIT_GAS_GIANT = TRUE,
 		ZTRAIT_SUN_TYPE = STATIC_EXPOSED,
 		ZTRAIT_GRAVITY = STANDARD_GRAVITY,
-		ZTRAIT_BASETURF = /turf/open/cybersun_outpost_exterior
+		ZTRAIT_BASETURF = /turf/open/cybersun_outpost_exterior,
+		ZTRAIT_PLANETARY_LIGHTING = list(
+			ZTRAIT_LIGHT_COLOR = COLOR_CYBERSUN_OUTPOST_LIGHTING,
+			ZTRAIT_LIGHT_POWER = 0.4,
+			ZTRAIT_LIGHT_RANGE = 2,
+		),
 	)
+
+	border_size = 1
 
 	outpost_name = "Thousand Eyed Perch"
 	outpost_administrator = "Cybersun Frontier Developments"
@@ -336,4 +381,36 @@
 /datum/overmap/outpost/no_main_level // For example and adminspawn.
 	main_template = null
 	elevator_template = /datum/map_template/outpost/elevator_test
+	hangar_templates = list(
+		/datum/map_template/outpost/hangar/test_20x20,
+		/datum/map_template/outpost/hangar/test_40x20,
+		/datum/map_template/outpost/hangar/test_40x40,
+		/datum/map_template/outpost/hangar/test_56x20,
+		/datum/map_template/outpost/hangar/test_56x40
+	)
 	// Uses "test" hangars.
+
+/datum/map_template/outpost/hangar/test_20x20
+	name = "hangar/test_20x20"
+	dock_width = 20
+	dock_height = 20
+
+/datum/map_template/outpost/hangar/test_40x20
+	name = "hangar/test_40x20"
+	dock_width = 40
+	dock_height = 20
+
+/datum/map_template/outpost/hangar/test_40x40
+	name = "hangar/test_40x40"
+	dock_width = 40
+	dock_height = 40
+
+/datum/map_template/outpost/hangar/test_56x20
+	name = "hangar/test_56x20"
+	dock_width = 56
+	dock_height = 20
+
+/datum/map_template/outpost/hangar/test_56x40
+	name = "hangar/test_56x40"
+	dock_width = 56
+	dock_height = 40

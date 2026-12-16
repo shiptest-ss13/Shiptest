@@ -70,10 +70,10 @@
 /area/overmap_encounter/planetoid/sand/explored)
 "aU" = (
 /obj/structure/railing,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "ba" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/gunslinger,
+/mob/living/basic/human/hermit/ranged/gunslinger,
 /turf/open/floor/concrete/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
 "bc" = (
@@ -106,7 +106,7 @@
 /obj/structure/chair/plastic{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/human/hermit/ranged/tesla_rifle{
+/mob/living/basic/human/hermit/ranged/tesla_rifle{
 	wander = 0
 	},
 /turf/open/floor/concrete/whitesands/lit,
@@ -330,7 +330,7 @@
 	dir = 4
 	},
 /obj/machinery/newscaster/directional/north,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "ej" = (
 /obj/machinery/atmospherics/pipe/simple/supplymain/hidden/layer2{
@@ -652,7 +652,7 @@
 /obj/structure/chair/plastic{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/human/hermit/ranged/hunter,
+/mob/living/basic/human/hermit/ranged/hunter,
 /turf/open/floor/plasteel/mono,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "hb" = (
@@ -776,7 +776,7 @@
 /obj/structure/chair/office{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/human/hermit/survivor,
+/mob/living/basic/human/hermit/survivor,
 /turf/open/floor/carpet,
 /area/ruin/whitesands/nomad_stop/food)
 "ib" = (
@@ -1055,7 +1055,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "kp" = (
 /obj/effect/turf_decal/siding/wood{
@@ -1351,7 +1351,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "mX" = (
 /obj/effect/turf_decal/industrial/warning{
@@ -1471,7 +1471,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "ob" = (
 /obj/item/radio/intercom/directional/west,
@@ -1479,7 +1479,7 @@
 /obj/structure/closet/crate/secure/gear,
 /obj/effect/spawner/random/materials,
 /obj/effect/spawner/random/materials,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "op" = (
 /obj/structure/closet/crate/secure/weapon,
@@ -1874,7 +1874,7 @@
 /turf/open/floor/plasteel/patterned/ridged,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "rS" = (
-/mob/living/simple_animal/hostile/human/hermit/survivor,
+/mob/living/basic/human/hermit/survivor,
 /turf/open/floor/concrete/slab_1/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
 "si" = (
@@ -2386,7 +2386,7 @@
 /obj/effect/spawner/random/salvage/part/matter_bin,
 /obj/effect/spawner/random/salvage/part/manipulator,
 /obj/effect/spawner/random/salvage/part/manipulator,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "wl" = (
 /obj/machinery/conveyor{
@@ -2481,7 +2481,7 @@
 /turf/open/floor/plating/asteroid/whitesands/grass/lit,
 /area/overmap_encounter/planetoid/sand/explored)
 "xL" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/hunter,
+/mob/living/basic/human/hermit/ranged/hunter,
 /turf/open/floor/concrete/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
 "xO" = (
@@ -2737,7 +2737,7 @@
 /area/ruin/whitesands/nomad_stop/engineering)
 "AQ" = (
 /obj/structure/railing/corner,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "AT" = (
 /obj/effect/turf_decal/siding,
@@ -2760,7 +2760,7 @@
 /obj/effect/turf_decal/industrial/warning{
 	dir = 8
 	},
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "Bf" = (
 /obj/effect/turf_decal/siding/wood{
@@ -3054,7 +3054,7 @@
 /turf/open/floor/concrete/slab_4/whitesands,
 /area/ruin/whitesands/nomad_stop)
 "EV" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/gunslinger,
+/mob/living/basic/human/hermit/ranged/gunslinger,
 /turf/open/floor/concrete/slab_1/whitesands/lit,
 /area/ruin/whitesands/nomad_stop)
 "Fj" = (
@@ -3439,7 +3439,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "HQ" = (
 /obj/structure/disposalpipe/trunk{
@@ -3633,7 +3633,7 @@
 "JK" = (
 /obj/machinery/light/directional/east,
 /obj/machinery/firealarm/directional/north,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "JR" = (
 /obj/structure/flora/rock,
@@ -3814,7 +3814,7 @@
 /area/overmap_encounter/planetoid/sand/explored)
 "LZ" = (
 /obj/structure/chair/plastic,
-/mob/living/simple_animal/hostile/human/hermit/ranged/tesla_rifle{
+/mob/living/basic/human/hermit/ranged/tesla_rifle{
 	wander = 0
 	},
 /turf/open/floor/concrete/slab_1/whitesands/lit,
@@ -3918,7 +3918,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "Nc" = (
 /obj/effect/turf_decal/siding/white/corner{
@@ -3943,7 +3943,7 @@
 /area/ruin/whitesands/nomad_stop/engineering)
 "Ng" = (
 /obj/effect/decal/cleanable/food/flour,
-/mob/living/simple_animal/hostile/human/hermit/survivor,
+/mob/living/basic/human/hermit/survivor,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/grimy,
 /area/ruin/whitesands/nomad_stop/food)
@@ -3977,11 +3977,11 @@
 /turf/open/floor/plating,
 /area/ruin/whitesands/nomad_stop/engineering)
 "Nv" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/tesla_rifle,
+/mob/living/basic/human/hermit/ranged/tesla_rifle,
 /turf/open/floor/concrete/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
 "NJ" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/tesla_rifle{
+/mob/living/basic/human/hermit/ranged/tesla_rifle{
 	wander = 0
 	},
 /turf/open/floor/concrete/whitesands/lit,
@@ -4605,7 +4605,7 @@
 /area/overmap_encounter/planetoid/sand/explored)
 "TC" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "TX" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -4769,7 +4769,7 @@
 /obj/effect/turf_decal/industrial/warning{
 	dir = 6
 	},
-/mob/living/simple_animal/hostile/human/hermit/ranged/hunter,
+/mob/living/basic/human/hermit/ranged/hunter,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
@@ -4842,7 +4842,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "WP" = (
 /obj/machinery/button/door{
@@ -4869,7 +4869,7 @@
 /turf/open/floor/engine/n2,
 /area/ruin/whitesands/nomad_stop/engineering)
 "Xl" = (
-/mob/living/simple_animal/hostile/human/hermit/ranged/hunter,
+/mob/living/basic/human/hermit/ranged/hunter,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/whitesands/lit,
 /area/overmap_encounter/planetoid/sand/explored)
@@ -5080,7 +5080,7 @@
 	id = "s1"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/concrete/slab_1/whitesands/lit,
+/turf/open/floor/concrete/slab_1/whitesands,
 /area/ruin/whitesands/nomad_stop/warehouse)
 "ZQ" = (
 /obj/machinery/atmospherics/pipe/simple/purple/visible,
