@@ -409,6 +409,7 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	armor = list("melee" = 50, "bullet" = 20, "laser" = 20, "energy" = 30, "bomb" = 65, "bio" = 100, "rad" = 100, "fire" = 100, "acid" = 100, "wound" = 20)
 	slowdown = 0.4
+	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/tank/jetpack)
 	actions_types = list(/datum/action/item_action/toggle_helmet, /datum/action/item_action/activate_suit_injector)
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/esh
 	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
