@@ -391,6 +391,8 @@
 		var/turf/post = mover.ai_controller.blackboard[BB_BASIC_MOB_HOME_TURF]
 		if(post && get_dist(post, spot) > post_radius)
 			return FALSE
+	if(!isvineimmune(mover) && (locate(/obj/structure/spacevine) in spot))
+		return FALSE
 	return !spot.is_blocked_turf(TRUE, mover) && ai_can_stand_on(mover, spot)
 
 // the spots right round center that mover could go and stand on
