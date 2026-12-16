@@ -238,6 +238,8 @@ EMPTY_GUN_HELPER(revolver/viper)
 	spread_unwielded = 7
 	recoil = 3
 	recoil_unwielded = 6
+	wield_slowdown = HEAVY_REVOLVER_SLOWDOWN
+	fire_delay = 0.4 SECONDS
 	obj_flags = UNIQUE_RENAME
 	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/rev65
 	allowed_ammo_types = list(
@@ -988,7 +990,8 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	recoil_unwielded = 10
 	show_magazine_on_sprite = TRUE
 	wear_rate = 2 //6.5 LMG. Yes
-
+	spread = 8
+	manufacturer = MANUFACTURER_SCARBOROUGH
 	has_bipod = TRUE
 	fire_sound = 'sound/weapons/gun/hmg/hmg.ogg'
 	rack_sound = 'sound/weapons/gun/hmg/cm40_cocked.ogg'

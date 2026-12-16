@@ -446,8 +446,6 @@
 /mob/living/basic/human/ramzi/ranged/officer/captain/tsuchinoko
 	name = "Ramzi Clique Captain"
 	desc = "A commanding deserter from the Gorlex Marauders turned pirate. They hold themselves high, clad in an imposing, well-maintained greatcoat; arrogantly boasting a gigantic revolver."
-	mob_spawner = /obj/effect/mob_spawn/human/corpse/ramzi/officer/captain
-	armor_base = /obj/item/clothing/suit/armor/ramzi/captain
 	l_hand = /obj/item/gun/ballistic/revolver/tsuchinoko
 	casing_type = /obj/item/ammo_casing/a65clip
 	projectile_sound = 'sound/weapons/gun/sniper/cmf90.ogg'
