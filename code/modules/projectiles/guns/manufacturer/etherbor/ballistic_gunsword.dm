@@ -39,9 +39,9 @@
 	rack_sound = 'sound/weapons/gun/rifle/ar_cock.ogg'
 
 	spread = 8
-	spread_unwielded = 15
-	recoil = 3
-	recoil_unwielded = 6
+	spread_unwielded = 12
+	recoil = 2
+	recoil_unwielded = 3
 	wield_slowdown = SMG_SLOWDOWN
 	wield_delay = 0.4 SECONDS
 
