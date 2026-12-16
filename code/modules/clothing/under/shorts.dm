@@ -172,6 +172,44 @@
 	icon_state = "miniskirtpink"
 	current_skin = "pink mini skirt"
 
+/obj/item/clothing/under/shorts/leatherskirt
+	name = "leather skirt"
+	desc = "A tough leather wrapped skirt."
+	icon_state = "leatherskirt"
+	supports_variations = DIGITIGRADE_VARIATION
+	unique_reskin = list("brown leather skirt" = "leatherskirt",
+						"burgundy leather skirt" = "leatherskirtred",
+						"white leather skirt" = "leatherskirtwhite",
+						"navy leather skirt" = "leatherskirtnavy",
+						"tan leather skirt" = "leatherskirttan",
+						"black leather skirt" = "leatherskirtblack"
+						)
+
+/obj/item/clothing/under/shorts/leatherskirt/red
+	name = "burgundy leather skirt"
+	icon_state = "leatherskirtred"
+	current_skin = "burgundy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/white
+	name = "white leather skirt"
+	icon_state = "leatherskirtwhite"
+	current_skin = "white leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/navy
+	name = "navy leather skirt"
+	icon_state = "leatherskirtnavy"
+	current_skin = "navy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/tan
+	name = "tan leather skirt"
+	icon_state = "leatherskirttan"
+	current_skin = "tan leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/black
+	name = "black leather skirt"
+	icon_state = "leatherskirtblack"
+	current_skin = "black leather skirt"
+
 /obj/item/clothing/under/shorts/pencilskirt
 	name = "pencil skirt"
 	desc = "A form-fitting skirt, perfect for a day at the office."
