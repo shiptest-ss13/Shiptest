@@ -306,6 +306,7 @@
 	icon_state = "hardsuit-stealth"
 	item_state = "stealth_hardsuit"
 	armor = list("melee" = 35, "bullet" = 35, "laser" = 35, "energy" = 40, "bomb" = 10, "bio" = 100, "rad" = 50, "fire" = 75, "acid" = 75, "wound" = 20)
+	allowed = list(/obj/item/tank/internals, /obj/item/tank/jetpack)
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/stealth
 	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	slowdown = 0
