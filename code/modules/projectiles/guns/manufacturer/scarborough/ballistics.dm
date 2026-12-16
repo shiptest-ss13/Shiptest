@@ -240,7 +240,7 @@ EMPTY_GUN_HELPER(revolver/viper)
 	recoil_unwielded = 6
 	wield_slowdown = HEAVY_REVOLVER_SLOWDOWN
 	fire_delay = 0.4 SECONDS
-	obj_flags = UNIQUE_RENAME
+	gate_offset = 3
 	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/rev65
 	allowed_ammo_types = list(
 		/obj/item/ammo_box/magazine/internal/cylinder/rev65,
