@@ -67,13 +67,12 @@
 	pain_modifier = 0.8
 
 /datum/reagent/medicine/painkiller/sydrin/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
-#warn speed up? Trying a simple double 4 now.
 	// Not good at headaches, but very good at treating everything else.
 	metabolizer.adjustBruteLoss(-0.2 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustFireLoss(-0.1 * REM * seconds_per_tick, FALSE)
 	// Numbers seem low, but our metabolism is very slow
-	metabolizer.cause_pain(BODY_ZONE_HEAD, -0.16 * REM * seconds_per_tick)
-	metabolizer.cause_pain(BODY_ZONES_LIMBS, -0.08 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONE_HEAD, -0.12 * REM * seconds_per_tick)
+	metabolizer.cause_pain(BODY_ZONES_LIMBS, -0.06 * REM * seconds_per_tick)
 	metabolizer.cause_pain(BODY_ZONE_CHEST, -0.04 * REM * seconds_per_tick)
 	// Okay at fevers.
 	metabolizer.adjust_bodytemperature(-15 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
@@ -124,7 +123,6 @@
 	metabolizer.adjustBruteLoss(-0.05 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustFireLoss(-0.05 * REM * seconds_per_tick, FALSE)
 	metabolizer.adjustToxLoss(-0.05 * REM * seconds_per_tick, FALSE)
-#warn changed 3x
 	metabolizer.cause_pain(BODY_ZONES_ALL, -0.15 * REM * seconds_per_tick)
 	// Not very good at treating fevers.
 	metabolizer.adjust_bodytemperature(-10 * TEMPERATURE_DAMAGE_COEFFICIENT * REM * seconds_per_tick, metabolizer.get_body_temp_normal())
@@ -163,8 +161,7 @@
 	if(volume <= 10)
 		// Number looks high, compared to other painkillers,
 		// but we have a comparatively much higher metabolism than them.
-#warn trying 1.5x
-		metabolizer.cause_pain(BODY_ZONES_ALL, -1.2 * REM * seconds_per_tick)
+		metabolizer.cause_pain(BODY_ZONES_ALL, -1 * REM * seconds_per_tick)
 	// Mildly toxic in higher dosages.
 	else if(SPT_PROB(volume * 3, seconds_per_tick))
 		metabolizer.apply_damage(3 * REM * seconds_per_tick, TOX)

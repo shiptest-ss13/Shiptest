@@ -121,7 +121,7 @@
 				feedback_phrases += list("burns to the touch", "burns", "singes")
 		if(65 to INFINITY)
 			if(SPT_PROB(12, delta_time))
-				owner.pain_controller?.do_pain_emote("scream")
+				owner.pain_controller?.do_pain_emote("yelp")
 			owner.flash_pain_overlay(2, 2 SECONDS)
 			feedback_phrases += list("is numb from the pain")
 
@@ -195,7 +195,6 @@
 	)
 
 	var/picked_emote = pick(PAIN_EMOTES)
-#warn What I am noticing is that most attacks here tend to skip pain straight to the second tier & start forcing emotes simply because of how much damage they deal.
 	switch(pain)
 		if(10 to 40)
 			owner.flash_pain_overlay(1)
@@ -236,7 +235,7 @@
 	if(!.)
 		return FALSE
 
-#warn none of this for now. Brain damage is ass.
+//re-enable when brain damage isn't hitler
 /*
 	if(amount > 5)
 		// Large amounts of head pain causes minor brain damage

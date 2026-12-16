@@ -9,7 +9,6 @@
 	var/mob/living/carbon/parent
 	/// Modifier applied to all [adjust_pain] amounts
 	var/pain_modifier = 1
-#warn IPCs also need some methodology for reducing pain. Maybe a channel inherent to the species? Hold in position for a few sesconds /10?/ and it clears the pain off the most painful bodypart. I would say "use tool" but i think making IPCs more reliant on that sucks
 	/// Lazy Assoc list [id] to [modifier], all our pain modifiers affecting our final mod
 	var/list/pain_mods
 	/// Lazy Assoc list [zones] to [references to bodyparts], all the body parts we're tracking
@@ -302,8 +301,10 @@
 	SEND_SIGNAL(parent, COMSIG_CARBON_PAIN_GAINED, affected_part, amount, type)
 	COOLDOWN_START(src, time_since_last_pain_loss, 60 SECONDS)
 
-	if(amount > 20 && prob(25))
+	if(amount > 50 && prob(25))
 		do_pain_emote("scream", 5 SECONDS)
+	else if(amount > 25 && prob(15))
+		do_pain_emote("yelp", 5 SECONDS)
 	else if(amount > 6 && prob(10))
 		do_pain_emote()
 
@@ -628,8 +629,6 @@
  * Effects caused by low pain. (~100-250 pain)
  */
 /datum/pain/proc/low_pain_effects(seconds_per_tick)
-#warn remove / decrease stutter @ low pain levels / across the board
-#warn I think we should ask cable to whip up a better stutter / slur effect like they and potato did for the muffled talking PR
 	//if(parent.stuttering <= 12 && SPT_PROB(4, seconds_per_tick))
 		//parent.stuttering += 4
 
@@ -648,13 +647,12 @@
  * Effects caused by medium pain. (~250-400 pain)
  */
 /datum/pain/proc/med_pain_effects(seconds_per_tick)
-#warn altered down by 6 / 2
 	if(parent.stuttering <= 12 && SPT_PROB(4, seconds_per_tick))
 		parent.stuttering += 4
 
 	else if(SPT_PROB(3, seconds_per_tick))
 		pain_message(span_bolddanger(pick("Everything hurts.", "Everything feels very sore.", "It hurts.")), span_warning(pick("Something is wrong with your body.", "You feel unwell.")))
-		do_pain_emote("scream", 5 SECONDS)
+		do_pain_emote("yelp")
 		if(parent.staminaloss < 30)
 			parent.apply_damage(10, STAMINA, no_animation = TRUE)
 
@@ -790,7 +788,6 @@
  *
  * returns TRUE if successful.
  */
-#warn increased the base cooldown so people feel like it's less spammy
 /datum/pain/proc/do_pain_emote(emote, cooldown = 10 SECONDS)
 	if(!emote)
 		emote = pick(PAIN_EMOTES)

@@ -109,7 +109,6 @@
 				to_chat(exposed_mob, span_warning("You don't feel so good..."))
 		else if(exposed_mob.getBruteLoss())
 			exposed_mob.adjustBruteLoss(-reac_volume)
-#warn trying this instead of reduction / removal of stamina damage. Pain causes stamina over time anyways
 			//needs to grab the targetted zone from mf drug user but we probably shouldn't pass that reference through like 18 procs. For now we say "where the exposed mob was aiming" for consistency in self-tending
 			exposed_mob.sharp_pain(exposed_mob.zone_selected, reac_volume, BRUTE, reac_volume*2 SECONDS)
 			if(show_message && !HAS_TRAIT(exposed_mob, TRAIT_ANALGESIA))
@@ -351,7 +350,6 @@
 /datum/reagent/medicine/ysiltane/expose_mob(mob/living/carbon/M, method=VAPOR, reac_volume)
 	if(method in list(INJECT, INGEST))
 		M.adjustFireLoss(-reac_volume*2)
-#warn needs proper integration idk how I missed it. \\ this might be good enough for now.
 		M.cause_typed_pain(BODY_ZONES_ALL, reac_volume, BURN)
 		if(!HAS_TRAIT(M, TRAIT_ANALGESIA))
 			to_chat(M, span_boldwarning("Your nerves ignite in pain as burns start to rapidly regenerate!"))
