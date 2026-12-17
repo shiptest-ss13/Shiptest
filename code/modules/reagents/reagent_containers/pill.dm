@@ -33,10 +33,12 @@
 		return FALSE
 
 	if(M == user)
-		M.visible_message(span_notice("[user] attempts to [apply_method] [src]."))
 		if(self_delay)
+			M.visible_message(span_notice("[user] attempts to [apply_method] [src]."))
 			if(!do_after(user, self_delay, M))
 				return FALSE
+		else
+			M.visible_message(span_notice("[user] [apply_method]s [src]."))
 		to_chat(M, span_notice("You [apply_method] [src]."))
 
 	else
