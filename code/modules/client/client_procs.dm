@@ -854,7 +854,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(dragged && button_clicked != dragged)
 		return
 
-	if (object && object == middragatom && button_clicked == LEFT_CLICK)
+	if (object && IS_WEAKREF_OF(object, middle_drag_atom_ref) && LAZYACCESS(modifiers, LEFT_CLICK))
 		ab = max(0, 5 SECONDS-(world.time-middragtime)*0.1)
 
 	var/mcl = CONFIG_GET(number/minute_click_limit)
@@ -910,6 +910,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		winset(src, null, "input.focus=false")
 	else
 		winset(src, null, "input.focus=true")
+
+	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
+
 	..()
 
 /client/proc/add_verbs_from_config()
@@ -1015,6 +1018,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=looc")
 				if("Me")
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=me")
+				if("Subtle")
+					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=subtle")
 				if("Whisper")
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=whisper")
 
@@ -1033,6 +1038,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 /client/proc/generate_clickcatcher()
 	if(!void)
 		void = new()
+
+	if(!(void in screen))
 		screen += void
 
 /client/proc/apply_clickcatcher()

@@ -6,15 +6,6 @@
 		Actual tools
 */
 
-/datum/supply_pack/tools/toolbox
-	name = "Tool Crate"
-	desc = "Get some work done. Contains an electrical toolbox, a mechanical toolbox, and a welding helmet."
-	contains = list(/obj/item/storage/toolbox/electrical,
-					/obj/item/storage/toolbox/mechanical,
-					/obj/item/clothing/head/welding)
-	cost = 200
-	crate_name = "toolbox crate"
-
 /datum/supply_pack/tools/engigear
 	name = "Engineering Gear Crate"
 	desc = "Contains one toolbelt and a set of meson goggles."
@@ -159,6 +150,20 @@
 	cost = 850
 	contains = list(/obj/item/weldingtool/electric)
 	crate_name = "electric welder crate"
+
+/datum/supply_pack/tools/jaws
+	name = "Jaws of Life"
+	desc = "Contains a one set of Jaws of Life, a heavy duty tool for forcing open doors or precision cutting."
+	cost = 850
+	contains = list(/obj/item/crowbar/power)
+	crate_name = "jaws of life crate"
+
+/datum/supply_pack/tools/power_drill
+	name = "Hand Drill"
+	desc = "Contains a hand drill, complete with with both interchangable screw and bolt bits."
+	cost = 850
+	contains = list(/obj/item/screwdriver/power)
+	crate_name = "hand drill crate"
 
 /datum/supply_pack/tools/welding_goggles
 	name = "Welding Goggles"

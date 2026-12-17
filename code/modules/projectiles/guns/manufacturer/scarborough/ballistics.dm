@@ -598,6 +598,10 @@ NO_MAG_GUN_HELPER(automatic/smg/sidewinder)
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
+/obj/item/ammo_box/magazine/m57_39_sidewinder/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : max(round(ammo_count(), 5), ammo_count() && 5)]"
+
 /obj/item/ammo_box/magazine/m57_39_sidewinder/empty
 	start_empty = TRUE
 
@@ -981,7 +985,7 @@ NO_MAG_GUN_HELPER(automatic/assault/hydra/dmr)
 	. = ..()
 	if(multiple_sprites == AMMO_BOX_FULL_EMPTY)
 		return
-	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : round(ammo_count(),5)]"
+	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : max(round(ammo_count(), 5), ammo_count() && 5)]"
 
 /obj/item/ammo_box/magazine/m556_42_hydra/empty
 	start_empty = TRUE

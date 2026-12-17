@@ -8,6 +8,7 @@
 		light_color = COLOR_JUNGLEPLANET_LIGHT;						\
 	}																\
 	/turf/open/floor/##turf_type/jungleplanet/lit {					\
+		can_emit_planet_daylight = TRUE;								\
 		light_power = 0.8;											\
 		light_range = 2;											\
 	}																\
@@ -22,9 +23,7 @@
 	slowdown = 0
 	baseturfs = /turf/open/floor/plating/asteroid/dirt/jungle
 	initial_gas_mix = JUNGLEPLANET_DEFAULT_ATMOS
-	footstep = FOOTSTEP_MUD
-	barefootstep = FOOTSTEP_MUD
-	clawfootstep = FOOTSTEP_MUD
+	turf_footstep_type = FOOTSTEP_MUD
 
 /turf/open/floor/plating/asteroid/dirt/jungle/dark
 	icon_state = "greenerdirt"
@@ -90,6 +89,7 @@
 	light_color = COLOR_JUNGLEPLANET_LIGHT;
 
 /turf/open/floor/plating/moss/jungle/lit
+	can_emit_planet_daylight = TRUE
 	light_range = 2
 	light_power = 0.8
 

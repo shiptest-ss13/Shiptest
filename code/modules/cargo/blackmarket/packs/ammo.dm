@@ -39,7 +39,7 @@
 /datum/blackmarket_item/ammo/a762_box
 	name = "7.62x40mm CLIP Ammo Box"
 	desc = "A 60 round ammo box of 7.62x40mm CLIP."
-	item = /datum/supply_pack/ammo/a762_ammo_box
+	item = /obj/item/storage/box/ammo/a762_40
 
 	cost_min = 250
 	cost_max = 600
@@ -141,16 +141,6 @@
 	cost_min = 285
 	cost_max = 485
 	stock_max = 4
-	availability_prob = 0
-
-/datum/blackmarket_item/ammo/pistole_c_mag
-	name = "5.56 Caseless Magazine"
-	desc = "A 12 round magazine for the Pistole Cheese."
-	item = /obj/item/ammo_box/magazine/pistol556mm
-
-	cost_min = 75
-	cost_max = 250
-	stock_max = 6
 	availability_prob = 0
 
 /datum/blackmarket_item/ammo/proto_gauss_mag
@@ -276,7 +266,7 @@
 /datum/blackmarket_item/ammo/advanced_weapon_cell
 	name = "Upgraded Clover Heavy Power Cells"
 	desc = "Clover Photonic's secret, limited-run big ass heavy power cells. They only make 'em for CLIP - good thing they lost a whole shipment of them."
-	item = /obj/item/stock_parts/cell/gun/upgraded
+	item = /obj/item/stock_parts/cell/gun/heavy/upgraded
 
 	cost_min = 2000
 	cost_max = 2800
@@ -341,7 +331,7 @@
 
 /datum/blackmarket_item/ammo/pounder_mag
 	name = "Pounder Pan Magazine"
-	desc = "A 50 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
+	desc = "A 100 round pan magazine for the Pounder submachine gun. Heavy enough to double as an emergency melee weapon to beat off your enemies in a pinch."
 	item = /obj/item/ammo_box/magazine/c22lr_pounder_pan
 
 	cost_min = 150
@@ -465,6 +455,15 @@
 	stock_max = 6
 	availability_prob = 0
 
+/datum/blackmarket_item/ammo/flechette
+	name = "Ferromagnetic flechettes"
+	desc = "40 bundles of ferromagnetic flechettes."
+	item = /obj/item/storage/box/ammo/flechette
+	cost_min = 400
+	cost_max = 600
+	stock_min = 3
+	stock_max = 6
+	availability_prob = 0
 
 /datum/blackmarket_item/ammo/a4gflashbang
 	name = "4-Gauge Flashbang Shells"

@@ -50,7 +50,7 @@
 	. = ..()
 	update_appearance()
 
-/obj/item/gun/ballistic/shotgun/blasting_hammer/fire_gun(atom/target, mob/living/user, flag, params)
+/obj/item/gun/ballistic/shotgun/blasting_hammer/try_fire_gun(atom/target, mob/living/user, flag, params)
 	return // actually_shoot FALSE stops it from shooting but this disables the balloon alert
 
 /obj/item/gun/ballistic/shotgun/blasting_hammer/pre_attack(atom/A, mob/living/user, params)
@@ -172,7 +172,7 @@
 /datum/action/item_action/ramzislayer_charge
 	name = "Charge"
 
-/datum/action/item_action/ramzislayer_charge/Trigger()
+/datum/action/item_action/ramzislayer_charge/Trigger(trigger_flags)
 	if(istype(target, /obj/item/gun/ballistic/shotgun/blasting_hammer))
 		var/obj/item/gun/ballistic/shotgun/blasting_hammer/hammer = target
 		hammer.toggle_charge(owner)

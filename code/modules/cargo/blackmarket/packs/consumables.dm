@@ -93,7 +93,7 @@
 	return new trickwine(loc)
 
 /datum/blackmarket_item/consumable/stimpack
-	name = "Stimpack"
+	name = "Crisis Stimpack"
 	desc = "A quick inject medipen loaded with a cocktail of powerful stimulants. Side effects may include nasuea, heartburn, constipation, weight loss, increased blood pressure, kidney stones, liver damage, mood swings, mania, anemia, weight gain, total organ failure, runny nose and minor retinal irritation."
 	item = /obj/item/reagent_containers/hypospray/medipen/stimpack/crisis
 
@@ -101,6 +101,17 @@
 	stock_max = 6
 	cost_min = 250
 	cost_max = 500
+	availability_prob = 50
+
+/datum/blackmarket_item/consumable/synthflesh
+	name = "Jug of Synthflesh"
+	desc = "A 150u jug of synthflesh. That's like half a person in liquid form!"
+	item = /datum/reagent/medicine/synthflesh
+
+	cost_min = 400
+	cost_max = 600
+	stock_min = 2
+	stock_max = 4
 	availability_prob = 50
 
 /datum/blackmarket_item/consumable/dimorlin
@@ -204,6 +215,17 @@
 	stock_min = 10
 	stock_max = 20
 	availability_prob = 50
+
+/datum/blackmarket_item/consumable/chemshine
+	name = "Jug of Chemshine"
+	desc = "So, apparently engine fuel goes bad after a while. On the bright side, it's the perfect excuse to make it into Chemshine. Avoid open flames. Or impacts. Or breathing on it."
+	item = /obj/item/reagent_containers/food/drinks/bottle/chemshine
+
+	cost_min = 50
+	cost_max = 100
+	stock_min = 5
+	stock_max = 10
+	availability_prob = 25
 
 /datum/blackmarket_item/consumable/sutures
 	name = "Sutures"
