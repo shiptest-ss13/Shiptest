@@ -77,15 +77,22 @@
 	var/side = zone == BODY_ZONE_R_ARM? RIGHT_HANDS : LEFT_HANDS
 	hand = owner.hand_bodyparts[side]
 	if(hand)
-		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(ui_action_click)) //If the limb gets an attack-self, open the menu. Only happens when hand is empty
-		RegisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
+		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_limb_attack_self)) //Listen for the "Activate in-hand" hotkey on empty hand, call the implant activation.
+		RegisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(on_dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
+		RegisterSignal(M, COMSIG_CARBON_ATTACH_LIMB, PROC_REF(update_signal)) //If, somehow, the owner gets a new limb while the implant is still inside (usually a hot-swap).
 
 /obj/item/organ/cyberimp/arm/Remove(mob/living/carbon/M, special = 0)
 	Retract()
 	if(hand)
 		UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
 		UnregisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN)
+		UnregisterSignal(M, COMSIG_CARBON_ATTACH_LIMB)
 	..()
+
+// Wrapper for the actual call, since the target proc can't be assigned as a signal handler
+/obj/item/organ/cyberimp/arm/proc/on_limb_attack_self(obj/item/bodypart/limb, mob/living/carbon/human/user)
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(ui_action_click))
 
 /**
  * Called when the mob uses the "drop item" hotkey
@@ -94,12 +101,24 @@
  * quick way to store implant items. In this case, we check to make sure the user has the correct arm
  * selected, and that the item is actually owned by us, and then we'll hand off the rest to Retract()
 **/
-/obj/item/organ/cyberimp/arm/proc/dropkey(mob/living/carbon/host)
+/obj/item/organ/cyberimp/arm/proc/on_dropkey(mob/living/carbon/host)
+	SIGNAL_HANDLER
 	if(!host)
 		return //How did we even get here
-	if(hand != host.hand_bodyparts[host.active_hand_index])
+	var/side = zone == BODY_ZONE_R_ARM ? RIGHT_HANDS : LEFT_HANDS
+	if(side != host.active_hand_index)
 		return //wrong hand
 	Retract()
+
+/obj/item/organ/cyberimp/arm/proc/update_signal(mob/living/carbon/host, obj/item/bodypart/new_limb)
+	SIGNAL_HANDLER
+	if(!host || !new_limb)
+		return
+	if(new_limb.body_zone != zone) //That's a wrong hand or not a hand at all
+		return
+	UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
+	hand = new_limb
+	RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_limb_attack_self))
 
 /obj/item/organ/cyberimp/arm/proc/Retract()
 	if(!active_item || (active_item in src))
