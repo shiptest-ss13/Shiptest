@@ -9,7 +9,7 @@
 	base_icon_state = "flare_gun"
 
 	icon_state = "flare_gun"
-	item_state = "flare_gun "
+	item_state = "flare_gun"
 
 	rack_sound = 'sound/weapons/gun/shotgun/dbshotgun_break.ogg'
 	bolt_drop_sound = 'sound/weapons/gun/shotgun/dbshotgun_close.ogg'
