@@ -44,7 +44,7 @@
 		if(user.gender == FEMALE)
 			return pick('sound/voice/human/female_scream_1.ogg', 'sound/voice/human/female_scream_2.ogg', 'sound/voice/human/female_scream_3.ogg', 'sound/voice/human/female_scream_4.ogg', 'sound/voice/human/female_scream_5.ogg')
 		else
-			return pick('sound/voice/human/male_scream_1.ogg', 'sound/voice/human/male_scream_2.ogg', 'sound/voice/human/male_scream_3.ogg', 'sound/voice/human/male_scream_4.ogg', 'sound/voice/human/male_scream_5.ogg', 'sound/voice/human/male_scream_6.ogg')
+			return pick('sound/voice/human/male_scream_1.ogg', 'sound/voice/human/male_scream_2.ogg', 'sound/voice/human/male_scream_3.ogg', 'sound/voice/human/male_scream_4.ogg', 'sound/voice/human/male_scream_5.ogg')
 	else if(ismoth(H))
 		return 'sound/voice/moth/scream_moth.ogg'
 	else if(isvox(H))
