@@ -98,13 +98,13 @@
 	. = ..()
 	if(user.mind?.has_skill(/datum/skill/foraging) && reagents)
 		for(var/datum/reagent/chem as anything in reagents.reagent_list)
-			if(istype(chem, /datum/reagent/toxin))
-				. += span_danger("\The [src] is toxic!")
+			if(chem.safety_flags & REAGENT_DANGEROUS)
+				. += span_danger("\The [src] is poisonous!")
 				return
-			if(istype(chem, /datum/reagent/drug))
+			if(chem.safety_flags & REAGENT_NARCOTIC)
 				. += span_info("\The [src] contains psychoactive compounds.")
 				return
-			if(istype(chem, /datum/reagent/medicine) || istype(chem, /datum/reagent/consumable/nutriment/vitamin))
+			if(chem.safety_flags & REAGENT_MEDICINAL)
 				. += span_nicegreen("\The [src] has medicinal properties.")
 				return
 		. += span_info("\The [src] is safe to eat.")

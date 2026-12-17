@@ -8,6 +8,7 @@
 	taste_description = "bitterness"
 	taste_mult = 1.2
 	category = "Toxin"
+	safety_flags = REAGENT_DANGEROUS
 	var/toxpwr = 0.75
 	var/silent_toxin = FALSE //won't produce a pain message when processed by liver/life() if there isn't another non-silent toxin present.
 

@@ -3,6 +3,7 @@
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	taste_description = "bitterness"
 	category = "Drug"
+	safety_flags = REAGENT_NARCOTIC
 	var/trippy = TRUE //Does this drug make you trip?
 	bad_type = /datum/reagent/drug
 
