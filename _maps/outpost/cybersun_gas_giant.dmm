@@ -1044,7 +1044,7 @@
 /turf/open/floor/plating,
 /area/outpost/external)
 "cx" = (
-/obj/structure/closet/syndicate/personal{
+/obj/structure/closet/syndicate{
 	name = "Sergeant's closet";
 	populate = 0
 	},
@@ -9642,7 +9642,10 @@
 /area/outpost/crew/bar/cybersun_outpost)
 "xn" = (
 /obj/machinery/light/directional/east,
-/obj/machinery/vending/outpost_pharmacy,
+/obj/machinery/autodoc/dark,
+/obj/effect/turf_decal/corner/opaque/white{
+	dir = 10
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/outpost/medical)
 "xo" = (
@@ -11720,12 +11723,15 @@
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/outpost/cargo/recycling)
 "Cu" = (
-/obj/structure/chair/bench/blue/directional/south,
 /obj/effect/turf_decal/spline/fancy/opaque/black{
 	dir = 8
 	},
 /obj/structure/sign/poster/official/cleanliness{
 	pixel_y = 30
+	},
+/obj/machinery/autodoc/dark,
+/obj/effect/turf_decal/corner/opaque/white{
+	dir = 10
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/outpost/medical)
@@ -12398,13 +12404,13 @@
 /turf/open/floor/plasteel/mono,
 /area/outpost/cargo/smeltery)
 "Ee" = (
-/obj/structure/chair/bench/blue/directional/north,
 /obj/effect/turf_decal/spline/fancy/opaque/black{
 	dir = 8
 	},
 /obj/structure/sign/poster/official/focus{
 	pixel_y = -30
 	},
+/obj/machinery/vending/outpost_pharmacy,
 /turf/open/floor/plasteel/mono/dark,
 /area/outpost/medical)
 "Ef" = (
@@ -16048,17 +16054,9 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/outpost/external)
 "MC" = (
-/obj/machinery/vending/wallmed{
-	pixel_y = 26
-	},
-/obj/structure/table,
-/obj/item/storage/firstaid{
-	pixel_y = 10;
-	pixel_x = -4
-	},
-/obj/item/storage/firstaid{
-	pixel_y = 3;
-	pixel_x = -4
+/obj/machinery/autodoc_vendor,
+/obj/effect/turf_decal/corner/opaque/white{
+	dir = 10
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/outpost/medical)
@@ -18008,7 +18006,7 @@
 /obj/structure/bed/double{
 	dir = 8
 	},
-/obj/item/bedsheet/double/solgov,
+/obj/item/bedsheet/double/suns,
 /obj/machinery/light/directional/south,
 /turf/open/floor/fancy/hatch/mahogany,
 /area/outpost/operations)

@@ -342,7 +342,7 @@
 		a_intent = possible_a_intents[current_intent]
 
 
-	if (a_intent == INTENT_HARM)
+	if (a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		var/obj/pulled_obj = pulling
 		if (!iscarbon(src) && istype(pulled_obj) && (pulled_obj.density || pulled_obj.drag_slowdown)) // carbons face what they drag while moving instead
 			face_mouse = FALSE

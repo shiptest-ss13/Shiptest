@@ -562,7 +562,8 @@
 /mob/living/simple_animal/hostile/automated/quadrotor/cybersun/friendly{
 	name = "Crab";
 	faction = list("neutral");
-	ranged = 0
+	ranged = 0;
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/structure/bed/dogbed,
 /turf/open/floor/plasteel/patterned/brushed,
@@ -1236,7 +1237,7 @@
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/bridge)
 "td" = (
-/obj/structure/closet/syndicate/personal{
+/obj/structure/closet/syndicate{
 	name = "Captain's closet";
 	populate = 0
 	},

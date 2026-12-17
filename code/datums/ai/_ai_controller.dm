@@ -34,6 +34,12 @@ multiple modular subtrees with behaviors
 	///While low_priority, when we next get to plan, and to act
 	var/next_low_priority_plan = 0
 	var/next_low_priority_action = 0
+	///When we last woke up
+	var/woke_at = 0
+	///When dormant, when we next look around
+	var/next_dormant_look = 0
+	///If TRUE, we sleep when no player is near us
+	var/can_go_dormant = FALSE
 	///If TRUE, we keep a log of what we decide, for admins working out what a mob's up to. Off unless an admin turns it on
 	var/logging_decisions = FALSE
 	///The last few things we decided, oldest first, while logging_decisions
@@ -387,6 +393,7 @@ multiple modular subtrees with behaviors
 	stop_sleeping()
 	switch(ai_status)
 		if(AI_STATUS_ON)
+			woke_at = world.time
 			SSai_controllers.active_ai_controllers += src
 			START_PROCESSING(SSai_behaviors, src)
 		if(AI_STATUS_OFF, AI_STATUS_IDLE)
@@ -394,6 +401,7 @@ multiple modular subtrees with behaviors
 			SSai_controllers.active_ai_controllers -= src
 			CancelActions()
 	if(ai_status == AI_STATUS_IDLE)
+		next_dormant_look = world.time + rand(0, SSai_controllers.dormant_look_interval) // stagger looksies for higher uptime and no spikes from multiple mobs looking at once
 		sleeping_on_virtual_level = "[pawn.virtual_z()]"
 		LAZYADDASSOCLIST(SSai_controllers.sleeping_ai_by_virtual_level, sleeping_on_virtual_level, src)
 
@@ -403,7 +411,7 @@ multiple modular subtrees with behaviors
 		set_ai_status(AI_STATUS_ON)
 
 /**
- * Goes to sleep and stops processing if there's no players on our virtual z-level, or wakes up if there are.
+ * Goes to sleep and stops processing if there's no players near us on our virtual z-level, or wakes up if there are.
  * Checked when we've nothing to do, and when our mob changes z-level
  */
 /datum/ai_controller/proc/check_should_sleep()
@@ -415,7 +423,9 @@ multiple modular subtrees with behaviors
 	var/virtual_level = pawn.virtual_z()
 	if(!virtual_level)
 		return
-	if(length(LAZYACCESS(SSmobs.players_by_virtual_z, "[virtual_level]")))
+	var/list/players = LAZYACCESS(SSmobs.players_by_virtual_z, "[virtual_level]")
+	var/player_range = ai_status == AI_STATUS_ON ? SSai_controllers.dormant_sleep_range : SSai_controllers.dormant_wake_range
+	if(length(players) && (!SSai_controllers.dormant_enabled || !can_go_dormant || ai_anything_near(pawn, players, player_range)))
 		set_ai_status(AI_STATUS_ON)
 	else if(ai_status != AI_STATUS_IDLE)
 		set_ai_status(AI_STATUS_IDLE)
@@ -427,6 +437,10 @@ multiple modular subtrees with behaviors
 
 /// Whether we're in a fight, which keeps us awake even with nobody around
 /datum/ai_controller/proc/in_a_fight()
+	return FALSE
+
+/// A cheap look around while asleep, returns TRUE if there's something that wakes us
+/datum/ai_controller/proc/dormant_look()
 	return FALSE
 
 /// Takes us off the list of sleeping AI for our virtual z-level

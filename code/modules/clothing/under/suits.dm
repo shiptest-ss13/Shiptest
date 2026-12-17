@@ -93,6 +93,14 @@
 	roll_down = TRUE
 	supports_variations = DIGITIGRADE_VARIATION
 
+/obj/item/clothing/under/suit/unbuttoned
+	name = "unbuttoned suit"
+	desc = "A grey, unbuttoned suit. Very unprofessional."
+	icon_state = "unbuttoned_suit"
+	item_state = "unbuttoned_suit"
+	roll_down = TRUE
+	supports_variations = DIGITIGRADE_VARIATION
+
 /obj/item/clothing/under/suit/charcoal/skirt
 	name = "charcoal skirt"
 	desc = "A charcoal skirt. Very professional."

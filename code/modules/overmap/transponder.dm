@@ -23,6 +23,7 @@
 
 /obj/machinery/computer/transponder/Destroy()
 	if(current_ship)
-		LAZYREMOVE(current_ship.ship_modules, src)
+		if(current_ship.ship_modules[SHIPMODULE_TRANSPONDER] == src)
+			current_ship.ship_modules -= SHIPMODULE_TRANSPONDER
 		current_ship = null
 	return ..()

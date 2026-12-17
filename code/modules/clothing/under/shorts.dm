@@ -7,6 +7,8 @@
 	icon = 'icons/obj/clothing/under/shorts_pants.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/under/shorts_pants.dmi'
 	icon_state = "greyshorts"
+	greyscale_icon_state = "shorts"
+	greyscale_colors = list(list(14, 11), list(0, 0), list(0, 0))
 	unique_reskin = list("red athletic shorts" = "redshorts",
 						"green athletic shorts" = "greenshorts",
 						"blue athletic shorts" = "blueshorts",
@@ -93,6 +95,7 @@
 	name = "short skirt"
 	desc = "a shorter skirt."
 	icon_state = "shortskirt"
+	greyscale_colors = list(list(15, 10), list(0, 0), list(0, 0))
 	unique_reskin = list("black short skirt" = "shortskirt",
 						"selago short skirt" = "shortskirtwhite",
 						"burgundy short skirt" = "shortskirtred",
@@ -169,6 +172,44 @@
 	icon_state = "miniskirtpink"
 	current_skin = "pink mini skirt"
 
+/obj/item/clothing/under/shorts/leatherskirt
+	name = "leather skirt"
+	desc = "A tough leather wrapped skirt."
+	icon_state = "leatherskirt"
+	supports_variations = DIGITIGRADE_VARIATION
+	unique_reskin = list("brown leather skirt" = "leatherskirt",
+						"burgundy leather skirt" = "leatherskirtred",
+						"white leather skirt" = "leatherskirtwhite",
+						"navy leather skirt" = "leatherskirtnavy",
+						"tan leather skirt" = "leatherskirttan",
+						"black leather skirt" = "leatherskirtblack"
+						)
+
+/obj/item/clothing/under/shorts/leatherskirt/red
+	name = "burgundy leather skirt"
+	icon_state = "leatherskirtred"
+	current_skin = "burgundy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/white
+	name = "white leather skirt"
+	icon_state = "leatherskirtwhite"
+	current_skin = "white leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/navy
+	name = "navy leather skirt"
+	icon_state = "leatherskirtnavy"
+	current_skin = "navy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/tan
+	name = "tan leather skirt"
+	icon_state = "leatherskirttan"
+	current_skin = "tan leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/black
+	name = "black leather skirt"
+	icon_state = "leatherskirtblack"
+	current_skin = "black leather skirt"
+
 /obj/item/clothing/under/shorts/pencilskirt
 	name = "pencil skirt"
 	desc = "A form-fitting skirt, perfect for a day at the office."
@@ -196,22 +237,22 @@
 /obj/item/clothing/under/shorts/pencilskirt/navy
 	name = "navy pencil skirt"
 	icon_state = "pencilskirtnavy"
-	current_skin = "white pencil skirt"
+	current_skin = "navy pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/tan
 	name = "tan pencil skirt"
 	icon_state = "pencilskirttan"
-	current_skin = "white pencil skirt"
+	current_skin = "tan pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/brown
 	name = "brown pencil skirt"
 	icon_state = "pencilskirtbrown"
-	current_skin = "white pencil skirt"
+	current_skin = "brown pencil skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt/olive
 	name = "olive pencil skirt"
 	icon_state = "pencilskirtolive"
-	current_skin = "white pencil skirt"
+	current_skin = "olive pencil skirt"
 
 /obj/item/clothing/under/shorts/cargo
 	name = "cargo shorts"
@@ -226,6 +267,7 @@
 						"navy cargo pants" = "shortcargonavy",
 						"camo cargo pants" = "shortcargocamo"
 						)
+	greyscale_colors = list(list(14, 9), list(0, 0), list(0, 0))
 	supports_variations = DIGITIGRADE_VARIATION
 
 /obj/item/clothing/under/shorts/cargo/grey
