@@ -108,7 +108,9 @@
 	if(probability <= 0)
 		return phrase
 
-	var/list/phrase_list = splittext(html_decode(phrase), "")
+	phrase = html_decode(phrase)
+
+	var/list/phrase_list = splittext(phrase, "")
 
 	var/regex/star_regex = regex(@"(?<=\l)\l|\l(?=\l)|(?<=\l\l)[^\l\s]|[^\l\s](?=\l\l)", "g") // matches a letter followed or preceded by a letter, or a non-letter non-whitespace character followed or preceded by two letters
 
