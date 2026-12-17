@@ -15,7 +15,7 @@
 		var/mob/living/M = target
 		M.adjust_fire_stacks(2)
 		M.ignite_mob()
-	new /obj/item/flashlight/flare/projectile_flare(loc)
+	new /obj/item/flashlight/flare/projectile_flare(get_turf(src))
 
 /obj/projectile/flare/on_range()
 	. = ..()
@@ -68,11 +68,12 @@
 		//hit the ceiling
 		visible_message(span_warning("The flare hits the ceiling of the area and tumbles to the ground in a fizzle!"))
 		playsound(src.loc, 'sound/effects/clang.ogg', 50, FALSE, FALSE)
+		new /obj/item/flashlight/flare/burnt/projectile_flare(loc)
 		return INITIALIZE_HINT_QDEL
 	particles = new /particles/smoke/turf_fire
 	playsound(our_turf,'sound/weapons/gun/general/rocket_launch.ogg',100, 1, 6)
 	animate(src, time = duration/2, pixel_z = 150)
-	animate(src, time = duration/2, pixel_z = 0, delay = duration/2)
+	animate(src, time = duration/2, pixel_z = 0)
 
 /obj/effect/temp_visual/signal_flare/Destroy()
 	. = ..()
