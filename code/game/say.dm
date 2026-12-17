@@ -107,8 +107,10 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		reliable_narrator = fakespeaker.source
 	if(ishuman(reliable_narrator))
 		var/mob/living/carbon/human/human_narrator = reliable_narrator
+		if(isobserver(src))
+			namepart = human_narrator.real_name
 		//So "fake" speaking like in hallucinations does not give the speaker away if disguised
-		if(face_name)
+		else if(face_name)
 			namepart = human_narrator.name
 		//otherwise, do guestbook handling
 		else if(ismob(src))
