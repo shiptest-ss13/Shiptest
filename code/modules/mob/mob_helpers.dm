@@ -98,7 +98,7 @@
 			. += "*"
 	return sanitize(.)
 
-/*
+/**
  * Convert random characters that are part of words in a passed message to stars
  *
  * * phrase - the string to process
