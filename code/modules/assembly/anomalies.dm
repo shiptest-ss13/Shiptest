@@ -174,7 +174,7 @@
 	//this is tg's ash heretic ash heretic ascenscion power tuned down a bit.
 	visible_message(span_warning("[src] loses coherence, bursting into brilliant flames!"))
 	for(var/i in 0 to 3)
-		for(var/turf/nearby_turf as anything in spiral_range_turfs(i + 1, src.loc))
+		for(var/turf/nearby_turf as anything in spiral_range_turfs(i + 1, get_turf(src)))
 			var/obj/effect/hotspot/flame_tile = locate(nearby_turf) || new(nearby_turf)
 			flame_tile.alpha = 125
 			nearby_turf.hotspot_expose(750, 25, 1)
