@@ -14,7 +14,12 @@
 #define BODY_ZONES_MINUS_CHEST list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 
 /// List of some emotes that convey pain.
-#define PAIN_EMOTES list("wince", "gasp", "grimace", "shiver", "sway", "twitch_s", "whimper", "inhale_s", "exhale_s", "groan", "yelp")
+#define PAIN_EMOTES list("wince", "gasp", "grimace", "shiver", "twitch_s", "inhale_s", "exhale_s", "groan", "yelp")
+
+#define LIGHT_PAIN_EMOTES list("wince", "grimace", "shiver", "twitch_s", "inhale_s", "exhale_s", "groan")
+#define MODERATE_PAIN_EMOTES list("wince", "grimace", "shiver", "sway", "twitch", "whimper", "inhale_s", "exhale_s", "groan", "yelp")
+#define HIGH_PAIN_EMOTES list("wince", "grimace", "shiver", "sway", "twitch", "whimper", "inhale_s", "exhale_s", "groan", "yelp", "scream")
+
 
 /// Amount of pain gained (to chest) from dismembered limb
 #define PAIN_LIMB_DISMEMBERED 90

@@ -676,7 +676,7 @@
 	else if(parent.get_timed_status_effect_duration(STATUS_EFFECT_DIZZY) <= 20 && SPT_PROB(1, seconds_per_tick))
 		parent.adjust_timed_status_effect(4 SECONDS, STATUS_EFFECT_DIZZY)
 
-	else if(SPT_PROB(3, seconds_per_tick))
+	else if(SPT_PROB(2, seconds_per_tick))
 		do_pain_emote("cry", 6 SECONDS)
 
 	else if(SPT_PROB(3, seconds_per_tick))
@@ -788,7 +788,7 @@
  *
  * returns TRUE if successful.
  */
-/datum/pain/proc/do_pain_emote(emote, cooldown = 10 SECONDS)
+/datum/pain/proc/do_pain_emote(emote, cooldown = 15 SECONDS)
 	if(!emote)
 		emote = pick(PAIN_EMOTES)
 

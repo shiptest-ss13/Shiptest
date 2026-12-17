@@ -536,6 +536,7 @@
 
 /datum/emote/living/twitch_s
 	key = "twitch_s"
+	key_third_person = "twitch_s"
 	message = "twitches."
 
 /datum/emote/living/twitch_s/run_emote(mob/living/user, params, type_override, intentional)
