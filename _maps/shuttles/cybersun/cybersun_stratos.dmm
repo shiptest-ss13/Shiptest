@@ -76,6 +76,10 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
+/obj/effect/turf_decal/siding/wood/bamboo{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/bamboo,
 /turf/open/floor/fancy/hatch/bamboo,
 /area/ship/crew/ccommons)
 "aj" = (
@@ -1125,7 +1129,6 @@
 /obj/structure/closet/secure_closet/security{
 	name = "trauma team locker";
 	populate = 0;
-	anchored = 1;
 	req_one_access = list(5);
 	req_access = null
 	},
@@ -1444,8 +1447,7 @@
 "hk" = (
 /obj/structure/closet/secure_closet/security{
 	name = "troubleshooter's locker";
-	populate = 0;
-	anchored = 1
+	populate = 0
 	},
 /obj/effect/turf_decal/corner/opaque/syndiered{
 	dir = 9
@@ -1692,6 +1694,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "2-8"
 	},
+/obj/effect/turf_decal/siding/wood/corner/bamboo,
 /turf/open/floor/fancy/hatch/bamboo,
 /area/ship/crew/ccommons)
 "ik" = (
@@ -2606,6 +2609,9 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/turf_decal/siding/wood/corner/bamboo{
+	dir = 8
+	},
 /turf/open/floor/fancy/hatch/bamboo,
 /area/ship/crew/ccommons)
 "mI" = (
@@ -3137,8 +3143,7 @@
 "oM" = (
 /obj/structure/closet/secure_closet/security{
 	name = "troubleshooter's locker";
-	populate = 0;
-	anchored = 1
+	populate = 0
 	},
 /obj/effect/turf_decal/corner/opaque/syndiered{
 	dir = 9
@@ -5581,7 +5586,6 @@
 /area/ship/crew/dorm)
 "Cr" = (
 /obj/structure/closet/secure_closet/engineering_personal{
-	anchored = 1;
 	populate = 0;
 	name = "technician's locker"
 	},
@@ -5806,6 +5810,9 @@
 	},
 /obj/effect/turf_decal/industrial/warning/fulltile,
 /obj/machinery/atmospherics/pipe/simple/brown/hidden,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
 /turf/open/floor/engine/hull/reinforced/interior,
 /area/ship/engineering/engine)
 "Dz" = (
@@ -6096,6 +6103,10 @@
 /obj/effect/turf_decal/siding/wood/bamboo{
 	dir = 8
 	},
+/obj/effect/turf_decal/siding/wood/corner/bamboo{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner/bamboo,
 /turf/open/floor/fancy/hatch/bamboo,
 /area/ship/crew/ccommons)
 "EC" = (
@@ -6650,7 +6661,6 @@
 /obj/structure/closet/secure_closet/security{
 	name = "trauma team locker";
 	populate = 0;
-	anchored = 1;
 	req_one_access = list(5);
 	req_access = null
 	},
@@ -8008,7 +8018,6 @@
 "Oz" = (
 /obj/effect/turf_decal/box/white,
 /obj/structure/closet/secure_closet/engineering_personal{
-	anchored = 1;
 	populate = 0;
 	name = "technician's locker"
 	},
@@ -8954,6 +8963,7 @@
 /obj/effect/turf_decal/siding/wood/bamboo{
 	dir = 8
 	},
+/obj/effect/turf_decal/siding/wood/corner/bamboo,
 /turf/open/floor/fancy/hatch/bamboo,
 /area/ship/crew/ccommons)
 "TD" = (
@@ -9368,10 +9378,6 @@
 	pixel_x = 7;
 	pixel_y = 6
 	},
-/obj/structure/closet/secure_closet/medical1{
-	populate = 0;
-	anchored = 1
-	},
 /obj/item/storage/medpack/epipens{
 	pixel_x = 2;
 	pixel_y = 6
@@ -9388,6 +9394,7 @@
 	pixel_x = -10;
 	pixel_y = -3
 	},
+/obj/structure/closet/secure_closet/medical,
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/medical)
 "XV" = (
