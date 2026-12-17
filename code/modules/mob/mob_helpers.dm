@@ -98,6 +98,21 @@
 			. += "*"
 	return sanitize(.)
 
+/proc/sign_language_stars(phrase, probability = 25) // letters and numbers in sign language are done with one hand! let's emulate that
+	if(probability <= 0)
+		return phrase
+
+	var/list/phrase_list = splittext(html_decode(phrase), "")
+
+	var/regex/star_regex = regex(@"(?<=\l)\l|\l(?=\l)|(?<=\l\l)[^\l\s]|[^\l\s](?=\l\l)", "g") // matches a letter followed or preceded by a letter, or a non-letter non-whitespace character followed or preceded by two letters
+
+	var/index = star_regex.Find(phrase)
+	while(index)
+		if(prob(probability))
+			phrase_list[index] = "*" // star letters that are part of words
+		index = star_regex.Find(phrase)
+
+	return sanitize(jointext(phrase_list, ""))
 /**
  * Makes you speak like you're drunk
  */
