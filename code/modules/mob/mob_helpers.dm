@@ -103,6 +103,8 @@
  *
  * * phrase - the string to process
  * * probability - probability a character in a word gets changed
+ *
+ * Should be faster than stars() for very long strings but that shouldn't be a big deal
 */
 /proc/sign_language_stars(phrase, probability = 25) // letters and numbers in sign language are done with one hand! let's emulate that
 	if(probability <= 0)
