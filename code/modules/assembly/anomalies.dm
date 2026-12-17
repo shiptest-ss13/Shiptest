@@ -27,10 +27,11 @@
 		for(var/obj/effect/anomaly/Anomaly in get_turf(src))
 			Anomaly.anomalyNeutralize()
 			return TRUE
-	if(signal.data["code"] == code_b )
-		for(var/obj/effect/anomaly/Anomaly in get_turf(src))
-			Anomaly.detonate()
+	if(signal.data["code"] == code_b)
+		var/turf/location = get_turf(src)
 		anomaly_core_detonation()
+		for(var/obj/effect/anomaly/Anomaly in location)
+			Anomaly.detonate()
 		return TRUE
 	return FALSE
 
