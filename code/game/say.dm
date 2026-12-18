@@ -107,7 +107,7 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		reliable_narrator = fakespeaker.source
 	if(ishuman(reliable_narrator))
 		var/mob/living/carbon/human/human_narrator = reliable_narrator
-		if(isobserver(src))
+		if(isobserver(src) && !isAdminObserver(src))
 			namepart = human_narrator.get_face_name()
 		//So "fake" speaking like in hallucinations does not give the speaker away if disguised
 		else if(face_name)
