@@ -387,7 +387,7 @@
 		return
 	var/mob/living/basic/firer = parent
 	firer.face_atom(target)
-	firer.visible_message(span_danger("<b>[firer]</b> [windup_message]"))
+	firer.manual_emote(windup_message)
 	if(windup_sound)
 		playsound(firer, windup_sound, 75, TRUE)
 	firer.Shake(1, 1, windup_time)

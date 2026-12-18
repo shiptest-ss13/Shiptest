@@ -18,6 +18,7 @@
 	friendly_verb_continuous = "sniffs"
 	friendly_verb_simple = "sniff"
 	speak_emote = list("galumphs")
+	death_message = "fuckin dies."
 	armor = list("melee" = 20, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 20, "bio" = 10, "rad" = 10, "fire" = 50, "acid" = 10)
 	faction = list(FACTION_MINING)
 	move_resist = MOVE_FORCE_STRONG
@@ -82,6 +83,7 @@
 	territory_range = 6
 	/// Emotes it warns people off with
 	territory_warnings = list("thumps its tail.", "strikes its teeth together, making sparks.", "flares its frills.")
+	death_message = "also fuckin dies."
 
 /mob/living/basic/lumpbeast/frilled/Initialize(mapload)
 	. = ..()
@@ -101,7 +103,7 @@
 	damage = 15
 	damage_type = BURN
 	flag = "fire"
-	speed = 1.2
+	speed = 2
 	range = 9
 	light_system = MOVABLE_LIGHT
 	light_range = 2
