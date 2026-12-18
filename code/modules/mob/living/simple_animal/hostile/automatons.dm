@@ -25,7 +25,7 @@
 
 /mob/living/simple_animal/hostile/automated/quadrotor
 	name = "Quadrotor drone"
-	desc = "A lightweight quadrotor drone design carrying a gimbal-mounted .45 pistol. Ubiquitous across the frontier for its ease of manufacture and set-and-forget nature."
+	desc = "A strange looking drone with a mounted 10mm gun. You get the feeling you shouldn't see this and should file a bug report."
 	icon_state = "quadrotor_indie"
 	health = 45
 	maxHealth = 45
@@ -59,6 +59,9 @@
 	faction = list(FACTION_HOSTILE)
 	icon_state = "quadrotor_coalition"
 
+/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste
+	faction = list(FACTION_HIVEBOT)
+
 /mob/living/simple_animal/hostile/automated/quadrotor/cybersun/friendly
 	name = "Mr. Drone"
 	desc = "A military drone manufactured by Cybersun primarily during the Inter-Corporate War. It whirrs happily in the air."
@@ -74,8 +77,8 @@
 	faction = list(FACTION_RAMZI)
 
 /mob/living/simple_animal/hostile/automated/quadrotor/makosso
-	name = "Vigilitas Drone"
-	desc = "A defensive drone manufactured by Sharplite."
+	name = "Faulty Vigilitas \"Hornet\" Drone"
+	desc = "A defensive drone manufactured by Sharplite. Popular during the Inter-Corporate War as a cheap perimeter defense measure, many can be found continuing to hover around deterring intruders from long-lost sites. This one is no exception, and its electroplasma gun follows your movements closely."
 	health = 60
 	maxHealth = 60
 	projectilesound = 'sound/weapons/gun/laser/sharplite-fire.ogg'
@@ -85,6 +88,9 @@
 	casingtype = null
 	faction = list(ROLE_DEATHSQUAD)
 	icon_state = "quadrotor_warra"
+
+/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste
+	faction = list(FACTION_HIVEBOT)
 
 //rovers
 
@@ -205,6 +211,9 @@
 	aggro_say_chance = 70
 	faction = list(FACTION_HOSTILE)
 
+/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste
+	faction = list(FACTION_HIVEBOT)
+
 //bipedal
 
 /mob/living/simple_animal/hostile/automated/bipedal
@@ -216,7 +225,7 @@
 	health = 250
 	maxHealth = 250
 	armor = list("melee" = 10, "bullet" = 45, "laser" = 45, "energy" = 20, "bomb" = 50, "bio" = 30, "rad" = 30, "fire" = 30, "acid" = 30)
-	move_to_delay = 20
+	move_to_delay = 9
 	speed = 5
 	footstep_type = FOOTSTEP_MOB_HEAVY
 	projectilesound = 'sound/weapons/gun/shotgun/bulldog.ogg'
@@ -246,7 +255,7 @@
 	minimum_distance = 4
 	rapid = 2
 	rapid_fire_delay = 3
-	projectilesound = 'sound/weapons/gun/laser/sharplite-fire.ogg'
+	projectilesound = 'sound/weapons/gun/laser/e40_las.ogg'
 	projectiletype = /obj/projectile/beam/laser/assault/sharplite
 	casingtype = null
 	faction = list(ROLE_DEATHSQUAD)
@@ -311,6 +320,8 @@
 	health = 45
 	maxHealth = 45
 	move_to_delay = 2
+//If the walkmine explodes at all, or if it simply breaks apart upon death
+	var/explodes = TRUE
 //Distance at which walkmine will be allowed to explode
 	var/explode_distance = 2
 //Delay after explosion is triggered
@@ -349,15 +360,19 @@
 
 /mob/living/simple_animal/hostile/automated/walkmine/death()
 	. = ..()
-	visible_message(span_warning("[src] explodes!"))
-	explosion(get_turf(loc),mine_devastation,mine_heavy,mine_light,flame_range = mine_flame, adminlog = FALSE)
-	if(shrapnel_magnitude > 0)
-		AddComponent(/datum/component/pellet_cloud, projectile_type=shrapnel_type, magnitude=shrapnel_magnitude)
-	SEND_SIGNAL(src, COMSIG_MOB_PELLETS)
+	if(explodes)
+		visible_message(span_warning("[src] explodes!"))
+		explosion(get_turf(loc),mine_devastation,mine_heavy,mine_light,flame_range = mine_flame, adminlog = FALSE)
+		if(shrapnel_magnitude > 0)
+			AddComponent(/datum/component/pellet_cloud, projectile_type=shrapnel_type, magnitude=shrapnel_magnitude)
+			SEND_SIGNAL(src, COMSIG_MOB_PELLETS)
 	qdel(src)
 
 /mob/living/simple_animal/hostile/automated/walkmine/Aggro()
 	mob_light(2, 0.25, light_color)
+
+/mob/living/simple_animal/hostile/automated/walkmine/waste
+	faction = list(FACTION_HIVEBOT)
 
 /mob/living/simple_animal/hostile/automated/walkmine/makosso
 	faction = list("Deathsquad")
@@ -373,6 +388,43 @@
 /mob/living/simple_animal/hostile/automated/walkmine/ramzi
 	faction = list("Ramzi Clique")
 
+/mob/living/simple_animal/hostile/automated/walkmine/radmine
+	name = "G-85W Fission Walkmine"
+	desc = "A walkmine design inspired by the G-85 Fission landmine. Instead of an explosive charge, this walkmine features a broad-spectrum ionizing radiation projector. If you can see ions fizzling in the air before you, you are far too close to it."
+	icon = 'icons/obj/landmine.dmi'
+	icon_state = "radmine"
+	light_color = "#1aec48"
+	light_range = 2
+	del_on_death = FALSE
+	ranged_cooldown_time = 0
+	vision_range = 12
+	rapid_fire_delay = 0 SECONDS
+	wander = 0
+	health = 45
+	maxHealth = 45
+	move_to_delay = 2
+	examine_text = "Printed on a side of the shell casing, you see a bold, yellow trefoil:<span style='color:yellow;font-size:30px'>☢️</span>."
+	var/effectrange = 1
+//Explosion characteristics nullified (This isn't meant to explode)
+	explodes = FALSE
+
+/mob/living/simple_animal/hostile/automated/walkmine/radmine/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
+
+/mob/living/simple_animal/hostile/automated/walkmine/radmine/OpenFire(atom/victim)
+	var/turf/spot = locate(rand(src.x-effectrange, src.x+effectrange), rand(src.y-effectrange, src.y+effectrange), src.z)
+	var/list/geiger_sounds = list('sound/items/geiger/med1.ogg', 'sound/items/geiger/med2.ogg', 'sound/items/geiger/med3.ogg', 'sound/items/geiger/med4.ogg', 'sound/items/geiger/high1.ogg', 'sound/items/geiger/high2.ogg', 'sound/items/geiger/high3.ogg', 'sound/items/geiger/high4.ogg')
+	playsound(src, pick(geiger_sounds), 80, FALSE) //picks a random medium-intensity radiation geiger counter sound to play when near a player
+	radiation_pulse(spot, 350, log=FALSE, can_contaminate=TRUE)
+
+/mob/living/simple_animal/hostile/automated/walkmine/radmine/death()
+	visible_message(span_warning("[src] breaks apart, causing a glowing metallic powder to spill from the carcass of the machine."))
+	radiation_pulse(get_turf(src), 750, log=FALSE, can_contaminate=TRUE)
+
+	REMOVE_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
+	. = ..()
+
 /mob/living/simple_animal/hostile/automated/walkmine/incendiary
 	name = "G-82 Incendiary Walkmine"
 	desc = "Walking ordinance making use of a flame projecter, a G-82 Incendiary mine seated at its base, and a mechanically pressurized bag filled with a mixture of gasoline, plasma, and napalm. Sometimes captured and used for impromptu cooking."
@@ -382,7 +434,8 @@
 
 	mine_heavy = 0
 	mine_light = 2
-	mine_flame = 6
+	mine_flame = 3
+	var/persistent_flame_range = 1
 
 	shrapnel_type = /obj/projectile/bullet/shrapnel/hot
 	shrapnel_magnitude = 4
@@ -398,7 +451,7 @@
 	ranged_cooldown = world.time + ranged_cooldown_time
 
 /mob/living/simple_animal/hostile/automated/walkmine/incendiary/death()
-	for(var/turf/T in view(4,src))
+	for(var/turf/T in view(persistent_flame_range, src))
 		T.ignite_turf(15, "#fc7b48")
 		new /obj/effect/hotspot(T)
 	. = ..()
@@ -437,7 +490,7 @@
 
 /mob/living/simple_animal/hostile/automated/hopper/coalition
 	name = "Al'sa CQB 'Hopper'"
-	desc = "A specialized drone made by the Al'sa Guild for quick skirmishes at close range, nicknamed 'Hopper' for its way of running. Sought after by both Makosso-Warra and the Coalition during the ICW, many were sold off and produced locally in the frontier. This model is painted in the colors of the Syndicate Coalition"
+	desc = "A specialized drone made by the Al'sa Guild for quick skirmishes at close range, nicknamed 'Hopper' for its way of running. Sought after by both Makosso-Warra and the Coalition during the ICW, many were sold off and produced locally in the frontier. This model is painted in the colors of the Syndicate Coalition."
 	faction = list(FACTION_HOSTILE)
 	icon_state = "hopper_coalition"
 
@@ -572,3 +625,37 @@
 	casingtype = /obj/item/ammo_casing/p50
 	projectiletype = /obj/projectile/bullet/p50
 	projectilesound = 'sound/weapons/gun/sniper/shot.ogg'
+
+//hyena
+
+/mob/living/simple_animal/hostile/automated/hyena
+	name = "ACD 'Hyena' Command Munition"
+	desc = "A tall, humanoid drone manufactured by the Al'Sa guild. Originally a failed IPC chassis due to its considerable bulk and poor heat management, the Hyena would be revitalized as a drone command unit. Able to do simple coordination with other automatons, it grew a fearsome reputation due to its above average intelligence for a droid."
+	icon_state = "hyena"
+	health = 120
+	maxHealth = 120
+	armor = list("melee" = 35, "bullet" = 45, "laser" = 45, "energy" = 20, "bomb" = 50, "bio" = 30, "rad" = 30, "fire" = 30, "acid" = 30)
+	retreat_distance = 2
+	minimum_distance = 4
+	rapid = 3
+	rapid_fire_delay = 3
+	projectilesound = 'sound/weapons/gun/laser/e40_las.ogg'
+	projectiletype = /obj/projectile/beam/laser/assault
+	casingtype = null
+	melee_damage_lower = 15
+	melee_damage_upper = 15
+	attack_verb_continuous = "smashes"
+	attack_verb_simple = "smash"
+	faction = list(FACTION_NEUTRAL)
+
+/mob/living/simple_animal/hostile/automated/hyena/warra
+	name = "ACD 'Hyena' Command Munition"
+	desc = "A tall, humanoid drone manufactured by the Al'Sa guild. Originally a failed IPC chassis due to its considerable bulk and poor heat management, the Hyena would be revitalized as a drone command unit. Able to do simple coordination with other automatons, it grew a fearsome reputation due to its above average intelligence for a droid. Its integrated plasma cannon whirrs at you."
+	icon_state = "hyena_warra"
+	faction = list(ROLE_DEATHSQUAD)
+
+/mob/living/simple_animal/hostile/automated/hyena/coalition
+	name = "ACD 'Hyena' Command Munition"
+	desc = "A tall, humanoid drone manufactured by the Al'Sa guild. Originally a failed IPC chassis due to its considerable bulk and poor heat management, the Hyena would be revitalized as a drone command unit. Able to do simple coordination with other automatons, it grew a fearsome reputation due to its above average intelligence for a droid. Its integrated plasma cannon whirrs at you."
+	icon_state = "hyena_coalition"
+	faction = list(FACTION_HOSTILE)

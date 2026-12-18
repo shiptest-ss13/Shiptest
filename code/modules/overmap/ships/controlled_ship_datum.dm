@@ -24,6 +24,8 @@
 	///Whether objects on the ship require an ID with ship access granted
 	var/unique_ship_access = FALSE
 
+	/// Has this ship been used or spawned by a player? Used to prevent ships that players have used from despawning.
+	var/is_player_ship = FALSE
 	/// The shipkey for this ship
 	var/obj/item/key/ship/shipkey
 	/// All helms connected to this ship
@@ -40,7 +42,7 @@
 	/// List of currently-accepted missions.
 	var/list/datum/mission/missions
 	/// The maximum number of currently active missions that a ship may take on.
-	var/max_missions = 3
+	var/max_missions = 4
 
 	/// Manifest list of people on the ship. Indexed by mob REAL NAME. value is JOB INSTANCE
 	var/list/manifest = list()
@@ -123,7 +125,7 @@
  * * creation_template - The template used to create the ship.
  * * target_port - The port to dock the new ship to.
  */
-/datum/overmap/ship/controlled/Initialize(position, system_spawned_in, datum/map_template/shuttle/creation_template, create_shuttle = TRUE, outpost_special_docking_perms)
+/datum/overmap/ship/controlled/Initialize(position, system_spawned_in, datum/map_template/shuttle/creation_template, create_shuttle = TRUE, outpost_special_docking_perms, _ship_name, _is_player_ship = FALSE)
 	. = ..()
 	if(creation_template)
 		source_template = creation_template
@@ -154,10 +156,15 @@
 #ifdef UNIT_TESTS
 	Rename("[source_template]", TRUE)
 #else
-	Rename(pick_list_replacements(SHIP_NAMES_FILE, pick(source_template.name_categories)), TRUE)
+	if(_ship_name)
+		Rename(_ship_name, TRUE)
+	else
+		Rename(pick_list_replacements(SHIP_NAMES_FILE, pick(source_template.name_categories)), TRUE)
 #endif
 	SSovermap.controlled_ships += src
 	current_overmap.controlled_ships += src
+
+	is_player_ship = _is_player_ship
 
 	GLOB.ship_select_tgui?.update_static_data_for_all_viewers()
 	GLOB.crew_manifest_tgui?.update_static_data_for_all_viewers()
@@ -167,8 +174,13 @@
 	. = ..()
 	SSovermap.controlled_ships -= src
 	current_overmap.controlled_ships -= src
+	for(var/obj/machinery/computer/helm/helm_console as anything in helms)
+		if(helm_console.current_ship == src)
+			helm_console.current_ship = null
 	helms.Cut()
-	QDEL_LIST(missions)
+	for(var/datum/mission/accepted_mission as anything in missions)
+		qdel(accepted_mission)
+	missions = null
 	LAZYCLEARLIST(owner_candidates)
 	if(!QDELETED(shuttle_port))
 		shuttle_port.current_ship = null

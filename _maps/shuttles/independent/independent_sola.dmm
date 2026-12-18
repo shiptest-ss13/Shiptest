@@ -213,7 +213,7 @@
 /obj/machinery/light_switch{
 	dir = 1;
 	pixel_x = 12;
-	pixel_y = -19
+	pixel_y = -20
 	},
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/plasteel/patterned/brushed/cold,
@@ -1171,6 +1171,10 @@
 	},
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light_switch{
+	pixel_x = 12;
+	pixel_y = 20
+	},
 /turf/open/floor/plasteel/mono,
 /area/ship/hallway/fore)
 "nP" = (
@@ -1274,6 +1278,11 @@
 	},
 /obj/machinery/power/apc/auto_name/directional/south,
 /obj/machinery/light/small/directional/west,
+/obj/machinery/light_switch{
+	dir = 1;
+	pixel_x = 12;
+	pixel_y = -20
+	},
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm)
 "pZ" = (
@@ -1330,7 +1339,7 @@
 /obj/effect/turf_decal/borderfloorblack{
 	dir = 10
 	},
-/obj/machinery/fax,
+/obj/machinery/fax/indie,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "qw" = (
@@ -1546,6 +1555,11 @@
 	icon_state = "2-5"
 	},
 /obj/machinery/light/small/directional/west,
+/obj/machinery/light_switch{
+	dir = 4;
+	pixel_x = -20;
+	pixel_y = -12
+	},
 /turf/open/floor/plasteel/mono,
 /area/ship/crew/canteen)
 "vg" = (
@@ -1636,7 +1650,7 @@
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 20;
-	pixel_y = -13
+	pixel_y = -12
 	},
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/plasteel/mono,
@@ -2016,7 +2030,7 @@
 	dir = 8
 	},
 /obj/machinery/light_switch{
-	pixel_x = 13;
+	pixel_x = 12;
 	pixel_y = 20
 	},
 /turf/open/floor/plasteel/showroomfloor,
@@ -2207,6 +2221,11 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 6
 	},
+/obj/machinery/light_switch{
+	dir = 4;
+	pixel_x = -20;
+	pixel_y = -12
+	},
 /turf/open/floor/plasteel/mono,
 /area/ship/engineering/atmospherics)
 "CM" = (
@@ -2385,7 +2404,7 @@
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 20;
-	pixel_y = -13
+	pixel_y = -12
 	},
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm/captain)
@@ -2463,7 +2482,7 @@
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 20;
-	pixel_y = -13
+	pixel_y = -12
 	},
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/plasteel/mono/dark,
@@ -2506,6 +2525,11 @@
 	targetTemperature = 275.65;
 	setMode = "cool";
 	anchored = 1
+	},
+/obj/machinery/light_switch{
+	dir = 8;
+	pixel_x = 20;
+	pixel_y = 12
 	},
 /turf/open/floor/plasteel/patterned/brushed/cold,
 /area/ship/storage)
@@ -2742,7 +2766,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/light_switch{
 	dir = 1;
-	pixel_x = 11;
+	pixel_x = 12;
 	pixel_y = -20
 	},
 /obj/machinery/light/small/directional/west,
@@ -2954,18 +2978,9 @@
 	},
 /obj/machinery/light/small/directional/west,
 /obj/machinery/airalarm/directional/north,
-/obj/item/stock_parts/cell/gun/kalix{
-	pixel_x = -6;
-	pixel_y = -7
-	},
-/obj/item/stock_parts/cell/gun/kalix{
-	pixel_x = -7;
-	pixel_y = -5
-	},
-/obj/item/stock_parts/cell/gun/kalix{
-	pixel_x = -7;
-	pixel_y = -5
-	},
+/obj/item/ammo_box/magazine/m15,
+/obj/item/ammo_box/magazine/m15,
+/obj/item/ammo_box/magazine/m15,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/storage/equip)
 "LS" = (
@@ -3166,10 +3181,10 @@
 	icon_state = "2-5"
 	},
 /obj/machinery/light_switch{
-	pixel_x = 11;
-	pixel_y = 21
+	pixel_x = 12;
+	pixel_y = 20
 	},
-/obj/item/gun/energy/kalix/hunt/empty_cell,
+/obj/item/gun/ballistic/automatic/m15/no_mag,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/storage/equip)
 "Ph" = (
@@ -3247,7 +3262,7 @@
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 20;
-	pixel_y = -13
+	pixel_y = -12
 	},
 /obj/structure/table/chem,
 /obj/item/reagent_containers/condiment/soysauce{
@@ -3586,11 +3601,20 @@
 /obj/item/reagent_containers/condiment/flour,
 /obj/item/reagent_containers/condiment/rice,
 /obj/item/reagent_containers/condiment/enzyme,
+/obj/machinery/light_switch{
+	pixel_x = -12;
+	pixel_y = 20
+	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/ship/crew/canteen)
 "Ts" = (
 /obj/effect/turf_decal/corner/opaque/black/half,
 /obj/machinery/light/small/directional/east,
+/obj/machinery/light_switch{
+	dir = 8;
+	pixel_x = 20;
+	pixel_y = 12
+	},
 /turf/open/floor/plasteel/mono,
 /area/ship/hallway/fore)
 "Tu" = (
@@ -3603,7 +3627,7 @@
 /obj/machinery/light_switch{
 	dir = 8;
 	pixel_x = 20;
-	pixel_y = -13
+	pixel_y = -12
 	},
 /turf/open/floor/plasteel/mono,
 /area/ship/engineering/atmospherics)
@@ -3891,7 +3915,8 @@
 	gender = "male";
 	weather_immunities = null;
 	desc = "An old wolf with matted, dirty fur and a missing eye, trophies of many won battles and successful hunts. Seems like they're the leader of the pack around here.";
-	a_intent = "help"
+	a_intent = "help";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/carpet/green,

@@ -2,11 +2,14 @@
 /obj/item/clothing/head/hairbow
 	name = "hairbow"
 	desc = "A big ribbon for tying up your hair. Cute!"
+	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/clothing/head/color.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head/color.dmi'
 	icon_state = "hairbowwhite"
 	item_state = "hairbowwhite"
 	supports_variations = KEPORI_VARIATION | VOX_VARIATION
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
 	unique_reskin = list(
 		"white hairbow" = "hairbowwhite",
 		"grey hairbow" = "hairbowgrey",
@@ -25,7 +28,6 @@
 		"brown hairbow" = "hairbowbrown",
 		"light brown hairbow" = "hairbowlightbrown"
 	)
-	unique_reskin_changes_name = TRUE
 
 /obj/item/clothing/head/hairbow/white
 	name = "white hairbow"

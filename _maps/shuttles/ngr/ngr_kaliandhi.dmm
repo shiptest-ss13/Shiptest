@@ -7829,7 +7829,7 @@
 /area/ship/crew/dorm/commad)
 "NL" = (
 /obj/structure/table/reinforced,
-/obj/machinery/fax/syndicate,
+/obj/machinery/fax/ngr,
 /obj/effect/turf_decal/borderfloorblack,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/bridge)
@@ -9150,7 +9150,8 @@
 	desc = "Originally the failed results of an ICW-era biological warfare program, this breed of docile space carp have become popular as pets across the New Gorlex Republic thanks to their loyal nature and resilience to hostile conditions.";
 	environment_smash = 0;
 	faction = list("New Gorlex Republic","playerSyndicate");
-	name = "Sirocco"
+	name = "Sirocco";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/effect/turf_decal/borderfloorblack{
 	dir = 1

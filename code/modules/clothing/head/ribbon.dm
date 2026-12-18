@@ -8,6 +8,7 @@
 	alternate_worn_layer = BODY_FRONT_LAYER
 	supports_variations = KEPORI_VARIATION | VOX_VARIATION
 	w_class = WEIGHT_CLASS_SMALL
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
 	unique_reskin = list(
 		"white ribbon" = "ribbonwhite",
 		"grey ribbon" = "ribbongrey",
@@ -26,16 +27,6 @@
 		"brown ribbon" = "ribbonbrown",
 		"light brown ribbon" = "ribbonlightbrown",
 	)
-	unique_reskin_changes_name = TRUE
-
-/obj/item/clothing/head/ribbon/AltClick(mob/user)
-	. = ..()
-	if(slot_flags == ITEM_SLOT_HEAD)
-		slot_flags = ITEM_SLOT_EARS
-		to_chat(user, span_notice("You adjust [src] to fit on your ear"))
-	else
-		slot_flags = ITEM_SLOT_HEAD
-		to_chat(user, span_notice("You adjust [src] to fit on your head"))
 
 /obj/item/clothing/head/ribbon/white
 	name = "white ribbon"

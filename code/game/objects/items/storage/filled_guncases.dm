@@ -233,6 +233,10 @@
 	gun_type = /obj/item/gun/energy/kalix/pgf/heavy/sniper
 	mag_type = /obj/item/stock_parts/cell/gun/pgf
 
+/obj/item/storage/guncase/g12
+	gun_type = /obj/item/gun/ballistic/shotgun/automatic/g12
+	mag_type = /obj/item/ammo_box/magazine/g12/empty
+
 /* Serene Outdoors Guns */
 
 /obj/item/storage/guncase/pistol/m17
@@ -267,27 +271,34 @@
 /* Solar Armories */
 
 /obj/item/storage/guncase/pistol/modelh
-	gun_type = /obj/item/gun/ballistic/automatic/powered/gauss/modelh
+	gun_type = /obj/item/gun/ballistic/sol_gauss/modelh
 	mag_type = /obj/item/ammo_box/magazine/modelh
 
-/obj/item/storage/guncase/pistol/pistolec
+/obj/item/storage/guncase/pistol/modele
 	gun_type = /obj/item/gun/ballistic/automatic/pistol/solgov
 	mag_type = /obj/item/ammo_box/magazine/pistol556mm
 
-/obj/item/storage/guncase/ssg669
-	gun_type = /obj/item/gun/ballistic/rifle/solgov
+/obj/item/storage/guncase/modelj
+	gun_type = /obj/item/gun/ballistic/rifle/modelj
 	mag_type = /obj/item/ammo_box/a858
 
 /obj/item/storage/guncase/claris
-	gun_type = /obj/item/gun/ballistic/automatic/powered/gauss/claris
+	gun_type = /obj/item/gun/ballistic/sol_gauss/claris
 	mag_type = /obj/item/ammo_box/amagpellet_claris
 
-/obj/item/storage/guncase/gar
-	gun_type = /obj/item/gun/ballistic/automatic/powered/gauss/gar
-	mag_type = /obj/item/ammo_box/magazine/gar
+/obj/item/storage/guncase/rutli
+	gun_type = /obj/item/gun/ballistic/sol_gauss/rutli
+	mag_type = /obj/item/ammo_box/amagpellet_claris
+
+/obj/item/storage/guncase/lucerne
+	gun_type = /obj/item/gun/ballistic/sol_gauss/lucerne
+	mag_type = /obj/item/ammo_box/magazine/lucerne
 
 /obj/item/storage/guncase/railgun
-	gun_type = /obj/item/gun/ballistic/automatic/powered/gauss/rail_cannon
+	gun_type = /obj/item/gun/ballistic/sol_gauss/rail_cannon
+
+/obj/item/storage/guncase/bielersee
+	gun_type = /obj/item/gun/ballistic/sol_gauss/bielersee
 
 /* VI */
 
@@ -406,9 +417,9 @@
 	gun_type = /obj/item/gun/ballistic/shotgun/automatic/cm15
 	mag_type = /obj/item/ammo_box/magazine/cm15_12g
 
-/obj/item/storage/guncase/cm24
-	gun_type = /obj/item/gun/ballistic/automatic/assault/skm/cm24
-	mag_type = /obj/item/ammo_box/magazine/skm_762_40
+/obj/item/storage/guncase/fa2m
+	gun_type = /obj/item/gun/ballistic/automatic/assault/fa2/clip
+	mag_type = /obj/item/ammo_box/magazine/fa2_762_40
 
 /obj/item/storage/guncase/cmf90
 	gun_type = /obj/item/gun/ballistic/automatic/marksman/f90
@@ -466,17 +477,17 @@
 
 /obj/item/storage/guncase/ecm20
 	gun_type = /obj/item/gun/energy/clover/maguey/clip
-	mag_type = /obj/item/stock_parts/cell/gun
+	mag_type = /obj/item/stock_parts/cell/gun/heavy
 
 /obj/item/storage/guncase/pl20
 	gun_type = /obj/item/gun/energy/clover/maguey
-	mag_type = /obj/item/stock_parts/cell/gun
+	mag_type = /obj/item/stock_parts/cell/gun/heavy
 
 /* Inteq */
 
-/obj/item/storage/guncase/skm_inteq
-	gun_type = /obj/item/gun/ballistic/automatic/assault/skm/inteq
-	mag_type = /obj/item/ammo_box/magazine/skm_762_40
+/obj/item/storage/guncase/fa2_inteq
+	gun_type = /obj/item/gun/ballistic/automatic/assault/fa2/inteq
+	mag_type = /obj/item/ammo_box/magazine/fa2_762_40
 
 /obj/item/storage/guncase/commissioner
 	gun_type = /obj/item/gun/ballistic/automatic/pistol/challenger/inteq
@@ -487,7 +498,7 @@
 	mag_type = /obj/item/ammo_box/magazine/m20_auto_elite
 
 /obj/item/storage/guncase/mongrel
-	gun_type = /obj/item/gun/ballistic/automatic/smg/skm_carbine/inteq
+	gun_type = /obj/item/gun/ballistic/automatic/smg/fa2_carbine/inteq
 	mag_type = /obj/item/ammo_box/magazine/smgm10mm
 
 /obj/item/storage/guncase/mastiff
@@ -537,13 +548,13 @@
 	new /obj/item/gun/ballistic/automatic/pistol/disposable(src)
 	new /obj/item/gun/ballistic/automatic/pistol/disposable(src)
 
-/obj/item/storage/guncase/skm
-	gun_type = /obj/item/gun/ballistic/automatic/assault/skm
-	mag_type = /obj/item/ammo_box/magazine/skm_762_40
+/obj/item/storage/guncase/fa2
+	gun_type = /obj/item/gun/ballistic/automatic/assault/fa2
+	mag_type = /obj/item/ammo_box/magazine/fa2_762_40
 
-/obj/item/storage/guncase/skm_lmg
-	gun_type = /obj/item/gun/ballistic/automatic/hmg/skm_lmg
-	mag_type = /obj/item/ammo_box/magazine/skm_762_40/drum
+/obj/item/storage/guncase/ml3
+	gun_type = /obj/item/gun/ballistic/automatic/hmg/ml3
+	mag_type = /obj/item/ammo_box/magazine/fa2_762_40/drum
 
 /obj/item/storage/guncase/slammer
 	gun_type = /obj/item/gun/ballistic/shotgun/automatic/slammer
@@ -636,6 +647,11 @@
 	mag_type = /obj/item/stock_parts/cell/gun/cybersun
 	mag_count = 2
 
+/obj/item/storage/guncase/inductor
+	gun_type = /obj/item/gun/energy/cybersun/lorentz/inductor
+	mag_type = /obj/item/stock_parts/cell/gun/cybersun
+	mag_count = 2
+
 /obj/item/storage/guncase/catalyzer
 	gun_type = /obj/item/gun/energy/cybersun/lorentz/catalyzer
 	mag_type = /obj/item/stock_parts/cell/gun/cybersun/heavy
@@ -649,4 +665,21 @@
 /obj/item/storage/guncase/anode
 	gun_type = /obj/item/gun/energy/cybersun/anode
 	mag_type = /obj/item/stock_parts/cell/gun/cybersun
+	mag_count = 2
+
+/* Workshop */
+
+/obj/item/storage/guncase/needle
+	gun_type = /obj/item/gun/ballistic/automatic/assault/needle
+	mag_type = /obj/item/ammo_box/magazine/needle
+	mag_count = 2
+
+/obj/item/storage/guncase/thorn
+	gun_type = /obj/item/gun/ballistic/automatic/pistol/thorn
+	mag_type = /obj/item/ammo_box/magazine/thorn
+	mag_count = 2
+
+/obj/item/storage/guncase/nail
+	gun_type = /obj/item/gun/ballistic/automatic/marksman/nail
+	mag_type = /obj/item/ammo_box/magazine/nail
 	mag_count = 2

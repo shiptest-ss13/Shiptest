@@ -175,6 +175,10 @@
 	display_name = "skirt, charcoal"
 	path = /obj/item/clothing/under/suit/charcoal/skirt
 
+/datum/gear/uniform/suit/unbuttoned
+	display_name = "suit, unbuttoned"
+	path = /obj/item/clothing/under/suit/unbuttoned
+
 /datum/gear/uniform/suit/white_skirt
 	display_name = "suitskirt, white shirt"
 	path = /obj/item/clothing/under/suit/black/skirt
@@ -331,6 +335,10 @@
 	display_name = "overalls, brown"
 	path = /obj/item/clothing/under/overalls/brown
 
+/datum/gear/uniform/overall_dress
+	display_name = "overall dress (colorable)"
+	path = /obj/item/clothing/under/dress/overall_dress
+
 // skirts
 /datum/gear/uniform/shortskirt
 	display_name = "short skirt (colorable)"
@@ -341,5 +349,9 @@
 	path = /obj/item/clothing/under/shorts/miniskirt
 
 /datum/gear/uniform/pencilskirt
-	display_name = "pencil skirt (recolorable)"
+	display_name = "pencil skirt (colorable)"
 	path = /obj/item/clothing/under/shorts/pencilskirt
+
+/datum/gear/uniform/leatherskirt
+	display_name = "leather skirt (colorable)"
+	path = /obj/item/clothing/under/shorts/leatherskirt

@@ -45,7 +45,6 @@
 #define BIOGENERATOR (1<<5) //Uses biomass
 #define LIMBGROWER (1<<6) //Uses synthetic flesh
 #define SMELTER (1<<7) //uses various minerals
-#define NANITE_COMPILER (1<<8) //Prints nanite disks
 //Note: More than one of these can be added to a design but imprinter and lathe designs are incompatable.
 
 //Modular computer/NTNet defines
@@ -170,3 +169,14 @@
 
 #define TURRET_FLAG_DEFAULT TURRET_FLAG_SHOOT_DANGEROUS_ONLY|TURRET_FLAG_SHOOT_RETALIATE|TURRET_FLAG_SHOOT_FAUNA|TURRET_FLAG_SHOOT_NONFACTION
 #define TURRET_FLAG_HOSTILE TURRET_FLAG_SHOOT_ALLMOBS|TURRET_FLAG_SHOOT_RETALIATE|TURRET_FLAG_SHOOT_NONFACTION
+
+//Autodoc heal flags
+#define DO_BRUTE (1<<0)
+#define DO_BURN (1<<1)
+#define DO_TOX (1<<2)
+#define DO_CLONE (1<<3)
+#define DO_ORGANS (1<<4)
+#define DO_WOUNDS (1<<5)
+#define DO_REPLACE (1<<6)
+#define DO_REVIVE (1<<7)
+#define DO_OXY (1<<8)

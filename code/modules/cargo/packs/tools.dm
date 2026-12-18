@@ -6,15 +6,6 @@
 		Actual tools
 */
 
-/datum/supply_pack/tools/toolbox
-	name = "Tool Crate"
-	desc = "Get some work done. Contains an electrical toolbox, a mechanical toolbox, and a welding helmet."
-	contains = list(/obj/item/storage/toolbox/electrical,
-					/obj/item/storage/toolbox/mechanical,
-					/obj/item/clothing/head/welding)
-	cost = 200
-	crate_name = "toolbox crate"
-
 /datum/supply_pack/tools/engigear
 	name = "Engineering Gear Crate"
 	desc = "Contains one toolbelt and a set of meson goggles."
@@ -81,7 +72,7 @@
 	cost = 500
 	contains = list(/obj/item/trench_tool)
 	crate_name = "mining crate"
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 	faction_discount = 20
 
 /datum/supply_pack/tools/entrenching_gezena
@@ -160,6 +151,20 @@
 	contains = list(/obj/item/weldingtool/electric)
 	crate_name = "electric welder crate"
 
+/datum/supply_pack/tools/jaws
+	name = "Jaws of Life"
+	desc = "Contains a one set of Jaws of Life, a heavy duty tool for forcing open doors or precision cutting."
+	cost = 850
+	contains = list(/obj/item/crowbar/power)
+	crate_name = "jaws of life crate"
+
+/datum/supply_pack/tools/power_drill
+	name = "Hand Drill"
+	desc = "Contains a hand drill, complete with with both interchangable screw and bolt bits."
+	cost = 850
+	contains = list(/obj/item/screwdriver/power)
+	crate_name = "hand drill crate"
+
 /datum/supply_pack/tools/welding_goggles
 	name = "Welding Goggles"
 	desc = "Contains a single pair of welding goggles for protecting your eyes."
@@ -187,7 +192,7 @@
 	cost = 1500
 	contains = list(/obj/item/melee/sledgehammer/gorlex)
 	crate_name = "sledgehammer crate"
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 	faction_locked = TRUE
 	faction_discount = 0
 
@@ -197,7 +202,7 @@
 	cost = 1500
 	contains = list(/obj/item/melee/sledgehammer/gorlex)
 	crate_name = "sledgehammer crate"
-	faction = /datum/faction/syndicate/hardliners
+	faction = /datum/faction/hardliners
 	faction_locked = TRUE
 	faction_discount = 0
 

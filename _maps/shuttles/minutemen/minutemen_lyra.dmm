@@ -321,12 +321,12 @@
 	name = "sergeant industrial suit storage unit";
 	locked = 1
 	},
-/obj/item/clothing/suit/space/hardsuit/clip_patroller,
 /obj/item/clothing/mask/gas/clip,
 /obj/item/tank/jetpack/carbondioxide,
 /obj/effect/turf_decal/spline/plain/opaque/blue{
 	dir = 8
 	},
+/obj/item/clothing/suit/space/hardsuit/clip_spotter,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/security/armory)
 "cR" = (
@@ -1748,7 +1748,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/patterned/grid/dark,
 /area/ship/science/workshop)
 "mO" = (
@@ -2034,7 +2034,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/central)
 "oW" = (
-/obj/structure/closet/secure_closet/armory1{
+/obj/structure/closet/secure_closet/armory{
 	populate = 0;
 	name = "minutemen supplies";
 	req_access = list(1);
@@ -4911,7 +4911,7 @@
 	pixel_x = 9;
 	pixel_y = -14
 	},
-/obj/structure/closet/secure_closet/medical3{
+/obj/structure/closet/secure_closet/medical{
 	populate = 0
 	},
 /obj/item/clothing/suit/toggle/labcoat,
@@ -5888,7 +5888,7 @@
 /obj/structure/cable{
 	icon_state = "2-5"
 	},
-/obj/effect/decal/cleanable/oil/slippery,
+/obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "Uc" = (

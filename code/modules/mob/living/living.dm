@@ -352,8 +352,8 @@
 		set_pull_offsets(M, state)
 	else
 		// We already know it's an object since it's not a mob so no need to typecheck
-		var/obj/O = AM
-		if (O.density || O.drag_slowdown)
+		var/obj/pulled_obj = AM
+		if (!iscarbon(src) && (pulled_obj.density || pulled_obj.drag_slowdown)) // carbons face what they drag while moving instead
 			face_mouse = FALSE
 
 //mob verbs are a lot faster than object verbs
@@ -373,7 +373,7 @@
 	..()
 	update_pull_movespeed()
 	update_pull_hud_icon()
-	if(a_intent == INTENT_HARM)
+	if(a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		face_mouse = TRUE
 
 /mob/living/verb/stop_pulling1()
@@ -383,7 +383,7 @@
 
 //same as above
 /mob/living/pointed(atom/A as mob|obj|turf in view(client.view, src))
-	if(incapacitated())
+	if(is_incapacitated())
 		return FALSE
 
 	return ..()
@@ -405,7 +405,7 @@
 		to_chat(src, span_notice("You have given up life and succumbed to death."))
 	death()
 
-/mob/living/incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, ignore_stasis = FALSE)
+/mob/living/is_incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, ignore_stasis = FALSE)
 	if(HAS_TRAIT(src, TRAIT_INCAPACITATED) || (!ignore_restraints && (HAS_TRAIT(src, TRAIT_RESTRAINED) || (!ignore_grab && pulledby && pulledby.grab_state >= GRAB_AGGRESSIVE))) || (!ignore_stasis && IS_IN_STASIS(src)))
 		return TRUE
 
@@ -721,7 +721,7 @@
 		if(mind)
 			for(var/S in mind.spell_list)
 				var/obj/effect/proc_holder/spell/spell = S
-				spell.updateButtonIcon()
+				spell.UpdateButtons()
 		if(excess_healing)
 			INVOKE_ASYNC(src, PROC_REF(emote), "gasp")
 			log_combat(src, src, "revived")
@@ -839,8 +839,11 @@
 			var/mob/living/L = pulledby
 			L.set_pull_offsets(src, pulledby.grab_state)
 
-	if(active_storage && !(CanReach(active_storage.parent,view_only = TRUE)))
-		active_storage.close(src)
+	if(active_storage)
+		if(!CanReach(active_storage.parent, view_only = TRUE))
+			active_storage.close(src)
+		else
+			active_storage.update_open_slowdown(src)
 
 	if(body_position == LYING_DOWN && !buckled && prob(getBruteLoss()*200/maxHealth))
 		makeTrail(newloc, T, old_direction)
@@ -942,7 +945,7 @@
 		..(pressure_difference, direction, pressure_resistance_prob_delta)
 
 /mob/living/can_resist()
-	return !((next_move > world.time) || incapacitated(ignore_restraints = TRUE, ignore_stasis = TRUE))
+	return !((next_move > world.time) || is_incapacitated(ignore_restraints = TRUE, ignore_stasis = TRUE))
 
 /mob/living/verb/resist()
 	set name = "Resist"
@@ -1015,8 +1018,7 @@
 /mob/living/proc/resist_restraints()
 	return
 
-/mob/living/proc/get_visible_name()
-	return name
+
 
 /mob/living/update_gravity(has_gravity)
 	. = ..()
@@ -1171,7 +1173,7 @@
 	return
 
 /mob/living/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
-	if(incapacitated())
+	if(is_incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))
 		return FALSE
 	if(be_close && !in_range(M, src))
@@ -1220,11 +1222,38 @@
 	amount -= RAD_BACKGROUND_RADIATION // This will always be at least 1 because of how skin protection is calculated
 
 	var/blocked = getarmor(null, "rad")
+	var/incoming_damage = 0
 
 	if(amount > RAD_BURN_THRESHOLD)
-		apply_damage(RAD_BURN_CURVE(amount), BURN, null, blocked)
+		incoming_damage = round(RAD_BURN_CURVE(amount) * max(0, 100 - blocked) / 100, 0.1)
+	apply_damage(incoming_damage, BURN) // armour is already applied above
 
-	apply_effect((amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION), EFFECT_IRRADIATE, blocked)
+	if(COOLDOWN_FINISHED(src, rad_burn_msg_cooldown))
+		//inconsequential radiation burn warning
+		if(incoming_damage >= 0.1 && incoming_damage < 0.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("You see minor visual static."))
+			else
+				to_chat(src, span_warning("You feel an uncomfortable warmth."))
+
+		//minor radiation burn warning
+		if(incoming_damage >= 0.5 && incoming_damage < 1.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("Minor memory and processing related error codes flash in your mind."))
+			else
+				to_chat(src, span_warning("You feel a tingling sensation across your skin."))
+
+		//moderate to severe radiation burn warning
+		if(incoming_damage >= 1.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("Internal error codes flash across your mind, indicating a potential component-level electrical fault."))
+			else
+				to_chat(src, span_warning("You feel a wave of heat pass over you as fresh welts form across your skin."))
+
+		COOLDOWN_START(src, rad_burn_msg_cooldown, 10 SECONDS)
+
+	if(!(mob_biotypes & MOB_ROBOTIC))
+		apply_effect((amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION), EFFECT_IRRADIATE, blocked)
 
 /mob/living/anti_magic_check(magic = TRUE, holy = FALSE, tinfoil = FALSE, chargecost = 1, self = FALSE)
 	. = ..()
@@ -1238,6 +1267,10 @@
 
 /mob/living/proc/fakefire()
 	return
+
+/// Whether being chilled down to floor_temperature would hurt us
+/mob/living/proc/hurt_by_chill(floor_temperature)
+	return TRUE
 
 /mob/living/proc/unfry_mob() //Callback proc to tone down spam from multiple sizzling frying oil dipping.
 	REMOVE_TRAIT(src, TRAIT_OIL_FRIED, "cooking_oil_react")
@@ -1467,8 +1500,8 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 	L.put_in_hands(holder)
 
 /mob/living/proc/set_name()
-	numba = rand(1, 1000)
-	name = "[name] ([numba])"
+	mob_id = rand(1, 1000)
+	name = "[name] ([mob_id])"
 	real_name = name
 
 /mob/living/proc/mob_try_pickup(mob/living/user)
@@ -1551,6 +1584,9 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 	var/ssd_indicator = FALSE
 	var/ignore_SSD = FALSE
 	var/lastclienttime = 0
+
+///Rad burn message cooldown
+	COOLDOWN_DECLARE(rad_burn_msg_cooldown)
 
 /mob/living/proc/set_ssd_indicator(state)
 	if(state == ssd_indicator)
@@ -1680,7 +1716,7 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 
 ///Checks if the user is incapacitated or on cooldown.
 /mob/living/proc/can_look_up()
-	return !(incapacitated(ignore_restraints = TRUE))
+	return !(is_incapacitated(ignore_restraints = TRUE))
 
 /**
  * look_up Changes the perspective of the mob to any openspace turf above the mob
@@ -1968,6 +2004,9 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 	. = body_position
 	body_position = new_value
 	SEND_SIGNAL(src, COMSIG_LIVING_SET_BODY_POSITION, new_value, .)
+	if(isliving(pulledby))
+		var/mob/living/puller = pulledby
+		puller.update_pull_movespeed() // update puller pullspeed if pullee position changes
 	if(new_value == LYING_DOWN) // From standing to lying down.
 		if(has_gravity() && m_intent != MOVE_INTENT_WALK)
 			playsound(src, "bodyfall", 50, TRUE) // Will play the falling sound if not walking

@@ -1,7 +1,7 @@
 /datum/overmap_star_system/safezone
 	name = "Default Sector"
 	has_outpost = TRUE
-	faction = /datum/faction/independent
+	faction = /datum/faction/ngr
 
 	override_object_colors = TRUE
 	overmap_icon_state = "overmap"
@@ -17,7 +17,7 @@
 
 	max_overmap_dynamic_events = 0
 
-	default_outpost_type = /datum/overmap/outpost/indie_space
+	default_outpost_type = /datum/overmap/outpost/ngr_rock
 
 	size = 20
 
@@ -38,7 +38,7 @@
 	starname = "Ecbatana"
 	startype = /datum/overmap/star/dwarf
 	default_outpost_type = /datum/overmap/outpost/ngr_rock
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 
 	primary_color = "#d9ad82"
 	secondary_color = "#c48c60"

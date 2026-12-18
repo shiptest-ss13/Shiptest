@@ -79,6 +79,14 @@
 
 	CHECK_TICK
 
+	var/list/turf/area_moved_turfs = list()
+	for(var/turf_index in 1 to length(old_turfs))
+		var/turf/old_turf = old_turfs[turf_index]
+		if(old_turfs[old_turf] & MOVE_AREA)
+			area_moved_turfs += old_turf
+			area_moved_turfs += new_turfs[turf_index]
+	refresh_planet_daylight_for_turfs(area_moved_turfs)
+
 	//Updating docked properties
 	new_dock.docked = src
 	if(docked) //Shuttles don't have a dock when initially loaded
@@ -101,7 +109,7 @@
 	var/list/exceptions_list = list()
 	// Recount turfs since we've got them all anyways
 	var/new_turf_count = 0
-	for(var/i in 1 to old_turfs.len)
+	for(var/i in 1 to length(old_turfs))
 		try
 			CHECK_TICK
 			var/turf/oldT = old_turfs[i]
@@ -117,21 +125,19 @@
 			var/list/area/all_shuttle_areas = list()
 			for(var/obj/docking_port/mobile/M in get_all_towed_shuttles())
 				all_shuttle_areas |= M.shuttle_areas
-			move_mode = old_area.beforeShuttleMove(all_shuttle_areas)											//areas											//areas
+			move_mode = old_area.beforeShuttleMove(all_shuttle_areas) //areas
 
-			var/list/old_contents = oldT.contents
-			for(var/k in 1 to old_contents.len)
+			for(var/atom/movable/moving_atom as anything in oldT.contents)
 				try
 					CHECK_TICK
-					var/atom/movable/moving_atom = old_contents[k]
 					if(moving_atom.loc != oldT) //fix for multi-tile objects
 						continue
-					move_mode = moving_atom.beforeShuttleMove(newT, rotation, move_mode, src)					//atoms
+					move_mode = moving_atom.beforeShuttleMove(newT, rotation, move_mode, src) //atoms
 				catch(var/exception/e1)
 					exceptions_list += e1
 
-			move_mode = oldT.fromShuttleMove(newT, move_mode)												//turfs
-			move_mode = newT.toShuttleMove(oldT, move_mode, src)											//turfs
+			move_mode = oldT.fromShuttleMove(newT, move_mode) //turfs
+			move_mode = newT.toShuttleMove(oldT, move_mode, src) //turfs
 
 			if(move_mode & MOVE_AREA)
 				areas_to_move[old_area] = TRUE

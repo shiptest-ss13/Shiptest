@@ -113,7 +113,7 @@ EMPTY_GUN_HELPER(revolver/firebrand)
 		"Cavalry" = "shadow_cavalry",
 		"Lanchester Special" = "shadow_lanchester"
 		)
-	unique_reskin_changes_inhand = TRUE
+	unique_reskin_flags = UNIQUE_RESKIN_CHANGES_NAME | UNIQUE_RESKIN_CHANGES_INHAND
 
 	recoil = 0
 
@@ -187,6 +187,8 @@ EMPTY_GUN_HELPER(revolver/flint)
 	eject_empty_sound = 'sound/weapons/gun/pistol/candor_unload.ogg'
 	show_magazine_on_sprite = TRUE
 	wear_rate = 0.66 //HP weapons are more resistant to wear
+	recoil_unwielded = 1.5
+	recoil = 1.5
 
 	slot_available = list(
 		ATTACHMENT_SLOT_MUZZLE = 1,
@@ -352,7 +354,7 @@ NO_MAG_GUN_HELPER(automatic/smg/firestorm)
 		chambered = null
 		var/num_unloaded = 0
 		for(var/obj/item/ammo_casing/casing_bullet in get_ammo_list(FALSE, TRUE))
-			eject_casing(user, casing_bullet)
+			casing_bullet.on_eject(user, FALSE)
 			num_unloaded++
 		if (num_unloaded)
 			playsound(user, eject_sound, eject_sound_volume, eject_sound_vary)
@@ -1275,9 +1277,9 @@ EMPTY_GUN_HELPER(shotgun/doublebarrel/beacon)
 	icon_state = "scout"
 	item_state = "scout"
 
-	default_ammo_type = /obj/item/ammo_box/magazine/internal/boltaction/smile
+	default_ammo_type = /obj/item/ammo_box/magazine/internal/boltaction/scout
 	allowed_ammo_types = list(
-		/obj/item/ammo_box/magazine/internal/boltaction/smile,
+		/obj/item/ammo_box/magazine/internal/boltaction/scout,
 	)
 	fire_sound = 'sound/weapons/gun/rifle/scout.ogg'
 

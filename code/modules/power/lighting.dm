@@ -35,8 +35,8 @@
 /obj/item/wallframe/light_fixture/try_build(turf/on_wall, user)
 	if(!..())
 		return
-	var/area/A = get_area(user)
-	if(!IS_DYNAMIC_LIGHTING(A))
+	var/area/user_area = get_area(user)
+	if(!user_area.static_lighting)
 		to_chat(user, span_warning("You cannot place [src] in this area!"))
 		return
 	return TRUE
@@ -207,8 +207,9 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/light_construct/small, 28)
 // the standard tube light fixture
 /obj/machinery/light
 	name = "light fixture"
-	icon = 'icons/obj/lighting.dmi'
-	var/base_state = "tube"		// base description and icon_state
+	icon = 'icons/obj/wallmounts/lights.dmi'
+	// base description and icon_state
+	var/base_state = "tube"
 	icon_state = "tube-on"
 	desc = "A lighting fixture."
 	layer = BELOW_OBJ_LAYER
@@ -716,8 +717,6 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/small/built, 28)
 		return
 	if(has_power())
 		on = !on
-		if(on)
-			playsound(src,pick('sound/machines/bulb_ting1.ogg','sound/machines/bulb_ting2.ogg'),10,TRUE, -8)
 		update(0)
 	else
 		pause_flicker = TRUE
@@ -840,6 +839,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/small/built, 28)
 			playsound(src.loc, 'sound/effects/glasshit.ogg', 75, TRUE)
 		if(on)
 			do_sparks(3, TRUE, src)
+		if(prob(25))
+			new /obj/effect/decal/cleanable/glass(loc)
 	status = LIGHT_BROKEN
 	update()
 
