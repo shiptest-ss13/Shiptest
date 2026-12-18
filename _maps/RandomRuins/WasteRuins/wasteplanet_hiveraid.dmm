@@ -494,6 +494,13 @@
 	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
+"cV" = (
+/obj/item/storage/pouch/engi{
+	pixel_x = -13;
+	pixel_y = -15
+	},
+/turf/open/floor/concrete/pavement/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "cW" = (
 /obj/item/ammo_casing/spent/rifle_brass,
 /turf/open/floor/plating/asteroid/wasteplanet/lit,
@@ -1958,13 +1965,6 @@
 	},
 /turf/open/floor/concrete/reinforced/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
-"ms" = (
-/obj/item/storage/pouch/engi{
-	pixel_x = -13;
-	pixel_y = -15
-	},
-/turf/open/floor/concrete/pavement/wasteplanet,
-/area/ruin/wasteplanet/hiveraid/engineering)
 "mt" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 1
@@ -2340,12 +2340,12 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/wasteplanet/hiveraid/halltwo)
 "oT" = (
-/obj/structure/table/reinforced,
 /obj/effect/turf_decal/trimline/opaque/syndiered/filled/line{
 	dir = 9
 	},
 /obj/item/paper_bin,
 /obj/item/pen,
+/obj/structure/table/glass,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/dormthree)
 "oX" = (
@@ -3967,16 +3967,15 @@
 /turf/open/floor/plating/asteroid/wasteplanet/lit,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "AN" = (
-/obj/structure/table/reinforced,
-/obj/structure/table/reinforced,
 /obj/effect/turf_decal/trimline/opaque/syndiered/filled/line{
 	dir = 8
 	},
-/obj/machinery/light/directional/west,
 /obj/item/modular_computer/laptop/preset/civilian{
 	pixel_x = 1;
 	pixel_y = 14
 	},
+/obj/machinery/light/small/directional/west,
+/obj/structure/table/glass,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/dormthree)
 "AV" = (
@@ -9991,7 +9990,7 @@ PQ
 wP
 pq
 gn
-ms
+cV
 rc
 Hx
 JA
