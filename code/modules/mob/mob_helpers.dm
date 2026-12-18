@@ -106,23 +106,21 @@
  *
  * Should be faster than stars() for very long strings but that shouldn't be a big deal
 */
-/proc/sign_language_stars(phrase, probability = 25) // letters and numbers in sign language are done with one hand! let's emulate that
-	if(probability <= 0)
-		return phrase
-
+/proc/sign_language_stars(phrase) // letters and numbers in sign language are done with one hand! let's emulate that
 	phrase = html_decode(phrase)
 
-	var/list/phrase_list = splittext_char(phrase, "")
+	var/regex/star_regex = GLOB.sign_language_words
 
-	var/regex/star_regex = regex(@"(?<=\l)\l|\l(?=\l)|(?<=\l\l)[^\l\s]|[^\l\s](?=\l\l)", "g") // matches a letter followed or preceded by a letter, or a non-letter non-whitespace character followed or preceded by two letters
+	phrase = star_regex.Replace_char(phrase, /proc/star_char)
 
-	var/index = star_regex.Find_char(phrase)
-	while(index)
-		if(prob(probability))
-			phrase_list[index] = "*" // star letters that are part of words
-		index = star_regex.Find_char(phrase)
+	return sanitize(phrase)
 
-	return sanitize(jointext(phrase_list, ""))
+/proc/star_char(char)
+	if(prob(50))
+		return "*"
+	else
+		return char
+
 /**
  * Makes you speak like you're drunk
  */
