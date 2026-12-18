@@ -454,7 +454,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			busy_hands++
 		if(usable_hands - busy_hands < 2)
-			message = stars(message)
+			message = sign_language_stars(message)
 
 	// check for and apply punctuation. thanks, bee
 	var/end = copytext(message, length(message))
