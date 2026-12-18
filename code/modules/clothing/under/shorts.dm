@@ -300,6 +300,7 @@
 						"black jean shorts" = "jortsblack",
 						"grey jean shorts" = "jortsgrey",
 						"denim jean shorts" = "jortsdenim",
+						"maroon jean shorts" = "jortsmaroon",
 						)
 
 /obj/item/clothing/under/shorts/jorts/brown
@@ -326,3 +327,8 @@
 	name = "denim jean shorts"
 	icon_state = "jortsdenim"
 	current_skin = "denim jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/maroon
+	name = "maroon jean shorts"
+	icon_state = "jortsmaroon"
+	current_skin = "maroon jean shorts"
