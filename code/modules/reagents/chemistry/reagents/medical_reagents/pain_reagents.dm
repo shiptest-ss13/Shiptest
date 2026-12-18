@@ -232,3 +232,57 @@
 		M.adjustOrganLoss(ORGAN_SLOT_EYES, 1.5 * seconds_per_tick)
 		M.adjustOrganLoss(ORGAN_SLOT_LUNGS, 3.5 * seconds_per_tick)
 	..()
+/
+// SURGICAL ANESTHETIC //
+// Stuns and painkills you for a short time IF it is injected while some is already in your system. Use an IV drip.
+/datum/reagent/medicine/surgical_anesthetic
+	name = "Surgical Anesthetic"
+	description = "An advanced anesthetic typically used for surgery. Completely deadens pain while retaining patient consciousness, though it does immobilize them for the duration. The anesthetic wears off almost as quickly as it sets in, requiring a constant drip-feed injection during an operation."
+	metabolization_rate = 0.05
+	overdose_threshold = 10
+	color = "#222222"
+	var/painkill_ticks_remaining = 0
+
+/datum/reagent/medicine/surgical_anesthetic/expose_mob(mob/living/carbon/patient, method = TOUCH, reac_volume)
+	if(!istype(patient))
+		return
+
+	// if we already have some in us and we get injected - stun and apply painkiller
+	if(method == INJECT && patient.reagents.get_reagent_amount(type) - reac_volume > metabolization_rate)
+		patient.Paralyze(10 SECONDS)
+		patient.reagents.get_reagent(type).painkill_ticks_remaining = 5 // absolutely horrid darling
+	..()
+
+/datum/reagent/medicine/surgical_anesthetic/on_mob_metabolize(mob/living/patient)
+	..()
+	patient.add_movespeed_modifier(/datum/movespeed_modifier/reagent/surgical_anesthetic)
+	if(iscarbon(patient))
+		var/mob/living/carbon/carbon_patient = patient
+		carbon_patient.set_screwyhud(SCREWYHUD_HEALTHY)
+
+/datum/reagent/medicine/surgical_anesthetic/on_mob_end_metabolize(mob/living/patient)
+	patient.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/surgical_anesthetic)
+	REMOVE_TRAIT(patient, TRAIT_ANALGESIA, type)
+	if(iscarbon(patient))
+		var/mob/living/carbon/carbon_patient = patient
+		carbon_patient.set_screwyhud(SCREWYHUD_NONE)
+	..()
+
+/datum/reagent/medicine/surgical_anesthetic/on_mob_life(mob/living/carbon/patient, seconds_per_tick, times_fired)
+	// good for pain, bad for speaking
+	if(patient.slurring < 3)
+		patient.slurring += 3
+
+	// if we've had an injection in the last five ticks, give painkiller
+	if(painkill_ticks_remaining > 0)
+		ADD_TRAIT(patient, TRAIT_ANALGESIA, type)
+		painkill_ticks_remaining--
+	else
+		REMOVE_TRAIT(patient, TRAIT_ANALGESIA, type)
+
+	// makes getting juiced up with this shit less horrible
+	if(patient.reagents.get_reagent_amount(type) > 10)
+		metabolization_rate = 1
+	else
+		metabolization_rate = 0.05
+	..()

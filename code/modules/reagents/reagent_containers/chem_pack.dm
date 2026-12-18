@@ -44,3 +44,9 @@
 	desc = "A plastic pressure bag filled with a semi-safe mixture of Dimorlin and Saline-Glucose, for surgical usage."
 	list_reagents = list(/datum/reagent/medicine/dimorlin = 20, /datum/reagent/medicine/salglu_solution = 80)
 	sealed = TRUE
+
+/obj/item/reagent_containers/chem_pack/anesthetic
+	name = "surgical anesthetic bag"
+	desc = "A plastic pressure bag filled a powerful, fast acting anesthetic for surgical usage. A label reads: Recommended feed rate: 0.1u."
+	list_reagents = list(/datum/reagent/medicine/surgical_anesthetic = 100)
+	sealed = TRUE
