@@ -288,11 +288,13 @@
 	flush = !flush
 	to_chat(user, span_notice("You pull the flush handle [flush ? "down" : "up"]."))
 	playsound(src, flush ? 'sound/machines/switch3.ogg' : 'sound/machines/button2.ogg', 50, FALSE)
+	update_appearance()
 
 /obj/machinery/disposal/bin/AltClick(mob/user)
 	pressure_charging = !pressure_charging
 	to_chat(user, span_notice("You toggle automatic pressurization [pressure_charging ? "ON" : "OFF"]."))
 	playsound(src, 'sound/machines/button4.ogg', 50, FALSE)
+	update_appearance()
 
 /obj/machinery/disposal/bin/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
@@ -302,6 +304,7 @@
 		eject()
 		to_chat(user, span_notice("You push [src]'s eject button."))
 		playsound(src, 'sound/machines/pda_button1.ogg', 50, FALSE)
+		update_appearance()
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/machinery/disposal/bin/hitby(atom/movable/AM, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
