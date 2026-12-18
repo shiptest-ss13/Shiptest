@@ -370,6 +370,7 @@
 	pixel_x = -3;
 	pixel_y = -7
 	},
+/obj/item/storage/pouch/squad,
 /turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/wasteplanet/hiveraid/dormthree)
 "cv" = (
@@ -558,7 +559,6 @@
 	dir = 1
 	},
 /obj/structure/barricade/sandbags,
-/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/ruin/wasteplanet/hiveraid/armory)
 "du" = (
@@ -930,11 +930,11 @@
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "eX" = (
-/obj/structure/salvageable/computer,
-/obj/item/disk/surgery/t3,
 /obj/effect/turf_decal/trimline/opaque/neutral/line{
 	dir = 8
 	},
+/obj/machinery/computer/operating,
+/obj/item/disk/surgery/t3,
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ruin/wasteplanet/hiveraid/medbay)
 "eZ" = (
@@ -1731,6 +1731,7 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 8
 	},
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/ruin/wasteplanet/hiveraid/armory)
 "kU" = (
@@ -3654,7 +3655,6 @@
 /turf/open/floor/concrete/reinforced/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "ye" = (
-/obj/machinery/light/small/directional/north,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/armory)
 "yf" = (
@@ -4354,13 +4354,13 @@
 	},
 /obj/effect/turf_decal/trimline/opaque/neutral/filled/corner,
 /obj/structure/rack,
-/obj/item/roller{
-	pixel_x = -5;
-	pixel_y = 1
+/obj/item/storage/firstaid/regular{
+	pixel_x = -8;
+	pixel_y = 0
 	},
-/obj/item/roller{
-	pixel_x = 7;
-	pixel_y = 1
+/obj/item/storage/pouch/medical{
+	pixel_x = 5;
+	pixel_y = -1
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/wasteplanet/hiveraid/medbay)
@@ -5562,7 +5562,6 @@
 "Ly" = (
 /obj/effect/turf_decal/industrial/warning,
 /obj/item/target,
-/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/ruin/wasteplanet/hiveraid/armory)
 "Lz" = (
@@ -6231,6 +6230,13 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/walnut,
 /area/ruin/wasteplanet/hiveraid/bar)
+"Qw" = (
+/obj/item/storage/pouch/engi{
+	pixel_x = -13;
+	pixel_y = -15
+	},
+/turf/open/floor/concrete/pavement/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "Qz" = (
 /turf/closed/wall/rust/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
@@ -6540,6 +6546,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/trimline/opaque/syndiered/line{
+	dir = 8
+	},
 /turf/open/floor/plasteel/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/armory)
 "SF" = (
@@ -6662,7 +6671,6 @@
 	pixel_x = 0;
 	pixel_y = 4
 	},
-/obj/machinery/light/small/directional/south,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/armory)
 "Ta" = (
@@ -6872,6 +6880,7 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 8
 	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/ruin/wasteplanet/hiveraid/armory)
 "Uu" = (
@@ -9970,7 +9979,7 @@ PQ
 wP
 pq
 gn
-cz
+Qw
 rc
 Hx
 JA
@@ -11223,10 +11232,10 @@ gj
 Bi
 Bp
 Bp
-nd
+Ta
 Dt
 Dt
-gS
+Af
 Bp
 PQ
 PQ
@@ -11400,7 +11409,7 @@ Bp
 dt
 MD
 ZE
-gS
+Af
 Bp
 PQ
 YG
@@ -11455,10 +11464,10 @@ uS
 BR
 kP
 Bp
-Ta
+nd
 Qe
 Dt
-Af
+gS
 Bp
 PQ
 YG
@@ -11513,7 +11522,7 @@ JN
 Ot
 Bp
 Bp
-nd
+Ta
 Dt
 Dt
 Ly
