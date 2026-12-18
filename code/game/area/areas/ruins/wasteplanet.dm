@@ -205,3 +205,70 @@
 /area/ruin/wasteplanet/smugglerbunker/killroom/drones
 	name = "Drone Rooms"
 	icon_state = "security"
+
+//Smuggler's Bunker
+
+/area/ruin/wasteplanet/hiveraid
+	name = "base"
+	icon_state = "hallC"
+
+/area/ruin/wasteplanet/hiveraid/dormone
+	name = "dormitory"
+	icon_state = "blue"
+
+/area/ruin/wasteplanet/hiveraid/dormtwo
+	name = "dormitory"
+	icon_state = "blue"
+
+/area/ruin/wasteplanet/hiveraid/dormthree
+	name = "Leader's dormitory"
+	icon_state = "blue"
+
+/area/ruin/wasteplanet/hiveraid/hallone
+	name = "main hall"
+
+/area/ruin/wasteplanet/hiveraid/halltwo
+	name = "main hall"
+
+/area/ruin/wasteplanet/hiveraid/medbay
+	name = "Fortress Medbay"
+	icon_state = "surgery"
+	power_light = TRUE
+
+/area/ruin/wasteplanet/hiveraid/bar
+	name = "Bar"
+	icon_state = "cafeteria"
+
+/area/ruin/wasteplanet/hiveraid/cargo
+	name = "Cargo Bay"
+	icon_state = "cargo_warehouse"
+	power_light = TRUE
+
+/area/ruin/wasteplanet/hiveraid/communications
+	name = "Communications"
+	icon_state = "security"
+	power_light = TRUE
+
+/area/ruin/wasteplanet/hiveraid/armory
+	name = "Armory"
+	icon_state = "security"
+
+/area/ruin/wasteplanet/hiveraid/gear
+	name = "Gear Storage"
+	icon_state = "security"
+
+/area/ruin/wasteplanet/hiveraid/checkpoint
+	name = "Checkpoint Control"
+	icon_state = "security"
+
+/area/ruin/wasteplanet/hiveraid/garage
+	name = "Garage"
+	icon_state = "blue"
+
+/area/ruin/wasteplanet/hiveraid/bathroom
+	name = "Washroom"
+	icon_state = "toilet"
+
+/area/ruin/wasteplanet/hiveraid/engineering
+	name = "Engineering"
+	icon_state = "engine"
