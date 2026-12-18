@@ -19,6 +19,8 @@
 	var/datum/map_generator/empty_space_mapgen
 	/// Override the mountain value of the mapgen to this value.
 	var/mountain_height_override
+	/// How ship autopilots treat this event
+	var/autopilot_hazard = AUTOPILOT_HAZARD_BLOCK
 
 /datum/overmap/event/Initialize(position, datum/overmap_star_system/system_spawned_in, set_lifespan,...)
 	. = ..()
