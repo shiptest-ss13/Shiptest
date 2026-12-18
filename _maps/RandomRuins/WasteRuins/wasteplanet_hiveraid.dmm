@@ -371,6 +371,18 @@
 	pixel_y = -7
 	},
 /obj/item/storage/pouch/squad,
+/obj/item/clothing/suit/hawaiian/pink{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/clothing/under/shorts/compression{
+	pixel_x = -4;
+	pixel_y = -3
+	},
+/obj/item/clothing/suit/jacket/baggy{
+	pixel_x = 10;
+	pixel_y = -3
+	},
 /turf/open/floor/fancy/hatch/mahogany,
 /area/ruin/wasteplanet/hiveraid/dormthree)
 "cv" = (
@@ -1946,6 +1958,13 @@
 	},
 /turf/open/floor/concrete/reinforced/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
+"ms" = (
+/obj/item/storage/pouch/engi{
+	pixel_x = -13;
+	pixel_y = -15
+	},
+/turf/open/floor/concrete/pavement/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "mt" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 1
@@ -6230,13 +6249,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/walnut,
 /area/ruin/wasteplanet/hiveraid/bar)
-"Qw" = (
-/obj/item/storage/pouch/engi{
-	pixel_x = -13;
-	pixel_y = -15
-	},
-/turf/open/floor/concrete/pavement/wasteplanet,
-/area/ruin/wasteplanet/hiveraid/engineering)
 "Qz" = (
 /turf/closed/wall/rust/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
@@ -9979,7 +9991,7 @@ PQ
 wP
 pq
 gn
-Qw
+ms
 rc
 Hx
 JA
