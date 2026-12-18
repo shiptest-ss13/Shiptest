@@ -293,6 +293,10 @@
 	update_appearance()
 
 /obj/machinery/disposal/bin/AltClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE))
+		return
+	if(machine_stat & BROKEN)
+		return
 	pressure_charging = !pressure_charging
 	to_chat(user, span_notice("You toggle automatic pressurization [pressure_charging ? "ON" : "OFF"]."))
 	playsound(src, 'sound/machines/button4.ogg', 50, FALSE)
