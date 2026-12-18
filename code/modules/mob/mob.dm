@@ -221,7 +221,7 @@
 			var/shown_name = name
 			if(listener.mind?.guestbook && ishuman(src))
 				var/mob/living/carbon/human/human_source = src
-				var/face_name = isobserver(M) ? human_source.real_name : human_source.get_face_name()
+				var/face_name = isobserver(listener) ? human_source.real_name : human_source.get_face_name()
 				var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
 				if(known_name)
 					shown_name = known_name
