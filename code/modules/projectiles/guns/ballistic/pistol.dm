@@ -130,7 +130,7 @@
 	to_chat(user, span_warning("Theres no magazine to replace!"))
 	return
 
-/obj/item/gun/ballistic/automatic/pistol/disposable/fire_gun(atom/target, mob/living/user, flag, params)
+/obj/item/gun/ballistic/automatic/pistol/disposable/try_fire_gun(atom/target, mob/living/user, flag, params)
 	if(prob(trigger_pull_fail))
 		balloon_alert(user, "stuck!")
 		playsound(src, 'sound/weapons/gun/general/dry_fire.ogg', 50, TRUE, -15)

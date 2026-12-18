@@ -604,6 +604,7 @@
 
 	if(use_mapgen)
 		mapgen.populate_turfs(vlevel.get_unreserved_block())
+		mapgen.post_generation(vlevel.get_unreserved_block())
 
 	if(static_datum.weather_controller_type)
 		new static_datum.weather_controller_type(mapzone)

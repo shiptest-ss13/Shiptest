@@ -342,13 +342,19 @@
 	if((areatemp < minbodytemp) || (areatemp > maxbodytemp))
 		. = FALSE
 
+/mob/living/simple_animal/life_can_slow_down()
+	if((AIStatus != AI_IDLE && AIStatus != AI_Z_OFF) || !SSai_controllers.dormant_enabled)
+		return FALSE
+	return !ai_anything_near(src, LAZYACCESS(SSmobs.players_by_virtual_z, "[virtual_z()]"), SSai_controllers.dormant_wake_range)
+
 /mob/living/simple_animal/handle_environment(datum/gas_mixture/environment, seconds_per_tick, times_fired)
+	var/tick_scale = seconds_per_tick / SSMOBS_DT
 	var/atom/A = loc
 	if(isturf(A))
 		var/areatemp = get_temperature(environment)
 		if(abs(areatemp - bodytemperature) > 5)
 			var/diff = areatemp - bodytemperature
-			diff = diff / 5
+			diff = diff / 5 * min(tick_scale, 5)
 			adjust_bodytemperature(diff)
 
 	if(!environment_air_is_safe() && unsuitable_atmos_damage)
@@ -359,7 +365,7 @@
 		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
 
 	if(!environment_pressure_is_safe())
-		adjustHealth(unsuitable_atmos_damage)
+		adjustHealth(unsuitable_atmos_damage * tick_scale)
 		if(unsuitable_atmos_damage > 0)
 			throw_alert("pressure", /atom/movable/screen/alert/badpressure, 2)
 	else

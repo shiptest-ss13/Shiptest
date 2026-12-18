@@ -1,5 +1,6 @@
 /datum/ai_controller/basic_controller
 	movement_delay = 0.4 SECONDS
+	can_go_dormant = TRUE
 
 /datum/ai_controller/basic_controller/TryPossessPawn(atom/new_pawn)
 	if(!isbasicmob(new_pawn))
@@ -10,8 +11,18 @@
 
 	RegisterSignal(basic_mob, POST_BASIC_MOB_UPDATE_VARSPEED, PROC_REF(update_speed))
 	RegisterSignal(basic_mob, COMSIG_MOB_MOVESPEED_UPDATED, PROC_REF(update_speed))
+	RegisterSignals(basic_mob, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_ATOM_BULLET_ACT, COMSIG_LIVING_NEAR_MISS), PROC_REF(wake_on_harm))
 
 	return ..() //Run parent at end
+
+/datum/ai_controller/basic_controller/UnpossessPawn(destroy)
+	UnregisterSignal(pawn, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_ATOM_BULLET_ACT, COMSIG_LIVING_NEAR_MISS))
+	return ..()
+
+/datum/ai_controller/basic_controller/proc/wake_on_harm(mob/living/source)
+	SIGNAL_HANDLER
+	if(source.stat != DEAD)
+		wake_up()
 
 
 /datum/ai_controller/basic_controller/able_to_run()
@@ -30,6 +41,16 @@
 
 /datum/ai_controller/basic_controller/in_a_fight()
 	return !QDELETED(blackboard[BB_BASIC_MOB_CURRENT_TARGET])
+
+/datum/ai_controller/basic_controller/dormant_look()
+	var/datum/targetting_datum/targetting_datum = blackboard[BB_TARGETTING_DATUM]
+	var/mob/living/living_pawn = pawn
+	if(!targetting_datum || !isliving(living_pawn) || living_pawn.stat == DEAD)
+		return FALSE
+	for(var/mob/living/someone as anything in get_ai_visible_mobs(living_pawn, AI_VISION_RANGE(src)))
+		if(someone != living_pawn && !check_still_ignoring(someone) && targetting_datum.can_attack(living_pawn, someone))
+			return TRUE
+	return FALSE
 
 /datum/ai_controller/basic_controller/check_still_ignoring(atom/target)
 	var/leashed_until = LAZYACCESS(blackboard[BB_BASIC_MOB_LEASHED_OFF], target)
