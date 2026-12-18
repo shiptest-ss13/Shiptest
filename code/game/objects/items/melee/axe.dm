@@ -160,7 +160,7 @@
 		force = initial(force_wielded)
 		armour_penetration = initial(armour_penetration)
 		wound_bonus = initial(wound_bonus)
-		bare_wound_bonus = initial(wound_bonus)
+		bare_wound_bonus = initial(bare_wound_bonus)
 		sharpness = initial(sharpness)
 		demolition_mod = initial(demolition_mod)
 		attack_verb = list("chopped", "cleaved", "torn", "cut") // it doesn't work if I don't explicitly define it here. idk bro
