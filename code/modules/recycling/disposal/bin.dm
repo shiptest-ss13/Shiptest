@@ -285,6 +285,8 @@
 
 /obj/machinery/disposal/bin/attack_hand(mob/user)
 	. = ..()
+	if(machine_stat & BROKEN)
+		return
 	flush = !flush
 	to_chat(user, span_notice("You pull the flush handle [flush ? "down" : "up"]."))
 	playsound(src, flush ? 'sound/machines/switch3.ogg' : 'sound/machines/button2.ogg', 50, FALSE)
