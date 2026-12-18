@@ -13,7 +13,6 @@
 		/obj/item/reagent_containers/hypospray/medipen = 16,
 		/obj/item/reagent_containers/hypospray/medipen/blood_loss = 16,
 		/obj/item/reagent_containers/hypospray/medipen/tramal = 16,
-		/obj/item/reagent_containers/hypospray/medipen/stimpack/regenchem = 8,
 		// specialized healing
 		/obj/item/reagent_containers/hypospray/medipen/atropine = 8,
 		/obj/item/reagent_containers/hypospray/medipen/oculine = 8,

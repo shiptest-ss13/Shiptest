@@ -52,20 +52,6 @@
 	icon_state = "greyshorts"
 	unique_reskin = null
 
-/obj/item/clothing/under/shorts/jorts
-	name = "jorts"
-	desc = "Jean shorts cut from denim."
-	icon_state = "jorts"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
-
-/obj/item/clothing/under/shorts/brownjorts
-	name = "brown jorts"
-	desc = "Jean shorts cut from denim."
-	icon_state = "brownjorts"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
-
 /obj/item/clothing/under/shorts/dolphin
 	name = "dolphin shorts"
 	desc = "Short shorts made for blistering hot days and athletic use."
@@ -83,13 +69,6 @@
 						"brown compression shorts" = "compshortsbrown",
 						"blue compression shorts" = "compshortsblue",
 						)
-
-/obj/item/clothing/under/shorts/explorer
-	name = "explorer shorts"
-	desc = "Bright khaki short shorts for higher humidity, hot planets."
-	icon_state = "explorers"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
 
 /obj/item/clothing/under/shorts/skirt
 	name = "short skirt"
@@ -309,3 +288,47 @@
 	name = "camo cargo shorts"
 	icon_state = "shortcargogrey"
 	current_skin = "camo cargo shorts"
+
+/obj/item/clothing/under/shorts/jorts
+	name = "jean shorts"
+	desc = "Jean shorts cut from denim."
+	icon_state = "jorts"
+	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
+	unique_reskin = list("jean shorts" = "jorts",
+						"brown jean shorts" = "jortsbrown",
+						"khaki jean shorts" = "jortskhaki",
+						"black jean shorts" = "jortsblack",
+						"grey jean shorts" = "jortsgrey",
+						"denim jean shorts" = "jortsdenim",
+						"maroon jean shorts" = "jortsmaroon",
+						)
+
+/obj/item/clothing/under/shorts/jorts/brown
+	name = "brown jean shorts"
+	icon_state = "jortsbrown"
+	current_skin = "brown jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/khaki
+	name = "khaki jean shorts"
+	icon_state = "jortskhaki"
+	current_skin = "khaki jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/black
+	name = "black jean shorts"
+	icon_state = "jortsblack"
+	current_skin = "black jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/grey
+	name = "grey jean shorts"
+	icon_state = "jortsgrey"
+	current_skin = "grey jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/denim
+	name = "denim jean shorts"
+	icon_state = "jortsdenim"
+	current_skin = "denim jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/maroon
+	name = "maroon jean shorts"
+	icon_state = "jortsmaroon"
+	current_skin = "maroon jean shorts"

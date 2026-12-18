@@ -59,16 +59,8 @@
 	path = /obj/item/clothing/under/shorts/compression
 
 /datum/gear/uniform/jorts
-	display_name = "jorts"
+	display_name = "jean shorts, colorable"
 	path = /obj/item/clothing/under/shorts/jorts
-
-/datum/gear/uniform/explorershorts
-	display_name = "explorer shorts"
-	path = /obj/item/clothing/under/shorts/explorer
-
-/datum/gear/uniform/brownjorts
-	display_name = "brown jorts"
-	path = /obj/item/clothing/under/shorts/brownjorts
 
 //Pants
 /datum/gear/uniform/pants

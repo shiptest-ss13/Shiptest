@@ -31,7 +31,6 @@
 	robust_searching = TRUE
 	stat_attack = HARD_CRIT
 	environment_smash = ENVIRONMENT_SMASH_WALLS
-	move_resist = MOVE_FORCE_EXTREMELY_STRONG
 	var/combatant_state = SEEDLING_STATE_NEUTRAL
 	var/obj/seedling_weakpoint/weak_point
 	var/mob/living/beam_debuff_target
@@ -122,7 +121,7 @@
 /mob/living/simple_animal/hostile/jungle/seedling/proc/WarmupAttack()
 	if(combatant_state == SEEDLING_STATE_NEUTRAL)
 		combatant_state = SEEDLING_STATE_WARMUP
-		walk(src,0)
+		GLOB.move_manager.stop_looping(src)
 		update_icons()
 		addtimer(CALLBACK(src, PROC_REF(Volley)), 5)
 
