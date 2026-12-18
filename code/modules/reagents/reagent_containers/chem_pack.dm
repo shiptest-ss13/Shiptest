@@ -47,6 +47,6 @@
 
 /obj/item/reagent_containers/chem_pack/anesthetic
 	name = "surgical anesthetic bag"
-	desc = "A plastic pressure bag filled a powerful, fast acting anesthetic for surgical usage. A label reads: Recommended feed rate: 0.1u."
+	desc = "A plastic pressure bag filled with Dexacaine, a powerful, fast acting anesthetic for surgical usage. A label reads: Recommended feed rate: 0.1u."
 	list_reagents = list(/datum/reagent/medicine/surgical_anesthetic = 100)
 	sealed = TRUE

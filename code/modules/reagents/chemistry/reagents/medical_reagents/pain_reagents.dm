@@ -232,14 +232,14 @@
 		M.adjustOrganLoss(ORGAN_SLOT_EYES, 1.5 * seconds_per_tick)
 		M.adjustOrganLoss(ORGAN_SLOT_LUNGS, 3.5 * seconds_per_tick)
 	..()
-/
+
 // SURGICAL ANESTHETIC //
 // Stuns and painkills you for a short time IF it is injected while some is already in your system. Use an IV drip.
 /datum/reagent/medicine/surgical_anesthetic
-	name = "Surgical Anesthetic"
-	description = "An advanced anesthetic typically used for surgery. Completely deadens pain while retaining patient consciousness, though it does immobilize them for the duration. The anesthetic wears off almost as quickly as it sets in, requiring a constant drip-feed injection during an operation."
+	name = "Dexacaine"
+	description = "An advanced anesthetic typically used for surgery. Completely deadens pain while retaining patient consciousness, though it does immobilize them for the duration. The anesthetic wears off almost as quickly as it sets in, requiring a constant drip-feed injection during an operation. Overdosing causes nausea and vomiting."
 	metabolization_rate = 0.05
-	overdose_threshold = 10
+	overdose_threshold = 5 // won't build up if applied properly
 	color = "#222222"
 	var/painkill_ticks_remaining = 0
 
@@ -248,7 +248,9 @@
 		return
 
 	// if we already have some in us and we get injected - stun and apply painkiller
-	if(method == INJECT && patient.reagents.get_reagent_amount(type) - reac_volume > metabolization_rate)
+	if(method == INJECT && patient.reagents.get_reagent_amount(type) - reac_volume > 0)
+		if(!patient.IsParalyzed())
+			to_chat(patient, span_notice("Your body goes completely numb..."))
 		patient.Paralyze(10 SECONDS)
 		patient.reagents.get_reagent(type).painkill_ticks_remaining = 5 // absolutely horrid darling
 	..()
@@ -278,11 +280,19 @@
 		ADD_TRAIT(patient, TRAIT_ANALGESIA, type)
 		painkill_ticks_remaining--
 	else
+		if(HAS_TRAIT_FROM(patient, TRAIT_ANALGESIA, type))
+			to_chat(patient, span_notice("You feel sensation returning to your limbs..."))
 		REMOVE_TRAIT(patient, TRAIT_ANALGESIA, type)
 
-	// makes getting juiced up with this shit less horrible
-	if(patient.reagents.get_reagent_amount(type) > 10)
-		metabolization_rate = 1
-	else
-		metabolization_rate = 0.05
+	// prevents you from overdosing if it's drip fed really slow
+	if(volume > overdose_threshold - 1)
+		holder.remove_reagent(type, 0.5)
+	..()
+
+/datum/reagent/medicine/surgical_anesthetic/overdose_start(mob/living/overdoser)
+	. = ..()
+	metabolization_rate = 0.5 // let's not be too evil, yeah?
+
+/datum/reagent/medicine/surgical_anesthetic/overdose_process(mob/living/overdoser, seconds_per_tick, times_fired)
+	overdoser.adjust_disgust(rand(30, 75)) // bleeehhhh
 	..()
