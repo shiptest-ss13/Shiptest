@@ -192,8 +192,8 @@
  * * ignored_mob (optional) doesn't show any message to a given mob if TRUE.
  */
 /atom/proc/visible_message(message, self_message, blind_message, vision_distance = DEFAULT_MESSAGE_RANGE, list/ignored_mobs, visible_message_flags = NONE, separation = " ")
-	var/turf/T = get_turf(src)
-	if(!T)
+	var/turf/source_turf = get_turf(src)
+	if(!source_turf)
 		return
 
 	if(!islist(ignored_mobs))
@@ -204,24 +204,25 @@
 	if(self_message)
 		hearers -= src
 
-	for(var/mob/M in hearers)
-		if(!M.client)
+	for(var/mob/listener in hearers)
+		if(!listener.client)
 			continue
 
 		var/msg = message
 
 		//This entire if/else chain could be in two lines but isn't for readibilties sake.
-		if(M.see_invisible < invisibility)//if src is invisible to M
+		if(listener.see_invisible < invisibility)//if src is invisible to listener
 			msg = blind_message
-		else if(T != loc && T != src) //if src is inside something and not a turf.
+		else if(source_turf != loc && source_turf != src) //if src is inside something and not a turf.
 			msg = blind_message
-		else if(T.lighting_object && T.lighting_object.invisibility <= M.see_invisible && T.is_softly_lit()) //if it is too dark.
+		else if(source_turf.lighting_object && source_turf.lighting_object.invisibility <= listener.see_invisible && source_turf.is_softly_lit()) //if it is too dark.
 			msg = blind_message
 		else if(visible_message_flags & EMOTE_MESSAGE)
 			var/shown_name = name
-			if(M.mind?.guestbook && ishuman(src))
+			if(listener.mind?.guestbook && ishuman(src))
 				var/mob/living/carbon/human/human_source = src
-				var/known_name = M.mind.guestbook.get_known_name(M, src, human_source.get_face_name())
+				var/face_name = isobserver(listener) ? human_source.real_name : human_source.get_face_name()
+				var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
 				if(known_name)
 					shown_name = known_name
 
@@ -230,10 +231,10 @@
 		if(!msg)
 			continue
 
-		if(visible_message_flags & EMOTE_MESSAGE && runechat_prefs_check(M, visible_message_flags))
-			M.create_chat_message(src, raw_message = message, runechat_flags = visible_message_flags)
+		if(visible_message_flags & EMOTE_MESSAGE && runechat_prefs_check(listener, visible_message_flags))
+			listener.create_chat_message(src, raw_message = message, runechat_flags = visible_message_flags)
 
-		M.show_message(msg, MSG_VISUAL, blind_message, MSG_AUDIBLE)
+		listener.show_message(msg, MSG_VISUAL, blind_message, MSG_AUDIBLE)
 
 
 ///Adds the functionality to self_message.
@@ -490,7 +491,8 @@
 	if(is_blind() && !blind_examine_check(examinify)) //blind people see things differently (through touch)
 		return
 
-	face_atom(examinify)
+	if(examinify != src)
+		face_atom(examinify)
 
 	var/list/result
 	if(client)

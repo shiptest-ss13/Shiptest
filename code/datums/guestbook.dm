@@ -127,7 +127,7 @@
 	return TRUE
 
 /datum/guestbook/proc/get_known_name(mob/user, mob/living/carbon/guest, real_name)
-	if(user == guest || isAdminObserver(user))
+	if(user == guest || isobserver(user))
 		return real_name
 	return LAZYACCESS(known_names, real_name)
 

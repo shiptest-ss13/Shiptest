@@ -73,6 +73,7 @@ GLOBAL_LIST_INIT(rpg_scrawlings, list(
 	empty_indicator = TRUE
 	tac_reloads = FALSE
 	casing_ejector = FALSE
+	direct_unload = TRUE
 
 	manufacturer = MANUFACTURER_SCARBOROUGH
 
