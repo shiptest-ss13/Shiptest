@@ -18,6 +18,7 @@
 		/obj/item/food/reti = 6,
 		/obj/item/food/lifosa = 6,
 		/obj/item/food/dote = 6,
+		/obj/item/storage/box/bubblegum = 6,
 	)
 	refill_canister = /obj/item/vending_refill/snack
 	canload_access_list = list(ACCESS_KITCHEN)
