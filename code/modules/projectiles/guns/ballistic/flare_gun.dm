@@ -56,17 +56,10 @@
 	var/break_action = TRUE
 
 /obj/item/gun/ballistic/flare_gun/unique_action(mob/living/user)
+	//this sucks ass
 	if(bolt_locked == FALSE)
 		to_chat(user, span_notice("You snap open the [bolt_wording] of \the [src]."))
 		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
-		chambered = null
-		var/num_unloaded = 0
-		for(var/obj/item/ammo_casing/casing_bullet in get_ammo_list(FALSE, TRUE))
-			casing_bullet.on_eject(user, FALSE)
-			num_unloaded++
-		if(num_unloaded)
-			playsound(user, eject_sound, eject_sound_volume, eject_sound_vary)
-			update_appearance()
 		bolt_locked = TRUE
 		update_appearance()
 		return
@@ -97,3 +90,46 @@
 	. = ..()
 	icon_state = "[base_icon_state][bolt_locked ? "_open" : ""]"
 
+/obj/item/gun/ballistic/flare_gun/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
+	if(!can_shoot())
+		return
+	user.visible_message(span_danger("[user] fires a flare!"), \
+						span_danger("You fire the flare gun!"))
+
+	//atrocious hacking
+
+	user.changeNext_move(clamp(fire_delay, 0, CLICK_CD_RANGE))
+
+	playsound(user, fire_sound, fire_sound_volume, vary_fire_sound)
+
+	//i beg you do not replicate this
+
+	var/actual_angle = get_angle_with_scatter((user || get_turf(src)), target, rand(-recoil_deviation, recoil_deviation) + 180)
+	var/muzzle_angle = get_angle(get_turf(src), target)
+
+	// do muzzle flash
+	if(muzzle_flash && !muzzle_flash.applied && flashy)
+		handle_muzzle_flash(user, muzzle_angle)
+
+	// do recoil
+	if(wielded_fully)
+		simulate_recoil(user, recoil, actual_angle)
+	else if(!wielded_fully)
+		var/recoil_temp = recoil_unwielded
+		var/obj/item/shield/shield = user.get_inactive_held_item()
+		if(istype(shield))
+			recoil_temp += shield.recoil_bonus
+		simulate_recoil(user, recoil_temp, actual_angle)
+
+	var/obj/projectile/shot_flare = new chambered.BB.type(get_turf(src))
+	var/turf/real_target = target
+	if(!wielded_fully)
+		real_target = get_step(target, pick(GLOB.alldirs))
+	shot_flare.range = get_dist(real_target, user)
+	shot_flare.original = real_target
+	shot_flare.fired_from = src
+	shot_flare.firer = user
+	shot_flare.impacted = list(user = TRUE)
+	shot_flare.preparePixelProjectile(real_target, user)
+	shot_flare.fire()
+	process_chamber()

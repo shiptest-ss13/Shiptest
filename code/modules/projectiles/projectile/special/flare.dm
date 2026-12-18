@@ -15,11 +15,11 @@
 		var/mob/living/M = target
 		M.adjust_fire_stacks(2)
 		M.ignite_mob()
-	new /obj/item/flashlight/flare/projectile_flare(get_turf(src))
+	new /obj/item/flashlight/flare/projectile_flare(loc)
 
 /obj/projectile/flare/on_range()
-	. = ..()
 	on_hit(loc)
+	return ..()
 
 /obj/projectile/flare/signal
 	name = "signal flare"
