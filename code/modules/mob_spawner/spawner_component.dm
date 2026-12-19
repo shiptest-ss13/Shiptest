@@ -115,6 +115,8 @@
 			return
 		if(spawn_distance_max >= 1)
 			spot = pick_spawn_spot()
+		if(!spot)
+			return
 		var/chosen_mob_type = pick_weight(mob_types)
 		var/mob/living/L = new chosen_mob_type(spot)
 		L.flags_1 |= (P.flags_1 & ADMIN_SPAWNED_1)
