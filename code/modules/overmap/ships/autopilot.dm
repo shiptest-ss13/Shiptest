@@ -1,5 +1,6 @@
 #define AUTOPILOT_MIN_CRUISE_SPEED 5
 #define AUTOPILOT_FIELD_SPEED_FACTOR 0.8 // percent of safe speed it will travel should hazards
+#define AUTOPILOT_CRUISE_BURN_SECONDS 2 // cruise speed is this many seconds of full thrust
 #define AUTOPILOT_LOW_FUEL 10 // low fuel threshold
 #define AUTOPILOT_NO_THRUST_GRACE (3 SECONDS) // engines can read 0 thrust for a burn under lag
 
@@ -27,7 +28,6 @@
 	var/list/autopilot_visible_turfs
 	var/list/autopilot_seen_tiles // memory for the current route only
 	var/autopilot_burn_direction = BURN_NONE
-	var/autopilot_cruise_burn_seconds = 2 // cruise speed is this many seconds of full thrust
 	var/autopilot_no_thrust_since
 
 /datum/overmap/ship/proc/engage_autopilot(dest_x, dest_y, datum/overmap/target, dest_name)
@@ -103,7 +103,7 @@
 
 // cruise velocity scales with max thrust
 /datum/overmap/ship/proc/get_autopilot_cruise_velocity()
-	return max(get_max_acceleration() * autopilot_cruise_burn_seconds, AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_MIN_CRUISE_SPEED))
+	return max(get_max_acceleration() * AUTOPILOT_CRUISE_BURN_SECONDS, AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_MIN_CRUISE_SPEED))
 
 /datum/overmap/ship/move_overmaps(datum/overmap_star_system/new_system, new_x, new_y)
 	disengage_autopilot("Left the star system, autopilot disengaged.")
@@ -531,6 +531,7 @@
 
 #undef AUTOPILOT_MIN_CRUISE_SPEED
 #undef AUTOPILOT_FIELD_SPEED_FACTOR
+#undef AUTOPILOT_CRUISE_BURN_SECONDS
 #undef AUTOPILOT_LOW_FUEL
 #undef AUTOPILOT_NO_THRUST_GRACE
 
