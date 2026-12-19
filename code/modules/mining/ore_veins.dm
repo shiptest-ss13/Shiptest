@@ -117,7 +117,9 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		bug_breach.AddComponent(spawner_type, mob_types, spawn_time, faction, spawn_text, max_mobs, spawn_sound, spawner_distance_min, spawner_distance_max, wave_downtime)
 		bug_breach.start_death_timer(wave_length - 5 SECONDS)
 
-/obj/structure/vein/proc/pick_tile(list/peel)
+/obj/structure/vein/proc/pick_tile(list/peel, depth = 0)
+	if(depth > 50)
+		return loc // fuck it give up put it on the drill
 	if(!length(peel))
 		peel = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
 	var/turf/open/spawning_tile
@@ -126,10 +128,10 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	else
 		spawning_tile = pick(circleviewturfs(loc, spawn_distance_max))
 	if(istype(spawning_tile, /turf/closed))
-		return pick_tile(peel)
+		return pick_tile(peel, depth + 1)
 	for(var/obj/object in spawning_tile.contents)
 		if(object.density || istype(object, /obj/effect/drill_spawner))
-			return pick_tile(peel)
+			return pick_tile(peel, depth + 1)
 	return spawning_tile
 
 /obj/structure/vein/proc/increment_wave_tally()

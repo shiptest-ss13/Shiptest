@@ -114,19 +114,7 @@
 		if(length(spawned_mobs) >= max_mobs)
 			return
 		if(spawn_distance_max >= 1)
-			var/origin = spot
-			var/list/peel = turf_peel(spawn_distance_max, spawn_distance_min, origin, view_based = TRUE)
-			if(length(peel))
-				var/turf/picked = pick(peel)
-				for(var/turf/possible_spot in peel)
-					if(isopenturf(possible_spot))
-						picked = possible_spot
-						break
-				spot = picked
-			else
-				var/list/fallback_spots = circleviewturfs(origin, spawn_distance_max)
-				if(length(fallback_spots))
-					spot = pick(fallback_spots)
+			spot = pick_spawn_spot()
 		var/chosen_mob_type = pick_weight(mob_types)
 		var/mob/living/L = new chosen_mob_type(spot)
 		L.flags_1 |= (P.flags_1 & ADMIN_SPAWNED_1)
@@ -136,3 +124,21 @@
 		P.visible_message(span_danger("[L] [pick(spawn_text)] [P]."))
 		if(length(spawn_sound))
 			playsound(P, pick(spawn_sound), 50, TRUE)
+
+// pick a spawn spot in our range - adapted from ore vein code
+/datum/component/spawner/proc/pick_spawn_spot(list/potential_spots, depth = 0)
+	if(depth > 50)
+		return get_turf(parent) // fuck it give up just spawn it
+	if(!length(potential_spots))
+		potential_spots = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
+	var/turf/open/spawning_tile
+	if(length(potential_spots))
+		spawning_tile = pick(potential_spots)
+	else
+		spawning_tile = pick(circleviewturfs(get_turf(parent), spawn_distance_max)) // fallback
+	if(istype(spawning_tile, /turf/closed))
+		return pick_spawn_spot(potential_spots, depth + 1)
+	for(var/obj/object in spawning_tile.contents)
+		if(object.density)
+			return pick_spawn_spot(potential_spots, depth + 1)
+	return spawning_tile
