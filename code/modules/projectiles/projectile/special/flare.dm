@@ -27,16 +27,13 @@
 	hitsound = "sparks"
 	damage = 0
 	range = 7
-	speed = 30
+	speed = 3
 	damage_type = BURN
 	projectile_phasing = (ALL & (~PASSCLOSEDTURF))
 	can_hit_turfs = TRUE
 
-/obj/projectile/flare/signal/pixel_move()
-	. = ..()
-	animate(src, time = 1, pixel_z = pixel_z+4, alpha = alpha-20, easing = SINE_EASING, flags = ANIMATION_PARALLEL,)
-
 /obj/projectile/flare/signal/Range()
+	animate(src, time = 1, pixel_z = pixel_z+4, alpha = alpha-20, easing = SINE_EASING)
 	var/area/our_area = get_area(src)
 	if(!our_area?.outdoors)
 		on_hit(loc)
