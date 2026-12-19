@@ -49,6 +49,7 @@
 	var/factoid
 
 	autopilot_hazard = AUTOPILOT_HAZARD_BLOCK
+	autopilot_hazard_radius = 1 // events spawn on the ring around stars
 
 
 /datum/overmap/star/Initialize(position, datum/overmap_star_system/system_spawned_in, ...)
@@ -184,7 +185,6 @@
 
 /datum/overmap/star/medium
 	token_icon_state = "star2"
-	autopilot_hazard_radius = 1
 	desc = "A yellow main-sequence star. Deep beneath the surface, its core churns violently in fusion, so dense as to be utterly impenetrable to light or sound." // or Say It Ain't So
 	spectral_type = STAR_G
 	color_vary = 0.25
@@ -220,7 +220,6 @@
 
 /datum/overmap/star/giant
 	token_icon_state = "star3"
-	autopilot_hazard_radius = 1
 	desc = "A blue giant star. Though massive and incredibly hot, it can only sustain its intense luminosity for so long."
 	spectral_type = STAR_B
 	color_vary = 1
@@ -257,7 +256,6 @@
 
 /datum/overmap/star/binary
 	token_icon_state = "binaryswoosh"
-	autopilot_hazard_radius = 1
 	desc = "Two stars, each locked in the other's orbit. These systems form at stellar birth, and may persist long after one or both stars die."
 	interference_power = 40
 	color_vary = 0.75
@@ -310,7 +308,6 @@
 	desc = "An incredibly dense astral body, so massive even light cannot escape its gravitational pull past the event horizon."
 	interference_power = 60
 	token_icon_state = "accretiondisk"
-	autopilot_hazard_radius = 1
 	spectral_type = STAR_K
 	color_vary = 1
 
@@ -348,7 +345,6 @@
 	spectral_type = STAR_F
 	color_vary = 0.5
 	token_icon_state = "pulsar"
-	autopilot_hazard_radius = 1
 
 	color_vary = 1
 
