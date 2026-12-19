@@ -70,68 +70,6 @@
 	. = ..()
 	AddComponent(/datum/component/wearertargeting/punchcooldown)
 
-
-/obj/item/clothing/gloves/color/plasmaman
-	desc = "Covers up those scandalous boney hands."
-	name = "plasma envirogloves"
-	icon_state = "plasmaman"
-	cold_protection = HANDS
-	min_cold_protection_temperature = GLOVES_MIN_TEMP_PROTECT
-	heat_protection = HANDS
-	max_heat_protection_temperature = GLOVES_MAX_TEMP_PROTECT
-	resistance_flags = NONE
-	permeability_coefficient = 0.05
-	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 100, "rad" = 0, "fire" = 95, "acid" = 95)
-	unique_reskin = null
-
-/obj/item/clothing/gloves/color/plasmaman/black
-	name = "black envirogloves"
-	icon_state = "blackplasma"
-
-/obj/item/clothing/gloves/color/plasmaman/white
-	name = "white envirogloves"
-	icon_state = "whiteplasma"
-	item_state = "lgloves"
-
-/obj/item/clothing/gloves/color/plasmaman/robot
-	name = "roboticist envirogloves"
-	icon_state = "robotplasma"
-
-/obj/item/clothing/gloves/color/plasmaman/janny
-	name = "janitor envirogloves"
-	icon_state = "jannyplasma"
-
-/obj/item/clothing/gloves/color/plasmaman/cargo
-	name = "cargo envirogloves"
-	icon_state = "cargoplasma"
-
-/obj/item/clothing/gloves/color/plasmaman/engineer
-	name = "engineering envirogloves"
-	icon_state = "engieplasma"
-	item_state = "ygloves"
-	siemens_coefficient = 0
-
-/obj/item/clothing/gloves/color/plasmaman/atmos
-	name = "atmos envirogloves"
-	icon_state = "atmosplasma"
-	item_state = "ygloves"
-	siemens_coefficient = 0
-
-/obj/item/clothing/gloves/color/plasmaman/explorer
-	name = "explorer envirogloves"
-	icon_state = "explorerplasma"
-
-/obj/item/clothing/gloves/botanic_leather/plasmaman
-	name = "botany envirogloves"
-	desc = "Covers up those scandalous boney hands."
-	icon_state = "botanyplasma"
-	permeability_coefficient = 0.05
-	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 100, "rad" = 0, "fire" = 95, "acid" = 95)
-
-/obj/item/clothing/gloves/color/plasmaman/prototype
-	name = "prototype envirogloves"
-	icon_state = "protoplasma"
-
 /obj/item/clothing/gloves/combat/wizard
 	name = "enchanted gloves"
 	desc = "These gloves have been enchanted with a spell that makes them fireproof and acid-resistant."
