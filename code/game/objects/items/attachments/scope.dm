@@ -37,6 +37,21 @@
 	min_recoil_mod = 0.1
 	aim_slowdown_mod = 0.4
 
-/obj/item/attachment/scope/ComponentInitialize()
+/obj/item/attachment/long_scope/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/zoom/standalone, require_two_handed = FALSE, stay_zoomed_while_moving = FALSE, zoom_out_radius = zoom_out_mod, zoom_out_offset = zoom_mod)
+
+/obj/item/attachment/long_scope/apply_attachment(obj/item/gun/gun, mob/user)
+	. = ..()
+	gun.zoom_amt = zoom_mod
+	gun.zoom_out_amt = zoom_out_mod
+	gun.min_recoil_aimed = min_recoil_mod
+	gun.aimed_wield_slowdown += aim_slowdown_mod
+
+/obj/item/attachment/long_scope/remove_attachment(obj/item/gun/gun, mob/user)
+	. = ..()
+	gun.zoom_amt = initial(gun.zoom_amt)
+	gun.zoom_out_amt = initial(gun.zoom_out_amt)
+	gun.min_recoil_aimed = initial(gun.min_recoil_aimed)
+	gun.aimed_wield_slowdown = initial(gun.aimed_wield_slowdown)
+	return TRUE
