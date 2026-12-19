@@ -29,7 +29,7 @@
 	var/mob/living/carbon/human/H = quirk_holder
 	var/obj/item/clothing/head/wig/natural/W = new(get_turf(H))
 	if (old_hair == "Bald")
-		W.hairstyle = pick(GLOB.hairstyles_list - "Bald")
+		W.hairstyle = pick(GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE] - "Bald")
 	else
 		W.hairstyle = old_hair
 	W.update_appearance()

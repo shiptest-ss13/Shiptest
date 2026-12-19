@@ -109,7 +109,7 @@
 	icon = 'icons/mob/species/ipc/bodyparts.dmi'
 	limb_id = "plug"
 	name = "robot tail"
-	desc = "Do robots even need these?"
+	desc = "Do robots dream of electric tails?"
 	sturdy = FALSE
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ROBOTIC
 	biological_state = BIO_ROBOTIC

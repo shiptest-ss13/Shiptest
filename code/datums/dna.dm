@@ -53,7 +53,7 @@
 	destination.dna.real_name = real_name
 	destination.dna.temporary_mutations = temporary_mutations.Copy()
 	//Update the flavor_text to use new dna text
-	destination.set_flavor_text(destination.dna.features["flavor_text"], destination.dna.features["portrait_url"], destination.dna.features["portrait_source"])
+	destination.set_flavor_text(destination.dna.features[FEATURE_FLAVORTEXT], destination.dna.features["portrait_url"], destination.dna.features["portrait_source"])
 	if(transfer_SE)
 		destination.dna.mutation_index = mutation_index
 		destination.dna.default_mutation_genes = default_mutation_genes
@@ -112,13 +112,13 @@
 			L[DNA_GENDER_BLOCK] = construct_block(G_PLURAL, 3)
 	if(ishuman(holder))
 		var/mob/living/carbon/human/H = holder
-		if(!GLOB.hairstyles_list.len)
-			init_sprite_accessory_subtypes(/datum/sprite_accessory/hair,GLOB.hairstyles_list, GLOB.hairstyles_male_list, GLOB.hairstyles_female_list)
-		L[DNA_HAIRSTYLE_BLOCK] = construct_block(GLOB.hairstyles_list.Find(H.hairstyle), GLOB.hairstyles_list.len)
+		var/list/global_hair_list = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
+		var/list/global_facial_hair_list = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
+		if(global_hair_list.len)
+			L[DNA_HAIRSTYLE_BLOCK] = construct_block(global_hair_list.Find(H.hairstyle), global_hair_list.len)
 		L[DNA_HAIR_COLOR_BLOCK] = sanitize_hexcolor(H.hair_color)
-		if(!GLOB.facial_hairstyles_list.len)
-			init_sprite_accessory_subtypes(/datum/sprite_accessory/facial_hair, GLOB.facial_hairstyles_list, GLOB.facial_hairstyles_male_list, GLOB.facial_hairstyles_female_list)
-		L[DNA_FACIAL_HAIRSTYLE_BLOCK] = construct_block(GLOB.facial_hairstyles_list.Find(H.facial_hairstyle), GLOB.facial_hairstyles_list.len)
+		if(global_facial_hair_list.len)
+			L[DNA_FACIAL_HAIRSTYLE_BLOCK] = construct_block(global_facial_hair_list.Find(H.facial_hairstyle), global_facial_hair_list.len)
 		L[DNA_FACIAL_HAIR_COLOR_BLOCK] = sanitize_hexcolor(H.facial_hair_color)
 		L[DNA_SKIN_TONE_BLOCK] = construct_block(GLOB.skin_tones.Find(H.skin_tone), GLOB.skin_tones.len)
 		L[DNA_EYE_COLOR_BLOCK] = sanitize_hexcolor(H.eye_color)
@@ -190,6 +190,8 @@
 	if(!blocknumber || !ishuman(holder))
 		return
 	var/mob/living/carbon/human/H = holder
+	var/list/global_hair_list = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
+	var/list/global_facial_hair_list = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
 	switch(blocknumber)
 		if(DNA_HAIR_COLOR_BLOCK)
 			setblock(uni_identity, blocknumber, sanitize_hexcolor(H.hair_color))
@@ -208,9 +210,9 @@
 				else
 					setblock(uni_identity, blocknumber, construct_block(G_PLURAL, 3))
 		if(DNA_FACIAL_HAIRSTYLE_BLOCK)
-			setblock(uni_identity, blocknumber, construct_block(GLOB.facial_hairstyles_list.Find(H.facial_hairstyle), GLOB.facial_hairstyles_list.len))
+			setblock(uni_identity, blocknumber, construct_block(global_hair_list.Find(H.facial_hairstyle), global_hair_list.len))
 		if(DNA_HAIRSTYLE_BLOCK)
-			setblock(uni_identity, blocknumber, construct_block(GLOB.hairstyles_list.Find(H.hairstyle), GLOB.hairstyles_list.len))
+			setblock(uni_identity, blocknumber, construct_block(global_facial_hair_list.Find(H.hairstyle), global_facial_hair_list.len))
 
 //Please use add_mutation or activate_mutation instead
 /datum/dna/proc/force_give(datum/mutation/human/HM)
@@ -365,7 +367,7 @@
 	if(newfeatures)
 		dna.features = newfeatures
 		//Update the flavor_text to use new dna text
-		set_flavor_text(dna.features["flavor_text"], dna.features["portrait_url"], dna.features["portrait_source"])
+		set_flavor_text(dna.features[FEATURE_FLAVORTEXT], dna.features["portrait_url"], dna.features["portrait_source"])
 
 	if(mrace)
 		var/datum/species/newrace = new mrace.type
@@ -425,12 +427,15 @@
 /mob/living/carbon/human/updateappearance(icon_update=1, mutcolor_update=0, mutations_overlay_update=0)
 	..()
 	var/structure = dna.uni_identity
+	var/list/global_hair_list = GLOB.mutant_bodypart_list[FEATURE_HAIRSTYLE]
+	var/list/global_facial_hair_list = GLOB.mutant_bodypart_list[FEATURE_FACIAL_HAIRSTYLE]
+
 	hair_color = sanitize_hexcolor(getblock(structure, DNA_HAIR_COLOR_BLOCK))
 	facial_hair_color = sanitize_hexcolor(getblock(structure, DNA_FACIAL_HAIR_COLOR_BLOCK))
 	skin_tone = GLOB.skin_tones[deconstruct_block(getblock(structure, DNA_SKIN_TONE_BLOCK), GLOB.skin_tones.len)]
 	eye_color = sanitize_hexcolor(getblock(structure, DNA_EYE_COLOR_BLOCK))
-	facial_hairstyle = GLOB.facial_hairstyles_list[deconstruct_block(getblock(structure, DNA_FACIAL_HAIRSTYLE_BLOCK), GLOB.facial_hairstyles_list.len)]
-	hairstyle = GLOB.hairstyles_list[deconstruct_block(getblock(structure, DNA_HAIRSTYLE_BLOCK), GLOB.hairstyles_list.len)]
+	facial_hairstyle = global_facial_hair_list[deconstruct_block(getblock(structure, DNA_FACIAL_HAIRSTYLE_BLOCK), global_facial_hair_list.len)]
+	hairstyle = global_hair_list[deconstruct_block(getblock(structure, DNA_HAIRSTYLE_BLOCK), global_hair_list.len)]
 	if(icon_update)
 		update_body()
 		update_hair()

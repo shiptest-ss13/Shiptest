@@ -1,6 +1,6 @@
 /obj/item/bodypart/head/moth
 	icon = 'icons/mob/species/moth/bodyparts.dmi'
-	icon_state = "moth_head"
+	icon_state = FEATURE_MOTH_HEAD
 	limb_id = SPECIES_MOTH
 	is_dimorphic = FALSE
 	should_draw_greyscale = TRUE

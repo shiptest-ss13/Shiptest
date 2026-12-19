@@ -3,8 +3,10 @@
 // Start screens
 
 /datum/sprite_accessory/ipc_screens
-	icon = 'icons/mob/ipc_accessories.dmi'
+	icon = 'icons/mob/species/ipc/screen.dmi'
+	feature_id = list(FEATURE_IPC_SCREEN)
 	color_src = EYECOLOR
+	state_prefix = "screen_"
 
 /datum/sprite_accessory/ipc_screens/blank
 	name = "Blank Canvas"
@@ -177,8 +179,10 @@
 // Start antennas
 
 /datum/sprite_accessory/ipc_antennas
-	icon = 'icons/mob/ipc_accessories.dmi'
+	icon = 'icons/mob/species/ipc/antenna.dmi'
+	feature_id = list(FEATURE_IPC_ANTENNA)
 	color_src = FACEHAIR
+	state_prefix = "antenna_"
 
 /datum/sprite_accessory/ipc_antennas/none
 	name = "None"
@@ -226,7 +230,7 @@
 
 /datum/sprite_accessory/ipc_antennas/horns
 	name = "Horns"
-	icon_state = "horns"
+	icon_state = FEATURE_HORNS
 
 /datum/sprite_accessory/ipc_antennas/langle
 	name = "Left Angle"
@@ -255,4 +259,15 @@
 /datum/sprite_accessory/ipc_antennas/ram //remade
 	name = "Synth Ram"
 	icon_state = "ram_synth"
+
+// while not visible, this seems like a more elegant way to handle this
+/datum/sprite_accessory/ipc_brain
+	feature_id = list(FEATURE_IPC_BRAIN)
+	icon_state = null
+
+/datum/sprite_accessory/ipc_brain/posibrain
+	name = "Posibrain"
+
+/datum/sprite_accessory/ipc_brain/mmi
+	name = "Man-Machine Interface"
 
