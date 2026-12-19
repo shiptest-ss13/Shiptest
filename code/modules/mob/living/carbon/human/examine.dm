@@ -319,22 +319,7 @@
 	if(!appears_dead)
 
 		if(src != user)
-			if(HAS_TRAIT(user, TRAIT_EMPATH))
-				if (a_intent != INTENT_HELP)
-					msg += "[t_He] seem[p_s()] to be on guard.\n"
-				if (getOxyLoss() >= 10)
-					msg += "[t_He] seem[p_s()] winded.\n"
-				if (getToxLoss() >= 10)
-					msg += "[t_He] seem[p_s()] sickly.\n"
-				var/datum/component/mood/mood = src.GetComponent(/datum/component/mood)
-				if(mood.sanity <= SANITY_DISTURBED)
-					msg += "[t_He] seem[p_s()] distressed.\n"
-					SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT, "empath", /datum/mood_event/sad_empath, src)
-				if (is_blind())
-					msg += "[t_He] appear[p_s()] to be staring off into space.\n"
-				if (HAS_TRAIT(src, TRAIT_DEAF))
-					msg += "[t_He] appear[p_s()] to not be responding to noises.\n"
-
+			SEND_SIGNAL(user, COMSIG_MOB_EXAMINE_HUMAN, src)
 			msg += "</span>"
 
 		switch(stat)
@@ -416,6 +401,47 @@
 	. += "</span>"
 
 	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE, user, .)
+
+/mob/living/carbon/human/examine_more(mob/user)
+	var/list/examine_msg = ..()
+	if(!user.mind?.has_skill(/datum/skill/examination))
+		return examine_msg
+
+	if(mob_biotypes & MOB_ROBOTIC)
+		return // that's for the mechanic to know
+
+	var/they = p_they(TRUE)
+	var/use_s = p_s()
+
+	// Damage
+	if(getOxyLoss() >= 10)
+		examine_msg += "[they] seem[use_s] winded.\n" // needs work
+	if(getToxLoss() >= 10)
+		examine_msg += "[they] seem[use_s] sickly.\n" // needs work
+
+	// Disabilities
+	if(is_blind())
+		examine_msg += "[they] appear[use_s] to be staring off into space.\n"
+	if(HAS_TRAIT(src, TRAIT_DEAF))
+		examine_msg += "[they] appear[use_s] to not be responding to noises.\n"
+
+	// Organ Problems
+	var/obj/item/organ/liver/dier = getorganslot(ORGAN_SLOT_LIVER)
+	if(isnull(dier) || (dier.organ_flags & ORGAN_FAILING))
+		examine_msg += "<b>[p_their()] skin is turning yellow!</b>"
+	var/obj/item/organ/lungs/lungs = getorganslot(ORGAN_SLOT_LUNGS)
+	if(isnull(lungs) || lungs.received_pressure_mult <= 0 || (lungs.organ_flags & ORGAN_FAILING))
+		examine_msg += "<b>[they] [p_are()]n't breathing!</b>"
+	else
+		switch(lungs.received_pressure_mult)
+			if(0 to 0.3)
+				examine_msg += "[they] [p_are()] is hardly breathing at all!"
+			if(0.3 to 0.7)
+				examine_msg += "[they] [p_are()] is struggling for every breath."
+			if(0.7 to 0.95)
+				examine_msg += "[p_their()] breathing is labored."
+
+	return examine_msg
 
 /**
  * Shows any and all examine text related to any status effects the user has.

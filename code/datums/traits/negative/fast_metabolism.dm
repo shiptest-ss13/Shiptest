@@ -1,7 +1,7 @@
 /datum/quirk/fast_metabolism
 	name = "Fast Metabolism"
 	desc = "You have a much faster metabolism than most, and as such get hungry quicker."
-	value = -1
+	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_NEGATIVE
 	gain_text = span_notice("You feel like you could use a snack!")
 	lose_text = span_danger("You stop feeling so hungry.")
 	medical_record_text = "Patient has an above average metabolism and requires more food."

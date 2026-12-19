@@ -52,7 +52,6 @@
 	/// If this can be eaten by a moth
 	var/moth_edible = TRUE
 
-	// Not used yet
 	/// Trait modification, lazylist of traits to add/take away, on equipment/drop in the correct slot
 	var/list/clothing_traits
 

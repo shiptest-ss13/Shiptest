@@ -761,6 +761,7 @@
 	can_wag = FALSE
 	can_thump = TRUE
 	sturdy = TRUE
+	weaponized = TRUE
 
 /obj/item/bodypart/tail/ipc/pgf/secondary_color
 	overlay_use_primary_color = TRUE

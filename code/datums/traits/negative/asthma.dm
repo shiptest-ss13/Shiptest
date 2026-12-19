@@ -2,12 +2,11 @@
 	name = "Asthma"
 	desc = "You suffer from asthma, a inflammatory disorder that causes your airpipe to squeeze shut! Be careful around smoke and irritating gases!"
 	//icon = FA_ICON_LUNGS_VIRUS
-	value = -2 // trivialized by NOBREATH but still quite dangerous
 	gain_text = span_danger("You have a harder time breathing.")
 	lose_text = span_notice("You suddenly feel like your lungs just got a lot better at breathing!")
 	medical_record_text = "Patient suffers from asthma."
 	//hardcore_value = 2
-	quirk_flags = QUIRK_HUMAN_ONLY
+	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_NEGATIVE
 	mob_traits = list(TRAIT_ASTHMATIC)
 
 	/// The amount of inflammation we will receive when our owner breathes smoke.

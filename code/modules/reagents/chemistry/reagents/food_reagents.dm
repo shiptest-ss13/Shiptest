@@ -678,6 +678,7 @@
 	color = "#d3a308"
 	nutriment_factor = 3 * REAGENTS_METABOLISM
 	taste_description = "fruity mushroom"
+	safety_flags = REAGENT_MEDICINAL
 
 /datum/reagent/consumable/vitfro/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	if(prob(80))

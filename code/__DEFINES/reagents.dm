@@ -16,6 +16,10 @@
 // Is an open container for all intents and purposes.
 #define OPENCONTAINER (REFILLABLE | DRAINABLE | TRANSPARENT)
 
+// Safety flags, used for examining plants with the foraging skill
+#define REAGENT_DANGEROUS (1<<0)
+#define REAGENT_MEDICINAL (1<<1)
+#define REAGENT_NARCOTIC (1<<2)
 
 #define TOUCH (1<<0) // splashing
 #define INGEST (1<<1) // ingestion

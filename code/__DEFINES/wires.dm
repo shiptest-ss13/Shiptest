@@ -12,10 +12,11 @@
 #define WIRE_BACKUP2 "Auxiliary Power 2"
 #define WIRE_BEACON "Beacon"
 #define WIRE_BOLTS "Bolts"
-#define WIRE_BOOM "Boom"
 #define WIRE_CAMERA "Camera"
 #define WIRE_CONTRABAND "Contraband"
 #define WIRE_DELAY "Delay"
+#define WIRE_DELAYDET "Delayed Detonation"
+#define WIRE_DETONATE "Detonate"
 #define WIRE_DISABLE "Disable"
 #define WIRE_DISARM "Disarm"
 #define WIRE_HACK "Hack"
@@ -54,5 +55,3 @@
 #define WIRE_PIN "Trigger Pin"
 #define WIRE_FUSE "Fuse"
 #define WIRE_RESET "Factory Reset"
-#define WIRE_DELAYBOOM "Delayed Boom"
-

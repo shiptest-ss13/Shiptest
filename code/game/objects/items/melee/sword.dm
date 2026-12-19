@@ -270,7 +270,7 @@
 	var/prick_chance = 50
 	var/prick_chems = list(
 		/datum/reagent/toxin = 10,
-		/datum/reagent/toxin/mindbreaker = 10,
+		/datum/reagent/drug/lsd = 10,
 		/datum/reagent/drug/space_drugs = 10,
 		/datum/reagent/drug/rahkrahene = 5,
 		/datum/reagent/drug/mammoth = 5,

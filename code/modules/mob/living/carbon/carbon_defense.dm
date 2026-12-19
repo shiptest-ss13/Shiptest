@@ -271,7 +271,7 @@
  * Will shove the target mob back, and drop them if they're in front of something dense
  * or another carbon.
 */
-/mob/living/carbon/proc/disarm(mob/living/carbon/target)
+/mob/living/carbon/proc/disarm(mob/living/carbon/target, silent = FALSE)
 	do_attack_animation(target, ATTACK_EFFECT_DISARM)
 	playsound(target, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
 

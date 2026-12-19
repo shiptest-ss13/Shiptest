@@ -96,8 +96,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/punchdamagelow = 1
 	///Highest possible punch damage this species can give.
 	var/punchdamagehigh = 10
-	///Damage at which punches from this race will stun
-	var/punchstunthreshold = 10 //yes it should be to the attacked race but it's not useful that way even if it's logical
+	///Minimum roll required to stun
+	var/punchstunthreshold = 0.9 //yes it should be to the attacked race but it's not useful that way even if it's logical
 	///Base electrocution coefficient.  Basically a multiplier for damage from electrocutions.
 	var/siemens_coeff = 1
 	///What kind of damage overlays (if any) appear on our species when wounded? If this is "", does not add an overlay.
@@ -1355,6 +1355,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				H.adjust_timed_status_effect(5 SECONDS, /datum/status_effect/jitter)
 			hunger_rate = 3 * HUNGER_FACTOR
 		hunger_rate *= H.physiology.hunger_mod
+		hunger_rate *= 1 + H.get_ability_modifier(ABILITY_STR) / 10
 		H.adjust_nutrition(-hunger_rate * seconds_per_tick)
 
 
@@ -1497,22 +1498,46 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			else
 				user.do_attack_animation(target, ATTACK_EFFECT_PUNCH)
 
-		var/damage = rand(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh)
+		var/skilled_attacker = user.mind?.has_skill(/datum/skill/hand_to_hand)
+		var/skilled_defender = target.mind?.has_skill(/datum/skill/hand_to_hand)
+
+		var/endurance_mod = target.get_ability_modifier(ABILITY_END)
+
+		var/damage_roll = rand()
+		if(skilled_attacker)
+			damage_roll = max(damage_roll, rand())
+		var/damage = LERP(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh, damage_roll)
+		damage += max(
+			user.get_ability_modifier(ABILITY_STR),
+			skilled_attacker ? user.get_ability_modifier(ABILITY_FIN) : 0,
+		) + user.physiology.punch_mod - endurance_mod / 2
 
 		var/obj/item/bodypart/affecting = target.get_bodypart(target.run_zone(user.zone_selected))
 
-		var/miss_chance = 100//calculate the odds that a punch misses entirely. considers stamina and brute damage of the puncher. punches miss by default to prevent weird cases
-		if(user.dna.species.punchdamagelow)
-			if(atk_verb == ATTACK_EFFECT_KICK || HAS_TRAIT(user, TRAIT_PERFECT_ATTACKER)) //kicks never miss (provided your species deals more than 0 damage)
-				miss_chance = 0
-			else
-				miss_chance = min((user.dna.species.punchdamagehigh/user.dna.species.punchdamagelow) + user.getStaminaLoss() + (user.getBruteLoss()*0.5), 100) //old base chance for a miss + various damage. capped at 100 to prevent weirdness in prob()
+		var/miss_chance = 20 + (target.get_ability(ABILITY_FIN) - user.get_ability(ABILITY_FIN)) * 4
+		if((!skilled_defender && atk_verb == ATTACK_EFFECT_KICK) || HAS_TRAIT(user, TRAIT_PERFECT_ATTACKER)) //kicks never miss (provided your species deals more than 0 damage)
+			miss_chance = 0
+		else if(skilled_defender && !target.resting)
+			miss_chance *= 2
 
 		if(!damage || !affecting || prob(miss_chance))//future-proofing for species that have 0 damage/weird cases where no zone is targeted
 			playsound(target.loc, user.dna.species.miss_sound, 25, TRUE, -1)
-			target.visible_message(span_danger("[user]'s [atk_verb] misses [target]!"), \
-							span_danger("You avoid [user]'s [atk_verb]!"), span_hear("You hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
-			to_chat(user, span_warning("Your [atk_verb] misses [target]!"))
+			if(skilled_defender)
+				var/miss_msg = pick("block", "dodge")
+				target.visible_message(
+					span_danger("[target] [miss_msg]s [user]'s [atk_verb]!"),
+					span_danger("You [miss_msg] [user]'s [atk_verb]!")
+				)
+				to_chat(user, span_warning("[target] skilfully avoids your [atk_verb]!"))
+			else
+				target.visible_message(
+					span_danger("[user]'s [atk_verb] misses [target]!"),
+					span_danger("You avoid [user]'s [atk_verb]!"),
+					span_hear("You hear a swoosh!"),
+					COMBAT_MESSAGE_RANGE,
+					user,
+				)
+				to_chat(user, span_warning("Your [atk_verb] misses [target]!"))
 			log_combat(user, target, "attempted to punch")
 			return FALSE
 
@@ -1540,7 +1565,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			target.apply_damage(damage*1.5, STAMINA, affecting, armor_block)
 			log_combat(user, target, "punched")
 
-		if((target.stat != DEAD) && damage >= user.dna.species.punchstunthreshold)
+		if((target.stat != DEAD) && damage_roll >= user.dna.species.punchstunthreshold)
 			target.visible_message(
 				span_danger("[user] knocks [target] down!"),
 				span_userdanger("You're knocked down by [user]!"),
@@ -1550,7 +1575,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			)
 			to_chat(user, span_danger("You knock [target] down!"))
 			//50 total damage = 40 base stun + 40 stun modifier = 80 stun duration, which is the old base duration
-			var/knockdown_duration = 40 + (target.getStaminaLoss() + (target.getBruteLoss()*0.5))*0.8
+			var/knockdown_duration = (4 SECONDS + (target.getStaminaLoss() + (target.getBruteLoss()*0.5))*0.8) * (1 - endurance_mod / 4)
 			target.apply_effect(knockdown_duration, EFFECT_KNOCKDOWN, armor_block)
 			log_combat(user, target, "got a stun punch with their previous punch")
 
@@ -1701,7 +1726,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	return TRUE
 
 /datum/species/proc/apply_damage(damage, damagetype = BRUTE, def_zone = null, blocked, mob/living/carbon/human/H, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, attack_direction = null, no_animation=FALSE)
-	SEND_SIGNAL(H, COMSIG_MOB_APPLY_DAMAGE, damage, damagetype, def_zone, wound_bonus, bare_wound_bonus, sharpness, attack_direction)
+	SEND_SIGNAL(H, COMSIG_MOB_APPLY_DAMAGE, damage, damagetype, def_zone, blocked, wound_bonus, bare_wound_bonus, sharpness, attack_direction)
 	var/hit_percent = (100-(blocked+armor))/100
 	hit_percent = (hit_percent * (100-H.physiology.damage_resistance))/100
 	if(!damage || (!forced && hit_percent <= 0))

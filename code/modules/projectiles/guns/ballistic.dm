@@ -65,7 +65,7 @@
 	var/bolt_type = BOLT_TYPE_STANDARD // bolt type of the gun - see gun.dm
 	var/bolt_locked = FALSE // is the bolt locked (locking bolt/open bolt)
 	var/bolt_wording = "bolt" // word to refer to the bolt by
-	var/rack_delay = 5 // cooldown between racks
+	var/rack_delay = 0.5 SECONDS // cooldown between racks
 	var/recent_rack = 0 // timer for above
 	var/cartridge_wording = "bullet" // name of what we are loading. bullet, shell, rocket, etc
 	var/ammo_counter = FALSE // can you see the ammo count on examine?
@@ -284,7 +284,7 @@
 		return FALSE
 
 ///Handles all the logic of magazine ejection, if tac_load is set that magazine will be tacloaded in the place of the old eject
-/obj/item/gun/ballistic/proc/eject_magazine(mob/user, display_message = TRUE, obj/item/ammo_box/magazine/tac_load = null)
+/obj/item/gun/ballistic/proc/eject_magazine(mob/living/user, display_message = TRUE, obj/item/ammo_box/magazine/tac_load = null)
 	if(isliving(user) && loc == user)
 		ai_note_enemy_reloading(user)
 	if (magazine.ammo_count())
@@ -300,7 +300,7 @@
 	update_appearance()
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
 	if (tac_load)
-		if(do_after(user, tactical_reload_delay, src, hidden = TRUE))
+		if(do_after(user, tactical_reload_delay * (1 - user.get_ability_modifier(ABILITY_FIN) / 4), src, hidden = TRUE))
 			if (insert_magazine(user, tac_load, FALSE))
 				to_chat(user, span_notice("You perform a tactical reload on \the [src]."))
 			else
@@ -427,7 +427,7 @@
 
 	if (recent_rack > world.time)
 		return
-	recent_rack = world.time + rack_delay
+	recent_rack = world.time + rack_delay * (1 - user.get_ability_modifier(ABILITY_FIN) / 8)
 	if(bolt_type == BOLT_TYPE_CLIP)
 		rack(user, FALSE)
 		update_appearance()

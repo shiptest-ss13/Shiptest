@@ -155,6 +155,7 @@
 
 	var/last_words	///used for database logging
 
+	/// List of ability buttons. Not to be confused with /datum/physiology/abilities
 	var/list/obj/effect/proc_holder/abilities = list()
 
 	var/worn_slot_flags = NONE //if it can be held, can it be equipped to any slots? (think pAI's on head)

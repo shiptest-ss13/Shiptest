@@ -60,7 +60,7 @@
 	icon_state = "jellyfish_fillet"
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 4,
-		/datum/reagent/toxin/mindbreaker = 2,
+		/datum/reagent/drug/lsd = 2,
 	)
 
 /obj/item/food/fishmeat/armorfish

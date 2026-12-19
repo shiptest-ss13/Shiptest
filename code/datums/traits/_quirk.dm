@@ -3,7 +3,6 @@
 /datum/quirk
 	var/name = "Test Quirk"
 	var/desc = "This is a test quirk."
-	var/value = 0
 	var/gain_text
 	var/lose_text
 	var/medical_record_text //This text will appear on medical records for the trait. Not yet implemented
@@ -11,6 +10,8 @@
 	var/quirk_flags = QUIRK_HUMAN_ONLY
 	var/list/mob_traits //if applicable, apply and remove these mob traits
 	var/mob/living/quirk_holder
+	/// How many INT points to refund from your total skill costs.
+	var/int_cost_reduction = 0
 
 /datum/quirk/New(mob/living/quirk_mob, client/client_source, spawn_effects)
 	..()

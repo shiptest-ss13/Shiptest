@@ -1,7 +1,6 @@
 /datum/quirk/musician
 	name = "Musician"
 	desc = "You can tune handheld musical instruments to play melodies that clear certain negative effects and soothe the soul."
-	value = 0
 	mob_traits = list(TRAIT_MUSICIAN)
 	gain_text = span_notice("You know everything about musical instruments.<")
 	lose_text = span_danger("You forget how musical instruments work.")

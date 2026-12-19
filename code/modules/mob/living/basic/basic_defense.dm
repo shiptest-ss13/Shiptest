@@ -35,10 +35,16 @@
 						span_userdanger("[user] [response_harm_continuous] you!"), null, COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_danger("You [response_harm_simple] [src]!"))
 
-		var/damage = rand(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh)
-		// snowflake case for berserk martial art
-		if(user?.mind?.has_martialart(MARTIALART_BERSERK))
-			damage = rand(20, 30)
+		var/skilled_attacker = user.mind?.has_skill(/datum/skill/hand_to_hand)
+		var/damage_roll = rand()
+		if(skilled_attacker)
+			damage_roll = max(damage_roll, rand())
+		var/damage = LERP(user.dna.species.punchdamagelow, user.dna.species.punchdamagehigh, damage_roll)
+		damage += max(
+			user.get_ability_modifier(ABILITY_STR),
+			skilled_attacker ? user.get_ability_modifier(ABILITY_FIN) : 0,
+		) + user.physiology.punch_mod
+		if(damage > 13)
 			playsound(loc, 'sound/weapons/melee/slam.ogg', 25, TRUE, -1)
 		else
 			playsound(loc, attacked_sound, 25, TRUE, -1)

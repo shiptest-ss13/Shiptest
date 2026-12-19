@@ -8,3 +8,5 @@
 #define QUIRK_MOODLET_BASED (1<<3)
 /// This quirk shouldn't be shown by health analyzers and hud, perhaps as considering it medical condition is a far stretch.
 #define QUIRK_HIDE_FROM_SCAN (1<<4)
+/// This quirk is a detriment to the player.
+#define QUIRK_NEGATIVE (1<<5)

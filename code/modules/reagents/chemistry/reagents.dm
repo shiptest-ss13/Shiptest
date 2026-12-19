@@ -64,8 +64,8 @@ GLOBAL_LIST_INIT(name2reagent, build_name2reagent())
 	var/reagent_weight = 1
 	///is it currently metabolizing
 	var/metabolizing = FALSE
-	/// is it bad for you? Currently only used for borghypo. C2s and Toxins have it TRUE by default.
-	var/harmful = FALSE
+	/// Flags representing whether this is safe to consume, whether it's medicinal, and whether it's a narcotic.
+	var/safety_flags = NONE
 	/// Are we from a material? We might wanna know that for special stuff. Like metalgen. Is replaced with a ref of the material on New()
 	var/datum/material/material
 	// What can process this? ORGANIC, SYNTHETIC, or ORGANIC | SYNTHETIC?. We'll assume by default that it affects organics.
