@@ -1109,6 +1109,11 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(byond_version < 516)
 		return
 	window_scaling = text2num(winget(src, null, "dpi")) || 1
+	// The lobby menu opens before the scale is known, so reopen it at the right size
+	var/mob/dead/new_player/lobby_player = mob
+	if(window_scaling != 1 && istype(lobby_player) && winexists(src, "playersetup"))
+		src << browse(null, "window=playersetup")
+		lobby_player.new_player_panel()
 
 /// browser window size for this client, scaled up if they match their display scale
 /client/proc/scaled_browser_size(width, height)
