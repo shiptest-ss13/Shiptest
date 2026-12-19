@@ -148,6 +148,8 @@
 	var/safety = FALSE // is the safety currently on
 	var/safety_wording = "safety" // word to use to refer to the safety
 	var/safety_multiplier = 1 // misfire chance multiplier. higher = more
+	var/safety_icon_file = 'icons/obj/guns/safety.dmi' // the file we pull our safety icon out of.
+	var/always_show_safety = FALSE //for making physical safeties render outside of the mob.
 
 	// SPAWN INFO //
 	// for giving mappers control over guns. only affects init
@@ -689,9 +691,9 @@
 
 /obj/item/gun/update_overlays()
 	. = ..()
-	if(ismob(loc) && has_safety)
+	if(has_safety && (ismob(loc) || always_show_safety))
 		var/mutable_appearance/safety_overlay
-		safety_overlay = mutable_appearance('icons/obj/guns/safety.dmi')
+		safety_overlay = mutable_appearance(safety_icon_file)
 		if(safety)
 			safety_overlay.icon_state = "[safety_wording]-on"
 		else
