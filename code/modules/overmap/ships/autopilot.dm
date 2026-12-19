@@ -1,6 +1,7 @@
 #define AUTOPILOT_MIN_CRUISE_SPEED 5
 #define AUTOPILOT_FIELD_SPEED_FACTOR 0.8 // percent of safe speed it will travel should hazards
 #define AUTOPILOT_LOW_FUEL 10 // low fuel threshold
+#define AUTOPILOT_NO_THRUST_GRACE (3 SECONDS) // engines can read 0 thrust for a burn under lag
 
 // tile costs
 #define AUTOPILOT_SOFT_HAZARD_COST 4
@@ -27,6 +28,7 @@
 	var/list/autopilot_seen_tiles // memory for the current route only
 	var/autopilot_burn_direction = BURN_NONE
 	var/autopilot_cruise_burn_seconds = 2 // cruise speed is this many seconds of full thrust
+	var/autopilot_no_thrust_since
 
 /datum/overmap/ship/proc/engage_autopilot(dest_x, dest_y, datum/overmap/target, dest_name)
 	if(docked_to || docking)
@@ -87,6 +89,7 @@
 	autopilot_visible_turfs = null
 	autopilot_seen_tiles = null
 	autopilot_burn_direction = BURN_NONE
+	autopilot_no_thrust_since = null
 
 /datum/overmap/ship/proc/autopilot_announce(message, ship_wide = FALSE)
 	return
@@ -122,8 +125,13 @@
 		return
 	var/acceleration = get_throttle_acceleration() / 10
 	if(acceleration <= 0)
-		disengage_autopilot("Insufficient thrust, autopilot disengaged.", brake = TRUE, ship_wide = TRUE)
+		autopilot_no_thrust_since ||= world.time
+		if(world.time - autopilot_no_thrust_since >= AUTOPILOT_NO_THRUST_GRACE)
+			disengage_autopilot("Insufficient thrust, autopilot disengaged.", brake = TRUE, ship_wide = TRUE)
+			return
+		autopilot_burn_direction = BURN_NONE
 		return
+	autopilot_no_thrust_since = null
 
 	if(!length(autopilot_legs))
 		if(!is_still())
@@ -524,6 +532,7 @@
 #undef AUTOPILOT_MIN_CRUISE_SPEED
 #undef AUTOPILOT_FIELD_SPEED_FACTOR
 #undef AUTOPILOT_LOW_FUEL
+#undef AUTOPILOT_NO_THRUST_GRACE
 
 #undef AUTOPILOT_SOFT_HAZARD_COST
 #undef AUTOPILOT_FIELD_COST
