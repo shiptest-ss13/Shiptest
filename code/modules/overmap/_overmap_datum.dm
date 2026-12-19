@@ -63,6 +63,11 @@
 	/// The amount of tiles we can see on the overmap. Useless on non-ships
 	var/sensor_range = 4
 
+	/// How ship autopilots treat this, null if they ignore it
+	var/autopilot_hazard
+	/// Extra hazard radius for bigger sprites, so 1 radius gives 3x3 hazard zone
+	var/autopilot_hazard_radius = 0
+
 	/// The current docking ticket of this object, if any
 	var/datum/docking_ticket/current_docking_ticket
 

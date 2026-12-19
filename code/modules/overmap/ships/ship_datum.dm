@@ -163,31 +163,44 @@
  * Returns the estimated time in deciseconds to the next tile at current speed, or approx. time until reaching the destination when on autopilot
  */
 /datum/overmap/ship/proc/get_eta()
-	. += timeleft(movement_callback_id, SSovermap_movement)
+	if(autopilot_dest_x)
+		. = autopilot_eta()
+	else
+		. += timeleft(movement_callback_id, SSovermap_movement)
 	if(!.)
 		return "--:--"
 	. /= 10 //they're in deciseconds
 	return "[add_leading(num2text((. / 60) % 60), 2, "0")]:[add_leading(num2text(. % 60), 2, "0")]"
 
 /datum/overmap/ship/process(seconds_per_tick)
+	if(autopilot_dest_x)
+		autopilot_tick(seconds_per_tick)
+		return
+
 	if((burn_direction == BURN_STOP && is_still()) || docked_to || docking)
 		change_heading(BURN_NONE)
 		return
 
 	var/added_velocity = calculate_burn(burn_direction, burn_engines(burn_percentage, seconds_per_tick))
 
-	//Slows down the ship just enough to come to a full stop
 	if(burn_direction == BURN_STOP)
-		if(speed_x > 0)
-			added_velocity["x"] = max(-speed_x, added_velocity["x"])
-		else
-			added_velocity["x"] = min(-speed_x, added_velocity["x"])
-		if(speed_y > 0)
-			added_velocity["y"] = max(-speed_y, added_velocity["y"])
-		else
-			added_velocity["y"] = min(-speed_y, added_velocity["y"])
+		clamp_burn_to_stop(added_velocity)
 
 	adjust_speed(added_velocity["x"], added_velocity["y"])
+
+/**
+ * Slows down the ship just enough to come to a full stop
+ * * added_velocity - The braking burn
+ */
+/datum/overmap/ship/proc/clamp_burn_to_stop(list/added_velocity)
+	if(speed_x > 0)
+		added_velocity["x"] = max(-speed_x, added_velocity["x"])
+	else
+		added_velocity["x"] = min(-speed_x, added_velocity["x"])
+	if(speed_y > 0)
+		added_velocity["y"] = max(-speed_y, added_velocity["y"])
+	else
+		added_velocity["y"] = min(-speed_y, added_velocity["y"])
 
 /**
  * Calculates the amount of acceleration to apply to the ship given the direction and velocity increase
@@ -227,6 +240,8 @@
 	return acceleration_speed * (percentage / 100) * seconds_per_tick
 
 /datum/overmap/ship/proc/change_heading(direction)
+	if(autopilot_dest_x)
+		disengage_autopilot("Manual control resumed, autopilot disengaged.")
 	burn_direction = direction
 	if(burn_direction == BURN_NONE)
 		STOP_PROCESSING(SSphysics, src)
