@@ -126,19 +126,15 @@
 			playsound(P, pick(spawn_sound), 50, TRUE)
 
 // pick a spawn spot in our range - adapted from ore vein code
-/datum/component/spawner/proc/pick_spawn_spot(list/potential_spots, depth = 0)
-	if(depth > 50)
-		return get_turf(parent) // fuck it give up just spawn it
-	if(!length(potential_spots))
-		potential_spots = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
-	var/turf/open/spawning_tile
-	if(length(potential_spots))
-		spawning_tile = pick(potential_spots)
-	else
-		spawning_tile = pick(circleviewturfs(get_turf(parent), spawn_distance_max)) // fallback
-	if(istype(spawning_tile, /turf/closed))
-		return pick_spawn_spot(potential_spots, depth + 1)
-	for(var/obj/object in spawning_tile.contents)
-		if(object.density)
-			return pick_spawn_spot(potential_spots, depth + 1)
-	return spawning_tile
+/datum/component/spawner/proc/pick_spawn_spot()
+    var/turf/center_turf = get_turf(parent)
+    if(!center_turf)
+        return null
+    var/list/potential_spots = turf_peel(spawn_distance_max, spawn_distance_min, center_turf, TRUE)
+    if(!islist(potential_spots))
+        potential_spots = circleviewturfs(center_turf, spawn_distance_max) // fallback
+    while(length(potential_spots))
+        var/turf/spawning_tile = pick_n_take(potential_spots)
+        if(!spawning_tile.is_blocked_turf())
+            return spawning_tile
+    return center_turf // fuck it give up just spawn it
