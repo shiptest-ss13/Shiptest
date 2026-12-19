@@ -38,8 +38,9 @@
 
 /obj/item/attachment/scope/old
 	icon_state = "small_scope_old"
+	unique_reskin = "Classic"
 
-/obj/item/attachment/long_scope
+/obj/item/attachment/scope/long
 	name = "long range scope"
 	desc = "An attachment for the scope of a weapon. Allows one to aim down the sight."
 	icon_state = "scope"
@@ -48,11 +49,8 @@
 	pixel_shift_x = 1
 	pixel_shift_y = 2
 	size_mod = 1
-	var/zoom_mod = 10
-	var/zoom_out_mod = 3
-	var/min_recoil_mod = 0.1
-	var/aim_slowdown_mod = 0.4
-
-/obj/item/attachment/scope/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/zoom/standalone, require_two_handed = FALSE, stay_zoomed_while_moving = FALSE, zoom_out_radius = zoom_out_mod, zoom_out_offset = zoom_mod)
+	unique_reskin = null
+	zoom_mod = 10
+	zoom_out_mod = 3
+	min_recoil_mod = 0.1
+	aim_slowdown_mod = 0.4
