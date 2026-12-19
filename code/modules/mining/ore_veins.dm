@@ -118,17 +118,17 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		bug_breach.start_death_timer(wave_length - 5 SECONDS)
 
 /obj/structure/vein/proc/pick_tile()
-    var/list/peel = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
-    if(!islist(peel))
-        peel = circleviewturfs(loc, spawn_distance_max)
-    while(length(peel))
-        var/turf/spawning_tile = pick_n_take(peel)
-        if(spawning_tile.is_blocked_turf(exclude_mobs = TRUE))
-            continue
-        if(locate(/obj/effect/drill_spawner) in spawning_tile)
-            continue
-        return spawning_tile
-    return loc // fuck it give up put it on the drill
+	var/list/peel = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
+	if(!islist(peel))
+		peel = circleviewturfs(loc, spawn_distance_max)
+	while(length(peel))
+		var/turf/spawning_tile = pick_n_take(peel)
+		if(spawning_tile.is_blocked_turf(exclude_mobs = TRUE))
+			continue
+		if(locate(/obj/effect/drill_spawner) in spawning_tile)
+			continue
+		return spawning_tile
+	return loc // fuck it give up put it on the drill
 
 /obj/structure/vein/proc/increment_wave_tally()
 	if(!our_drill || !our_drill.active)
