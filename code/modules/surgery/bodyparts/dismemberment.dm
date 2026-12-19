@@ -92,7 +92,7 @@
 		CRASH("drop_limb called on a bodypart with no owner!")
 	var/atom/Tsec = owner.drop_location()
 
-	SEND_SIGNAL(owner, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)
+	SEND_SIGNAL(owner, COMSIG_CARBON_REMOVE_LIMB, src, special, dismembered)
 	SEND_SIGNAL(src, COMSIG_LIVING_DROP_LIMB)
 	update_limb(TRUE)
 	owner.remove_bodypart(src)

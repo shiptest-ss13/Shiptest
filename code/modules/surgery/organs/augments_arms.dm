@@ -79,6 +79,7 @@
 	if(hand)
 		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_limb_attack_self)) //Listen for the "Activate in-hand" hotkey on empty hand, call the implant activation.
 		RegisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(on_dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
+		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(delete_signal)) //Delete listener on hand loss. (Potentially redundant, details at proc definition.)
 		RegisterSignal(M, COMSIG_CARBON_ATTACH_LIMB, PROC_REF(update_signal)) //If, somehow, the owner gets a new limb while the implant is still inside (usually a hot-swap).
 
 /obj/item/organ/cyberimp/arm/Remove(mob/living/carbon/M, special = 0)
@@ -86,6 +87,7 @@
 	if(hand)
 		UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
 		UnregisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN)
+		UnregisterSignal(M, COMSIG_CARBON_REMOVE_LIMB)
 		UnregisterSignal(M, COMSIG_CARBON_ATTACH_LIMB)
 	..()
 
@@ -109,6 +111,22 @@
 	if(side != host.active_hand_index)
 		return //wrong hand
 	Retract()
+
+/**
+ * Called when the mob loses a limb
+ *
+ * Mainly intended to catch "special" drop_limb() performed through "remove bodypart" admin action, as it doesn't remove implants.
+ * That detached limb can be taken up as an item and "activated", triggering the implant - fun, but not good.
+ * There we're deleting that trigger.
+ * At the moment, this appears to be the only such scenario, other special cases are usually hot-swaps and can be covered by update_signal().
+**/
+/obj/item/organ/cyberimp/arm/proc/delete_signal(mob/living/carbon/host, obj/item/bodypart/dropped_limb, special, dismembered)
+	SIGNAL_HANDLER
+	if(!special) //Non-special drop_limb() should correctly use the default Remove() implant proc
+		return
+	if(hand != dropped_limb)
+		return
+	UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
 
 /obj/item/organ/cyberimp/arm/proc/update_signal(mob/living/carbon/host, obj/item/bodypart/new_limb)
 	SIGNAL_HANDLER
