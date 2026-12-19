@@ -147,13 +147,16 @@
 		var/obj/item/assembly/flash/F = active_item
 		F.set_light(7)
 
+	var/success = FALSE
 	var/side = zone == BODY_ZONE_R_ARM? RIGHT_HANDS : LEFT_HANDS
-	var/hand = owner.get_empty_held_index_for_side(side)
-	if(hand)
-		owner.put_in_hand(active_item, hand)
+	var/empty_hand = owner.get_empty_held_index_for_side(side)
+	if(empty_hand)
+		success = owner.put_in_hand(active_item, empty_hand)
+		if(!success)
+			to_chat(owner, span_warning("You feel [active_item] twitches, but it fails to extend from your [zone == BODY_ZONE_R_ARM ? "right" : "left"] arm!"))
+			return
 	else
 		var/list/hand_items = owner.get_held_items_for_side(side, all = TRUE)
-		var/success = FALSE
 		var/list/failure_message = list()
 		for(var/i in 1 to hand_items.len) //Can't just use *in* here.
 			var/I = hand_items[i]
