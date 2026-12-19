@@ -1258,3 +1258,25 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	if(!isnull(loc))
 		SEND_SIGNAL(loc, COMSIG_ATOM_CONTENTS_WEIGHT_CLASS_CHANGED, src, old_w_class, new_w_class)
 	return TRUE
+
+// Frozen items can be pressed against limbs to soothe pain, like a cold pack.
+/// Pain heal rate of a generic frozen item used as a temperature pack.
+#define FROZEN_ITEM_PAIN_RATE 1
+/// Pain modifier applied to a limb held by a generic frozen item.
+#define FROZEN_ITEM_PAIN_MODIFIER 0.5
+/// Temperature change applied by a generic frozen item.
+#define FROZEN_ITEM_TEMPERATURE_CHANGE -5
+
+/obj/item/make_frozen_visual()
+	. = ..()
+	if(obj_flags & FROZEN)
+		AddElement(/datum/element/temperature_pack, FROZEN_ITEM_PAIN_RATE, FROZEN_ITEM_PAIN_MODIFIER, FROZEN_ITEM_TEMPERATURE_CHANGE)
+
+/obj/item/make_unfrozen()
+	. = ..()
+	if(!(obj_flags & FROZEN))
+		RemoveElement(/datum/element/temperature_pack, FROZEN_ITEM_PAIN_RATE, FROZEN_ITEM_PAIN_MODIFIER, FROZEN_ITEM_TEMPERATURE_CHANGE)
+
+#undef FROZEN_ITEM_PAIN_RATE
+#undef FROZEN_ITEM_PAIN_MODIFIER
+#undef FROZEN_ITEM_TEMPERATURE_CHANGE

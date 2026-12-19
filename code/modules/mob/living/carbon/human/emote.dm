@@ -35,7 +35,6 @@
 	key_third_person = "screams"
 	message = "screams!"
 	emote_type = EMOTE_AUDIBLE
-	vary = TRUE
 
 /datum/emote/living/carbon/human/scream/get_sound(mob/living/user)
 	if(!ishuman(user))
@@ -43,17 +42,31 @@
 	var/mob/living/carbon/human/H = user
 	if(ishumanbasic(H))
 		if(user.gender == FEMALE)
-			return pick('sound/voice/human/femalescream_1.ogg', 'sound/voice/human/femalescream_2.ogg', 'sound/voice/human/femalescream_3.ogg', 'sound/voice/human/femalescream_4.ogg', 'sound/voice/human/femalescream_5.ogg')
+			return pick('sound/voice/human/female_scream_1.ogg', 'sound/voice/human/female_scream_2.ogg', 'sound/voice/human/female_scream_3.ogg', 'sound/voice/human/female_scream_4.ogg', 'sound/voice/human/female_scream_5.ogg')
 		else
-			if(prob(1))
-				return 'sound/voice/human/wilhelm_scream.ogg'
-			return pick('sound/voice/human/malescream_1.ogg', 'sound/voice/human/malescream_2.ogg', 'sound/voice/human/malescream_3.ogg', 'sound/voice/human/malescream_4.ogg', 'sound/voice/human/malescream_5.ogg', 'sound/voice/human/malescream_6.ogg')
+			return pick('sound/voice/human/male_scream_1.ogg', 'sound/voice/human/male_scream_2.ogg', 'sound/voice/human/male_scream_3.ogg', 'sound/voice/human/male_scream_4.ogg', 'sound/voice/human/male_scream_5.ogg')
 	else if(ismoth(H))
 		return 'sound/voice/moth/scream_moth.ogg'
 	else if(isvox(H))
 		return 'sound/voice/vox/vox_scream_1.ogg'
 	else if(islizard(H))
 		return pick('sound/voice/lizard/lizard_scream_1.ogg', 'sound/voice/lizard/lizard_scream_2.ogg', 'sound/voice/lizard/lizard_scream_3.ogg', 'sound/voice/lizard/lizard_scream_4.ogg')
+
+/datum/emote/living/carbon/human/yelp
+	key = "yelp"
+	key_third_person = "yelps"
+	message = "yelps!"
+	emote_type = EMOTE_AUDIBLE
+
+/datum/emote/living/carbon/human/yelp/get_sound(mob/living/user)
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/H = user
+	if(ishumanbasic(H))
+		if(user.gender == FEMALE)
+			return pick('sound/voice/human/female_yelp_1.ogg', 'sound/voice/human/female_yelp_2.ogg', 'sound/voice/human/female_yelp_3.ogg', 'sound/voice/human/female_yelp_4.ogg', 'sound/voice/human/female_yelp_5.ogg')
+		else
+			return pick('sound/voice/human/male_yelp_1.ogg', 'sound/voice/human/male_yelp_2.ogg', 'sound/voice/human/male_yelp_3.ogg', 'sound/voice/human/male_yelp_4.ogg')
 
 /datum/emote/living/carbon/human/hiss //lizard
 	key = "hiss"

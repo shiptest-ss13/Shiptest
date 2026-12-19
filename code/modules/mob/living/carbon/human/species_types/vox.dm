@@ -19,6 +19,7 @@
 	punchdamagelow = 6
 	punchdamagehigh = 12
 	species_language_holder = /datum/language_holder/vox
+	species_pain_mod = 0.8
 
 	bodytemp_heat_divisor = VOX_BODYTEMP_HEAT_DIVISOR
 	bodytemp_cold_divisor = VOX_BODYTEMP_COLD_DIVISOR

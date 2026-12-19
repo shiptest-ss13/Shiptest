@@ -539,26 +539,32 @@
 	process_flags = ORGANIC | SYNTHETIC
 	color = "#FFEBEB"
 
-/datum/reagent/flightpotion/expose_mob(mob/living/M, method=TOUCH, reac_volume, show_message = 1)
-	if(iscarbon(M) && M.stat != DEAD)
-		var/mob/living/carbon/C = M
-		var/holycheck = ishumanbasic(C)
-		if(reac_volume < 5 || !(holycheck || islizard(C) || isipc(C) || (ismoth(C) && C.dna.features["moth_wings"] != "Burnt Off"))) // implying xenohumans are holy //as with all things,
+/datum/reagent/flightpotion/expose_mob(mob/living/exposed_mob, method=TOUCH, reac_volume, show_message = 1)
+	if(iscarbon(exposed_mob) && exposed_mob.stat != DEAD)
+		var/mob/living/carbon/exposed_carbon = exposed_mob
+		var/holycheck = ishumanbasic(exposed_carbon)
+		if(reac_volume < 5 || !(holycheck || islizard(exposed_carbon) || isipc(exposed_carbon) || (ismoth(exposed_carbon) && exposed_carbon.dna.features["moth_wings"] != "Burnt Off"))) // implying xenohumans are holy //as with all things,
 			if(method == INGEST && show_message)
-				to_chat(C, span_notice("<i>You feel nothing but a terrible aftertaste.</i>"))
+				to_chat(exposed_carbon, span_notice("<i>You feel nothing but a terrible aftertaste.</i>"))
 			return ..()
-		if(C.dna.species.has_innate_wings)
-			to_chat(C, span_userdanger("A terrible pain travels down your back as your wings change shape!"))
-			C.dna.features["moth_wings"] = "None"
+		if(exposed_carbon.dna.species.has_innate_wings)
+			to_chat(exposed_carbon, span_userdanger("A terrible pain travels down your back as your wings change shape!"))
+			exposed_carbon.dna.features["moth_wings"] = "None"
+			exposed_carbon.cause_pain(BODY_ZONE_HEAD, 10)
+			exposed_carbon.cause_pain(BODY_ZONE_CHEST, 45)
+			exposed_carbon.cause_pain(list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM), 18)
 		else
-			to_chat(C, span_userdanger("A terrible pain travels down your back as wings burst out!"))
-		C.dna.species.GiveSpeciesFlight(C)
+			to_chat(exposed_carbon, span_userdanger("A terrible pain travels down your back as wings burst out!"))
+			exposed_carbon.cause_pain(BODY_ZONE_HEAD, 16)
+			exposed_carbon.cause_pain(BODY_ZONE_CHEST, 75)
+			exposed_carbon.cause_pain(list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM), 30)
+		exposed_carbon.dna.species.GiveSpeciesFlight(exposed_carbon)
 		if(holycheck)
-			to_chat(C, span_notice("You feel blessed!"))
-			ADD_TRAIT(C, TRAIT_HOLY, SPECIES_TRAIT)
-		playsound(C.loc, 'sound/items/poster_ripped.ogg', 50, TRUE, -1)
-		C.adjustBruteLoss(20)
-		C.force_scream()
+			to_chat(exposed_carbon, span_notice("You feel blessed!"))
+			ADD_TRAIT(exposed_carbon, TRAIT_HOLY, SPECIES_TRAIT)
+		playsound(exposed_carbon.loc, 'sound/items/poster_ripped.ogg', 50, TRUE, -1)
+		exposed_carbon.adjustBruteLoss(20)
+		exposed_carbon.pain_emote("scream", 5 SECONDS)
 	..()
 
 //nerfed necrostone
