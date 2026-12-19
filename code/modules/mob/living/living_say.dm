@@ -231,11 +231,13 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		var/turf/T = get_turf(src)
 		var/datum/gas_mixture/environment = T.return_air()
 		var/pressure = (environment)? environment.return_pressure() : 0
-		if(pressure < SOUND_MINIMUM_PRESSURE && !(initial(language?.flags) & SIGNED_LANGUAGE))
+		if(pressure < SOUND_MINIMUM_PRESSURE)
 			message_range = 1
 
 		if(pressure < ONE_ATMOSPHERE*0.4) //Thin air, let's italicise the message
 			spans |= SPAN_ITALICS
+	else
+		message_mods[MODE_INAUDIBLE] = TRUE
 
 	send_speech(message, message_range, src, bubble_type, spans, language, message_mods)
 
@@ -268,7 +270,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		//if(raw_message != untranslated_raw_message)
 			//understood = FALSE
 
-	if(initial(message_language.flags) & SIGNED_LANGUAGE) //Checks if speaker is using sign language
+	if(message_mods[MODE_INAUDIBLE]) //Checks if message is visual
 		if(is_blind(src))
 			return FALSE
 

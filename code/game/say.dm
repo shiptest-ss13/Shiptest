@@ -37,7 +37,7 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		return
 	if(sanitize)
 		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
-	if(!message || message == "")
+	if((!message || message == "") && !message_mods[MODE_CUSTOM_SAY_ERASE_INPUT])
 		return
 	spans |= speech_span
 	language ||= get_selected_language()
@@ -285,16 +285,20 @@ GLOBAL_LIST_INIT(freqcolor, list())
 	var/obj/item/radio/radio
 
 INITIALIZE_IMMEDIATE(/atom/movable/virtualspeaker)
-/atom/movable/virtualspeaker/Initialize(mapload, atom/movable/M, radio)
+/atom/movable/virtualspeaker/Initialize(mapload, atom/movable/speaker, radio)
 	. = ..()
 	radio = radio
-	source = M
-	if (istype(M))
-		name = M.GetVoice()
-		verb_say = M.verb_say
-		verb_ask = M.verb_ask
-		verb_exclaim = M.verb_exclaim
-		verb_yell = M.verb_yell
+	source = speaker
+
+	if(!ismovable(speaker))
+		name = "if you hear me file a bug report"
+		CRASH("Immovable atom [speaker.type] used in virtual speaker!")
+
+	name = speaker.GetVoice()
+	verb_say = speaker.verb_say
+	verb_ask = speaker.verb_ask
+	verb_exclaim = speaker.verb_exclaim
+	verb_yell = speaker.verb_yell
 
 /atom/movable/virtualspeaker/GetSource()
 	return source

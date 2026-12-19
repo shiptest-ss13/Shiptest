@@ -1,6 +1,7 @@
 #define EMOTE_VISIBLE (1<<0)
 #define EMOTE_AUDIBLE (1<<1)
 #define EMOTE_ANIMATED (1<<2)
+#define EMOTE_VOICED (1<<3) /// Requires a voice. Blocked by TRAIT_MUTE.
 
 /datum/emote
 	var/key = "" //What calls the emote
@@ -96,10 +97,13 @@
 		if(M.stat == DEAD && M.client && (M.client.prefs.chat_toggles & CHAT_GHOSTSIGHT) && !(M in viewers(T, null)))
 			M.show_message("[FOLLOW_LINK(M, user)] [dchatmsg]")
 
-	if(emote_type & EMOTE_AUDIBLE)
-		user.audible_message(msg, deaf_message = span_emote("You see how <b>[user]</b> [msg]"), hearing_distance = range, audible_message_flags = EMOTE_MESSAGE)
-	else
-		user.visible_message(msg, blind_message = span_emote("You hear how <b>[user]</b> [msg]"), vision_distance = range, visible_message_flags = EMOTE_MESSAGE)
+	var/list/mods = list(
+		MODE_CUSTOM_SAY_ERASE_INPUT = TRUE,
+		MODE_CUSTOM_SAY_EMOTE = msg,
+	)
+	if(!(emote_type & EMOTE_AUDIBLE))
+		mods[MODE_INAUDIBLE] = TRUE
+	user.send_speech("[key]", range, user, message_mods = mods)
 
 /// For handling emote cooldown, return true to allow the emote to happen
 /datum/emote/proc/check_cooldown(mob/user, intentional)
@@ -151,6 +155,8 @@
 	if(!is_type_in_typecache(user, mob_type_allowed_typecache))
 		return FALSE
 	if(is_type_in_typecache(user, mob_type_blacklist_typecache))
+		return FALSE
+	if((emote_type & EMOTE_VOICED) && !user.can_speak())
 		return FALSE
 	if(status_check && !is_type_in_typecache(user, mob_type_ignore_stat_typecache))
 		if(user.stat > stat_allowed)

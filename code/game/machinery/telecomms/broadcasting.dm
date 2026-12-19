@@ -118,7 +118,7 @@
 		"name" = speaker.name,
 		"message" = message,
 		"compression" = rand(35, 65),
-		"language" = lang_instance.name,
+		"language" = lang_instance?.name,
 		"spans" = spans,
 		"mods" = message_mods
 	)
