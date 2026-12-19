@@ -13,6 +13,8 @@
 		/turf/template_noop,
 		//Never meant to be created, errors out the ass for mobcode reasons
 		/mob/living/carbon,
+		//Should never exist without a defined speaker
+		/atom/movable/virtualspeaker,
 		//This should be obvious
 		/obj/machinery/doomsday_device,
 		//Template type

@@ -237,12 +237,10 @@
 		return
 	if(SEND_SIGNAL(src, COMSIG_RADIO_NEW_MESSAGE, M, message, channel) & COMPONENT_CANNOT_USE_RADIO)
 		return
+	if(message_mods[MODE_INAUDIBLE])
+		return
 	if(!spans)
 		spans = list(M.speech_span)
-	if(!language)
-		language = M.get_selected_language()
-	if((initial(language?.flags) & SIGNED_LANGUAGE) && !HAS_TRAIT(M, TRAIT_CAN_SIGN_ON_COMMS))
-		return
 	INVOKE_ASYNC(src, PROC_REF(talk_into_impl), M, message, channel, spans.Copy(), language, message_mods)
 	return ITALICS | REDUCE_RANGE
 
@@ -343,8 +341,12 @@
 	. = ..()
 	if(radio_freq || !broadcasting || get_dist(src, speaker) > canhear_range)
 		return
+
+	if(message_mods[MODE_INAUDIBLE]) // This is a non-audible emote or sign language
+		return
+
 	var/filtered_mods = list()
-	if (message_mods[MODE_CUSTOM_SAY_EMOTE])
+	if(message_mods[MODE_CUSTOM_SAY_EMOTE])
 		filtered_mods[MODE_CUSTOM_SAY_EMOTE] = message_mods[MODE_CUSTOM_SAY_EMOTE]
 		filtered_mods[MODE_CUSTOM_SAY_ERASE_INPUT] = message_mods[MODE_CUSTOM_SAY_ERASE_INPUT]
 

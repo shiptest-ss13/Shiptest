@@ -22,19 +22,19 @@
 	key = "grumble"
 	key_third_person = "grumbles"
 	message = "grumbles!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 
 /datum/emote/living/carbon/human/mumble
 	key = "mumble"
 	key_third_person = "mumbles"
 	message = "mumbles!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 
 /datum/emote/living/carbon/human/scream
 	key = "scream"
 	key_third_person = "screams"
 	message = "screams!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/carbon/human/scream/get_sound(mob/living/user)
@@ -72,7 +72,7 @@
 	key = "squeal"
 	key_third_person = "squeals"
 	message = "squeals!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/carbon/human/squeal/get_sound(mob/living/user)
@@ -121,7 +121,7 @@
 	key = "weh"
 	key_third_person = "lets out a weh"
 	message = "lets out a weh!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/carbon/human/weh/get_sound(mob/living/user)
@@ -363,4 +363,4 @@
 	key = "woop"
 	key_third_person = "woops"
 	message = "woops!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED

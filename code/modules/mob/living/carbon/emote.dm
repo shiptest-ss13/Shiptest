@@ -61,7 +61,7 @@
 	key = "moan"
 	key_third_person = "moans"
 	message = "moans!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 
 /datum/emote/living/carbon/roll
 	key = "roll"
@@ -82,7 +82,7 @@
 	key_third_person = "screeches"
 	message = "screeches."
 	mob_type_allowed_typecache = list(/mob/living/carbon/monkey)
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 
 /datum/emote/living/carbon/screech/get_sound(mob/living/user)
 	return pick('sound/creatures/monkey/monkey_screech_1.ogg',
