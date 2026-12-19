@@ -9,6 +9,11 @@
 			"I hate this place.",
 			"Is it break time yet?"
 		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Ow, ow, ow...",
+			"I need to heal this...",
+			"Okay, okay, patching up..."
+		),
 		AI_CALLOUT_MELEE = list(
 			"Get away from me!",
 			"Back off!",
@@ -495,6 +500,12 @@
 			"Just a scratch!",
 			"I'm good, keep shooting!",
 			"Still in it!"
+		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Patching up.",
+			"Hold on, gotta see to this.",
+			"Give me a second, fixing myself up.",
+			"Need to patch this up."
 		),
 		AI_CALLOUT_STATUS_BAD = list(
 			"I'm hit bad!",

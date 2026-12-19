@@ -271,6 +271,12 @@
 			"I'm good, stay on them!",
 			"Fine! Keep going!"
 		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Applying first aid!",
+			"Stand by, treating a wound!",
+			"Treating injuries, stand by.",
+			"Give me a moment, I'm patching up."
+		),
 		AI_CALLOUT_STATUS_BAD = list(
 			"I'm hit bad, need a medic!",
 			"Not good, I need evac!",

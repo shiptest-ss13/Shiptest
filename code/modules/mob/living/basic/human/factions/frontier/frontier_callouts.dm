@@ -391,6 +391,12 @@
 			"Damn, that stung, I'm good!",
 			"Barely a scratch, screw 'em!"
 		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Patchin' up!",
+			"Gimme a sec, gotta see to this!",
+			"Fuck, that stings. Fixin' it.",
+			"Hold on, I'm all busted up."
+		),
 		AI_CALLOUT_STATUS_BAD = list(
 			"I'm hit bad!",
 			"Not good, crew, not good!",

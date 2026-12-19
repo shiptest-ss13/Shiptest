@@ -41,7 +41,7 @@
 // dont melee while down
 /mob/living/basic/human/proc/on_pre_melee(datum/source, atom/target)
 	SIGNAL_HANDLER
-	if(!client && (HAS_TRAIT(src, TRAIT_FLOORED) || body_position == LYING_DOWN || world.time < off_balance_until)) // still on the floor while we get up, too
+	if(!client && (HAS_TRAIT(src, TRAIT_FLOORED) || body_position == LYING_DOWN || world.time < off_balance_until || is_patching_up())) // still on the floor while we get up, too, or busy healing
 		return COMPONENT_HOSTILE_NO_ATTACK
 
 // back on our feet after a knockdown, delaying firing and resetting aim

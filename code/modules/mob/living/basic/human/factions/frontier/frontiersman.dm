@@ -13,6 +13,7 @@
 	dodging = TRUE
 	callout_set = /datum/ai_callout_set/human/frontier
 	flashlight_chance = 30
+	medical_supplies = list(/obj/item/stack/medical/bruise_pack = 1, /obj/item/stack/medical/mesh = 1)
 
 /mob/living/basic/human/frontier/civilian
 	noncombatant = TRUE
@@ -193,6 +194,7 @@
 	icon_state = "frontiersmansurgeon"
 	icon_living = "frontiersmansurgeon"
 	mob_spawner = /obj/effect/mob_spawn/human/corpse/frontier/surgeon
+	medical_supplies = list(/obj/item/stack/medical/bruise_pack = 4, /obj/item/stack/medical/mesh = 4)
 	l_hand = /obj/item/melee/knife/survival
 	r_hand = /obj/item/gun/syringe
 	engage_distance = 1
