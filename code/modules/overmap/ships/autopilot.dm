@@ -1,5 +1,4 @@
-#define AUTOPILOT_CRUISE_SPEED 5
-#define AUTOPILOT_CRUISE_BURN_SECONDS 2 // how long it will take minimum to accelerate to cruise speed
+#define AUTOPILOT_MIN_CRUISE_SPEED 5
 #define AUTOPILOT_FIELD_SPEED_FACTOR 0.8 // percent of safe speed it will travel should hazards
 #define AUTOPILOT_LOW_FUEL 10 // low fuel threshold
 
@@ -27,6 +26,7 @@
 	var/list/autopilot_visible_turfs
 	var/list/autopilot_seen_tiles // memory for the current route only
 	var/autopilot_burn_direction = BURN_NONE
+	var/autopilot_cruise_burn_seconds = 2 // cruise speed is this many seconds of full thrust
 
 /datum/overmap/ship/proc/engage_autopilot(dest_x, dest_y, datum/overmap/target, dest_name)
 	if(docked_to || docking)
@@ -37,7 +37,7 @@
 		return "Autopilot destination out of range."
 	if(dest_x == x && dest_y == y)
 		return "Already at [dest_name]."
-	if(get_autopilot_acceleration() <= 0)
+	if(get_throttle_acceleration() <= 0)
 		return "Insufficient thrust, unable to engage autopilot."
 
 	var/was_engaged = !!autopilot_dest_x
@@ -92,19 +92,15 @@
 	return
 
 // ship acceleration potential
+/datum/overmap/ship/proc/get_max_acceleration()
+	return acceleration_speed
+
 /datum/overmap/ship/proc/get_throttle_acceleration()
-	return acceleration_speed * burn_percentage / 100
+	return get_max_acceleration() * burn_percentage / 100
 
-// autopilot acceleration to hit desired velocity
-/datum/overmap/ship/proc/get_autopilot_acceleration()
-	return min(get_throttle_acceleration(), AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_CRUISE_SPEED) / AUTOPILOT_CRUISE_BURN_SECONDS)
-
-// throttle needed to reach acceleration
-/datum/overmap/ship/proc/get_autopilot_throttle()
-	var/throttle_acceleration = get_throttle_acceleration()
-	if(throttle_acceleration <= 0)
-		return 0
-	return burn_percentage * get_autopilot_acceleration() / throttle_acceleration
+// cruise velocity scales with max thrust
+/datum/overmap/ship/proc/get_autopilot_cruise_velocity()
+	return max(get_max_acceleration() * autopilot_cruise_burn_seconds, AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_MIN_CRUISE_SPEED))
 
 /datum/overmap/ship/move_overmaps(datum/overmap_star_system/new_system, new_x, new_y)
 	disengage_autopilot("Left the star system, autopilot disengaged.")
@@ -124,7 +120,7 @@
 	if(max(abs(autopilot_dest_x - x), abs(autopilot_dest_y - y)) <= 1 && autopilot_destination_hazardous())
 		disengage_autopilot("Hazard on destination tile, aborting.", brake = TRUE, ship_wide = TRUE)
 		return
-	var/acceleration = get_autopilot_acceleration() / 10
+	var/acceleration = get_throttle_acceleration() / 10
 	if(acceleration <= 0)
 		disengage_autopilot("Insufficient thrust, autopilot disengaged.", brake = TRUE, ship_wide = TRUE)
 		return
@@ -167,7 +163,7 @@
 	var/step_fraction = autopilot_step_fraction()
 	var/distance_left = max(abs(leg_x), abs(leg_y)) - 1 + step_fraction
 	// welcome back secondary school physics. adaptation of stopping distance formula d = v^2/ (2a). 0.5 is so it doesn't stall short
-	var/target_speed = min(AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_CRUISE_SPEED), sqrt(2 * acceleration * (distance_left + 0.5)))
+	var/target_speed = min(get_autopilot_cruise_velocity(), sqrt(2 * acceleration * (distance_left + 0.5)))
 	var/field_speed = autopilot_field_speed_limit(SIGN(leg_x), SIGN(leg_y))
 	if(field_speed)
 		target_speed = min(target_speed, field_speed)
@@ -199,8 +195,8 @@
 	return clamp(timeleft(movement_callback_id, SSovermap_movement) * current_speed, 0, 1)
 
 /datum/overmap/ship/proc/autopilot_burn(direction, wanted_change, seconds_per_tick)
-	var/full_change = get_autopilot_acceleration() * seconds_per_tick
-	var/percentage = get_autopilot_throttle()
+	var/full_change = get_throttle_acceleration() * seconds_per_tick
+	var/percentage = burn_percentage
 	if(full_change > wanted_change)
 		percentage = max(1, percentage * wanted_change / full_change)
 	autopilot_burn_direction = direction
@@ -209,7 +205,7 @@
 
 /datum/overmap/ship/proc/autopilot_brake(seconds_per_tick)
 	autopilot_burn_direction = BURN_STOP
-	var/list/added_velocity = calculate_burn(BURN_STOP, burn_engines(get_autopilot_throttle(), seconds_per_tick))
+	var/list/added_velocity = calculate_burn(BURN_STOP, burn_engines(burn_percentage, seconds_per_tick))
 	clamp_burn_to_stop(added_velocity)
 	adjust_speed(added_velocity["x"], added_velocity["y"])
 
@@ -226,8 +222,11 @@
 
 // if a destination is on a hazard turf
 /datum/overmap/ship/proc/autopilot_destination_hazardous()
-	for(var/datum/overmap/event/hazard in current_overmap.overmap_container[autopilot_dest_x][autopilot_dest_y])
-		if(hazard.autopilot_hazard == AUTOPILOT_HAZARD_BLOCK && autopilot_known_hazards[WEAKREF(hazard)])
+	for(var/datum/weakref/hazard_ref as anything in autopilot_known_hazards)
+		var/datum/overmap/hazard = hazard_ref.resolve()
+		if(!hazard || hazard.autopilot_hazard != AUTOPILOT_HAZARD_BLOCK || hazard.current_overmap != current_overmap)
+			continue
+		if(max(abs(autopilot_dest_x - hazard.x), abs(autopilot_dest_y - hazard.y)) <= hazard.autopilot_hazard_radius)
 			return TRUE
 	return FALSE
 
@@ -256,11 +255,11 @@
 			. = . ? min(., field_limit) : field_limit
 
 /datum/overmap/ship/proc/autopilot_eta()
-	var/acceleration = get_autopilot_acceleration() / 10
+	var/acceleration = get_throttle_acceleration() / 10
 	if(acceleration <= 0)
 		return 0
 	var/current_speed = MAGNITUDE(speed_x, speed_y)
-	var/top_speed = AUTOPILOT_SPEED_TO_VELOCITY(AUTOPILOT_CRUISE_SPEED)
+	var/top_speed = get_autopilot_cruise_velocity()
 	var/walk_x = x
 	var/walk_y = y
 	var/first_leg = TRUE
@@ -304,7 +303,9 @@
 			if(visible_turfs && !visible_turfs[OVERMAP_TOKEN_TURF(tile_x, tile_y, current_overmap)])
 				continue
 			autopilot_seen_tiles[AUTOPILOT_TILE_INDEX(tile_x, tile_y, map_size)] = TRUE
-			for(var/datum/overmap/event/hazard in current_overmap.overmap_container[tile_x][tile_y])
+			for(var/datum/overmap/hazard in current_overmap.overmap_container[tile_x][tile_y])
+				if(!hazard.autopilot_hazard)
+					continue
 				var/datum/weakref/hazard_ref = WEAKREF(hazard)
 				if(autopilot_known_hazards[hazard_ref])
 					continue
@@ -312,8 +313,11 @@
 				if(. || hazard.autopilot_hazard == AUTOPILOT_HAZARD_FIELD)
 					continue
 				route_tiles ||= autopilot_route_tiles()
-				if(route_tiles[AUTOPILOT_TILE_INDEX(tile_x, tile_y, map_size)])
-					. = TRUE
+				var/radius = hazard.autopilot_hazard_radius
+				for(var/cover_x in max(tile_x - radius, 1) to min(tile_x + radius, map_size))
+					for(var/cover_y in max(tile_y - radius, 1) to min(tile_y + radius, map_size))
+						if(route_tiles[AUTOPILOT_TILE_INDEX(cover_x, cover_y, map_size)])
+							. = TRUE
 
 /datum/overmap/ship/proc/autopilot_route_tiles()
 	var/map_size = current_overmap.size
@@ -343,22 +347,25 @@
 	var/list/opaque_tiles = new /list(tile_count)
 	// generate cost map
 	for(var/datum/weakref/hazard_ref as anything in autopilot_known_hazards.Copy())
-		var/datum/overmap/event/hazard = hazard_ref.resolve()
+		var/datum/overmap/hazard = hazard_ref.resolve()
 		if(!hazard || hazard.current_overmap != current_overmap)
 			autopilot_known_hazards -= hazard_ref
 			continue
-		var/tile_index = AUTOPILOT_TILE_INDEX(hazard.x, hazard.y, map_size)
 		if(hazard.token?.opacity)
-			opaque_tiles[tile_index] = TRUE
-		if(extra_cost[tile_index] == AUTOPILOT_TILE_BLOCKED)
-			continue
-		switch(hazard.autopilot_hazard)
-			if(AUTOPILOT_HAZARD_BLOCK)
-				extra_cost[tile_index] = AUTOPILOT_TILE_BLOCKED
-			if(AUTOPILOT_HAZARD_SOFT)
-				extra_cost[tile_index] = max(extra_cost[tile_index], AUTOPILOT_SOFT_HAZARD_COST)
-			if(AUTOPILOT_HAZARD_FIELD)
-				extra_cost[tile_index] = max(extra_cost[tile_index], AUTOPILOT_FIELD_COST)
+			opaque_tiles[AUTOPILOT_TILE_INDEX(hazard.x, hazard.y, map_size)] = TRUE
+		var/radius = hazard.autopilot_hazard_radius
+		for(var/cover_x in max(hazard.x - radius, 1) to min(hazard.x + radius, map_size))
+			for(var/cover_y in max(hazard.y - radius, 1) to min(hazard.y + radius, map_size))
+				var/tile_index = AUTOPILOT_TILE_INDEX(cover_x, cover_y, map_size)
+				if(extra_cost[tile_index] == AUTOPILOT_TILE_BLOCKED)
+					continue
+				switch(hazard.autopilot_hazard)
+					if(AUTOPILOT_HAZARD_BLOCK)
+						extra_cost[tile_index] = AUTOPILOT_TILE_BLOCKED
+					if(AUTOPILOT_HAZARD_SOFT)
+						extra_cost[tile_index] = max(extra_cost[tile_index], AUTOPILOT_SOFT_HAZARD_COST)
+					if(AUTOPILOT_HAZARD_FIELD)
+						extra_cost[tile_index] = max(extra_cost[tile_index], AUTOPILOT_FIELD_COST)
 	// leaving start and arriving at final destination are always allowed
 	extra_cost[start_index] = null
 	extra_cost[goal_index] = null
@@ -502,8 +509,8 @@
 		return
 	return ..()
 
-/datum/overmap/ship/controlled/get_throttle_acceleration()
-	return est_thrust * burn_percentage / 100
+/datum/overmap/ship/controlled/get_max_acceleration()
+	return est_thrust
 
 /datum/overmap/ship/controlled/autopilot_announce(message, ship_wide = FALSE)
 	if(ship_wide)
@@ -514,8 +521,7 @@
 			continue
 		helm.say(message)
 
-#undef AUTOPILOT_CRUISE_SPEED
-#undef AUTOPILOT_CRUISE_BURN_SECONDS
+#undef AUTOPILOT_MIN_CRUISE_SPEED
 #undef AUTOPILOT_FIELD_SPEED_FACTOR
 #undef AUTOPILOT_LOW_FUEL
 
