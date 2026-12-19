@@ -224,6 +224,35 @@ EMPTY_GUN_HELPER(revolver/viper)
 /obj/item/gun/ballistic/revolver/viper/indie/no_mag
 	spawn_no_ammo = TRUE
 
+/obj/item/gun/ballistic/revolver/tsuchinoko
+	name = "Tsuchinoko-24"
+	desc = "A hilariously oversized and reinforced Viper, easily weighing twice as much. The gigantic cylinder seems to be fitted for 6.5 CLIP rounds. An overwhelming sense of dread swells in your wrist."
+	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
+	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
+	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
+	mob_overlay_icon = 'icons/obj/guns/manufacturer/scarborough/onmob.dmi'
+
+	icon_state = "tsuchinoko"
+	item_state = "tsuchinoko"
+	spread = 3
+	spread_unwielded = 7
+	recoil = 3
+	recoil_unwielded = 6
+	wield_slowdown = HEAVY_REVOLVER_SLOWDOWN
+	fire_delay = 0.4 SECONDS
+	gate_offset = 3
+	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/rev65
+	allowed_ammo_types = list(
+		/obj/item/ammo_box/magazine/internal/cylinder/rev65,
+	)
+	fire_sound = 'sound/weapons/gun/sniper/cmf90.ogg'
+	rack_sound = 'sound/weapons/gun/revolver/viper_prime.ogg'
+	load_sound = 'sound/weapons/gun/revolver/load_bullet.ogg'
+	eject_sound = 'sound/weapons/gun/revolver/empty.ogg'
+	semi_auto = TRUE //double action
+	safety_wording = "safety"
+	manufacturer = MANUFACTURER_SCARBOROUGH
+
 /obj/item/gun/ballistic/automatic/pistol/rattlesnake
 	name = "MP-84 \"Rattlesnake\""
 	desc = "A machine pistol, once used by Syndicate infiltrators and special forces during the ICW. Still used by specialists in former Syndicate factions. Chambered in 9mm."
@@ -939,6 +968,75 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	icon_state = "[base_icon_state]-[!!ammo_count()]"
 
 /obj/item/ammo_box/magazine/python_box/empty
+	start_empty = TRUE
+
+/obj/item/gun/ballistic/automatic/hmg/anaconda
+	name = "\improper HMG-RC Anaconda"
+	desc = "A supposedly fake HMG constructed by the Ramzi Clique, with official sources at Scarborough denying its existence. What appears infront of you is a horrifyingly heavy gun chambered in 6.5mm CLIP, clearly borrowing parts off a Python, Boomslang, and Taipan."
+	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
+	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
+	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
+	mob_overlay_icon = 'icons/obj/guns/manufacturer/scarborough/onmob.dmi'
+	default_ammo_type = /obj/item/ammo_box/magazine/anaconda_box
+	allowed_ammo_types = list(
+		/obj/item/ammo_box/magazine/anaconda_box,
+	)
+	icon_state = "anaconda"
+	item_state = "anaconda"
+	fire_delay = 0.25 SECONDS //huge
+	wield_slowdown = HMG_SLOWDOWN
+	wield_delay = 1 SECONDS
+	recoil = 3.5
+	recoil_unwielded = 10
+	show_magazine_on_sprite = TRUE
+	wear_rate = 2 //6.5 LMG. Yes
+	spread = 8
+	manufacturer = MANUFACTURER_SCARBOROUGH
+	has_bipod = TRUE
+	fire_sound = 'sound/weapons/gun/hmg/hmg.ogg'
+	rack_sound = 'sound/weapons/gun/hmg/cm40_cocked.ogg'
+	load_sound = 'sound/weapons/gun/hmg/cm40_reload.ogg'
+	load_empty_sound = 'sound/weapons/gun/hmg/cm40_reload.ogg'
+	eject_sound = 'sound/weapons/gun/hmg/cm40_unload.ogg'
+	eject_empty_sound = 'sound/weapons/gun/hmg/cm40_unload.ogg'
+
+	//you get the rail slot back when the bipod is an attachment
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_SCOPE = 1
+	)
+
+
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list(
+			"x" = 42,
+			"y" = 18,
+		),
+		ATTACHMENT_SLOT_SCOPE = list(
+			"x" = 19,
+			"y" = 22,
+		)
+	)
+
+	deploy_recoil_bonus = -2
+	deploy_spread_bonus = -6
+
+
+/obj/item/ammo_box/magazine/anaconda_box
+	name = "Anaconda drum magazine (6.5mm CLIP)"
+	desc = "A 40 round drum magazine for Anaconda. Who the hell fit this in?"
+	base_icon_state = "python_mag"
+	icon_state = "python_mag-1"
+	ammo_type = /obj/item/ammo_casing/a65clip
+	caliber = "6.5mm CLIP"
+	max_ammo = 40
+	w_class = WEIGHT_CLASS_NORMAL
+
+/obj/item/ammo_box/magazine/anaconda_box/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]-[!!ammo_count()]"
+
+/obj/item/ammo_box/magazine/anaconda_box/empty
 	start_empty = TRUE
 
 /obj/item/gun/ballistic/automatic/assault/hydra/dmr
