@@ -116,7 +116,7 @@
 	return sanitize(phrase)
 
 /proc/star_char(char)
-	if(prob(50))
+	if(prob(35))
 		return "*"
 	else
 		return char
