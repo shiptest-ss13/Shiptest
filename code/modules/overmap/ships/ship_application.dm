@@ -73,7 +73,7 @@
 		SEND_SOUND(parent_ship.owner_mob, sound('sound/misc/server-ready.ogg', volume=50))
 		var/message = \
 			"<span class='looc'>[app_name] [show_key ? "([app_key]) " : null]applied to your ship for [app_job]: [app_msg]\n" + \
-			"<a href='byond://?src=[REF(src)];application_accept=1'>(ACCEPT)</a> / <a href='byond://?src=[REF(src)];application_deny=1'>(DENY)</a></span>"
+			"<a href='byond://?src=[REF(src)];application_accept=1'>(ACCEPT)</a> / <a href='byond://?src=[REF(src)];application_deny=1'>(DENY)</a> / <a href='byond://?src=[REF(parent_ship.owner_act)];sendMessage=1;ref=[REF(src)]'>(MESSAGE)</a></span>"
 		to_chat(parent_ship.owner_mob, message, MESSAGE_TYPE_INFO)
 	return TRUE
 
