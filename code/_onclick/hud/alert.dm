@@ -326,6 +326,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	icon_state = "default"
 	var/mob/living/carbon/offerer
 	var/obj/item/receiving
+	var/datum/status_effect/offering/offerer_status
 
 /**
  * Handles assigning most of the variables for the alert that pops up when an item is offered
@@ -336,8 +337,9 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
  * * taker - The person receiving the alert
  * * offerer - The person giving the alert and item
  * * receiving - The item being given by the offerer
+ * * offerer_status - The status effect that threw this alert
  */
-/atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
+/atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving, datum/status_effect/offering/offerer_status)
 	name = "[offerer] is offering [receiving]"
 	desc = "[offerer] is offering [receiving]. Click this alert to take it."
 	icon_state = "template"
@@ -345,29 +347,29 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	add_overlay(receiving)
 	src.receiving = receiving
 	src.offerer = offerer
+	src.offerer_status = offerer_status
+
 	RegisterSignal(taker, COMSIG_MOVABLE_MOVED, PROC_REF(check_in_range), override = TRUE) //Override to prevent runtimes when people offer a item multiple times
 
-/atom/movable/screen/alert/give/proc/removeAlert()
-	to_chat(owner, span_warning("You moved out of range of [offerer]!"))
-	owner.clear_alert("[offerer]")
+/atom/movable/screen/alert/give/proc/remove_alert()
+	offerer_status.remove_candidate(owner)
 
 /atom/movable/screen/alert/give/Click(location, control, params)
 	. = ..()
-	var/mob/living/carbon/C = owner
-	C.take(offerer, receiving)
+	handle_transfer()
 
 /// An overrideable proc used simply to hand over the item when claimed, this is a proc so that high-fives can override them since nothing is actually transferred
 /atom/movable/screen/alert/give/proc/handle_transfer()
 	var/mob/living/carbon/taker = owner
 	taker.take(offerer, receiving)
+	remove_alert()
 
 /// Simply checks if the other person is still in range
 /atom/movable/screen/alert/give/proc/check_in_range(atom/taker)
 	SIGNAL_HANDLER
 
 	if(!offerer.CanReach(taker))
-		to_chat(owner, span_warning("You moved out of range of [offerer]!"))
-		owner.clear_alert("[offerer]")
+		remove_alert()
 
 /atom/movable/screen/alert/give/highfive/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	. = ..()
@@ -377,8 +379,9 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/give/highfive/handle_transfer()
 	var/mob/living/carbon/taker = owner
-	if(receiving && (receiving in offerer.held_items))
+	if(receiving == offerer.get_active_held_item())
 		receiving.on_offer_taken(offerer, taker)
+		offerer.remove_status_effect(STATUS_EFFECT_OFFERING) // this will clear the alert as well
 		return
 	too_slow_p1()
 
@@ -407,14 +410,90 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 	rube.Knockdown(1 SECONDS)
 	SEND_SIGNAL(offerer, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/down_low)
 	SEND_SIGNAL(rube, COMSIG_ADD_MOOD_EVENT, "high_five", /datum/mood_event/too_slow)
-	qdel(src)
+	remove_alert()
+	offerer.remove_status_effect(STATUS_EFFECT_OFFERING)
 
 /// If someone examine_more's the offerer while they're trying to pull a too-slow, it'll tip them off to the offerer's trickster ways
 /atom/movable/screen/alert/give/highfive/proc/check_fake_out(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 
-	if(!receiving)
-		examine_list += "[span_warning("[offerer]'s arm appears tensed up, as if [offerer.p_they()] plan on pulling it back suddenly...")]\n"
+	if(receiving != offerer.get_active_held_item())
+		examine_list += "\t[span_warning("[offerer]'s arm appears tensed up, as if [offerer.p_they()] plan on pulling it back suddenly...")]"
+
+/// Used with the *hand emote to help people up who have fallen.
+/atom/movable/screen/alert/help_up_hand
+	icon = 'icons/hud/screen_midnight.dmi'
+	icon_state = "help"
+
+	var/mob/living/carbon/helper
+	var/mob/living/carbon/help_target
+	var/obj/item/hand/helping_hand
+
+/atom/movable/screen/alert/help_up_hand/proc/setup(mob/living/carbon/help_target, mob/living/carbon/helper, obj/item/hand/helping_hand)
+	name = "[helper] is offering to help you up!"
+	desc = "[helper] is offering to help you up! Click on this to accept."
+
+	src.helper = helper
+	src.help_target = help_target
+	src.helping_hand = helping_hand
+
+	RegisterSignals(helper, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(helper_moved))
+	RegisterSignals(help_target, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_SET_BODY_POSITION), PROC_REF(target_moved))
+
+/atom/movable/screen/alert/help_up_hand/proc/clear_alert()
+	help_target.clear_alert("help_up_[helper.tag]")
+	helping_hand.help_up_alert = null
+
+/atom/movable/screen/alert/help_up_hand/proc/helper_moved()
+	SIGNAL_HANDLER
+
+	if(!helper.Adjacent(help_target))
+		to_chat(helper, span_warning("You moved too far away to help [help_target]. You put your hand down."))
+		clear_alert()
+	else if(helper.body_position != STANDING_UP)
+		to_chat(helper, span_warning("You can't help somebody up while you're lying down! You put your hand down."))
+		clear_alert()
+
+/atom/movable/screen/alert/help_up_hand/proc/target_moved()
+	SIGNAL_HANDLER
+
+	if(!helper.Adjacent(help_target))
+		to_chat(helper, span_warning("[help_target] moved too far away. You put your hand down."))
+		clear_alert()
+	else if(help_target.body_position != LYING_DOWN)
+		to_chat(helper, span_warning("[help_target] got up without you. You put your hand down."))
+		clear_alert()
+
+/atom/movable/screen/alert/help_up_hand/Click(location, control, params)
+	. = ..()
+	try_help()
+
+/atom/movable/screen/alert/help_up_hand/proc/try_help()
+	if(help_target.is_incapacitated() || helper.is_incapacitated())
+		return
+
+	playsound(help_target, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
+
+	helper.visible_message(span_notice("[help_target] takes [helper]'s hand!"), span_notice("[help_target] takes your hand!"), ignored_mobs = list(help_target))
+	to_chat(help_target, span_notice("You take [helper]'s hand!"))
+
+	if(help_target.buckled && help_target.buckled.unbuckle_mob(help_target) != help_target)
+		helper.visible_message("[helper] tries to pull up [help_target], but they're firmly buckled to [help_target.buckled]!", span_warning("You try to pull up [help_target], but they're firmly buckled to [help_target.buckled]!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_warning("[helper] tries to pull you up, but you're firmly buckled to [help_target.buckled]!"))
+		return
+
+	help_target.set_resting(FALSE, TRUE, TRUE)
+
+	if(help_target.body_position == LYING_DOWN)
+		helper.visible_message("[helper] tries to pull up [help_target], but they can't get on their feet!", span_warning("You try to help up [help_target], but they can't get on their feet!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_warning("[helper] tries to pull you to your feet, but you aren't able to stand!"))
+	else
+		helper.visible_message("[helper] pulls [help_target] to their feet!", span_nicegreen("You pull [help_target] to their feet!"), ignored_mobs = list(help_target))
+		to_chat(help_target, span_nicegreen("[helper] pulls you to your feet. How nice!"))
+
+		SEND_SIGNAL(helper, COMSIG_ADD_MOOD_EVENT, "help_up_[helper.tag]", /datum/mood_event/help_up, help_target, TRUE)
+		SEND_SIGNAL(help_target, COMSIG_ADD_MOOD_EVENT, "help_up_[helper.tag]", /datum/mood_event/help_up, helper, FALSE)
+	qdel(helping_hand)
 
 /// Gives the player the option to succumb while in critical condition
 /atom/movable/screen/alert/succumb
