@@ -3,7 +3,7 @@
 
 /obj/machinery/iv_drip
 	name = "\improper IV drip"
-	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate. Alt-Click to change the transfer rate."
+	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate."
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "iv_drip"
 	base_icon_state = "iv_drip"
@@ -11,7 +11,7 @@
 	mouse_drag_pointer = MOUSE_ACTIVE_POINTER
 	var/mob/living/carbon/attached
 	var/mode = IV_INJECTING
-	var/dripfeed = FALSE
+	var/rate = 5
 	var/obj/item/reagent_containers/beaker
 	var/static/list/drip_containers = typecacheof(list(/obj/item/reagent_containers/blood,
 									/obj/item/reagent_containers/food,
@@ -128,9 +128,7 @@
 		// Give blood
 		if(mode)
 			if(beaker.reagents.total_volume)
-				var/transfer_amount = 5
-				if (dripfeed)
-					transfer_amount = 1
+				var/transfer_amount = rate
 				if(istype(beaker, /obj/item/reagent_containers/blood))
 					// speed up transfer on blood packs
 					transfer_amount *= 2
@@ -174,12 +172,14 @@
 	. = ..()
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
 		return
-	if(dripfeed)
-		dripfeed = FALSE
-		to_chat(usr, span_notice("You loosen the valve to speed up the [src]."))
+	if(rate == 0.1)
+		rate = 5
+	else if(rate == 5)
+		rate = 1
 	else
-		dripfeed = TRUE
-		to_chat(usr, span_notice("You tighten the valve to slowly drip-feed the contents of [src]."))
+		rate = 0.1
+	balloon_alert(user, "[rate]u")
+	to_chat(usr, span_notice("You set [src]'s valve to <b>[rate]u.</b>"))
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/machinery/iv_drip/verb/eject_beaker()
@@ -210,15 +210,16 @@
 	if(usr.is_incapacitated())
 		return
 	mode = !mode
-	to_chat(usr, span_notice("The IV drip is now [mode ? "injecting" : "taking blood"]."))
+	to_chat(usr, span_notice("The IV drip is now <b>[mode ? "injecting" : "taking blood"]</b>."))
 	update_appearance()
 
 /obj/machinery/iv_drip/examine(mob/user)
 	. = ..()
+	. += span_notice("<b>Right click</b> to adjust the transfer rate.")
 	if(get_dist(user, src) > 2)
 		return
 
-	. += "[src] is [mode ? "injecting" : "taking blood"]."
+	. += span_notice("[src] is <b>[mode ? "injecting" : "taking blood"]</b> at a rate of <b>[rate]u</b> per 2 seconds.")
 
 	if(beaker)
 		if(beaker.reagents && beaker.reagents.reagent_list.len)
@@ -226,9 +227,9 @@
 		else
 			. += span_notice("Attached is an empty [beaker.name].")
 	else
-		. += span_notice("No chemicals are attached.")
+		. += span_notice("No liquid container is attached.")
 
-	. += span_notice("[attached ? attached : "No one"] is attached.")
+	. += span_notice("[attached ? attached : "Nobody"] is attached.")
 
 
 /obj/machinery/iv_drip/saline
