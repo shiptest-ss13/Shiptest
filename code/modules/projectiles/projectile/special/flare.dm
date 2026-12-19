@@ -73,10 +73,8 @@
 	particles = new /particles/smoke/turf_fire
 	playsound(our_turf,'sound/weapons/gun/general/rocket_launch.ogg',100, 1, 6)
 	animate(src, time = duration/2, pixel_z = 150)
-	animate(src, time = duration/2, pixel_z = 0)
+	animate(src, time = duration/2, delay = duration/2 pixel_z = 0)
 
 /obj/effect/temp_visual/signal_flare/Destroy()
 	. = ..()
-	if(!force)
-		//trash
-		new /obj/item/flashlight/flare/burnt/projectile_flare(loc)
+	new /obj/item/flashlight/flare/burnt/projectile_flare(loc)
