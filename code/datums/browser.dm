@@ -76,6 +76,7 @@
 		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
 		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
 		[head_content]
+		[(width && height && user?.client) ? user.client.browser_zoom_style() : ""]
 	</head>
 	<body scroll=auto>
 		<div class='uiWrapper'>
@@ -104,7 +105,7 @@
 		return
 	var/window_size = ""
 	if (width && height)
-		window_size = "size=[width]x[height];"
+		window_size = "size=[user?.client ? user.client.scaled_browser_size(width, height) : "[width]x[height]"];"
 	common_asset.send(user)
 	if (stylesheets.len)
 		SSassets.transport.send_assets(user, stylesheets)

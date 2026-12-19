@@ -8,6 +8,7 @@
 	dat += {"
 
 		<head>
+			[owner.browser_zoom_style()]
 			<script type='text/javascript'>
 
 				var locked_tabs = new Array();
@@ -323,4 +324,4 @@
 	</body></html>
 	"}
 
-	usr << browse(dat, "window=players;size=600x480")
+	usr << browse(dat, "window=players;size=[owner.scaled_browser_size(600, 480)]")

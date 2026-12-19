@@ -120,8 +120,10 @@ export const recallWindowGeometry = async (
     pos?: [number, number];
     size?: [number, number];
     locked?: boolean;
+    scale?: boolean;
   } = {}
 ) => {
+  const scale = options.scale ?? true;
   const geometry = options.fancy && (await storage.get(windowKey));
   if (geometry) {
     logger.log('recalled geometry:', geometry);
@@ -130,9 +132,21 @@ export const recallWindowGeometry = async (
   let pos = geometry?.pos || options.pos;
   let size = options.size;
   // Convert size from css-pixels to display-pixels
-  if (size) {
+  if (scale && size) {
     size = [size[0] * pixelRatio, size[1] * pixelRatio];
   }
+
+  if (scale) {
+    document.body.style.removeProperty('zoom');
+    document.documentElement.style.removeProperty('--scaling-amount');
+  } else {
+    document.body.style.setProperty('zoom', `${100 / pixelRatio}%`);
+    document.documentElement.style.setProperty(
+      '--scaling-amount',
+      pixelRatio.toString()
+    );
+  }
+
   // Wait until screen offset gets resolved
   await screenOffsetPromise;
   const areaAvailable = getScreenSize();
@@ -207,7 +221,7 @@ export const dragStartHandler = (event: MouseEvent) => {
   logger.log('drag start');
   dragging = true;
   dragPointOffset = vecSubtract(
-    [event.screenX, event.screenY],
+    [event.screenX * pixelRatio, event.screenY * pixelRatio],
     getWindowPosition()
   );
   // Focus click target
@@ -234,7 +248,10 @@ const dragMoveHandler = (event: MouseEvent) => {
   }
   event.preventDefault();
   setWindowPosition(
-    vecSubtract([event.screenX, event.screenY], dragPointOffset)
+    vecSubtract(
+      [event.screenX * pixelRatio, event.screenY * pixelRatio],
+      dragPointOffset
+    )
   );
 };
 
@@ -245,7 +262,7 @@ export const resizeStartHandler =
     logger.log('resize start', resizeMatrix);
     resizing = true;
     dragPointOffset = vecSubtract(
-      [event.screenX, event.screenY],
+      [event.screenX * pixelRatio, event.screenY * pixelRatio],
       getWindowPosition()
     );
     initialSize = getWindowSize();
@@ -273,7 +290,7 @@ const resizeMoveHandler = (event: MouseEvent) => {
   }
   event.preventDefault();
   const currentOffset = vecSubtract(
-    [event.screenX, event.screenY],
+    [event.screenX * pixelRatio, event.screenY * pixelRatio],
     getWindowPosition()
   );
   const delta = vecSubtract(currentOffset, dragPointOffset);
