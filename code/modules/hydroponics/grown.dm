@@ -107,7 +107,7 @@
 			if(chem.safety_flags & REAGENT_MEDICINAL)
 				. += span_nicegreen("\The [src] has medicinal properties.")
 				return
-		. += span_info("\The [src] is safe to eat.")
+		. += span_nicegreen("\The [src] is safe to eat.")
 
 /obj/item/food/grown/attackby(obj/item/O, mob/user, params)
 	..()

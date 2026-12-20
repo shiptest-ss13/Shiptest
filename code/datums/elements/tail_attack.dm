@@ -1,7 +1,7 @@
 #define TRAIT_TAIL_ATTACKING "tail_attacking"
 
 /datum/element/tail_attack
-	element_flags = ELEMENT_DETACH | ELEMENT_BESPOKE
+	element_flags = ELEMENT_DETACH
 	var/static/attack_turn_delay = 1
 	var/static/list/attack_msg = list("smacks", "slaps", "whips")
 

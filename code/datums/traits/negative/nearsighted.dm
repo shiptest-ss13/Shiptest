@@ -1,17 +1,17 @@
 /datum/quirk/nearsighted //t. errorage
 	name = "Nearsighted"
-	desc = "You are nearsighted without prescription glasses, but spawn with a pair. Perception is reduced by 3 while not wearing them and increased by 1 when you are."
+	desc = "You are nearsighted without prescription glasses, but spawn with a pair. Perception is reduced by 4 while not wearing them. Refunds 1 INT from your total skill costs."
 	gain_text = span_danger("Things far away from you start looking blurry.")
 	lose_text = span_notice("You start seeing faraway things normally again.")
 	medical_record_text = "Patient requires prescription glasses in order to counteract nearsightedness."
 	quirk_flags = parent_type::quirk_flags | QUIRK_CHANGES_APPEARANCE | QUIRK_NEGATIVE
+	int_cost_reduction = 1
 	var/obj/item/glasses
 	var/where
 
 /datum/quirk/nearsighted/add()
 	RegisterSignal(quirk_holder, SIGNAL_ADDTRAIT(TRAIT_CORRECTED_VISION), PROC_REF(on_correct_vision))
 	RegisterSignal(quirk_holder, SIGNAL_REMOVETRAIT(TRAIT_CORRECTED_VISION), PROC_REF(on_uncorrect_vision))
-	quirk_holder.adjust_ability(ABILITY_PER, 1)
 	if(!HAS_TRAIT(quirk_holder, TRAIT_CORRECTED_VISION))
 		on_uncorrect_vision()
 
@@ -19,7 +19,6 @@
 	if(!HAS_TRAIT(quirk_holder, TRAIT_CORRECTED_VISION))
 		on_correct_vision()
 	UnregisterSignal(quirk_holder, list(SIGNAL_ADDTRAIT(TRAIT_CORRECTED_VISION), SIGNAL_REMOVETRAIT(TRAIT_CORRECTED_VISION)))
-	quirk_holder.adjust_ability(ABILITY_PER, -1)
 
 /datum/quirk/nearsighted/proc/on_correct_vision()
 	SIGNAL_HANDLER

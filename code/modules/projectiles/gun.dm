@@ -275,6 +275,7 @@
 		. += span_notice("It has clips and hooks for easy carrying.")
 	if(gun_firemodes[firemode_index] == FIREMODE_AIMED)
 		. += span_notice("You can cancel a charged shot by pressing the <b>unique action</b> key. By default, this is <b>space</b>.")
+	. += span_notice("This weapon requires [1 + weapon_weight * 2] strength to use without penalty.")
 
 /obj/item/gun/examine_more(mob/user)
 	. = ..()
@@ -776,7 +777,21 @@
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
 	if(user.mind?.has_skill(/datum/skill/gunslinger))
 		recoil_bonus += gunslinger_recoil_bonus
-	recoil_bonus += clamp(1 + weapon_weight * 2 - user.get_ability(ABILITY_STR) / 2, -6, 6)
+	/*
+		Guns require a minimum strength or will suffer higher recoil
+		Light - STR 3
+		Medium - STR 5
+		Heavy - STR 7
+		Very Heavy - STR 9
+		Maximum deviation is +32 from wielding a Very Heavy weapon with 1 STR
+	*/
+	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
+	if(zoom_amt > DMR_ZOOM && HAS_TRAIT(user, TRAIT_AIMING) && user.mind?.has_skill(/datum/skill/marksman))
+		strength_mod -= 2
+	if(strength_mod > 0)
+		recoil_bonus += strength_mod
+	else if(strength_mod < 0)
+		recoil_bonus *= 1 - strength_mod / 10
 	recoil_bonus *= user.recoil_effect
 	return clamp(recoil_bonus, min_recoil, INFINITY)
 
@@ -787,17 +802,7 @@
 
 	final_spread += bonus_spread
 
-	// Guns require a minimum strength or will suffer accuracy
-	// Light - STR 3
-	// Medium - STR 5
-	// Heavy - STR 7
-	// Very Heavy - STR 9
-	// Maximum deviation is +32 from wielding a Very Heavy weapon with 1 STR
-	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
-	if(strength_mod > 0)
-		final_spread += rand(strength_mod, strength_mod * 4)
-
-	if(user.mind?.has_skill(/datum/skill/gunslinger))
+	if(gunslinger_spread_bonus != 0 && user.mind?.has_skill(/datum/skill/gunslinger))
 		randomized_bonus_spread += min(gunslinger_spread_bonus, rand(0, gunslinger_spread_bonus))
 
 	if(HAS_TRAIT(user, TRAIT_POOR_AIM))
@@ -810,8 +815,8 @@
 
 	final_spread += randomized_gun_spread + randomized_bonus_spread
 
-	// Between 0.6x and 1.4x spread based on perception
-	final_spread *= 1 - user.get_ability_modifier(ABILITY_PER) / 16
+	// Between 0.67x and 1.33x spread based on perception
+	final_spread *= 1 - user.get_ability_modifier(ABILITY_PER) / 12
 
 	//Clamp it down to avoid guns with negative spread to have worse recoil...
 	final_spread = clamp(final_spread, 0, INFINITY)
@@ -828,7 +833,7 @@
 	var/total_recoil = calculate_recoil(user, recoil_bonus)
 	if(total_recoil > user.get_ability(ABILITY_STR) * 2) // this is for wazei-marz specifically
 		user.visible_message(
-			span_warning("[user] falls over from the recoil!"),
+			span_warning("[user] is knocked over by the recoil!"),
 			span_userdanger("The force of the recoil sends you flying!"),
 		)
 		user.throw_at(get_step(user, turn(user.dir, 180)), 1, 4, user, FALSE)

@@ -902,7 +902,7 @@
 	if(!P.nodamage && on_hit_state != BULLET_ACT_BLOCK && !QDELETED(src)) //QDELETED literally just for the instagib rifle. Yeah.
 		var/attack_direction = get_dir(P.starting, src)
 		apply_damage(P.damage, P.damage_type, limb_to_hit, armor, sharpness = P.sharpness, attack_direction = attack_direction)
-		var/impact_intensity = (P.damage/8) * impact_effect
+		var/impact_intensity = (P.damage / (8 + get_ability_modifier(ABILITY_END))) * impact_effect // 0.5x to 1.5x impact based on strength
 		recoil_camera(src, clamp((P.damage-armor)/4,0.5,10), clamp((P.damage-armor)/4,0.5,10), impact_intensity, P.Angle)
 		apply_effects(P.stun, P.knockdown, P.unconscious, P.irradiate, P.slur, P.stutter, P.eyeblur, P.drowsy, armor, P.stamina, P.jitter, P.paralyze, P.immobilize)
 
