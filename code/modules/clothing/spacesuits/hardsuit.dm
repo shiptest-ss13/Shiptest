@@ -138,10 +138,10 @@
 /obj/item/clothing/suit/space/hardsuit/examine(mob/user)
 	. = ..()
 	if(!helmet && helmettype)
-		. += span_notice(" The helmet on [src] seems to be malfunctioning. It's light bulb needs to be replaced.")
+		. += span_notice("The helmet on [src] seems to be malfunctioning. Its light bulb needs to be replaced.")
 	if(jetpack)
 		. += span_notice("A jetpack is mounted and could be examined if you looked closely")
-		. += span_notice("You could remove the jetpack with a <b> crowbar</b>, or remove the cell with a <b>right click</b>")
+		. += span_notice("You could remove the jetpack with a <b>crowbar</b>, or remove the cell with a <b>right click</b>")
 
 /obj/item/clothing/suit/space/hardsuit/examine_more(mob/user)
 	. = ..()
