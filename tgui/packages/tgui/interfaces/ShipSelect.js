@@ -8,14 +8,15 @@ import {
   LabeledList,
   Collapsible,
   NoticeBox,
+  StyleableSection,
 } from '../components';
 import { Window } from '../layouts';
 import { createSearch, decodeHtmlEntities } from 'common/string';
 import { logger } from '../logging';
 
 const findShipByRef = (ship_list, ship_ref) => {
-  for (let i = 0; i < ship_list.length; i++) {
-    if (ship_list[i].ref === ship_ref) return ship_list[i];
+  for (const ship of Object.values(ship_list)) {
+    if (ship.ref === ship_ref) return ship;
   }
   return null;
 };
@@ -75,83 +76,83 @@ export const ShipSelect = (props, context) => {
           <Section
             title="Active Ship Selection"
             buttons={
-              <>
-                <Button
-                  content="Purchase Ship"
-                  tooltip={
-                    /* worth noting that disabled ship spawn doesn't cause the
+              <Button
+                content="Purchase Ship"
+                tooltip={
+                  /* worth noting that disabled ship spawn doesn't cause the
                   button to be disabled, as we want to let people look around */
-                    (data.purchaseBanned &&
-                      'You are banned from purchasing ships.') ||
-                    (!data.shipSpawnAllowed &&
-                      'No more ships may be spawned at this time.') ||
-                    (data.shipSpawning &&
-                      'A ship is currently spawning. Please wait.')
-                  }
-                  disabled={data.purchaseBanned}
-                  onClick={() => {
-                    setCurrentTab(3);
-                  }}
-                />
-                <Button
-                  content="?"
-                  tooltip={"Hover over a ship's name to see its faction."}
-                />
-              </>
+                  (data.purchaseBanned &&
+                    'You are banned from purchasing ships.') ||
+                  (!data.shipSpawnAllowed &&
+                    'No more ships may be spawned at this time.') ||
+                  (data.shipSpawning &&
+                    'A ship is currently spawning. Please wait.')
+                }
+                disabled={data.purchaseBanned}
+                onClick={() => {
+                  setCurrentTab(3);
+                }}
+              />
             }
           >
-            <Table>
-              <Table.Row header>
-                <Table.Cell collapsing>Join</Table.Cell>
-                <Table.Cell>Ship Name</Table.Cell>
-                <Table.Cell>Ship Class</Table.Cell>
-              </Table.Row>
-              {Object.values(ships).map((ship) => {
-                const shipName = decodeHtmlEntities(ship.name);
-                const shipFaction = ship.faction;
-                return (
-                  <Table.Row key={shipName}>
-                    <Table.Cell>
-                      <Button
-                        content={
-                          ship.joinMode === applyStates.apply ? 'Apply' : 'Join'
-                        }
-                        color={
-                          ship.joinMode === applyStates.apply
-                            ? 'average'
-                            : 'good'
-                        }
-                        onClick={() => {
-                          setSelectedShipRef(ship.ref);
-                          setSelectedShipName(ship.name);
-                          setCurrentTab(2);
-                          const newTab = {
-                            name: 'Job Select',
-                            tab: 2,
-                          };
-                          // check if the tab already exists
-                          const tabExists = shownTabs.some(
-                            (tab) =>
-                              tab.name === newTab.name && tab.tab === newTab.tab
-                          );
-                          if (tabExists) {
-                            return;
-                          }
-                          setShownTabs((tabs) => {
-                            logger.log(tabs);
-                            const newTabs = [...tabs];
-                            newTabs.splice(1, 0, newTab);
-                            return newTabs;
-                          });
-                        }}
-                      />
-                    </Table.Cell>
-                    <Table.Cell title={shipFaction}>{shipName}</Table.Cell>
-                    <Table.Cell>{ship.class}</Table.Cell>
+            {groupByFaction(Object.values(ships)).map((factionGroup) => (
+              <FactionSection key={factionGroup.name} group={factionGroup}>
+                <Table>
+                  <Table.Row header>
+                    <Table.Cell collapsing>Join</Table.Cell>
+                    <Table.Cell>Ship Name</Table.Cell>
+                    <Table.Cell>Ship Class</Table.Cell>
                   </Table.Row>
-                );
-              })}
-            </Table>
+                  {factionGroup.members.map((ship) => {
+                    const shipName = decodeHtmlEntities(ship.name);
+                    return (
+                      <Table.Row key={ship.ref}>
+                        <Table.Cell>
+                          <Button
+                            content={
+                              ship.joinMode === applyStates.apply
+                                ? 'Apply'
+                                : 'Join'
+                            }
+                            color={
+                              ship.joinMode === applyStates.apply
+                                ? 'average'
+                                : 'good'
+                            }
+                            onClick={() => {
+                              setSelectedShipRef(ship.ref);
+                              setSelectedShipName(ship.name);
+                              setCurrentTab(2);
+                              const newTab = {
+                                name: 'Job Select',
+                                tab: 2,
+                              };
+                              // check if the tab already exists
+                              const tabExists = shownTabs.some(
+                                (tab) =>
+                                  tab.name === newTab.name &&
+                                  tab.tab === newTab.tab
+                              );
+                              if (tabExists) {
+                                return;
+                              }
+                              setShownTabs((tabs) => {
+                                logger.log(tabs);
+                                const newTabs = [...tabs];
+                                newTabs.splice(1, 0, newTab);
+                                return newTabs;
+                              });
+                            }}
+                          />
+                        </Table.Cell>
+                        <Table.Cell>{shipName}</Table.Cell>
+                        <Table.Cell>{ship.class}</Table.Cell>
+                      </Table.Row>
+                    );
+                  })}
+                </Table>
+              </FactionSection>
+            ))}
           </Section>
         )}
         {currentTab === 2 && !selectedShip && (
@@ -276,85 +277,132 @@ export const ShipSelect = (props, context) => {
               </>
             }
           >
-            {templates.filter(searchFor(searchText)).map((template) => (
-              <Collapsible
-                title={template.name}
-                key={template.name}
-                color={
-                  (!data.shipSpawnAllowed && 'average') ||
-                  ((template.curNum >= template.limit ||
-                    (!data.autoMeet && data.playMin < template.minTime)) &&
-                    'grey') ||
-                  'default'
-                }
-                buttons={
-                  <Button
-                    content="Buy"
-                    tooltip={
-                      (!data.shipSpawnAllowed &&
-                        'No more ships may be spawned at this time.') ||
-                      (template.curNum >= template.limit &&
-                        'There are too many ships of this type.') ||
-                      (!data.autoMeet &&
-                        data.playMin < template.minTime &&
-                        'You do not have enough playtime to buy this ship.') ||
-                      (data.shipSpawning &&
-                        'A ship is currently spawning. Please wait.')
-                    }
-                    disabled={
-                      !data.shipSpawnAllowed ||
-                      data.shipSpawning ||
-                      template.curNum >= template.limit ||
-                      (!data.autoMeet && data.playMin < template.minTime)
-                    }
-                    onClick={() => {
-                      act('buy', {
-                        name: template.name,
-                      });
-                    }}
-                  />
-                }
-              >
-                <LabeledList>
-                  <LabeledList.Item label="Description">
-                    {template.desc || 'No Description'}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Ship Faction">
-                    {template.faction}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Ship Tags">
-                    {(template.tags && template.tags.join(', ')) ||
-                      'No Tags Set'}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Std. Crew">
-                    {template.crewCount}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Max #">
-                    {template.limit}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Min. Playtime">
-                    {formatShipTime(
-                      template.minTime,
-                      data.playMin,
-                      data.autoMeet
-                    )}
-                  </LabeledList.Item>
-                  <LabeledList.Item label="Wiki Link">
-                    <a
-                      href={'https://shiptest.net/wiki/' + template.name}
-                      target="_blank"
-                      rel="noreferrer"
+            {groupByFaction(templates.filter(searchFor(searchText))).map(
+              (factionGroup) => (
+                <FactionSection key={factionGroup.name} group={factionGroup}>
+                  {factionGroup.members.map((template) => (
+                    <Collapsible
+                      title={template.name}
+                      key={template.name}
+                      color={
+                        (!data.shipSpawnAllowed && 'average') ||
+                        ((template.curNum >= template.limit ||
+                          (!data.autoMeet &&
+                            data.playMin < template.minTime)) &&
+                          'grey') ||
+                        'default'
+                      }
+                      buttons={
+                        <Button
+                          content="Buy"
+                          tooltip={
+                            (!data.shipSpawnAllowed &&
+                              'No more ships may be spawned at this time.') ||
+                            (template.curNum >= template.limit &&
+                              'There are too many ships of this type.') ||
+                            (!data.autoMeet &&
+                              data.playMin < template.minTime &&
+                              'You do not have enough playtime to buy this ship.') ||
+                            (data.shipSpawning &&
+                              'A ship is currently spawning. Please wait.')
+                          }
+                          disabled={
+                            !data.shipSpawnAllowed ||
+                            data.shipSpawning ||
+                            template.curNum >= template.limit ||
+                            (!data.autoMeet && data.playMin < template.minTime)
+                          }
+                          onClick={() => {
+                            act('buy', {
+                              name: template.name,
+                            });
+                          }}
+                        />
+                      }
                     >
-                      Here
-                    </a>
-                  </LabeledList.Item>
-                </LabeledList>
-              </Collapsible>
-            ))}
+                      <LabeledList>
+                        <LabeledList.Item label="Description">
+                          {template.desc || 'No Description'}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Ship Faction">
+                          {template.faction}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Ship Tags">
+                          {(template.tags && template.tags.join(', ')) ||
+                            'No Tags Set'}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Std. Crew">
+                          {template.crewCount}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Max #">
+                          {template.limit}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Min. Playtime">
+                          {formatShipTime(
+                            template.minTime,
+                            data.playMin,
+                            data.autoMeet
+                          )}
+                        </LabeledList.Item>
+                        <LabeledList.Item label="Wiki Link">
+                          <a
+                            href={'https://shiptest.net/wiki/' + template.name}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Here
+                          </a>
+                        </LabeledList.Item>
+                      </LabeledList>
+                    </Collapsible>
+                  ))}
+                </FactionSection>
+              )
+            )}
           </Section>
         )}
       </Window.Content>
     </Window>
+  );
+};
+
+/** Groups ships or templates by faction alphabetically */
+const groupByFaction = (shipList) => {
+  const groups = {};
+  for (const ship of shipList) {
+    if (!groups[ship.faction]) {
+      groups[ship.faction] = {
+        name: ship.faction,
+        color: ship.factionColor,
+        members: [],
+      };
+    }
+    groups[ship.faction].members.push(ship);
+  }
+
+  const groupList = Object.values(groups);
+  for (const group of groupList) {
+    group.members.sort((first, second) =>
+      decodeHtmlEntities(first.name).localeCompare(
+        decodeHtmlEntities(second.name)
+      )
+    );
+  }
+  return groupList.sort((first, second) =>
+    first.name.localeCompare(second.name)
+  );
+};
+
+const FactionSection = (props) => {
+  const { group, children } = props;
+  return (
+    <StyleableSection
+      titleStyle={{ 'border-color': group.color }}
+      textStyle={{ color: group.color }}
+      title={`${group.name} (${group.members.length})`}
+    >
+      {children}
+    </StyleableSection>
   );
 };
 
