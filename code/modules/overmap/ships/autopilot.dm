@@ -7,7 +7,6 @@
 // tile costs
 #define AUTOPILOT_SOFT_HAZARD_COST 4
 #define AUTOPILOT_FIELD_COST 1
-#define AUTOPILOT_BLIND_GAP_COST 4
 #define AUTOPILOT_TILE_BLOCKED -1 // route cost for blocked tile. DON'T CHANGE
 
 #define AUTOPILOT_SPEED_TO_VELOCITY(speed) ((speed) / (60 SECONDS))
@@ -413,9 +412,9 @@
 				var/tile_cost = extra_cost[next_index]
 				if(tile_cost == AUTOPILOT_TILE_BLOCKED || closed[next_index])
 					continue
-				var/new_cost = best_cost[tile_index] + 1 + (tile_cost || 0)
 				if(autopilot_blind_gap(tile_x, tile_y, offset_x, offset_y, opaque_tiles, map_size))
-					new_cost += AUTOPILOT_BLIND_GAP_COST
+					continue
+				var/new_cost = best_cost[tile_index] + 1 + (tile_cost || 0)
 				if(!isnull(best_cost[next_index]) && best_cost[next_index] <= new_cost)
 					continue
 				best_cost[next_index] = new_cost
@@ -442,7 +441,7 @@
 	while(from_step < length(path))
 		var/to_step = from_step + 1
 		for(var/candidate = length(path), candidate > from_step + 1, candidate--)
-			if(autopilot_trajectory_clear(path[from_step], path[candidate], extra_cost, path_tiles, came_from, opaque_tiles, map_size))
+			if(autopilot_trajectory_clear(path[from_step], path[candidate], extra_cost, path_tiles, opaque_tiles, map_size))
 				to_step = candidate
 				break
 		var/from_x = AUTOPILOT_INDEX_X(path[from_step], map_size)
@@ -473,7 +472,7 @@
 	return TRUE
 
 // whether a shortcut between two path tiles avoids hazards the A* path avoided
-/datum/overmap/ship/proc/autopilot_trajectory_clear(from_index, to_index, list/extra_cost, list/path_tiles, list/came_from, list/opaque_tiles, map_size)
+/datum/overmap/ship/proc/autopilot_trajectory_clear(from_index, to_index, list/extra_cost, list/path_tiles, list/opaque_tiles, map_size)
 	var/walk_x = AUTOPILOT_INDEX_X(from_index, map_size)
 	var/walk_y = AUTOPILOT_INDEX_Y(from_index, map_size)
 	var/to_x = AUTOPILOT_INDEX_X(to_index, map_size)
@@ -481,17 +480,14 @@
 	while(walk_x != to_x || walk_y != to_y)
 		var/step_x = SIGN(to_x - walk_x)
 		var/step_y = SIGN(to_y - walk_y)
-		var/previous_index = AUTOPILOT_TILE_INDEX(walk_x, walk_y, map_size)
 		var/tile_index = AUTOPILOT_TILE_INDEX(walk_x + step_x, walk_y + step_y, map_size)
 		var/tile_cost = extra_cost[tile_index]
 		if(tile_cost == AUTOPILOT_TILE_BLOCKED)
 			return FALSE
 		if(tile_cost && !path_tiles[tile_index])
 			return FALSE
-		// only through a blind gap the A* path itself took
 		if(autopilot_blind_gap(walk_x, walk_y, step_x, step_y, opaque_tiles, map_size))
-			if(!path_tiles[tile_index] || came_from[tile_index] != previous_index)
-				return FALSE
+			return FALSE
 		walk_x += step_x
 		walk_y += step_y
 	return TRUE
@@ -537,7 +533,6 @@
 
 #undef AUTOPILOT_SOFT_HAZARD_COST
 #undef AUTOPILOT_FIELD_COST
-#undef AUTOPILOT_BLIND_GAP_COST
 #undef AUTOPILOT_TILE_BLOCKED
 
 #undef AUTOPILOT_SPEED_TO_VELOCITY
