@@ -332,3 +332,47 @@
 	name = "maroon jean shorts"
 	icon_state = "jortsmaroon"
 	current_skin = "maroon jean shorts"
+
+/obj/item/clothing/under/shorts/minishorts
+	name = "mini shorts"
+	desc = "Extremely short shorts. Dont expect to feel any warmth in this."
+	icon_state = "mshorts"
+	supports_variations = DIGITIGRADE_VARIATION
+	unique_reskin = list("denim mini shorts" = "mshorts",
+						"brown mini shorts" = "mshortsbrown",
+						"khaki mini shorts" = "mshortskhaki",
+						"black mini shorts" = "mshortsblack",
+						"grey mini shorts" = "mshortsgrey",
+						"jean mini shorts" = "mshortsjean",
+						"maroon mini shorts" = "mshortsmaroon",
+						)
+
+/obj/item/clothing/under/shorts/minishorts/brown
+	name = "brown mini shorts"
+	icon_state = "mshortsbrown"
+	current_skin = "brown mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/khaki
+	name = "khaki mini shorts"
+	icon_state = "mshortskhaki"
+	current_skin = "khaki mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/black
+	name = "black mini shorts"
+	icon_state = "mshortsblack"
+	current_skin = "black mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/grey
+	name = "grey mini shorts"
+	icon_state = "mshortsgrey"
+	current_skin = "grey mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/denim
+	name = "denim mini shorts"
+	icon_state = "mshortsjean"
+	current_skin = "jean mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/maroon
+	name = "maroon jean shorts"
+	icon_state = "mshortsmaroon"
+	current_skin = "maroon mini shorts"
