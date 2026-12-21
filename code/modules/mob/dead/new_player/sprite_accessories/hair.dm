@@ -22,6 +22,10 @@
 	name = "Balding Hair"
 	icon_state = "hair_balding"
 
+/datum/sprite_accessory/hair/receding
+	name = "Balding Hair (Receding)"
+	icon_state = "hair_receding"
+
 /datum/sprite_accessory/hair/bedhead
 	name = "Bedhead"
 	icon_state = "hair_bedhead"
