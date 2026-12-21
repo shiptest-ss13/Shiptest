@@ -3347,18 +3347,15 @@
 	pixel_x = -6;
 	pixel_y = 8
 	},
-/obj/structure/closet/secure_closet/armory1{
-	anchored = 1;
-	populate = 0;
-	name = "armor locker";
-	req_access = list(1)
-	},
 /obj/item/shield/tele{
 	pixel_y = 7;
 	pixel_x = 1
 	},
 /obj/structure/sign/poster/rilena/random{
 	pixel_x = 32
+	},
+/obj/structure/closet/secure_closet/armory{
+	name = "armory armor locker"
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
@@ -3955,12 +3952,6 @@
 	pixel_x = -7;
 	pixel_y = -3
 	},
-/obj/structure/closet/secure_closet/armory1{
-	anchored = 1;
-	populate = 0;
-	name = "gear locker";
-	req_access = list(1)
-	},
 /obj/item/clothing/mask/gas/vigilitas{
 	pixel_x = 5;
 	pixel_y = -6
@@ -3978,6 +3969,7 @@
 /obj/item/clothing/gloves/combat,
 /obj/item/clothing/gloves/combat,
 /obj/machinery/light/small/directional/north,
+/obj/structure/closet/secure_closet/armory,
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
 "wP" = (
@@ -4918,11 +4910,6 @@
 /area/ship/bridge)
 "Cg" = (
 /obj/effect/turf_decal/corner/transparent/blue/full,
-/obj/structure/closet/secure_closet/medical1{
-	populate = 0;
-	anchored = 1;
-	name = "paramedic gear closet"
-	},
 /obj/effect/turf_decal/trimline/transparent/white/filled/line{
 	dir = 6
 	},
@@ -4991,6 +4978,7 @@
 	pixel_x = 5;
 	pixel_y = 9
 	},
+/obj/structure/closet/secure_closet/medical,
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/medical)
 "Ci" = (
@@ -6977,12 +6965,6 @@
 "Pa" = (
 /obj/effect/turf_decal/corner/opaque/vired/full,
 /obj/effect/turf_decal/industrial/outline,
-/obj/structure/closet/secure_closet/armory1{
-	anchored = 1;
-	populate = 0;
-	name = "equipment locker";
-	req_access = list(1)
-	},
 /obj/item/melee/knife/survival{
 	pixel_x = -5;
 	pixel_y = 5
@@ -7036,6 +7018,9 @@
 	pixel_y = 2
 	},
 /obj/item/radio/intercom/directional/west,
+/obj/structure/closet/secure_closet/armory{
+	name = "armory equipment locker"
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
 "Pc" = (
