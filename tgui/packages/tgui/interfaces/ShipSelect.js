@@ -1,5 +1,6 @@
 import { useBackend, useLocalState } from '../backend';
 import {
+  Box,
   Button,
   Input,
   Section,
@@ -11,6 +12,7 @@ import {
   StyleableSection,
 } from '../components';
 import { Window } from '../layouts';
+import { getReadableTextColor } from 'common/contrast';
 import { createSearch, decodeHtmlEntities } from 'common/string';
 import { logger } from '../logging';
 
@@ -279,7 +281,11 @@ export const ShipSelect = (props, context) => {
           >
             {groupByFaction(templates.filter(searchFor(searchText))).map(
               (factionGroup) => (
-                <FactionSection key={factionGroup.name} group={factionGroup}>
+                <FactionDropdown
+                  key={`${factionGroup.name}-${!!searchText}`}
+                  open={!!searchText}
+                  group={factionGroup}
+                >
                   {factionGroup.members.map((template) => (
                     <Collapsible
                       title={template.name}
@@ -356,7 +362,7 @@ export const ShipSelect = (props, context) => {
                       </LabeledList>
                     </Collapsible>
                   ))}
-                </FactionSection>
+                </FactionDropdown>
               )
             )}
           </Section>
@@ -403,6 +409,20 @@ const FactionSection = (props) => {
     >
       {children}
     </StyleableSection>
+  );
+};
+
+const FactionDropdown = (props) => {
+  const { group, open, children } = props;
+  return (
+    <Collapsible
+      open={open}
+      title={`${group.name} (${group.members.length})`}
+      backgroundColor={group.color}
+      textColor={group.color && getReadableTextColor(group.color)}
+    >
+      <Box ml={2}>{children}</Box>
+    </Collapsible>
   );
 };
 
