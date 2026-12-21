@@ -41,3 +41,6 @@
 	if(ai_too_dark_to_see(controller.pawn, downed, their_turf, distance, AI_DEFAULT_VISION_RANGE))
 		return FALSE
 	return downed in hearers(distance, destination)
+
+/datum/idle_behavior/idle_random_walk/dog
+	walk_chance = 5
