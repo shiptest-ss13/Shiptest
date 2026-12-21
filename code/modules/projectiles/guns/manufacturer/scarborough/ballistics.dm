@@ -253,6 +253,47 @@ EMPTY_GUN_HELPER(revolver/viper)
 	safety_wording = "safety"
 	manufacturer = MANUFACTURER_SCARBOROUGH
 
+/obj/item/gun/ballistic/revolver/tsuchinoko/brazil
+	name = "BFR Dragon"
+	desc = "A Big-Fucking-Revolver, nicknamed The Dragon. Your hand trembles at the mere thought of what might happen if you shoot this. Why would you? Dont."
+	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
+	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
+	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
+	mob_overlay_icon = 'icons/obj/guns/manufacturer/scarborough/onmob.dmi'
+
+	icon_state = "dragon"
+	item_state = "dragon"
+	spread = 5
+	spread_unwielded = 10
+	recoil = 6
+	recoil_unwielded = 12
+	wield_slowdown = HEAVY_REVOLVER_SLOWDOWN
+	fire_delay = 0.4 SECONDS
+	gate_offset = 2
+	default_ammo_type = /obj/item/ammo_box/magazine/internal/cylinder/rev50
+	allowed_ammo_types = list(
+		/obj/item/ammo_box/magazine/internal/cylinder/rev50,
+	)
+	fire_sound = 'sound/weapons/gun/sniper/shot.ogg'
+	rack_sound = 'sound/weapons/gun/revolver/viper_prime.ogg'
+	load_sound = 'sound/weapons/gun/revolver/load_bullet.ogg'
+	eject_sound = 'sound/weapons/gun/revolver/empty.ogg'
+	semi_auto = TRUE //double action
+	safety_wording = "safety"
+	manufacturer = MANUFACTURER_SCARBOROUGH
+
+/obj/item/gun/ballistic/revolver/tsuchinoko/brazil/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
+	if(prob(0 + (magazine.ammo_count() * 10)))
+		if(prob(10))
+			to_chat(user, "<span class='userdanger'>Something isn't right. \the [src] doesn't fire for a brief moment. Then-"
+			)
+
+			message_admins("A [src] misfired and exploded at [ADMIN_VERBOSEJMP(src)], which was fired by [user].") //logging
+			log_admin("A [src] misfired and exploded at [ADMIN_VERBOSEJMP(src)], which was fired by [user].")
+			user.take_bodypart_damage(0,50)
+			explosion(src, 0, 1, 3, 5, TRUE, TRUE)
+	..()
+
 /obj/item/gun/ballistic/automatic/pistol/rattlesnake
 	name = "MP-84 \"Rattlesnake\""
 	desc = "A machine pistol, once used by Syndicate infiltrators and special forces during the ICW. Still used by specialists in former Syndicate factions. Chambered in 9mm."
