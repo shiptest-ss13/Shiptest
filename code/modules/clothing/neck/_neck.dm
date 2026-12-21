@@ -479,7 +479,7 @@
 
 /obj/item/clothing/neck/poncho/darkgreen
 	name = "dark green poncho"
-	icon_state = "ponchowhite"
+	icon_state = "ponchodarkgreen"
 	current_skin = "dark green poncho"
 
 /obj/item/clothing/neck/poncho/teal

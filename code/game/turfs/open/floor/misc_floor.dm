@@ -145,6 +145,17 @@
 	desc = "A tile in a pure white color."
 	icon_state = "pure_white"
 
+/turf/open/floor/high_contrast
+	name = "high contrast floor"
+	desc = "A tile with a grey checkerboard pattern."
+	icon_state = "high_contrast_default"
+
+/turf/open/floor/high_contrast/lit
+	light_range = 2
+	light_power = 1
+	light_color = COLOR_VERY_LIGHT_GRAY
+	baseturfs = /turf/open/floor/high_contrast/lit
+
 /turf/open/floor/black
 	name = "black floor"
 	icon_state = "black"

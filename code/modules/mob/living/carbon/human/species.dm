@@ -1413,7 +1413,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
  * - times_fired: The number of times SSmobs has fired
  */
 /datum/species/proc/handle_mutations_and_radiation(mob/living/carbon/human/source, seconds_per_tick, times_fired)
-	if(HAS_TRAIT(source, TRAIT_RADIMMUNE))
+	if(HAS_TRAIT(source, TRAIT_RADIMMUNE) || (source.mob_biotypes & MOB_ROBOTIC))
 		source.radiation = 0
 		return TRUE
 
@@ -1429,12 +1429,6 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		source.vomit(10, TRUE)
 
 	/*
-	if(radiation > RAD_MOB_MUTATE && SPT_PROB(RAD_MOB_MUTATE_PROB, seconds_per_tick))
-		to_chat(source, "<span class='danger'>You mutate!</span>")
-		source.easy_randmut(NEGATIVE + MINOR_NEGATIVE)
-		source.emote("gasp")
-		source.domutcheck()
-
 	if(radiation > RAD_MOB_HAIRLOSS && SPT_PROB(RAD_MOB_HAIRLOSS_PROB, seconds_per_tick))
 		if(!(source.hairstyle == "Bald") && (HAIR in species_traits))
 			to_chat(source, "<span class='danger'>Your hair starts to fall out in clumps...</span>")
@@ -1633,10 +1627,10 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(!affecting) //Something went wrong. Maybe the limb is missing?
 		affecting = H.get_first_available_bodypart()
 
-	hit_area = affecting.name
+	hit_area = affecting.plaintext_zone
 	var/def_zone = affecting.body_zone
 
-	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, FALSE, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"))
+	var/armor_block = H.run_armor_check(affecting, "melee", I.armour_penetration, span_notice("Your armor has protected your [hit_area]!"), span_warning("Your armor has softened a hit to your [hit_area]!"), span_warning("Your armor was penetrated on your [hit_area]!"))
 	armor_block = min(90,armor_block) //cap damage reduction at 90%
 	var/Iwound_bonus = I.wound_bonus
 
@@ -2018,13 +2012,16 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(target_human.coretemperature < bodytemp_cold_damage_limit && !HAS_TRAIT(target_human, TRAIT_RESISTCOLD))
 		switch(target_human.coretemperature)
 			if(201 to HUMAN_BODYTEMP_COLD_DAMAGE_LIMIT)
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_1 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 100)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_1 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 1)
 			if(120 to 200)
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_2 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 200)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_2 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 2)
 			else
-				target_human.apply_damage(COLD_DAMAGE_LEVEL_3 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
+				if(target_human.get_damage_amount(BURN) < 300)
+					target_human.apply_damage(COLD_DAMAGE_LEVEL_3 * coldmod * seconds_per_tick * target_human.physiology.cold_mod, BURN)
 				target_human.throw_alert("tempdamage", /atom/movable/screen/alert/shiver, 3)
 
 /**

@@ -197,11 +197,12 @@
 	if(!current_overmap)
 		current_overmap = SSovermap.tracked_star_systems[1]
 		CRASH("Overmap datum [src] tried to move() with no valid overmap! What?? Moving to the default sector of SSovermap as a failsafe!")
-	//no overmap looping hack
-	if(new_x > current_overmap.size || new_x == 0) // I don't know how to do this better atm
-		return
-	if(new_y > current_overmap.size || new_y == 0)
-		return
+	new_x %= current_overmap.size
+	new_y %= current_overmap.size
+	if(new_x == 0) // I don't know how to do this better atm
+		new_x = current_overmap.size
+	if(new_y == 0)
+		new_y = current_overmap.size
 	try
 		current_overmap.overmap_container[x][y] -= src
 	catch(var/exception/error)
@@ -301,6 +302,18 @@
 /datum/overmap/proc/get_jump_to_turf()
 	RETURN_TYPE(/turf)
 	return
+
+/**
+ * Returns a list of all ships docked to this datum that have been spawned by or had their helm interacted with by a player.
+ */
+/datum/overmap/proc/get_docked_player_ships()
+	var/docked_player_ships = list()
+
+	for(var/datum/overmap/ship/controlled/ship in contents)
+		if(ship.is_player_ship)
+			docked_player_ships += ship
+
+	return docked_player_ships
 
 /**
  * Shows the interaction menu
@@ -747,6 +760,7 @@
 	. = ..()
 	VV_DROPDOWN_OPTION("", "---------")
 	VV_DROPDOWN_OPTION(VV_HK_VV_PARENT, "View Variables Of Parent Datum")
+	VV_DROPDOWN_OPTION(VV_HK_UPDATE_PLANET_LIGHT, "Update planet lighting")
 	VV_DROPDOWN_OPTION(VV_HK_UNFSCK_OBJECT, "Unfsck this overmap object | PANIC BUTTON")
 
 /datum/overmap/vv_do_topic(list/href_list)
@@ -763,6 +777,10 @@
 			to_chat(usr, span_bolddanger("fsck() returned nothing, something went very wrong."))
 		catch
 			to_chat(usr, span_bolddanger("fsck() Runtimed. This is very bad check runtimes now."))
+	if(href_list[VV_HK_UPDATE_PLANET_LIGHT])
+		if(!check_rights(R_VAREDIT))
+			return
+		update_planet_lighting_gui()
 
 /datum/overmap/proc/admin_load()
 	return

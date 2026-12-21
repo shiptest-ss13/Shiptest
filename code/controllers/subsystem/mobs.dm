@@ -41,12 +41,17 @@ SUBSYSTEM_DEF(mobs)
 			if(!living_mob.client && !living_mob.mind) //dont throttle player bodies
 				if(!length(LAZYACCESS(players_by_virtual_z, "[living_mob.virtual_z()]")))
 					continue // no one in the z level, dont bother
+				var/life_interval = 0
 				if(living_mob.stat == DEAD && iscarbon(living_mob) && !living_mob.on_fire)
+					life_interval = CORPSE_LIFE_INTERVAL
+				else if(living_mob.life_can_slow_down())
+					life_interval = DORMANT_LIFE_INTERVAL
+				if(life_interval)
 					var/since_last_life = world.time - living_mob.last_life_time
-					if(since_last_life < CORPSE_LIFE_INTERVAL)
+					if(since_last_life < life_interval)
 						continue
 					living_mob.last_life_time = world.time
-					living_mob.Life(min(since_last_life, CORPSE_LIFE_INTERVAL * 2) / (1 SECONDS), times_fired)
+					living_mob.Life(min(since_last_life, life_interval * 2) / (1 SECONDS), times_fired)
 					if (MC_TICK_CHECK)
 						return
 					continue

@@ -31,7 +31,8 @@
 
 /obj/machinery/bluespace_drive/Destroy()
 	if(current_ship)
-		LAZYREMOVE(current_ship.ship_modules, src)
+		if(current_ship.ship_modules[SHIPMODULE_BSDRIVE] == src)
+			current_ship.ship_modules -= SHIPMODULE_BSDRIVE
 		current_ship = null
 	return ..()
 

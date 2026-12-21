@@ -164,8 +164,21 @@
 #define TURRET_FLAG_SHOOT_NONFACTION (1<<5)
 /// Will only shoot at things that ARE in the turret's set faction
 #define TURRET_FLAG_SHOOT_SPECIFIC_FACTION (1<<6)
+/// Will destroy walls in the way of the target
+#define TURRET_FLAG_SHOOT_WALLS (1<<7)
 /// Will totally ignore targets' factions - the same as not setting the above two flags
 //#define TURRET_FLAG_SHOOT_ALLFACTION (1<<8)
 
 #define TURRET_FLAG_DEFAULT TURRET_FLAG_SHOOT_DANGEROUS_ONLY|TURRET_FLAG_SHOOT_RETALIATE|TURRET_FLAG_SHOOT_FAUNA|TURRET_FLAG_SHOOT_NONFACTION
-#define TURRET_FLAG_HOSTILE TURRET_FLAG_SHOOT_ALLMOBS|TURRET_FLAG_SHOOT_RETALIATE|TURRET_FLAG_SHOOT_NONFACTION
+#define TURRET_FLAG_HOSTILE TURRET_FLAG_SHOOT_ALLMOBS|TURRET_FLAG_SHOOT_RETALIATE|TURRET_FLAG_SHOOT_NONFACTION|TURRET_FLAG_SHOOT_WALLS
+
+//Autodoc heal flags
+#define DO_BRUTE (1<<0)
+#define DO_BURN (1<<1)
+#define DO_TOX (1<<2)
+#define DO_CLONE (1<<3)
+#define DO_ORGANS (1<<4)
+#define DO_WOUNDS (1<<5)
+#define DO_REPLACE (1<<6)
+#define DO_REVIVE (1<<7)
+#define DO_OXY (1<<8)
