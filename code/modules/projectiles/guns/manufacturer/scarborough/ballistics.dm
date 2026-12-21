@@ -255,7 +255,7 @@ EMPTY_GUN_HELPER(revolver/viper)
 
 /obj/item/gun/ballistic/revolver/tsuchinoko/brazil
 	name = "BFR Dragon"
-	desc = "A Big-Fucking-Revolver, nicknamed The Dragon. Your hand trembles at the mere thought of what might happen if you shoot this. Why would you? Dont."
+	desc = "A Big-Fucking-Revolver chambered in .50 BMG, nicknamed The Dragon. Your hand trembles at the mere thought of what might happen if you shoot this. Why would you? Dont."
 
 	icon_state = "dragon"
 	item_state = "dragon"
