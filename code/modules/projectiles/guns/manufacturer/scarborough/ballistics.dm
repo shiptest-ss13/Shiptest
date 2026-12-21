@@ -256,10 +256,6 @@ EMPTY_GUN_HELPER(revolver/viper)
 /obj/item/gun/ballistic/revolver/tsuchinoko/brazil
 	name = "BFR Dragon"
 	desc = "A Big-Fucking-Revolver, nicknamed The Dragon. Your hand trembles at the mere thought of what might happen if you shoot this. Why would you? Dont."
-	icon = 'icons/obj/guns/manufacturer/scarborough/48x32.dmi'
-	lefthand_file = 'icons/obj/guns/manufacturer/scarborough/lefthand.dmi'
-	righthand_file = 'icons/obj/guns/manufacturer/scarborough/righthand.dmi'
-	mob_overlay_icon = 'icons/obj/guns/manufacturer/scarborough/onmob.dmi'
 
 	icon_state = "dragon"
 	item_state = "dragon"
@@ -275,12 +271,6 @@ EMPTY_GUN_HELPER(revolver/viper)
 		/obj/item/ammo_box/magazine/internal/cylinder/rev50,
 	)
 	fire_sound = 'sound/weapons/gun/sniper/shot.ogg'
-	rack_sound = 'sound/weapons/gun/revolver/viper_prime.ogg'
-	load_sound = 'sound/weapons/gun/revolver/load_bullet.ogg'
-	eject_sound = 'sound/weapons/gun/revolver/empty.ogg'
-	semi_auto = TRUE //double action
-	safety_wording = "safety"
-	manufacturer = MANUFACTURER_SCARBOROUGH
 
 /obj/item/gun/ballistic/revolver/tsuchinoko/brazil/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	if(prob(5 + (magazine.ammo_count() * 10)))
