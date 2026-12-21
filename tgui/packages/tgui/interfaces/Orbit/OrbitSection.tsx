@@ -1,5 +1,6 @@
 import { Collapsible, Flex, Tooltip } from '../../components';
-import { getReadableTextColor, isNameOrFullNameOrJobMatch } from './helpers';
+import { getReadableTextColor } from 'common/contrast';
+import { isNameOrFullNameOrJobMatch } from './helpers';
 import { OrbitItem } from './OrbitItem';
 import { OrbitTooltip } from './OrbitTooltip';
 import { Observable } from './types';
