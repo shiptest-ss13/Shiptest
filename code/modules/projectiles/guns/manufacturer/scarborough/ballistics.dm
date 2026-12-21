@@ -283,7 +283,7 @@ EMPTY_GUN_HELPER(revolver/viper)
 	manufacturer = MANUFACTURER_SCARBOROUGH
 
 /obj/item/gun/ballistic/revolver/tsuchinoko/brazil/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
-	if(prob(0 + (magazine.ammo_count() * 10)))
+	if(prob(5 + (magazine.ammo_count() * 10)))
 		if(prob(10))
 			to_chat(user, "<span class='userdanger'>Something isn't right. \the [src] doesn't fire for a brief moment. Then-"
 			)
