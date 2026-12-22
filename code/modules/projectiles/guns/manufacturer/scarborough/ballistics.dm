@@ -213,7 +213,8 @@ EMPTY_GUN_HELPER(revolver/viper)
 		"Intranet Defender" = "viper23_rilena",
 		"Cheap Deal" = "viper23_trash",
 		"Merc's Best Friend" = "viper23_larp",
-		"Rancher" = "viper23_cowboy"
+		"Rancher" = "viper23_cowboy",
+		"Viper" = "viper23"
 		)
 	unique_reskin_flags = UNIQUE_RESKIN_CHANGES_INHAND | UNIQUE_RESKIN_CHANGES_NAME //pickle
 
