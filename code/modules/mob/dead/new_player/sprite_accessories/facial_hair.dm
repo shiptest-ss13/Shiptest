@@ -2,7 +2,7 @@
 
 /datum/sprite_accessory/facial_hair
 	icon = 'icons/mob/human_face.dmi'
-	gender = MALE
+	feature_id = list(FEATURE_FACIAL_HAIRSTYLE)
 
 /datum/sprite_accessory/facial_hair/abe
 	name = "Beard (Abraham Lincoln)"
@@ -147,5 +147,3 @@
 /datum/sprite_accessory/facial_hair/shaved
 	name = "Shaved"
 	icon_state = null
-	gender = NEUTER
-

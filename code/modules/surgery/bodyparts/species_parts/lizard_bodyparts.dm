@@ -72,13 +72,13 @@
 		return
 	if(owner)
 		if(!spines)
-			spines = owner.dna.features["spines"] || "None"
-			owner.dna.species.mutant_bodyparts |= "spines"
+			spines = owner.dna.features[FEATURE_SPINES] || "None"
+			owner.dna.species.mutant_bodyparts |= FEATURE_SPINES
 		else
-			owner.dna.features["spines"] = spines
+			owner.dna.features[FEATURE_SPINES] = spines
 	else if(.)
 		var/mob/living/carbon/old_owner = .
-		old_owner.dna.species.mutant_bodyparts -= "spines"
+		old_owner.dna.species.mutant_bodyparts -= FEATURE_SPINES
 
 /obj/item/bodypart/tail/lizard/set_wag(new_state)
 	if(!..())

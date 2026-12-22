@@ -985,6 +985,7 @@
 	VV_DROPDOWN_OPTION(VV_HK_MAKE_ALIEN, "Make Alien")
 	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
 	VV_DROPDOWN_OPTION(VV_HK_PURRBATION, "Toggle Purrbation")
+	VV_DROPDOWN_OPTION(VV_HK_SPAWN_LOADOUT, "Spawn Loadout")
 
 /mob/living/carbon/human/vv_do_topic(list/href_list)
 	. = ..()
@@ -1085,6 +1086,14 @@
 			var/msg = span_notice("[key_name_admin(usr)] has removed [key_name(src)] from purrbation.")
 			message_admins(msg)
 			admin_ticket_log(src, msg)
+	if(href_list[VV_HK_SPAWN_LOADOUT])
+		if(!client)
+			to_chat(usr, span_danger("[src] has no client!"))
+			return
+		client.prefs.equip_loadout_items(src)
+		to_chat(usr, "Loaded the loadout of [src].")
+		return
+
 
 
 /mob/living/carbon/human/MouseDrop_T(mob/living/target, mob/living/user)
