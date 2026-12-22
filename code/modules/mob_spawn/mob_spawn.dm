@@ -439,10 +439,6 @@
 	name = "Shaft Miner"
 	outfit = /datum/outfit/job/miner
 
-/obj/effect/mob_spawn/human/plasmaman
-	mob_species = /datum/species/plasmaman
-	outfit = /datum/outfit/plasmaman
-
 /obj/effect/mob_spawn/human/botanist
 	outfit = /datum/outfit/job/botanist
 	icon_state = "corpsehuman"
