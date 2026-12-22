@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   autowiki:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: "Check for AUTOWIKI_USERNAME"
         id: secrets_set
@@ -41,8 +41,7 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt update || true
-          sudo apt install -o APT::Immediate-configure=false libssl-dev:i386 libgcc-s1:i386
-          sudo apt install -y libcurl4t64:i386 || sudo apt install -y libcurl4:i386
+          sudo apt install -o APT::Immediate-configure=false libssl-dev:i386 libgcc-s1:i386 libcurl4t64:i386
           bash tools/ci/install_rust_g.sh
 
       - name: Cache dependencies
