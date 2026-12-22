@@ -67,6 +67,10 @@
 	name = "Plasmafire"
 	icon_state = "plasmafire"
 
+/datum/sprite_accessory/moth_wings/peppermint
+	name = "Peppermint"
+	icon_state = "peppermint"
+
 //Start markings
 /datum/sprite_accessory/moth_markings
 	icon = 'icons/mob/species/moth/moth_markings.dmi'
@@ -146,6 +150,10 @@
 /datum/sprite_accessory/moth_fluff/plasmafire
 	name = "Plasmafire"
 	icon_state = "plasmafire"
+
+/datum/sprite_accessory/moth_fluff/peppermint
+	name = "Peppermint"
+	icon_state = "peppermint"
 
 //Moth Antennae
 /datum/sprite_accessory/moth_antennae
