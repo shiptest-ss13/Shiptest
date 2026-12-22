@@ -57,7 +57,7 @@ SUBSYSTEM_DEF(overmap)
 	dynamic_encounters = list()
 	events = list()
 
-#ifdef FULL_INIT
+/* #ifdef FULL_INIT
 
 	var/list/outpost_sectors = list()
 
@@ -114,13 +114,31 @@ SUBSYSTEM_DEF(overmap)
 
 	looplink_4_systems()
 
+*/
+
+#ifdef FULL_INIT
+
+	var/list/outpost_sectors = list()
+
+	var/list/datum/overmap_star_system/wilderness/wilderness_sectors = list()
+
+	outpost_sectors += pick(subtypesof(/datum/overmap_star_system/safezone) - /datum/overmap_star_system/safezone/json_example)
+
+	wilderness_sectors += pick(typesof(/datum/overmap_star_system/wilderness))
+
+	tracked_star_systems[1] = spawn_new_star_system(outpost_sectors[1])
+	safe_sectors += tracked_star_systems[1]
+	tracked_star_systems[2] = spawn_new_star_system(wilderness_sectors[1])
+	wild_sectors += tracked_star_systems[2]
+
+	tracked_star_systems[1].create_jump_point_link(tracked_star_systems[2],5)
+
 #else
 
 	tracked_star_systems[1] = spawn_new_star_system(/datum/overmap_star_system/safezone)
 	safe_sectors += tracked_star_systems[1]
 	tracked_star_systems[2] = spawn_new_star_system(/datum/overmap_star_system/wilderness)
 	wild_sectors += tracked_star_systems[2]
-
 	tracked_star_systems[1].create_jump_point_link(tracked_star_systems[2],4)
 
 #endif
@@ -142,7 +160,7 @@ SUBSYSTEM_DEF(overmap)
 
 	if(events_enabled)
 		for(var/datum/overmap/event/E as anything in events)
-			if(E.get_nearby_overmap_objects())
+			if(length(E.get_nearby_overmap_objects()))
 				E.apply_effect()
 				if(MC_TICK_CHECK)
 					return
@@ -301,9 +319,9 @@ SUBSYSTEM_DEF(overmap)
 
 /**
  * Spawns a controlled ship with the passed template at the template's preferred spawn location.
- * Inteded for ship purchases, etc.
+ * Intended for ship purchases, etc.
  */
-/datum/controller/subsystem/overmap/proc/spawn_ship_at_start(datum/map_template/shuttle/template, position, datum/overmap_star_system/system_to_spawn_in, ship_name)
+/datum/controller/subsystem/overmap/proc/spawn_ship_at_start(datum/map_template/shuttle/template, position, datum/overmap_star_system/system_to_spawn_in, ship_name, is_player_ship)
 	//Should never happen, but just in case. This'll delay the next spawn until the current one is done.
 	UNTIL(!ship_spawning)
 
@@ -323,7 +341,7 @@ SUBSYSTEM_DEF(overmap)
 		ship_loc = SSovermap.outposts[1]
 
 	ship_spawning = TRUE
-	. = new /datum/overmap/ship/controlled(ship_loc, system_to_spawn_in, template, TRUE, FALSE, ship_name) //This statement SHOULDN'T runtime (not counting runtimes actually in the constructor) so ship_spawning should always be toggled.
+	. = new /datum/overmap/ship/controlled(ship_loc, system_to_spawn_in, template, TRUE, FALSE, ship_name, is_player_ship) //This statement SHOULDN'T runtime (not counting runtimes actually in the constructor) so ship_spawning should always be toggled.
 	ship_spawning = FALSE
 
 /**

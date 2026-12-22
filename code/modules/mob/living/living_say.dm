@@ -16,7 +16,6 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	RADIO_KEY_SYNDICATE = RADIO_CHANNEL_SYNDICATE,
 	RADIO_KEY_CYBERSUN = RADIO_CHANNEL_CYBERSUN,
 	RADIO_KEY_NGR = RADIO_CHANNEL_NGR,
-	RADIO_KEY_SUNS = RADIO_CHANNEL_SUNS,
 	RADIO_KEY_CENTCOM = RADIO_CHANNEL_CENTCOM,
 	RADIO_KEY_SOLGOV = RADIO_CHANNEL_SOLGOV,
 	RADIO_KEY_WARRA = RADIO_CHANNEL_WARRA,
@@ -280,7 +279,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		else
 			deaf_type = 2
 
-	// Create map text prior to modifying message for goonchat, sign lang edition
+		// Create map text prior to modifying message for goonchat, sign lang edition
 		if (message_mods[MODE_CUSTOM_SAY_ERASE_INPUT])
 			create_chat_message(speaker, null, message_mods[MODE_CUSTOM_SAY_EMOTE], spans, EMOTE_MESSAGE)
 		else
@@ -455,7 +454,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			busy_hands++
 		if(usable_hands - busy_hands < 2)
-			message = stars(message)
+			message = sign_language_stars(message)
 
 	// check for and apply punctuation. thanks, bee
 	var/end = copytext(message, length(message))

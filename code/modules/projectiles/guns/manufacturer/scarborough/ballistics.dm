@@ -213,7 +213,8 @@ EMPTY_GUN_HELPER(revolver/viper)
 		"Intranet Defender" = "viper23_rilena",
 		"Cheap Deal" = "viper23_trash",
 		"Merc's Best Friend" = "viper23_larp",
-		"Rancher" = "viper23_cowboy"
+		"Rancher" = "viper23_cowboy",
+		"Viper" = "viper23"
 		)
 	unique_reskin_flags = UNIQUE_RESKIN_CHANGES_INHAND | UNIQUE_RESKIN_CHANGES_NAME //pickle
 
@@ -598,6 +599,10 @@ NO_MAG_GUN_HELPER(automatic/smg/sidewinder)
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
+/obj/item/ammo_box/magazine/m57_39_sidewinder/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : max(round(ammo_count(), 5), ammo_count() && 5)]"
+
 /obj/item/ammo_box/magazine/m57_39_sidewinder/empty
 	start_empty = TRUE
 
@@ -981,7 +986,7 @@ NO_MAG_GUN_HELPER(automatic/assault/hydra/dmr)
 	. = ..()
 	if(multiple_sprites == AMMO_BOX_FULL_EMPTY)
 		return
-	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : round(ammo_count(),5)]"
+	icon_state = "[base_icon_state]-[ammo_count() == 1 ? 1 : max(round(ammo_count(), 5), ammo_count() && 5)]"
 
 /obj/item/ammo_box/magazine/m556_42_hydra/empty
 	start_empty = TRUE

@@ -79,6 +79,10 @@
 	display_name = "biker jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/biker
 
+/datum/gear/suit/toggle/croppedbikerjacket
+	display_name = "cropped biker jacket, colorable"
+	path = /obj/item/clothing/suit/toggle/croppedbiker
+
 /datum/gear/suit/toggle/letterman
 	display_name = "letterman jacket"
 	path = /obj/item/clothing/suit/toggle/letterman
@@ -183,6 +187,18 @@
 /datum/gear/suit/jacket/track
 	display_name = "track jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/track
+
+/datum/gear/suit/jacket/starcity
+	display_name = "track jacket, Star City Freight"
+	path = /obj/item/clothing/suit/toggle/track/starcity
+
+/datum/gear/suit/jacket/funnel
+	display_name = "funnel neck jacket, colorable"
+	path = /obj/item/clothing/suit/toggle/funnel
+
+/datum/gear/suit/jacket/clover
+	display_name = "Clover Corp. funnel neck jacket"
+	path = /obj/item/clothing/suit/toggle/funnel/clover
 
 /datum/gear/suit/jacket/range
 	display_name = "range fleece"

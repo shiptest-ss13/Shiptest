@@ -224,7 +224,7 @@
 	name = "Memento Mori"
 	desc = "Bind your life to the pendant."
 
-/datum/action/item_action/hands_free/memento_mori/Trigger()
+/datum/action/item_action/hands_free/memento_mori/Trigger(trigger_flags)
 	var/obj/item/clothing/neck/memento_mori/MM = target
 	if(!MM.active_owner)
 		if(ishuman(owner))
@@ -683,7 +683,7 @@
 			hit_object.make_frozen_visual()
 	else if(isliving(hit_atom))
 		var/mob/living/hit_mob = hit_atom
-		walk(hit_mob, 0) //stops them mid pathing even if they're stunimmune
+		GLOB.move_manager.stop_looping(hit_mob) //stops them mid pathing even if they're stunimmune
 		hit_mob.apply_status_effect(/datum/status_effect/ice_block_talisman, 5 SECONDS)
 
 /datum/status_effect/ice_block_talisman

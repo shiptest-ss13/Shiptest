@@ -144,6 +144,12 @@
 	object_overlays.Cut()
 	remove_stored_outline()
 
+/atom/movable/screen/inventory/MouseDrop()
+	. = ..()
+	cut_overlay(object_overlays)
+	object_overlays.Cut()
+	remove_stored_outline()
+
 /atom/movable/screen/inventory/proc/add_stored_outline()
 	if(hud?.mymob && slot_id)
 		var/obj/item/inv_item = hud.mymob.get_item_by_slot(slot_id)
@@ -601,12 +607,6 @@
 	name = "essence"
 	icon = 'icons/mob/actions/backgrounds.dmi'
 	icon_state = "bg_revenant"
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-
-/atom/movable/screen/healths/construct
-	icon = 'icons/hud/screen_construct.dmi'
-	icon_state = "artificer_health0"
-	screen_loc = ui_construct_health
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /atom/movable/screen/healthdoll

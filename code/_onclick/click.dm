@@ -109,7 +109,8 @@
 	if(is_incapacitated(ignore_restraints = TRUE))
 		return
 
-	face_atom(A)
+	if(A != src)
+		face_atom(A)
 
 	var/obj/item/gun/held_gun = get_active_held_item()
 	if(istype(held_gun) && held_gun.try_buffer_click(src, A, params, modifiers))
@@ -458,6 +459,9 @@
 			modifiers["catcher"] = TRUE
 			click_turf.Click(click_turf, control, list2params(modifiers))
 	. = 1
+
+/atom/movable/screen/click_catcher/MouseMove(location, control, params)
+	return
 
 /// MouseWheelOn
 /mob/proc/MouseWheelOn(atom/A, delta_x, delta_y, params)

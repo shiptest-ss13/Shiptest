@@ -54,12 +54,16 @@
 /datum/martial_art/berserk/disarm_act(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	if(user.grab_state >= GRAB_AGGRESSIVE && user.pulling == target)
 		var/rip_time = 3 SECONDS // how long it takes to rip a limb off
+		var/ripping_head = FALSE
 
 		// first, some checks
 		if(user.zone_selected == BODY_ZONE_CHEST)
 			return FALSE // no disemboweling, sorry
+		if(user.zone_selected == BODY_ZONE_PRECISE_GROIN)
+			return FALSE // no zohilan ball twizzler
 		if(user.zone_selected == BODY_ZONE_HEAD)
 			rip_time = 5 SECONDS // head ripping takes longer
+			ripping_head = TRUE
 
 		// make sure we have a limb...
 		var/obj/item/bodypart/limb = target.get_bodypart(user.zone_selected)
@@ -69,7 +73,7 @@
 			to_chat(user, span_danger("There is no limb here to tear off!"))
 			return TRUE
 
-		if(!limb.can_dismember()) // make sure it's dismemberable
+		if(!limb.can_dismember() && !ripping_head) // make sure it's dismemberable
 			to_chat(user, span_danger("Despite your strength, there's no way you're ripping this off!"))
 			return TRUE
 
@@ -91,8 +95,8 @@
 			to_chat(user, span_danger("The limb you were trying to tear off is no longer there!"))
 			return TRUE
 
-		if(!limb.can_dismember()) // ...and it's still dismemberable
-			to_chat(user, span_danger("You pull on [limb_wording] but it refuses to come off!"))
+		if(!limb.can_dismember() && !ripping_head) // ...and it's still dismemberable
+			to_chat(user, span_danger("You pull on the [limb_wording] but it refuses to come off!"))
 			return TRUE
 
 		if(!target || !(user.grab_state >= GRAB_AGGRESSIVE) || !(user.pulling == target)) // ...and we still have our grab

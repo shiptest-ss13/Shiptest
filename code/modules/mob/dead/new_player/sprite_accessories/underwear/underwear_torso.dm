@@ -20,8 +20,12 @@
 	icon_state = "bra_alt"
 
 /datum/sprite_accessory/undershirt/chokerbra
-	name = "Bra (choker)"
+	name = "Bra (Choker)"
 	icon_state = "bra_choker"
+
+/datum/sprite_accessory/undershirt/meshbra
+	name = "Bra (Mesh Sleeves)"
+	icon_state = "bra_mesh"
 
 /datum/sprite_accessory/undershirt/sportsbra
 	name = "Sports Bra"
@@ -64,19 +68,35 @@
 	icon_state = "camisole"
 
 /datum/sprite_accessory/undershirt/camisleeve
-	name = "Camisole (sleeved)"
+	name = "Camisole (Sleeved)"
 	icon_state = "camisleeve"
 
 /datum/sprite_accessory/undershirt/camisolechoker
-	name = "Camisole (choker)"
+	name = "Camisole (Choker)"
 	icon_state = "camisole_choker"
+
+/datum/sprite_accessory/undershirt/camisolemesh
+	name = "Camisole (Mesh Sleeves)"
+	icon_state = "camisole_mesh"
+
+/datum/sprite_accessory/undershirt/crosstop
+	name = "Cross-top"
+	icon_state = "crosstop"
+
+/datum/sprite_accessory/undershirt/crosstopmesh
+	name = "Cross-top (Mesh Sleeves)"
+	icon_state = "crosstop_mesh"
+
+/datum/sprite_accessory/undershirt/crosstopmeshlong
+	name = "Cross-top (Mesh Sleeves, Long)"
+	icon_state = "crosstop_meshlong"
 
 /datum/sprite_accessory/undershirt/spaghettitop
 	name = "Spaghetti Top"
 	icon_state = "spaghettitop"
 
 /datum/sprite_accessory/undershirt/spaghettichoker
-	name = "Spaghetti Top (choker)"
+	name = "Spaghetti Top (Choker)"
 	icon_state = "spaghetti_choker"
 
 /datum/sprite_accessory/undershirt/onepiece

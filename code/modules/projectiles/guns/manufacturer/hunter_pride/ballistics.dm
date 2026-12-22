@@ -354,7 +354,7 @@ NO_MAG_GUN_HELPER(automatic/smg/firestorm)
 		chambered = null
 		var/num_unloaded = 0
 		for(var/obj/item/ammo_casing/casing_bullet in get_ammo_list(FALSE, TRUE))
-			eject_casing(user, casing_bullet)
+			casing_bullet.on_eject(user, FALSE)
 			num_unloaded++
 		if (num_unloaded)
 			playsound(user, eject_sound, eject_sound_volume, eject_sound_vary)
@@ -1277,9 +1277,9 @@ EMPTY_GUN_HELPER(shotgun/doublebarrel/beacon)
 	icon_state = "scout"
 	item_state = "scout"
 
-	default_ammo_type = /obj/item/ammo_box/magazine/internal/boltaction/smile
+	default_ammo_type = /obj/item/ammo_box/magazine/internal/boltaction/scout
 	allowed_ammo_types = list(
-		/obj/item/ammo_box/magazine/internal/boltaction/smile,
+		/obj/item/ammo_box/magazine/internal/boltaction/scout,
 	)
 	fire_sound = 'sound/weapons/gun/rifle/scout.ogg'
 

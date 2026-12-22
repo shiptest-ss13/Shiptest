@@ -135,7 +135,7 @@
 	return SECONDARY_ATTACK_CALL_NORMAL
 
 /obj/attackby(obj/item/I, mob/living/user, params)
-	return ..() || ((obj_flags & CAN_BE_HIT) && I.attack_obj(src, user))
+	return ..() || ((obj_flags & CAN_BE_HIT) && I.attack_obj(src, user, params))
 
 /mob/living/attackby(obj/item/weapon, mob/living/user, params)
 	if(..())
@@ -217,7 +217,7 @@
 	add_fingerprint(user)
 
 /// The equivalent of the standard version of [/obj/item/proc/attack] but for object targets.
-/obj/item/proc/attack_obj(obj/O, mob/living/user)
+/obj/item/proc/attack_obj(obj/O, mob/living/user, params)
 	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ, O, user) & COMPONENT_NO_ATTACK_OBJ)
 		return
 	if(item_flags & NOBLUDGEON)
@@ -327,7 +327,7 @@
 		else
 			return clamp(w_class * 6, 10, 100) // Multiply the item's weight class by 6, then clamp the value between 10 and 100
 
-/mob/living/proc/send_item_attack_message(obj/item/attacking_item, mob/living/user, hit_area, obj/item/bodypart/hit_bodypart)
+/mob/living/proc/send_item_attack_message(obj/item/attacking_item, mob/living/user, hit_area_text, obj/item/bodypart/hit_bodypart)
 	var/message_verb = "attacked"
 	if(length(attacking_item.attack_verb))
 		message_verb = "[pick(attacking_item.attack_verb)]"
@@ -335,8 +335,8 @@
 		return
 
 	var/message_hit_area = ""
-	if(hit_area)
-		message_hit_area = " in the [hit_area]"
+	if(hit_area_text)
+		message_hit_area = " in the [hit_area_text]"
 
 	var/attack_message = "[src] is [message_verb][message_hit_area] with [attacking_item]!"
 	var/attack_message_local = "You're [message_verb][message_hit_area] with [attacking_item]!"

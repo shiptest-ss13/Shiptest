@@ -3633,7 +3633,8 @@
 	desc = "A large insectoid creature. This one seems to be chittering curiously around you.";
 	name = "Jeremy";
 	health = 100;
-	environment_smash = 0
+	environment_smash = 0;
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/corner/opaque/beige{
