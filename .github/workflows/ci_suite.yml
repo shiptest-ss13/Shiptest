@@ -57,12 +57,6 @@ jobs:
         if: steps.cache-byond.outputs.cache-hit != 'true'
         run: bash tools/ci/install_byond.sh
 
-      - name: Install 32-bit libcurl
-        run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libcurl4t64:i386
-
       - name: Restore Yarn cache
         uses: actions/cache@v6
         with:
@@ -156,7 +150,7 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libcurl4t64:i386
+          sudo apt-get install -y --no-install-recommends libcurl4t64:i386 || sudo apt-get install -y --no-install-recommends libcurl4:i386
 
       - name: Compile All Maps
         run: |
