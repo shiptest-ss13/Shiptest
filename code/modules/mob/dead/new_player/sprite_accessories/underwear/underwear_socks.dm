@@ -17,7 +17,7 @@
 	name = "Knee-High Socks (Greyscale)"
 	icon_state = "knee"
 
-/datum/sprite_accessory/socks/socks_knee
+/datum/sprite_accessory/socks/socks_kneeone
 	name = "Knee-High Socks (Greyscale, One Leg)"
 	icon_state = "kneeone"
 
