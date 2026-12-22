@@ -713,7 +713,7 @@ LOCKED_SSU_HELPER(minutemen/pilot)
 				return
 			storage = I
 
-		visible_message(span_notice("[user] inserts [I] into [src]"), span_notice("You load [I] into [src]."))
+		visible_message(span_notice("[user] inserts [I] into [src]."), span_notice("You load [I] into [src]."))
 		update_appearance()
 		return
 

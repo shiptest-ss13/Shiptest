@@ -97,3 +97,23 @@
   - balance: significantly altered radiation's effect on mobs. Radiation now primarily
       deals burn damage with minor toxin damage, or pure burn damage if one is an
       IPC. Rad immune mobs are unaffected.
+2026-12-19:
+  AnomalousPotato:
+  - bugfix: Renames the "hullsplitter" axe to hullpiercer axe.
+  - rscadd: Rework the hullsplitter axe to deal less damage with less armor penetration
+      and more wound chance, and adds a warpick secondary attack that penetrates armor
+      and damages structures.
+  - rscadd: Observers now always get a person's real name from the guestbook.
+  - rscadd: Sign language users can sign numbers and single letters with one hand
+      without muffling
+  generalthrax:
+  - rscadd: Sectors loop in on themselves again
+  - rscadd: Two overmap loop (outpost sector and large wild sector) and greater number
+      of planets
+  - rscdel: Four overmap loop
+  ritorizo:
+  - bugfix: Turrets will no longer destroy their own ship and won't shoot if an ally
+      is in the way.
+2026-12-21:
+  thearbiber:
+  - rscadd: mini shorts

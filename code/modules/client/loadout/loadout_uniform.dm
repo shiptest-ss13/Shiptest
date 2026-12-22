@@ -62,6 +62,10 @@
 	display_name = "jean shorts, colorable"
 	path = /obj/item/clothing/under/shorts/jorts
 
+/datum/gear/uniform/minishorts
+	display_name = "mini shorts, colorable"
+	path = /obj/item/clothing/under/shorts/minishorts
+
 //Pants
 /datum/gear/uniform/pants
 	subtype_path = /datum/gear/uniform/pants
