@@ -23,7 +23,7 @@
 
 /datum/wound/electric/severe
 	name = "Damaged Electronics"
-	desc = "Patient's electronics are damaged, preventing movement and damaging internal components."
+	desc = "Patient's electronics are severely damaged, loose wires are damaging internal components."
 	treat_text = "Recommend replacement of internal wiring."
 	examine_desc = "occasionally sparks"
 	occur_text = "emits a shower of sparks"
