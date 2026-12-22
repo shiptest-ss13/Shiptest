@@ -147,8 +147,16 @@ jobs:
         if: steps.cache-byond.outputs.cache-hit != 'true'
         run: bash tools/ci/install_byond.sh
 
+      - name: Find fastest APT mirror
+        uses: vegardit/fast-apt-mirror.sh@v1
+        with:
+          sample-size: 8192
+          sample-time: 5
+
       - name: Install 32-bit libcurl
+        timeout-minutes: 5
         run: |
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99ci-timeouts > /dev/null
           sudo dpkg --add-architecture i386
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libcurl4t64:i386

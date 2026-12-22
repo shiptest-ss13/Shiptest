@@ -36,9 +36,18 @@ jobs:
         if: steps.cache-byond.outputs.cache-hit != 'true' && steps.secrets_set.outputs.SECRETS_ENABLED
         run: bash tools/ci/install_byond.sh
 
+      - name: Find fastest APT mirror
+        if: steps.secrets_set.outputs.SECRETS_ENABLED
+        uses: vegardit/fast-apt-mirror.sh@v1
+        with:
+          sample-size: 8192
+          sample-time: 5
+
       - name: Install runtime dependencies
         if: steps.secrets_set.outputs.SECRETS_ENABLED
+        timeout-minutes: 10
         run: |
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99ci-timeouts > /dev/null
           sudo dpkg --add-architecture i386
           sudo apt update || true
           sudo apt install -o APT::Immediate-configure=false libssl-dev:i386 libgcc-s1:i386 libcurl4t64:i386
