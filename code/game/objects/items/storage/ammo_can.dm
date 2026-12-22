@@ -203,6 +203,22 @@
 	for (var/i in 1 to 4)
 		new /obj/item/storage/box/ammo/a12g_slug(src)
 
+/obj/item/storage/toolbox/ammo/a12g_mixed/PopulateContents()
+	name = "ammo can (12g Mixed)"
+	icon_state = "ammobox_12ga"
+	current_skin = "12ga Buckshot"
+	for (var/i in 1 to 2)
+		new /obj/item/storage/box/ammo/a12g_slug(src)
+		new /obj/item/storage/box/ammo/a12g_buckshot(src)
+
+/obj/item/storage/toolbox/ammo/a4g_mixed/PopulateContents()
+	name = "ammo can (4g Mixed)"
+	icon_state = "ammobox_12ga"
+	current_skin = "12ga Buckshot"
+	for (var/i in 1 to 2)
+		new /obj/item/storage/box/ammo/a4g_slug(src)
+		new /obj/item/storage/box/ammo/a4g_buckshot(src)
+
 /obj/item/storage/toolbox/ammo/frag/PopulateContents()
 	name = "ammo can (frag grenades)"
 	icon_state = "ammobox_expl"

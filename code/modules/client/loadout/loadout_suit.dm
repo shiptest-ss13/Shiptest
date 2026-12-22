@@ -79,6 +79,10 @@
 	display_name = "biker jacket, colorable"
 	path = /obj/item/clothing/suit/toggle/biker
 
+/datum/gear/suit/toggle/croppedbikerjacket
+	display_name = "cropped biker jacket, colorable"
+	path = /obj/item/clothing/suit/toggle/croppedbiker
+
 /datum/gear/suit/toggle/letterman
 	display_name = "letterman jacket"
 	path = /obj/item/clothing/suit/toggle/letterman

@@ -30,10 +30,29 @@
 	if(user)
 		to_chat(user, span_danger("The crate's anti-tamper system activates!"))
 		log_bomber(user, "has detonated a", src)
-	for(var/atom/movable/AM as anything in src)
-		qdel(AM)
-	explosion(get_turf(src), 0, 1, 5, 5)
+	var/turf/crate_turf = get_turf(src)
+	for(var/mob/living/bystander in range(1, crate_turf))
+		tamper_blast(bystander, 25, 25, 3 SECONDS)
+	for(var/atom/movable/content as anything in src)
+		if(isliving(content)) // dont just fuckin delete if someone ends up inside somehow
+			var/mob/living/occupant = content
+			occupant.forceMove(crate_turf)
+			tamper_blast(occupant, 50, 50, 5 SECONDS)
+			continue
+		qdel(content)
+	visible_message(span_danger("[src]'s anti-tamper charge goes off with a sharp crack, destroying the crate!"))
+	playsound(crate_turf, 'sound/effects/explosion_micro1.ogg', 75, TRUE)
+	do_sparks(3, FALSE, crate_turf)
+	do_smoke(0, crate_turf)
 	qdel(src)
+
+/obj/structure/closet/crate/secure/proc/tamper_blast(mob/living/victim, brute_damage, burn_damage, knockdown_time)
+	var/bomb_armor = victim.getarmor(null, BOMB)
+	victim.apply_damage(brute_damage, BRUTE, blocked = bomb_armor, spread_damage = TRUE)
+	victim.apply_damage(burn_damage, BURN, blocked = bomb_armor, spread_damage = TRUE)
+	var/knockdown_left = knockdown_time * (100 - bomb_armor) / 100
+	if(knockdown_left > 0)
+		victim.Knockdown(knockdown_left)
 
 /obj/structure/closet/crate/secure/weapon
 	desc = "A secure weapons crate."

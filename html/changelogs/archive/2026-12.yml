@@ -62,3 +62,62 @@
   thearbiber:
   - rscadd: funnel neck jackets
   - rscadd: kepori track jacket support
+2026-12-14:
+  AnomalousPotato:
+  - rscadd: You can now use a scope in hand to zoom.
+  - code_imp: Binocular zooming has been refactored into a zoom component, also added
+      to scopes.
+  - rscadd: Slow, passive healing over time for low levels of damage on organic limbs.
+  cablefish:
+  - rscadd: You can rack the Swiss Cheese DMA unit now.
+  - rscadd: Rocket launchers now put the rocket in your hand when unloaded instead
+      of throwing it on the ground.
+  - bugfix: The underbarrel e50 will no longer complain about not being wielded while
+      shooting.
+2026-12-16:
+  DIB-DOG:
+  - balance: rebalanced the G12's spread and recoil
+2026-12-17:
+  PhoenixTheRedandEvil:
+  - rscadd: The SRM Maunderer-Class Pathfinder Vessel has arrived in-sector.
+  - rscdel: The Last of the Elder-Class Montagne's Vessels have been sent to the scrapyards.
+  TheUSSWatercooler:
+  - balance: Switches the Vaquero's Commissioner for a Mongrel.
+  thearbiber:
+  - rscadd: arrowsong expansion
+  - rscadd: cropped leather jackets+skirts
+2026-12-18:
+  cablefish:
+  - rscdel: Ore boxes, tank dispensers, and disposals bins no longer have a UI popup.
+  - rscadd: Ore boxes, tank dispensers, and disposals bins are now controlled directly
+      via clicks.
+  zimon9:
+  - rscadd: adds the radmine, a walkmine that sends high-intensity ionizing radiation
+      into anyone that walks near
+  - balance: significantly altered radiation's effect on mobs. Radiation now primarily
+      deals burn damage with minor toxin damage, or pure burn damage if one is an
+      IPC. Rad immune mobs are unaffected.
+2026-12-19:
+  AnomalousPotato:
+  - bugfix: Renames the "hullsplitter" axe to hullpiercer axe.
+  - rscadd: Rework the hullsplitter axe to deal less damage with less armor penetration
+      and more wound chance, and adds a warpick secondary attack that penetrates armor
+      and damages structures.
+  - rscadd: Observers now always get a person's real name from the guestbook.
+  - rscadd: Sign language users can sign numbers and single letters with one hand
+      without muffling
+  generalthrax:
+  - rscadd: Sectors loop in on themselves again
+  - rscadd: Two overmap loop (outpost sector and large wild sector) and greater number
+      of planets
+  - rscdel: Four overmap loop
+  ritorizo:
+  - bugfix: Turrets will no longer destroy their own ship and won't shoot if an ally
+      is in the way.
+2026-12-21:
+  thearbiber:
+  - rscadd: mini shorts
+2026-12-22:
+  PhoenixTheRedandEvil:
+  - rscadd: Vigilitas Interstellar gains the Goshawk-Class Security Cutter for its
+      Ship Lineup.

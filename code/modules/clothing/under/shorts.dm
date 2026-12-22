@@ -52,20 +52,6 @@
 	icon_state = "greyshorts"
 	unique_reskin = null
 
-/obj/item/clothing/under/shorts/jorts
-	name = "jorts"
-	desc = "Jean shorts cut from denim."
-	icon_state = "jorts"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
-
-/obj/item/clothing/under/shorts/brownjorts
-	name = "brown jorts"
-	desc = "Jean shorts cut from denim."
-	icon_state = "brownjorts"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
-
 /obj/item/clothing/under/shorts/dolphin
 	name = "dolphin shorts"
 	desc = "Short shorts made for blistering hot days and athletic use."
@@ -83,13 +69,6 @@
 						"brown compression shorts" = "compshortsbrown",
 						"blue compression shorts" = "compshortsblue",
 						)
-
-/obj/item/clothing/under/shorts/explorer
-	name = "explorer shorts"
-	desc = "Bright khaki short shorts for higher humidity, hot planets."
-	icon_state = "explorers"
-	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
 
 /obj/item/clothing/under/shorts/skirt
 	name = "short skirt"
@@ -171,6 +150,44 @@
 	name = "pink mini skirt"
 	icon_state = "miniskirtpink"
 	current_skin = "pink mini skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt
+	name = "leather skirt"
+	desc = "A tough leather wrapped skirt."
+	icon_state = "leatherskirt"
+	supports_variations = DIGITIGRADE_VARIATION
+	unique_reskin = list("brown leather skirt" = "leatherskirt",
+						"burgundy leather skirt" = "leatherskirtred",
+						"white leather skirt" = "leatherskirtwhite",
+						"navy leather skirt" = "leatherskirtnavy",
+						"tan leather skirt" = "leatherskirttan",
+						"black leather skirt" = "leatherskirtblack"
+						)
+
+/obj/item/clothing/under/shorts/leatherskirt/red
+	name = "burgundy leather skirt"
+	icon_state = "leatherskirtred"
+	current_skin = "burgundy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/white
+	name = "white leather skirt"
+	icon_state = "leatherskirtwhite"
+	current_skin = "white leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/navy
+	name = "navy leather skirt"
+	icon_state = "leatherskirtnavy"
+	current_skin = "navy leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/tan
+	name = "tan leather skirt"
+	icon_state = "leatherskirttan"
+	current_skin = "tan leather skirt"
+
+/obj/item/clothing/under/shorts/leatherskirt/black
+	name = "black leather skirt"
+	icon_state = "leatherskirtblack"
+	current_skin = "black leather skirt"
 
 /obj/item/clothing/under/shorts/pencilskirt
 	name = "pencil skirt"
@@ -271,3 +288,91 @@
 	name = "camo cargo shorts"
 	icon_state = "shortcargogrey"
 	current_skin = "camo cargo shorts"
+
+/obj/item/clothing/under/shorts/jorts
+	name = "jean shorts"
+	desc = "Jean shorts cut from denim."
+	icon_state = "jorts"
+	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
+	unique_reskin = list("jean shorts" = "jorts",
+						"brown jean shorts" = "jortsbrown",
+						"khaki jean shorts" = "jortskhaki",
+						"black jean shorts" = "jortsblack",
+						"grey jean shorts" = "jortsgrey",
+						"denim jean shorts" = "jortsdenim",
+						"maroon jean shorts" = "jortsmaroon",
+						)
+
+/obj/item/clothing/under/shorts/jorts/brown
+	name = "brown jean shorts"
+	icon_state = "jortsbrown"
+	current_skin = "brown jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/khaki
+	name = "khaki jean shorts"
+	icon_state = "jortskhaki"
+	current_skin = "khaki jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/black
+	name = "black jean shorts"
+	icon_state = "jortsblack"
+	current_skin = "black jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/grey
+	name = "grey jean shorts"
+	icon_state = "jortsgrey"
+	current_skin = "grey jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/denim
+	name = "denim jean shorts"
+	icon_state = "jortsdenim"
+	current_skin = "denim jean shorts"
+
+/obj/item/clothing/under/shorts/jorts/maroon
+	name = "maroon jean shorts"
+	icon_state = "jortsmaroon"
+	current_skin = "maroon jean shorts"
+
+/obj/item/clothing/under/shorts/minishorts
+	name = "mini shorts"
+	desc = "Extremely short shorts. Dont expect to feel any warmth in this."
+	icon_state = "mshorts"
+	supports_variations = DIGITIGRADE_VARIATION
+	unique_reskin = list("denim mini shorts" = "mshorts",
+						"brown mini shorts" = "mshortsbrown",
+						"khaki mini shorts" = "mshortskhaki",
+						"black mini shorts" = "mshortsblack",
+						"grey mini shorts" = "mshortsgrey",
+						"jean mini shorts" = "mshortsjean",
+						"maroon mini shorts" = "mshortsmaroon",
+						)
+
+/obj/item/clothing/under/shorts/minishorts/brown
+	name = "brown mini shorts"
+	icon_state = "mshortsbrown"
+	current_skin = "brown mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/khaki
+	name = "khaki mini shorts"
+	icon_state = "mshortskhaki"
+	current_skin = "khaki mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/black
+	name = "black mini shorts"
+	icon_state = "mshortsblack"
+	current_skin = "black mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/grey
+	name = "grey mini shorts"
+	icon_state = "mshortsgrey"
+	current_skin = "grey mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/denim
+	name = "denim mini shorts"
+	icon_state = "mshortsjean"
+	current_skin = "jean mini shorts"
+
+/obj/item/clothing/under/shorts/minishorts/maroon
+	name = "maroon jean shorts"
+	icon_state = "mshortsmaroon"
+	current_skin = "maroon mini shorts"
