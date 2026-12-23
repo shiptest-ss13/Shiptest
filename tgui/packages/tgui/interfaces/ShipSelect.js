@@ -101,9 +101,9 @@ export const ShipSelect = (props, context) => {
               <FactionSection key={factionGroup.name} group={factionGroup}>
                 <Table>
                   <Table.Row header>
-                    <Table.Cell collapsing>Join</Table.Cell>
+                    <Table.Cell width="5em">Join</Table.Cell>
                     <Table.Cell>Ship Name</Table.Cell>
-                    <Table.Cell>Ship Class</Table.Cell>
+                    <Table.Cell width="35%">Ship Class</Table.Cell>
                   </Table.Row>
                   {factionGroup.members.map((ship) => {
                     const shipName = decodeHtmlEntities(ship.name);
