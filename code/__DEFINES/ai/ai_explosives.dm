@@ -19,6 +19,8 @@
 // Blackboard keys
 ///The live explosive we're running from, like a primed grenade
 #define BB_BASIC_MOB_FLEEING_EXPLOSIVE "BB_basic_fleeing_explosive"
+///Where the explosive was when we made our route, so we replan if it moves
+#define BB_BASIC_MOB_FLEEING_FROM_TURF "BB_basic_fleeing_from_turf"
 ///Percent chance we throw a grenade by us back rather than running from it, and TRUE while we're going to
 #define BB_BASIC_MOB_THROW_BACK_CHANCE "BB_basic_throw_back_chance"
 #define BB_BASIC_MOB_THROWING_BACK "BB_basic_throwing_back"
