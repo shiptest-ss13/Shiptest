@@ -48,7 +48,7 @@
 	},
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/light/dim/directional/east,
-/obj/structure/closet/colordoor/white,
+/obj/structure/closet/secure_closet/medical,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/medical/surgery)
 "aq" = (
@@ -6580,7 +6580,9 @@
 	pixel_y = -11;
 	pixel_x = 6
 	},
-/obj/structure/closet/colordoor/white,
+/obj/structure/closet/secure_closet/chemical{
+	name = "anesthetic closet"
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/medical/surgery)
 "Vt" = (
