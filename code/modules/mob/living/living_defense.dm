@@ -62,17 +62,19 @@
 			check_projectile_dismemberment(P, def_zone)
 	return on_hit_state ? BULLET_ACT_HIT : BULLET_ACT_BLOCK
 
-/mob/living/proc/check_concealment(obj/projectile/P)
+/mob/living/proc/check_concealment(obj/projectile/incoming_projectile)
 	var/datum/status_effect/concealed/concealment = has_status_effect(/datum/status_effect/concealed)
-	if(P.ignore_concealment)
+	if(incoming_projectile.ignore_concealment)
 		return FALSE
-	if(concealment)
-		var/dist = get_dist(P, P.starting)
+	var/datum/status_effect/smoke_concealed/smoke_concealment = has_status_effect(/datum/status_effect/smoke_concealed)
+	var/concealment_power = max(concealment?.concealment_power, smoke_concealment?.concealment_power)
+	if(concealment_power)
+		var/dist = get_dist(incoming_projectile, incoming_projectile.starting)
 		if(dist <= 1)
 			return FALSE // point blank, we get hit
 		else
 			var/dist_modifier = max((4 - dist), 1)
-			if(prob((concealment.concealment_power/dist_modifier)))
+			if(prob((concealment_power/dist_modifier)))
 				playsound_local(get_turf(src), pick('sound/weapons/bulletflyby.ogg', 'sound/weapons/bulletflyby2.ogg', 'sound/weapons/bulletflyby3.ogg'), 75, TRUE)
 				return TRUE // we are concealed and the bullet misses
 	return FALSE

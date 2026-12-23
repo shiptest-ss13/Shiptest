@@ -226,41 +226,43 @@
 		return FALSE
 
 	if(ismob(the_target)) //Target is in godmode, ignore it.
-		var/mob/M = the_target
-		if(M.status_flags & GODMODE)
+		var/mob/mob_target = the_target
+		if(mob_target.status_flags & GODMODE)
 			return FALSE
 
 	if(see_invisible < the_target.invisibility)//Target's invisible to us, forget it
 		return FALSE
 	if(search_objects < 2)
 		if(isliving(the_target))
-			var/mob/living/L = the_target
-			var/faction_check = faction_check_mob(L)
+			var/mob/living/living_target = the_target
+			if(smoke_blocks_ai_sight(src, living_target, get_dist(src, living_target)))
+				return FALSE
+			var/faction_check = faction_check_mob(living_target)
 			if(robust_searching)
 				if(faction_check && !attack_same)
 					return FALSE
-				if(L.stat > stat_attack)
+				if(living_target.stat > stat_attack)
 					return FALSE
-				if(L in friends)
+				if(living_target in friends)
 					return FALSE
 			else
-				if((faction_check && !attack_same) || L.stat)
+				if((faction_check && !attack_same) || living_target.stat)
 					return FALSE
 			return TRUE
 
 		if(ismecha(the_target))
-			var/obj/mecha/M = the_target
-			if(M.occupant)//Just so we don't attack empty mechs
-				if(CanAttack(M.occupant))
+			var/obj/mecha/mech = the_target
+			if(mech.occupant)//Just so we don't attack empty mechs
+				if(CanAttack(mech.occupant))
 					return TRUE
 
 		if(istype(the_target, /obj/machinery/porta_turret))
-			var/obj/machinery/porta_turret/P = the_target
-			if(!(P.turret_flags & TURRET_FLAG_SHOOT_FAUNA)) //Don't attack turrets that won't shoot us
+			var/obj/machinery/porta_turret/target_turret = the_target
+			if(!(target_turret.turret_flags & TURRET_FLAG_SHOOT_FAUNA)) //Don't attack turrets that won't shoot us
 				return FALSE
-			if(P.machine_stat & BROKEN) //Or turrets that are already broken
+			if(target_turret.machine_stat & BROKEN) //Or turrets that are already broken
 				return FALSE
-			if(faction_check(P.faction, faction)) //Or turrets in the same faction
+			if(faction_check(target_turret.faction, faction)) //Or turrets in the same faction
 				return FALSE
 			return TRUE
 

@@ -403,3 +403,68 @@
 	if(locate(/obj/effect/particle_effect/smoke) in get_turf(owner))
 		return TRUE
 	qdel(src) // we didnt find any smoke, so remove status
+
+/datum/status_effect/smoke_concealed
+	id = "smoke_concealed"
+	alert_type = null
+	tick_interval = 2
+	var/concealment_power = 0
+	var/hidden_concealment_power = 40
+	var/hidden = FALSE
+	var/revealed = FALSE
+
+/atom/movable/screen/alert/status_effect/smoke_concealed
+	name = "Hidden in Smoke"
+	desc = "You're hidden from those outside the smoke and harder to hit. Shooting nullifies this bonus."
+	icon_state = "concealed"
+
+/datum/status_effect/smoke_concealed/on_apply()
+	. = ..()
+	see_through_smoke(TRUE)
+	set_hidden(has_thick_tactical_smoke(get_turf(owner)))
+	set_revealed(is_ai_revealed_in_dark(owner))
+
+/datum/status_effect/smoke_concealed/on_remove()
+	see_through_smoke(can_see_through_tactical_smoke(owner))
+	set_hidden(FALSE)
+	set_revealed(FALSE)
+	return ..()
+
+/datum/status_effect/smoke_concealed/tick(seconds_between_ticks)
+	if(!(locate(/obj/effect/particle_effect/smoke/tactical) in get_turf(owner)))
+		qdel(src)
+		return
+	set_hidden(has_thick_tactical_smoke(get_turf(owner)))
+	set_revealed(is_ai_revealed_in_dark(owner))
+
+/datum/status_effect/smoke_concealed/proc/set_hidden(new_hidden)
+	if(hidden == new_hidden)
+		return
+	hidden = new_hidden
+	update_concealment_power()
+	if(hidden)
+		linked_alert = owner.throw_alert(id, /atom/movable/screen/alert/status_effect/smoke_concealed)
+		linked_alert?.attached_effect = src
+	else
+		linked_alert = null
+		owner.clear_alert(id)
+
+/datum/status_effect/smoke_concealed/proc/update_concealment_power()
+	concealment_power = (hidden && !revealed) ? hidden_concealment_power : 0
+
+/datum/status_effect/smoke_concealed/proc/see_through_smoke(inside)
+	var/atom/movable/screen/plane_master/tactical_smoke/smoke_plane = owner.hud_used?.plane_masters["[TACTICAL_SMOKE_PLANE]"]
+	smoke_plane?.set_inside(inside)
+	var/datum/component/smoke_shadows/shadows = owner.GetComponent(/datum/component/smoke_shadows)
+	if(inside)
+		shadows?.clear_shadows()
+	else
+		shadows?.update()
+
+/datum/status_effect/smoke_concealed/proc/set_revealed(new_revealed)
+	if(revealed == new_revealed)
+		return
+	revealed = new_revealed
+	update_concealment_power()
+	smoke_sight_changed(get_turf(owner))
+	owner.plane = revealed ? ABOVE_TACTICAL_SMOKE_PLANE : initial(owner.plane)

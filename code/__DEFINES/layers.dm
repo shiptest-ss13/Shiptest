@@ -28,6 +28,10 @@
 
 #define ABOVE_GAME_PLANE 1
 
+/// Smoke that blocks looking into/through but doesn't obstruct vision while inside
+#define TACTICAL_SMOKE_PLANE 2
+#define ABOVE_TACTICAL_SMOKE_PLANE 3
+
 //-------------------- Rendering ---------------------
 #define RENDER_PLANE_GAME 100
 #define RENDER_PLANE_NON_GAME 101
@@ -159,6 +163,8 @@
 #define CAMERA_STATIC_PLANE 19
 #define CAMERA_STATIC_LAYER 19
 #define CAMERA_STATIC_RENDER_TARGET "CAMERA_STATIC_PLANE"
+
+#define TACTICAL_SMOKE_SHADOW_PLANE 20
 
 ///Wants to be part of the game plane, but also wants to draw above literally everything else
 #define HIGH_GAME_PLANE 30
