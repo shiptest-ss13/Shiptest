@@ -65,14 +65,28 @@
 			explosion(location, boom_sizes[1], boom_sizes[2], boom_sizes[3])
 	resolve()
 
+/obj/item/grenade/c4/get_blast_turf()
+	if(!target)
+		return ..()
+	if(QDELETED(target))
+		return null
+	var/turf/planted_turf = get_turf(target)
+	if(directional && target.density && !iswallturf(target))
+		return get_step(get_step(planted_turf, aim_dir), aim_dir)
+	return planted_turf
+
+/obj/item/grenade/c4/proc/start_countdown()
+	var/fuse_time = det_time * 10
+	ai_note_live_explosive(src, max(boom_sizes), fuse_time) // so AI nearby knows to get clear
+	addtimer(CALLBACK(src, PROC_REF(prime)), fuse_time)
+
 //assembly stuff
 /obj/item/grenade/c4/receive_signal()
 	if(!active)
 		active = TRUE
 		icon_state = "[item_state]2"
 		balloon_alert_to_viewers("[src] begins ticking!")
-		ai_note_live_explosive(src, max(boom_sizes), det_time*10) // notify nearby mobs/AI
-		addtimer(CALLBACK(src, PROC_REF(prime)), det_time*10)
+		start_countdown()
 	return
 
 /obj/item/grenade/c4/attack_self(mob/user)
@@ -118,8 +132,7 @@
 
 		target.add_overlay(plastic_overlay)
 		to_chat(user, span_notice("You plant the bomb. Timer counting down from [det_time]."))
-		ai_note_live_explosive(src, max(boom_sizes), det_time*10) // so AI nearby knows to get clear
-		addtimer(CALLBACK(src, PROC_REF(prime)), det_time*10)
+		start_countdown()
 
 // X4 is an upgraded directional variant of c4 which is relatively safe to be standing next to. And much less safe to be standing on the other side of.
 // C4 is intended to be used for infiltration, and destroying tech. X4 is intended to be used for heavy breaching and tight spaces.
