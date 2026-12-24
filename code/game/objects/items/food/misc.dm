@@ -234,7 +234,7 @@
 
 /obj/item/food/cornchips
 	name = "boritos corn chips"
-	desc = "Triangular corn chips. They do seem a bit bland but would probably go well with some kind of dipping sauce."
+	desc = "Triangular corn chips. They do seem a bit bland, but would probably go well with some kind of dipping sauce."
 	icon_state = "boritos"
 	trash_type = /obj/item/trash/boritos
 	bite_consumption = 2
