@@ -224,7 +224,7 @@
 				if(isobserver(listener))
 					shown_name = human_source.real_name
 				else if(listener.mind?.guestbook)
-					var/face_name = human_source.get_face_name("")
+					var/face_name = human_source.get_face_name()
 					var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
 					if(known_name)
 						shown_name = known_name
