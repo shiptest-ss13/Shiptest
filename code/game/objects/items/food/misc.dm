@@ -250,7 +250,7 @@
 //todo: sort these into correct files
 /obj/item/food/stuffed_refa
 	name = "Stuffed Refa"
-	desc = "A Tecetian treat, made by removing the crust from a Tiris cheese, before stuffing it into a refa-li prior to baking."
+	desc = "A Tecetian treat, made by removing the crust from a Tiris cheese, then stuffing it into a refa-li prior to baking."
 	icon_state = "stuff-refa"
 	bite_consumption = 2
 	food_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
