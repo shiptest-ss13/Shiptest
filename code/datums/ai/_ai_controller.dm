@@ -134,6 +134,7 @@ multiple modular subtrees with behaviors
 	movement_target_source = source
 	if(current_movement_target != target)
 		track_movement_target(current_movement_target, target)
+		ai_movement.stop_moving_towards(src)
 	current_movement_target = target
 	if(new_movement)
 		change_ai_movement_type(new_movement)
