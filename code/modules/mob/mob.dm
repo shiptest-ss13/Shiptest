@@ -219,12 +219,15 @@
 			msg = blind_message
 		else if(visible_message_flags & EMOTE_MESSAGE)
 			var/shown_name = name
-			if(listener.mind?.guestbook && ishuman(src))
+			if(ishuman(src))
 				var/mob/living/carbon/human/human_source = src
-				var/face_name = isobserver(listener) ? human_source.real_name : human_source.get_face_name()
-				var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
-				if(known_name)
-					shown_name = known_name
+				if(isobserver(listener))
+					shown_name = human_source.real_name
+				else if(listener.mind?.guestbook)
+					var/face_name = human_source.get_face_name("")
+					var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
+					if(known_name)
+						shown_name = known_name
 
 			msg = span_emote("<b>[shown_name]</b>[separation][message]")
 
