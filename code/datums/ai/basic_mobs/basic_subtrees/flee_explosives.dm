@@ -6,7 +6,7 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 	if(danger_radius <= 0)
 		return
 	GLOB.ai_live_explosives[explosive] = list(danger_radius, world.time + fuse_time)
-	var/turf/explosive_turf = get_turf(explosive)
+	var/turf/explosive_turf = ai_explosive_turf(explosive)
 	if(!explosive_turf)
 		return
 	for(var/mob/living/listener as anything in GLOB.ai_gunfire_listeners) // notify nearby mobs too
@@ -78,7 +78,7 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 		controller.set_blackboard_key(BB_BASIC_MOB_FLEEING_OUR_OWN, ours)
 		// decided once for each explosive, as a long shot rather than something we keep trying
 		var/throw_back_chance = controller.blackboard[BB_BASIC_MOB_THROW_BACK_CHANCE]
-		if(throw_back_chance && !has_straight_escape(controller, get_turf(explosive), danger[2] + safety_margin))
+		if(throw_back_chance && !has_straight_escape(controller, ai_explosive_turf(explosive), danger[2] + safety_margin))
 			throw_back_chance = min(throw_back_chance * AI_CORNERED_THROW_BACK_FACTOR, 100) // boxed in with it, like in an alcove it's landed in the mouth of, so we're likelier to chance it, though still rare
 		var/throwing_back = !ours && istype(explosive, /obj/item/grenade) && !istype(explosive, /obj/item/grenade/c4) && prob(throw_back_chance)
 		controller.set_blackboard_key(BB_BASIC_MOB_THROWING_BACK, throwing_back)
@@ -105,7 +105,7 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 		controller.set_blackboard_key(BB_BASIC_MOB_THROWING_BACK, FALSE) // too late for that now, or it's out of reach, so we run
 		if(isnull(controller.blackboard[BB_BASIC_MOB_THROW_BACK_AT]))
 			ai_callout(controller.pawn, AI_CALLOUT_GRENADE, interrupt = TRUE) // we never went for it, so we've not called it yet
-	if(get_dist(controller.pawn, get_turf(explosive)) >= danger[2] + safety_margin)
+	if(get_dist(controller.pawn, ai_explosive_turf(explosive)) >= danger[2] + safety_margin)
 		return // far enough off already, so we get on with the fight while it goes off, and run again if we're drawn back in
 	controller.queue_behavior(/datum/ai_behavior/run_away_from_target/explosive, BB_BASIC_MOB_FLEEING_EXPLOSIVE, danger[2] + safety_margin)
 	return SUBTREE_RETURN_FINISH_PLANNING
@@ -113,9 +113,21 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 // running from an explosive, and away from whoever we're fighting too if there's any way to, rather than straight at them
 /datum/ai_behavior/run_away_from_target/explosive
 
+/datum/ai_behavior/run_away_from_target/explosive/get_danger_turf(atom/target)
+	return ai_explosive_turf(target)
+
+/datum/ai_behavior/run_away_from_target/explosive/perform(seconds_per_tick, datum/ai_controller/controller, target_key, flee_distance)
+	var/atom/explosive = controller.blackboard[target_key]
+	var/turf/danger_turf = QDELETED(explosive) ? null : get_danger_turf(explosive)
+	if(danger_turf && danger_turf != controller.blackboard[BB_BASIC_MOB_FLEEING_FROM_TURF])
+		plot_path_away(controller, explosive, flee_distance) // explosive has moved, replan
+	return ..()
+
 /datum/ai_behavior/run_away_from_target/explosive/plot_path_away(datum/ai_controller/controller, atom/target, flee_distance)
 	var/turf/our_turf = get_turf(controller.pawn)
-	var/turf/explosive_turf = get_turf(target)
+	var/turf/explosive_turf = get_danger_turf(target)
+	controller.set_blackboard_key(BB_BASIC_MOB_FLEEING_FROM_TURF, explosive_turf)
+	COOLDOWN_RESET(controller, repath_cooldown)
 	var/atom/enemy = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	var/turf/enemy_turf = QDELETED(enemy) ? null : get_turf(enemy)
 	if(!our_turf || !explosive_turf)
@@ -205,7 +217,7 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 		var/atom/movable/outermost = ai_explosive_holder(explosive)
 		if(ismob(outermost))
 			continue
-		var/turf/explosive_turf = get_turf(explosive)
+		var/turf/explosive_turf = ai_explosive_turf(explosive)
 		if(!our_turf || !explosive_turf || explosive_turf.z != our_turf.z)
 			continue
 		var/distance = get_dist(our_turf, explosive_turf)
@@ -303,14 +315,22 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 		if(QDELETED(explosive) || world.time > info[2] + 1 SECONDS)
 			GLOB.ai_live_explosives -= explosive // gone off, or defused and thrown away, so it's not held onto until someone flees
 			continue
-		var/turf/explosive_turf = get_turf(explosive)
+		var/turf/explosive_turf = ai_explosive_turf(explosive)
 		if(explosive_turf?.z == our_z)
 			return TRUE
 	return FALSE
 
+// where an explosive will go off
+/proc/ai_explosive_turf(atom/explosive)
+	var/obj/item/grenade/grenade = explosive
+	return istype(grenade) ? grenade.get_blast_turf() : get_turf(explosive)
+
 // see if explosives is in another container
 /proc/ai_explosive_holder(atom/movable/explosive)
 	var/atom/movable/outermost = explosive
+	var/obj/item/grenade/c4/charge = explosive
+	if(istype(charge) && charge.target)
+		outermost = charge.target // what it's planted on, which can be a wall
 	while(ismovable(outermost.loc) && !ismob(outermost))
 		outermost = outermost.loc
 	return outermost
@@ -321,7 +341,7 @@ GLOBAL_LIST_EMPTY(ai_live_explosives)
 	if(!explosive || !start || !finish)
 		return FALSE
 	var/list/info = GLOB.ai_live_explosives[explosive]
-	var/turf/explosive_turf = get_turf(explosive)
+	var/turf/explosive_turf = ai_explosive_turf(explosive)
 	if(!info || !explosive_turf || explosive_turf.z != finish.z)
 		return FALSE
 	var/safe_distance = info[1] + AI_EXPLOSIVE_SAFETY_MARGIN

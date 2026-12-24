@@ -256,6 +256,16 @@
 	faction = /datum/faction/ngr
 	faction_discount = 10
 
+/datum/supply_pack/sec_supply/goggles
+	name = "Ballistic Goggles"
+	desc = "Contains a pair of ballistic goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/sunglasses/ballistic)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/clip
+	faction_discount = 25
+
 /datum/supply_pack/sec_supply/halberd
 	name = "Energy Halberd Crate"
 	desc = "Contains one Solarian Energy Halberd, for issue to your local Sonnensoldner battalion."
@@ -300,6 +310,17 @@
 	faction_discount = 0
 	faction_locked = TRUE
 
+/datum/supply_pack/sec_supply/goggles/pgf
+	name = "Protective Goggles"
+	desc = "Contains a pair of protective goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/sunglasses/pgf)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/pgf
+	faction_discount = 25
+	faction_locked = TRUE
+
 //cybersun
 
 /datum/supply_pack/tools/cybersun_webbing
@@ -330,6 +351,17 @@
 	contains = list(/obj/item/storage/belt/security/webbing/hardliners/alt)
 	crate_name = "drop pouch crate"
 
+/datum/supply_pack/sec_supply/goggles/hardliner
+	name = "Hardliner Security Goggles"
+	desc = "Contains a pair of hardliner security goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/hardliners)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/hardliners
+	faction_discount = 25
+	faction_locked = TRUE
+
 //inteq
 
 /datum/supply_pack/tools/webbing/inteq
@@ -348,6 +380,17 @@
 	contains = list(/obj/item/storage/belt/security/webbing/inteq/alt)
 	crate_name = "drop pouch crate"
 
+/datum/supply_pack/sec_supply/goggles/inteq
+	name = "Inteq Ballistic HUD"
+	desc = "Contains an Inteq ballistic HUD to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/inteq)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/inteq
+	faction_discount = 25
+	faction_locked = TRUE
+
 //ngr
 
 /datum/supply_pack/tools/webbing/ngr
@@ -365,6 +408,17 @@
 	desc = "Contains a drop pouch harness, with a standard implement of six pockets."
 	contains = list(/obj/item/storage/belt/security/webbing/ngr/alt)
 	crate_name = "drop pouch crate"
+
+/datum/supply_pack/sec_supply/goggles/ngr
+	name = "NGR Modified Mesons"
+	desc = "Contains a pair of NGR modified mesons to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/ngr)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/ngr
+	faction_discount = 25
+	faction_locked = TRUE
 
 //clip
 

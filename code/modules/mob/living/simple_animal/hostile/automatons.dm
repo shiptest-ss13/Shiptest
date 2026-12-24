@@ -23,6 +23,14 @@
 	loot = list(/obj/effect/decal/cleanable/robot_debris)
 	speech_span = SPAN_ROBOT
 
+/mob/living/simple_animal/hostile/automated/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
+
+/mob/living/simple_animal/hostile/automated/death(gibbed)
+	REMOVE_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
+	return ..()
+
 /mob/living/simple_animal/hostile/automated/quadrotor
 	name = "Quadrotor drone"
 	desc = "A strange looking drone with a mounted 10mm gun. You get the feeling you shouldn't see this and should file a bug report."
@@ -408,10 +416,6 @@
 //Explosion characteristics nullified (This isn't meant to explode)
 	explodes = FALSE
 
-/mob/living/simple_animal/hostile/automated/walkmine/radmine/Initialize()
-	. = ..()
-	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
-
 /mob/living/simple_animal/hostile/automated/walkmine/radmine/OpenFire(atom/victim)
 	var/turf/spot = locate(rand(src.x-effectrange, src.x+effectrange), rand(src.y-effectrange, src.y+effectrange), src.z)
 	var/list/geiger_sounds = list('sound/items/geiger/med1.ogg', 'sound/items/geiger/med2.ogg', 'sound/items/geiger/med3.ogg', 'sound/items/geiger/med4.ogg', 'sound/items/geiger/high1.ogg', 'sound/items/geiger/high2.ogg', 'sound/items/geiger/high3.ogg', 'sound/items/geiger/high4.ogg')
@@ -421,8 +425,6 @@
 /mob/living/simple_animal/hostile/automated/walkmine/radmine/death()
 	visible_message(span_warning("[src] breaks apart, causing a glowing metallic powder to spill from the carcass of the machine."))
 	radiation_pulse(get_turf(src), 750, log=FALSE, can_contaminate=TRUE)
-
-	REMOVE_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
 	. = ..()
 
 /mob/living/simple_animal/hostile/automated/walkmine/incendiary
@@ -536,11 +538,11 @@
 				else
 					OpenFire(target)
 		if(!Process_Spacemove()) //Drifting
-			walk(src,0)
+			GLOB.move_manager.stop_looping(src)
 			return 1
 		if(retreat_distance != null) //If we have a retreat distance, check if we need to run from our target
 			if(target_distance <= retreat_distance) //If target's closer than our retreat distance, run
-				walk_away(src,target,retreat_distance,move_to_delay)
+				GLOB.move_manager.move_away(src, target, retreat_distance, move_to_delay)
 			else
 				Goto(target,move_to_delay,minimum_distance) //Otherwise, get to our minimum distance so we chase them
 		else

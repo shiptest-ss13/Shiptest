@@ -32,6 +32,7 @@
 	desc = "A severed fox tail. Sad."
 	icon_state = "fox2_tail"
 	limb_id = "fox2"
+	examine_id = "fox"
 
 /obj/item/bodypart/tail/human/horse
 	name = "horse tail"
@@ -52,11 +53,13 @@
 	desc = "A severed fluffy cat tail. How cruel."
 	icon_state = "fluffycat_tail"
 	limb_id = "fluffycat"
+	examine_id = "fluffy cat"
 	can_wag = FALSE
 
 /obj/item/bodypart/tail/human/bobbed
 	name = "bobbed cat tail"
 	desc = "A severed bobbed cat tail. How preposterous."
 	icon_state = "bobbed_tail"
+	examine_id = "bobbed cat"
 	limb_id = "bobbed"
 

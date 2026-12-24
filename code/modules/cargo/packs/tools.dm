@@ -85,6 +85,13 @@
 	faction_locked = TRUE
 	faction_discount = 20
 
+/datum/supply_pack/tools/rcl
+	name = "Rapid Cable Layer Crate"
+	desc = "Contains one rapid cable spool for quick deployment of power lines into the field"
+	cost = 400
+	contains = list(/obj/item/rcl)
+	crate_name = "cable layer crate"
+
 /datum/supply_pack/tools/jackhammer
 	name = "Jackhammer Crate"
 	desc = "Contains a jackhammer, ideal for breaking rocks."
