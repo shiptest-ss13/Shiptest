@@ -1826,7 +1826,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							ghost_others = GHOST_OTHERS_SIMPLE
 
 				if("name")
-					var/new_name =  reject_bad_name( tgui_input_text(user, "Choose your character's name:", "Character Preferences", max_length = MAX_NAME_LEN))
+					var/new_name =  reject_bad_name( tgui_input_text(user, "Choose your character's name:", "Character Preferences", max_length = MAX_NAME_LEN, encode = FALSE))
 					if(new_name)
 						real_name = new_name
 					else
