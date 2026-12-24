@@ -3060,7 +3060,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	if(!namedata)
 		return
 
-	var/raw_name = tgui_input_text(user, "Choose your character's [namedata["qdesc"]]:","Character Preferences")
+	var/raw_name = tgui_input_text(user, "Choose your character's [namedata["qdesc"]]:", "Character Preferences", max_length = MAX_NAME_LEN, encode = FALSE)
 	if(!raw_name)
 		if(namedata["allow_null"])
 			custom_names[name_id] = get_default_name(name_id)
