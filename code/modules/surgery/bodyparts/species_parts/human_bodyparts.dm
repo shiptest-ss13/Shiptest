@@ -52,6 +52,7 @@
 	desc = "A severed fluffy cat tail. How cruel."
 	icon_state = "fluffycat_tail"
 	limb_id = "fluffycat"
+	examine_id = "fluffy cat"
 	can_wag = FALSE
 
 /obj/item/bodypart/tail/human/bobbed
