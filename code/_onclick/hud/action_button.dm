@@ -29,15 +29,9 @@
 	return ..()
 
 /atom/movable/screen/movable/action_button/proc/can_use(mob/user)
-	if(linked_action)
-		if(linked_action.viewers[user.hud_used])
-			return TRUE
+	if(QDELETED(src) || !linked_action)
 		return FALSE
-	else if (isobserver(user))
-		var/mob/dead/observer/O = user
-		return !O.observetarget
-	else
-		return TRUE
+	return !!linked_action.viewers[user.hud_used]
 
 /atom/movable/screen/movable/action_button/Click(location,control,params)
 	if (!can_use(usr))
@@ -93,6 +87,7 @@
 /atom/movable/screen/movable/action_button/MouseDrop(over_object)
 	last_hovored_ref = null
 	if(!can_use(usr))
+		usr.hud_used?.hide_landings()
 		return
 
 	var/datum/hud/our_hud = usr.hud_used
