@@ -68,6 +68,7 @@
 						"red compression shorts" = "compshortsred",
 						"brown compression shorts" = "compshortsbrown",
 						"blue compression shorts" = "compshortsblue",
+						"pink compression shorts" = "compshortspink",
 						)
 
 /obj/item/clothing/under/shorts/skirt
