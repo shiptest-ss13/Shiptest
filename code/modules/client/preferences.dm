@@ -2328,6 +2328,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("kepori_head_feathers")
 					var/new_kepori_feathers
 					new_kepori_feathers = tgui_input_list(user, "Choose your character's head feathers:", "Character Preferences", GLOB.kepori_head_feathers_list)
+					if(new_kepori_feathers)
 						features["kepori_head_feathers"] = new_kepori_feathers
 
 				if("next_kepori_head_feathers")
