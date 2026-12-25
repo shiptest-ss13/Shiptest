@@ -400,6 +400,18 @@
 ///List of mobs who have damaged us
 #define BB_BASIC_MOB_RETALIATE_LIST "BB_basic_mob_shitlist"
 
+///for territorial mobs
+///how close to our home someone can come before we warn them off
+#define BB_TERRITORY_RANGE "BB_territory_range"
+///emotes we warn people off with
+#define BB_TERRITORY_WARNINGS "BB_territory_warnings"
+///list of who we're warning off
+#define BB_TERRITORY_WARNED "BB_territory_warned"
+///list of trespassers after warning
+#define BB_TERRITORY_TRESPASSERS "BB_territory_trespassers"
+///when we next check our territory
+#define BB_TERRITORY_NEXT_CHECK "BB_territory_next_check"
+
 ///bear keys
 ///the hive with honey that we will steal from
 #define BB_FOUND_HONEY "BB_found_honey"

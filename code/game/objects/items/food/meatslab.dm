@@ -342,6 +342,28 @@
 	tastes = list("fish" = 1,"cruelty" = 2)
 	foodtypes = MEAT | RAW
 
+/obj/item/food/meat/slab/lumpbeast
+	name = "uncooked ikmiezkeer plate"
+	desc = "A plate cut of raw ikmiezkeer blue meat."
+	icon = 'icons/obj/food/meat.dmi'
+	icon_state = "raw_ikmizekeer"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 3,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/nutriment/vitamin = 2
+	)
+	bite_consumption = 5
+	tastes = list("fatty lizard" = 2, "gamey lizard" = 1, "raw lizard fat" = 3)
+	foodtypes = MEAT | RAW
+
+/obj/item/food/meat/slab/lumpbeast/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/lumpbeast, rand(45 SECONDS, 60 SECONDS), TRUE, TRUE)
+
+/obj/item/food/meat/slab/lumpbeast/make_processable()
+	. = ..()
+	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/meat/rawcube/lumpbeast, 2, 30)
+
+
 //Steaks
 
 /obj/item/food/meat/steak
@@ -473,6 +495,19 @@
 		/datum/reagent/consumable/nutriment/vitamin = 3,
 	)
 
+/obj/item/food/meat/steak/lumpbeast
+	name = "ikmiezkeer steak"
+	desc = "A cooked slab of ikmiezkeer meat. A strange mix of tender fat and tough muscle."
+	icon_state = "ikmizekeer"
+	tastes = list("fatty lizard" = 3, "gamey lizard" = 2)
+	foodtypes = MEAT
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 2,
+		/datum/reagent/consumable/nutriment = 4,
+		/datum/reagent/consumable/cooking_oil = 2
+	)
+
+
 //Raw cutlets
 
 /obj/item/food/meat/rawcutlet
@@ -570,6 +605,15 @@
 	tastes = list("fatty meat" = 2, "raw fat" = 1)
 	foodtypes = MEAT | RAW
 
+/obj/item/food/meat/rawcube/lumpbeast
+	name = "raw ikmiezkeer cubelets"
+	desc = "Ikmiezkeer meat, sliced into small cubes. Should be cooked further in an oven or microwave."
+	icon_state = "raw_ikmizekeer_cubes"
+	microwaved_type = /obj/item/food/meat/cube/lumpbeast
+	tastes = list("fatty lizard" = 2, "gamey lizard" = 1, "raw lizard fat" = 3)
+	foodtypes = MEAT | RAW
+	gender = PLURAL
+
 //Cooked cutlets
 
 /obj/item/food/meat/cutlet
@@ -650,6 +694,17 @@
 /obj/item/food/meat/cutlet/tiris
 	name = "tiris cutlet"
 	tastes = list("fatty meat")
+	foodtypes = MEAT
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 1,
+		/datum/reagent/consumable/cooking_oil = 1
+	)
+
+/obj/item/food/meat/cube/lumpbeast
+	name = "ikmiezkeer cubelets"
+	desc = "Ikmiezkeer meat, sliced into small cubes and put on sticks. A tender, rich delicacy of fatty lizard meat. Beloved on Ryuunosuke."
+	icon_state = "ikmizekeer_cubes"
+	tastes = list("fatty lizard" = 3, "gamey lizard" = 2)
 	foodtypes = MEAT
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 1,

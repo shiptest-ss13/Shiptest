@@ -198,6 +198,9 @@
 
 // start fire a volley or burst of shots
 /datum/component/ranged_attacks/proc/fire_volley(atom/target, shots = 1, interval = 0.2 SECONDS, ally_risk_tolerance, ally_watch_range = 0)
+	do_fire_volley(target, shots, interval, ally_risk_tolerance, ally_watch_range)
+
+/datum/component/ranged_attacks/proc/do_fire_volley(atom/target, shots = 1, interval = 0.2 SECONDS, ally_risk_tolerance, ally_watch_range = 0)
 	var/mob/living/basic/firer = parent
 	var/volley_shots = get_burst_shots() || shots
 	var/volley_interval = burst_shots ? burst_intervals : interval
@@ -342,3 +345,69 @@
 			if(ally != firer && ally.stat != DEAD && firer.faction_check_mob(ally) && !ai_is_fireproof(ally))
 				return ally
 	return null
+
+// telegraphs each volley, firing after windup_time
+/datum/component/ranged_attacks/windup
+	var/windup_time = 1 SECONDS
+	var/windup_message = "rears back!"
+	var/windup_sound
+	var/pending_volley_timer
+
+/datum/component/ranged_attacks/windup/Initialize(
+	casing_type,
+	projectile_type,
+	projectile_sound = 'sound/weapons/gun/pistol/shot.ogg', //random fuckin default sound
+	burst_shots,
+	burst_intervals = 0.2 SECONDS,
+	cooldown_time,
+	spread = 2,
+	first_contact_spread = 0,
+	aim_zone_weights,
+	settled_aim_zone_weights,
+	flash_gun,
+	windup_time,
+	windup_message,
+	windup_sound
+)
+	. = ..()
+	if(. == COMPONENT_INCOMPATIBLE)
+		return
+	if(!isnull(windup_time))
+		src.windup_time = windup_time
+	if(windup_message)
+		src.windup_message = windup_message
+	src.windup_sound = windup_sound
+
+/datum/component/ranged_attacks/windup/UnregisterFromParent()
+	cancel_windup()
+	return ..()
+
+/datum/component/ranged_attacks/windup/fire_volley(atom/target, shots = 1, interval = 0.2 SECONDS, ally_risk_tolerance, ally_watch_range = 0)
+	if(pending_volley_timer)
+		return
+	var/mob/living/basic/firer = parent
+	firer.face_atom(target)
+	firer.manual_emote(windup_message)
+	if(windup_sound)
+		playsound(firer, windup_sound, 75, TRUE)
+	firer.Shake(1, 1, windup_time)
+	ADD_TRAIT(firer, TRAIT_IMMOBILIZED, REF(src))
+	pending_volley_timer = addtimer(CALLBACK(src, PROC_REF(release_volley), WEAKREF(target), shots, interval, ally_risk_tolerance, ally_watch_range), windup_time, TIMER_STOPPABLE)
+
+/datum/component/ranged_attacks/windup/proc/release_volley(datum/weakref/target_ref, shots, interval, ally_risk_tolerance, ally_watch_range)
+	pending_volley_timer = null
+	var/mob/living/basic/firer = parent
+	REMOVE_TRAIT(firer, TRAIT_IMMOBILIZED, REF(src))
+	if(firer.stat != CONSCIOUS || firer.is_incapacitated() || HAS_TRAIT(firer, TRAIT_FLOORED) || firer.body_position == LYING_DOWN)
+		return // interrupted
+	var/atom/target = target_ref.resolve()
+	if(QDELETED(target) || target.z != firer.z)
+		return
+	do_fire_volley(target, shots, interval, ally_risk_tolerance, ally_watch_range)
+
+/datum/component/ranged_attacks/windup/proc/cancel_windup()
+	if(!pending_volley_timer)
+		return
+	deltimer(pending_volley_timer)
+	pending_volley_timer = null
+	REMOVE_TRAIT(parent, TRAIT_IMMOBILIZED, REF(src))

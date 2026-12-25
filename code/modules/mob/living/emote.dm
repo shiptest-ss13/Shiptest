@@ -138,6 +138,9 @@
 	var/mob/living/simple_animal/S = user
 	if(istype(S) && S.deathmessage)
 		message_simple = S.deathmessage
+	var/mob/living/basic/basic_mob = user
+	if(istype(basic_mob) && basic_mob.death_message)
+		message_simple = basic_mob.death_message
 	. = ..()
 	message_simple = initial(message_simple)
 
