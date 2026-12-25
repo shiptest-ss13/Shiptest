@@ -115,6 +115,16 @@
 	},
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
+"aH" = (
+/obj/effect/turf_decal/corner_techfloor_gray{
+	dir = 5
+	},
+/obj/effect/turf_decal/industrial/traffic/corner,
+/obj/effect/turf_decal/industrial/traffic/corner{
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "aL" = (
 /turf/template_noop,
 /area/template_noop)
@@ -495,10 +505,12 @@
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "cV" = (
+/obj/structure/table/reinforced,
 /obj/item/storage/pouch/engi{
-	pixel_x = -13;
-	pixel_y = -15
+	pixel_x = 6;
+	pixel_y = -31
 	},
+/obj/machinery/cell_charger,
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "cW" = (
@@ -975,7 +987,7 @@
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "fl" = (
-/obj/effect/mob_spawn/human/corpse/hardliner/trooper,
+/obj/effect/mob_spawn/human/corpse/hardliner/trooper/holdout1,
 /turf/open/floor/plating/asteroid/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "fx" = (
@@ -1120,9 +1132,24 @@
 	dir = 1
 	},
 /obj/structure/cable{
-	icon_state = "0-8"
+	icon_state = "1-8"
 	},
-/obj/machinery/power/apc/auto_name/directional/east,
+/obj/structure/closet/secure_closet/wall/directional/south{
+	icon_state = "cargo_wall";
+	name = "mechanic's closet";
+	req_access_txt = "10";
+	pixel_x = 28;
+	pixel_y = 0;
+	dir = 4
+	},
+/obj/item/clothing/under/syndicate/gec{
+	pixel_x = 12
+	},
+/obj/item/clothing/suit/hazardvest/hardliners,
+/obj/item/clothing/head/hardhat/hardliners,
+/obj/item/clothing/glasses/welding,
+/obj/item/clothing/gloves/insulated,
+/obj/item/clothing/shoes/workboots,
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "gp" = (
@@ -1510,6 +1537,12 @@
 	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/gear)
+"iB" = (
+/obj/structure/platform/industrial_alt/corner{
+	dir = 4
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "iH" = (
 /obj/structure/catwalk/over/plated_catwalk/white,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -1628,6 +1661,15 @@
 	},
 /turf/open/floor/concrete/reinforced/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
+"jC" = (
+/obj/effect/turf_decal/industrial/fire{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
+/turf/open/floor/concrete/pavement/wasteplanet,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "jE" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/plasteel/dark,
@@ -1715,7 +1757,7 @@
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "kx" = (
-/obj/effect/mob_spawn/human/corpse/hardliner/trooper,
+/obj/effect/mob_spawn/human/corpse/hardliner/trooper/holdout1,
 /turf/open/water/tar/waste/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "ky" = (
@@ -2228,6 +2270,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 1
+	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "oe" = (
@@ -2289,15 +2334,15 @@
 /turf/open/floor/wood/walnut,
 /area/ruin/wasteplanet/hiveraid/bar)
 "ou" = (
-/obj/item/mecha_parts/part/mpgygax_armor{
-	pixel_x = -6;
-	pixel_y = 0
-	},
 /obj/item/mecha_parts/part/durand_armor{
 	pixel_x = 8;
 	pixel_y = -1
 	},
 /obj/structure/rack,
+/obj/item/mecha_parts/part/gygax_armor{
+	pixel_x = -7;
+	pixel_y = 0
+	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/garage)
 "ox" = (
@@ -2407,6 +2452,10 @@
 "pq" = (
 /obj/machinery/power/floodlight,
 /obj/machinery/light/directional/north,
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "ps" = (
@@ -2599,6 +2648,7 @@
 /obj/effect/turf_decal/corner_techfloor_gray{
 	dir = 10
 	},
+/obj/structure/table/reinforced,
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "rh" = (
@@ -2616,6 +2666,15 @@
 	},
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/wasteplanet/hiveraid/halltwo)
+"rs" = (
+/obj/effect/turf_decal/corner_techfloor_gray{
+	dir = 5
+	},
+/obj/effect/turf_decal/industrial/traffic/corner{
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "ru" = (
 /obj/effect/turf_decal/siding/black{
 	dir = 4
@@ -2655,6 +2714,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/wasteplanet/hiveraid/halltwo)
+"rB" = (
+/obj/structure/platform/industrial_alt,
+/turf/open/floor/concrete/reinforced/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "rC" = (
 /obj/effect/turf_decal/siding/black/corner{
 	dir = 4
@@ -2844,6 +2907,7 @@
 /obj/effect/turf_decal/corner_techfloor_gray{
 	dir = 5
 	},
+/obj/effect/turf_decal/industrial/traffic,
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "sO" = (
@@ -3061,6 +3125,7 @@
 /obj/effect/turf_decal/corner_techfloor_gray{
 	dir = 5
 	},
+/obj/effect/turf_decal/industrial/traffic,
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "un" = (
@@ -3291,6 +3356,11 @@
 "vM" = (
 /mob/living/basic/hivebot,
 /turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
+"vT" = (
+/turf/open/floor/plasteel/stairs/wasteplanet{
+	dir = 4
+	},
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "vU" = (
 /obj/machinery/shower{
@@ -3583,6 +3653,12 @@
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/dormthree)
+"xC" = (
+/obj/structure/platform/industrial_alt{
+	dir = 8
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "xE" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -4054,6 +4130,9 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/light/directional/west,
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 1
+	},
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "Bp" = (
@@ -4104,6 +4183,12 @@
 	},
 /turf/open/floor/wood/walnut,
 /area/ruin/wasteplanet/hiveraid/bar)
+"BP" = (
+/obj/structure/platform/industrial_alt/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "BR" = (
 /obj/item/stack/ore/salvage/scraptitanium,
 /turf/open/floor/plating/asteroid/wasteplanet/lit,
@@ -4215,6 +4300,10 @@
 	dir = 1
 	},
 /area/ruin/wasteplanet/hiveraid/engineering)
+"Cr" = (
+/obj/structure/platform/industrial_alt,
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "Cx" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -4244,6 +4333,12 @@
 	},
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/checkpoint)
+"CK" = (
+/obj/structure/platform/industrial_alt{
+	dir = 10
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "CM" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/shower{
@@ -4275,6 +4370,12 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/dormtwo)
+"Dg" = (
+/obj/structure/platform/industrial_alt/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "Dj" = (
 /obj/structure/chair/stool/bar{
 	dir = 8
@@ -4382,6 +4483,12 @@
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/wasteplanet/hiveraid/medbay)
+"DL" = (
+/obj/structure/platform/industrial_alt{
+	dir = 6
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "DP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/light/small/directional/south,
@@ -4431,6 +4538,11 @@
 /obj/structure/chair/bench/beige/directional/west,
 /turf/open/floor/wood/walnut,
 /area/ruin/wasteplanet/hiveraid/bar)
+"Er" = (
+/turf/open/floor/plasteel/stairs/wasteplanet{
+	dir = 8
+	},
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "Es" = (
 /turf/open/floor/plating/wasteplanet/rust/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
@@ -4496,7 +4608,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/wasteplanet/hiveraid/dormtwo)
 "EV" = (
-/obj/effect/mob_spawn/human/corpse/hardliner/trooper,
+/obj/effect/mob_spawn/human/corpse/hardliner/trooper/holdout1,
 /obj/effect/turf_decal/trimline/opaque/syndiered/line,
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/layer4{
@@ -5248,6 +5360,15 @@
 	},
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
+"Jv" = (
+/obj/effect/turf_decal/corner_techfloor_gray{
+	dir = 5
+	},
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark/wasteplanet,
+/area/ruin/wasteplanet/hiveraid/engineering)
 "Jz" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -5311,6 +5432,12 @@
 "JR" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/wasteplanet/hiveraid/cargo)
+"JS" = (
+/obj/structure/platform/industrial_alt{
+	dir = 4
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "JT" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
@@ -5639,6 +5766,7 @@
 	pixel_x = -14;
 	pixel_y = -30
 	},
+/obj/effect/turf_decal/industrial/traffic/corner,
 /turf/open/floor/plasteel/dark/wasteplanet,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "LQ" = (
@@ -5698,11 +5826,16 @@
 /obj/item/ammo_casing/spent/rifle_brass,
 /turf/open/floor/concrete/pavement/wasteplanet,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
+"Me" = (
+/obj/effect/turf_decal/industrial/fire,
+/obj/effect/turf_decal/siding/thinplating/dark,
+/turf/open/floor/concrete/pavement/wasteplanet,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "Mk" = (
 /obj/effect/turf_decal/trimline/opaque/syndiered/line{
 	dir = 8
 	},
-/obj/effect/mob_spawn/human/corpse/hardliner/trooper,
+/obj/effect/mob_spawn/human/corpse/hardliner/trooper/holdout1,
 /obj/machinery/light/directional/west,
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/effect/decal/cleanable/blood/squirt{
@@ -5966,6 +6099,12 @@
 /obj/effect/turf_decal/siding/white,
 /mob/living/basic/hivebot,
 /turf/open/floor/concrete/pavement/wasteplanet,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
+"OC" = (
+/obj/structure/platform/industrial_alt/corner{
+	dir = 1
+	},
+/turf/open/floor/concrete/reinforced/wasteplanet/lit,
 /area/overmap_encounter/planetoid/wasteplanet/explored)
 "OE" = (
 /obj/effect/turf_decal/trimline/opaque/syndiered/line{
@@ -6815,6 +6954,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet/nanoweave,
 /area/ruin/wasteplanet/hiveraid/dormone)
+"TM" = (
+/obj/structure/platform/industrial_alt/corner,
+/turf/open/floor/concrete/reinforced/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
+"TT" = (
+/obj/structure/platform/industrial_alt/corner,
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "TW" = (
 /obj/structure/catwalk/over/plated_catwalk/white,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -7377,6 +7524,12 @@
 /obj/item/ammo_casing/spent/slug/buck,
 /turf/open/floor/plasteel/mono/white,
 /area/ruin/wasteplanet/hiveraid/medbay)
+"Xj" = (
+/obj/structure/platform/industrial_alt{
+	dir = 1
+	},
+/turf/open/floor/plating/asteroid/wasteplanet/lit,
+/area/overmap_encounter/planetoid/wasteplanet/explored)
 "Xl" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 1
@@ -7544,7 +7697,7 @@
 /turf/open/floor/plating,
 /area/ruin/wasteplanet/hiveraid/engineering)
 "Yj" = (
-/obj/effect/mob_spawn/human/corpse/hardliner/trooper,
+/obj/effect/mob_spawn/human/corpse/hardliner/trooper/holdout1,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/concrete/pavement/wasteplanet,
@@ -9585,7 +9738,7 @@ lo
 wP
 Vh
 XV
-JA
+Jv
 Xy
 wP
 PQ
@@ -9993,7 +10146,7 @@ gn
 cV
 rc
 Hx
-JA
+aH
 wP
 Lm
 sd
@@ -10167,7 +10320,7 @@ Kg
 Uu
 CX
 eS
-JA
+rs
 wP
 wP
 Fe
@@ -11785,17 +11938,17 @@ Bu
 so
 Ha
 PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
+TT
+JS
+JS
+JS
+JS
+JS
+JS
+JS
+JS
+JS
+BP
 ey
 lo
 lo
@@ -11843,7 +11996,8 @@ GE
 so
 LX
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -11851,9 +12005,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -11901,7 +12054,8 @@ Bu
 so
 Ha
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -11909,9 +12063,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -11959,8 +12112,8 @@ Bu
 so
 vb
 pT
-PQ
-Bu
+Cr
+jC
 Bu
 Bu
 Bu
@@ -11968,8 +12121,8 @@ Bu
 Bu
 Bu
 HX
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12017,7 +12170,8 @@ Bu
 so
 IW
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12025,9 +12179,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12075,7 +12228,8 @@ Bu
 so
 Ha
 XG
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12083,9 +12237,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12133,7 +12286,8 @@ Bu
 so
 Ha
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12141,9 +12295,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12191,7 +12344,8 @@ Bu
 so
 Ha
 fl
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12199,9 +12353,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12249,7 +12402,8 @@ Bu
 uf
 Ha
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12257,9 +12411,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12306,8 +12459,9 @@ PV
 Bu
 so
 Ha
-Ha
-PQ
+TM
+DL
+jC
 Bu
 Bu
 Bu
@@ -12315,9 +12469,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12364,8 +12517,9 @@ cA
 Bu
 eZ
 Sq
-Ha
-PQ
+rB
+Bu
+jC
 Bu
 Bu
 Bu
@@ -12373,9 +12527,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12422,8 +12575,9 @@ Bu
 Bu
 Bu
 so
-Ha
-Ha
+OC
+vT
+jC
 Bu
 Bu
 Bu
@@ -12431,9 +12585,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12481,7 +12634,8 @@ Bu
 Bu
 so
 Ha
-Ha
+rB
+jC
 Bu
 Bu
 Bu
@@ -12489,9 +12643,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12539,7 +12692,8 @@ Bu
 Bu
 so
 Ha
-Ha
+rB
+jC
 Bu
 Bu
 Bu
@@ -12547,9 +12701,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12596,8 +12749,9 @@ Bu
 Bu
 Bu
 so
-Ha
-Ha
+TM
+Er
+jC
 Bu
 Bu
 Bu
@@ -12605,9 +12759,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12654,8 +12807,9 @@ zG
 kr
 zG
 xo
-Ha
-PQ
+rB
+Bu
+jC
 Bu
 Bu
 Bu
@@ -12663,9 +12817,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12712,8 +12865,9 @@ zG
 da
 zG
 UB
-Ha
-PQ
+OC
+CK
+jC
 Bu
 Bu
 Bu
@@ -12721,9 +12875,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12771,7 +12924,8 @@ Ny
 Tc
 mw
 Ha
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12779,9 +12933,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12829,7 +12982,8 @@ Ha
 Ha
 Ha
 Ha
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12837,9 +12991,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12887,7 +13040,8 @@ PQ
 PQ
 PQ
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12895,9 +13049,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -12945,7 +13098,8 @@ lo
 lo
 PQ
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -12953,9 +13107,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -13003,7 +13156,8 @@ lo
 lo
 lo
 PQ
-PQ
+Cr
+jC
 Bu
 Bu
 Bu
@@ -13011,9 +13165,8 @@ Bu
 Bu
 Bu
 Bu
-Bu
-Bu
-PQ
+Me
+Xj
 ey
 lo
 lo
@@ -13061,17 +13214,17 @@ lo
 lo
 lo
 PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
-PQ
+Dg
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+iB
 ey
 lo
 lo
