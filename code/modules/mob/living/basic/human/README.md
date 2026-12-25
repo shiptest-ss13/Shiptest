@@ -17,6 +17,7 @@ Most of the time you just place the mob you want, and it picks an archetype to s
 - `holds_post` and `post_radius` keep a mob at its spot, fighting from cover within `post_radius` tiles of it. A mob with `wander = FALSE` and a marksman's rifle holds its post on its own. Set `holds_post = FALSE` to stop that. Some factions also have `/sentry` subtypes.
 - `ai_controller` forces an archetype, by setting it to one of the paths in `human_archetypes.dm`.
 - `grenade_type` and `grenade_count` make any mob a grenadier.
+- `medical_supplies`, like `list(/obj/item/stack/medical/bruise_pack = 3)`, lets a mob patch itself up
 - `is_commander` makes a mob hang back and give orders, with nearby allies protecting it.
 - `executes_downed` makes a mob finish off downed targets up close. It needs `stat_attack` past `CONSCIOUS`.
 - `aim_zone_weights`, `settled_aim_zone_weights` and `aim_accuracy_mod` change where its shots land.
