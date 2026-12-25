@@ -1,6 +1,6 @@
 /datum/language/sign_language
 	name = "Universal Sign Language"
-	desc = "The most commonly used sign language in the galaxy."
+	desc = "The most commonly used sign language in the galaxy. It's designed to be usable by any species with at least two hands and a head."
 	speech_verb = "signs"
 	ask_verb = "signs"
 	exclaim_verb = "signs"

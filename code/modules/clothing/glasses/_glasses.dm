@@ -28,7 +28,6 @@
 	// var/invis_override = 0 //Override to allow glasses to set higher than normal see_invis
 	// var/lighting_alpha
 	// var/list/icon/current = list() //the current hud icons
-	var/vision_correction = 0 //does wearing these glasses correct some of our vision defects?
 	var/glass_colour_type //colors your vision when worn
 
 /obj/item/clothing/glasses/examine(mob/user)
@@ -126,13 +125,13 @@
 	name = "prescription science goggles"
 	desc = "A pair of prescription glasses fitted with an analyzer for scanning items and reagents. "
 	icon_state = "prescriptionpurple"
-	vision_correction = 1
+	clothing_traits = list(TRAIT_CORRECTED_VISION)
 	flags_cover = GLASSESCOVERSEYES
 
 /obj/item/clothing/glasses/science/prescription/fake
 	name = "science glasses"
 	desc = "A pair of glasses fitted with an analyzer for scanning items and reagents. Someone seems to have popped out the perscription lenses... "
-	vision_correction = 0
+	clothing_traits = null
 
 /obj/item/clothing/glasses/night
 	name = "night vision goggles"
@@ -228,7 +227,7 @@
 	desc = "Made by Nerd. Co."
 	icon_state = "glasses"
 	item_state = "glasses"
-	vision_correction = 1 //corrects nearsightedness
+	clothing_traits = list(TRAIT_CORRECTED_VISION) //corrects nearsightedness
 	supports_variations = VOX_VARIATION
 
 /obj/item/clothing/glasses/regular/jamjar

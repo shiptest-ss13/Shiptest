@@ -62,12 +62,14 @@
 	uses_mutcolor = TRUE
 	body_weight = 8
 	can_thump = TRUE
+	weaponized = TRUE
 
 /obj/item/bodypart/tail/elzu/bifurcated
 	name = "bifurcated elzuose tail"
 	icon_state = "bifurcated_elzuose_tail"
 	limb_id = "bifurcated_" + SPECIES_ELZUOSE
 	can_thump = FALSE
+	weaponized = FALSE
 
 /obj/item/bodypart/tail/elzu/stubby
 	name = "stubby elzuose tail"
@@ -75,6 +77,7 @@
 	limb_id = "stubby_" + SPECIES_ELZUOSE
 	body_weight = 4
 	can_thump = FALSE
+	weaponized = FALSE
 
 /obj/item/bodypart/tail/elzu/curled
 	name = "curled elzuose tail"

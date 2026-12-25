@@ -916,7 +916,7 @@ EMPTY_GUN_HELPER(shotgun/flamingarrow)
 
 /obj/item/gun/ballistic/shotgun/flamingarrow/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	var/fan = FALSE
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER) && !semi_auto && wielded_fully && loc == user && !safety)
+	if(user.mind?.has_skill(/datum/skill/gunslinger) && !semi_auto && wielded_fully && loc == user && !safety)
 		fan = TRUE
 		fire_delay = 0.35 SECONDS
 	. = ..()

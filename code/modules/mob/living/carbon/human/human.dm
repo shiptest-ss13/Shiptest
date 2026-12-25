@@ -6,6 +6,7 @@
 	icon_state = ""		//Remove the inherent human icon that is visible on the map editor. We're rendering ourselves limb by limb, having it still be there results in a bug where the basic human icon appears below as south in all directions and generally looks nasty.
 
 	prepare_huds() //Prevents a nasty runtime on human init
+	physiology = new()
 
 	//initialize limbs first
 	create_bodyparts()
@@ -17,7 +18,6 @@
 
 	//initialise organs
 	create_internal_organs() //most of it is done in set_species now, this is only for parent call
-	physiology = new()
 
 	. = ..()
 
@@ -39,13 +39,12 @@
 		AddComponent(/datum/component/mood)
 
 /mob/living/carbon/human/Destroy()
-	QDEL_NULL(physiology)
 	QDEL_LIST(bioware)
 	GLOB.human_list -= src
 	if(blood_particle)
 		QDEL_NULL(blood_particle)
-	return ..()
-
+	. = ..()
+	QDEL_NULL(physiology) // this MUST be done last to avoid runtime errors
 
 /mob/living/carbon/human/prepare_data_huds()
 	//Update med hud images...
@@ -1310,7 +1309,9 @@
 		remove_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown)
 		remove_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown_flying)
 		return
-	var/health_deficiency = (maxHealth - health + staminaloss)		//WS Edit - Stamina and health damage stack
+
+	// 0.75x to 1.25x slowdown based on endurance
+	var/health_deficiency = (maxHealth - health + staminaloss) * (16 - get_ability_modifier(ABILITY_END)) / 16 //WS Edit - Stamina and health damage stack
 	if(health_deficiency >= 40)
 		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown, TRUE, multiplicative_slowdown = health_deficiency / 75)
 		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown_flying, TRUE, multiplicative_slowdown = health_deficiency / 25)
@@ -1354,6 +1355,21 @@
 	if(NOBLOOD in dna.species.species_traits)
 		return FALSE
 	return ..()
+
+/mob/living/carbon/human/get_ability(ability)
+	return physiology.abilities[ability]
+
+/// Sets a mob's ability score to a given amount.
+/mob/living/carbon/human/set_ability(ability, value)
+	physiology.abilities[ability] = value
+
+/// Adjusts an ability by a given amount.
+/mob/living/carbon/human/adjust_ability(ability, value)
+	physiology.abilities[ability] += value
+
+/// Checks the modifier of a mob's ability score. Defaults to zero.
+/mob/living/carbon/human/get_ability_modifier(ability)
+	return physiology.abilities[ability] - ABILITY_MIDPOINT
 
 /mob/living/carbon/human/monkeybrain
 	ai_controller = /datum/ai_controller/monkey

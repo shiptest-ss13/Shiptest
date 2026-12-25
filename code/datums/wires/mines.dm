@@ -4,7 +4,7 @@
 
 /datum/wires/mine/New(atom/holder)
 	wires = list(
-		WIRE_BOOM, WIRE_DELAYBOOM, WIRE_PIN, WIRE_RESET
+		WIRE_DETONATE, WIRE_DELAYDET, WIRE_PIN, WIRE_RESET
 	)
 	..()
 
@@ -17,10 +17,10 @@
 /datum/wires/mine/on_pulse(wire)
 	var/obj/item/mine/pressure/ourmine = holder
 	switch(wire)
-		if(WIRE_BOOM)//oopsies
+		if(WIRE_DETONATE)//oopsies
 			holder.visible_message(span_userdanger("[icon2html(ourmine, viewers(holder))] \The [ourmine] makes a shrill noise! It's go-"))
 			ourmine.trigger_mine()
-		if(WIRE_DELAYBOOM)//oopsies but you get to run
+		if(WIRE_DELAYDET)//oopsies but you get to run
 			ourmine.blast_delay = clamp(ourmine.blast_delay * 5, 8, 50)
 			holder.visible_message(span_userdanger("[icon2html(ourmine, viewers(holder))] \The [ourmine] makes a shrill noise! It's go-"))
 			ourmine.trigger_mine()
@@ -45,11 +45,11 @@
 /datum/wires/mine/on_cut(wire, mend)
 	var/obj/item/mine/pressure/ourmine = holder
 	switch(wire)
-		if(WIRE_BOOM)
+		if(WIRE_DETONATE)
 			if(!mend)
 				holder.visible_message(span_userdanger("[icon2html(ourmine, viewers(holder))] \The [ourmine] makes a shrill noise! It's go-"))
 				ourmine.trigger_mine()
-		if(WIRE_DELAYBOOM)
+		if(WIRE_DELAYDET)
 			if(!mend)
 				ourmine.blast_delay = clamp(ourmine.blast_delay * 5, 8, 50)
 				holder.visible_message(span_userdanger("[icon2html(ourmine, viewers(holder))] \The [ourmine] makes a shrill noise! It's go-"))

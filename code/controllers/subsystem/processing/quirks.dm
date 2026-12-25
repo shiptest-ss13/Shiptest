@@ -10,8 +10,6 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 
 	///Assoc. list of all roundstart quirk datum types; "name" = /path/
 	var/list/quirks = list()
-	///Assoc. list of quirk names and their "point cost"; positive numbers are good traits, and negative ones are bad
-	var/list/quirk_points = list()
 	///A list of quirks and the species they can't be used by
 	var/list/quirk_objects = list()
 	///A list of quirks and the species they can't be used by
@@ -29,7 +27,6 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		list("Alcohol Tolerance","Light Drinker"),
 		list("Bad Touch", "Friendly"),
 		list("Self-Aware", "Congenital Analgesia"),
-		list("Trilingual", "Monolingual", "Polyglot"),
 	)
 
 	species_blacklist = list(
@@ -54,7 +51,6 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	for(var/V in quirk_list)
 		var/datum/quirk/T = V
 		quirks[initial(T.name)] = T
-		quirk_points[initial(T.name)] = initial(T.value)
 
 /datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects)
 	var/badquirk = FALSE

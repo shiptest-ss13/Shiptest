@@ -505,18 +505,14 @@
 	glass_name = "glass of PAC-Fuel"
 	glass_desc = "A glass of PAC-Fuel energy drink. It smells vaguely like acidic cotton candy..."
 
-/datum/reagent/consumable/pacfuel/expose_mob(mob/living/C, method=TOUCH, reac_volume)
-	..()
-	if(C?.mind?.get_skill_level(/datum/skill/gaming) >= SKILL_LEVEL_LEGENDARY && method==INGEST && !HAS_TRAIT(C, TRAIT_GAMERGOD))
-		ADD_TRAIT(C, TRAIT_GAMERGOD, "pwr_game")
-		to_chat(C, span_nicegreen("As you imbibe the PAC-Fuel, your gamer third eye opens... \
+/datum/reagent/consumable/pacfuel/on_mob_metabolize(mob/living/L)
+	. = ..()
+	if(HAS_TRAIT(L, TRAIT_GAMERGOD))
+		to_chat(L, span_nicegreen("As you imbibe the PAC-Fuel, your gamer third eye opens... \
 		You feel as though a great secret of the universe has been made known to you..."))
 
 /datum/reagent/consumable/pacfuel/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
 	metabolizer.adjust_bodytemperature(-2 * TEMPERATURE_DAMAGE_COEFFICIENT, metabolizer.get_body_temp_normal(), FALSE)
-	if(metabolizer.mind)
-		if(prob(10))
-			metabolizer?.mind.adjust_experience(/datum/skill/gaming, 5)
 	..()
 
 /datum/reagent/consumable/shoal_punch

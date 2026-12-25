@@ -325,8 +325,6 @@
 	var/duration = structure.climb_time
 	if(HAS_TRAIT(climber, TRAIT_HANDS_BLOCKED))
 		duration *= 2
-	if(HAS_TRAIT(climber, TRAIT_FREERUNNING))
-		duration *= 0.8
 	return duration * climber.do_after_coefficent() + structure.climb_stun
 
 // unbuckle a body if it's in the way

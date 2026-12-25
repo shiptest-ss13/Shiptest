@@ -25,7 +25,6 @@
 	success_sound = 'sound/surgery/hemostat1.ogg'
 	failure_sound = 'sound/surgery/organ2.ogg'
 	chems_needed = list(/datum/reagent/medicine/synthflesh)
-	experience_given = MEDICAL_SKILL_MEDIUM
 	fuckup_damage = 15
 
 /datum/surgery_step/wing_repair/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)

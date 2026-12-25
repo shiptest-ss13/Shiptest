@@ -1,7 +1,6 @@
 /datum/quirk/photographer
 	name = "Photographer"
 	desc = "You carry your camera and personal photo album everywhere you go and can snap photos faster."
-	value = 0
 	mob_traits = list(TRAIT_PHOTOGRAPHER)
 	gain_text = span_notice("You know everything about photography.")
 	lose_text = span_danger("You forget how photo cameras work.")

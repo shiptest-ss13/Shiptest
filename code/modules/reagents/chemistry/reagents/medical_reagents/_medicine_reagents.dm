@@ -3,6 +3,7 @@
 	taste_description = "bitterness"
 	category = "Medicine"
 	bad_type = /datum/reagent/medicine
+	safety_flags = REAGENT_MEDICINAL
 
 /datum/reagent/medicine/on_mob_life(mob/living/carbon/M, seconds_per_tick, times_fired)
 	current_cycle++

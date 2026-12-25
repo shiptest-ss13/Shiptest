@@ -94,6 +94,21 @@
 			if(T.examine_line)
 				. += T.examine_line
 
+/obj/item/food/grown/examine_more(mob/user)
+	. = ..()
+	if(user.mind?.has_skill(/datum/skill/foraging) && reagents)
+		for(var/datum/reagent/chem as anything in reagents.reagent_list)
+			if(chem.safety_flags & REAGENT_DANGEROUS)
+				. += span_danger("\The [src] is poisonous!")
+				return
+			if(chem.safety_flags & REAGENT_NARCOTIC)
+				. += span_info("\The [src] contains psychoactive compounds.")
+				return
+			if(chem.safety_flags & REAGENT_MEDICINAL)
+				. += span_nicegreen("\The [src] has medicinal properties.")
+				return
+		. += span_nicegreen("\The [src] is safe to eat.")
+
 /obj/item/food/grown/attackby(obj/item/O, mob/user, params)
 	..()
 	if (istype(O, /obj/item/plant_analyzer))

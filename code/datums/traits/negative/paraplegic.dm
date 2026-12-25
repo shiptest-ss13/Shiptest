@@ -1,10 +1,11 @@
 /datum/quirk/paraplegic
 	name = "Paraplegic"
-	desc = "Your legs do not function. Nothing will ever fix this. But hey, free wheelchair!"
-	value = -2
+	desc = "Your legs do not function. Nothing will ever fix this. But hey, free wheelchair! Refunds 2 INT from your total skill costs."
+	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_NEGATIVE
 	gain_text = null // Handled by trauma.
 	lose_text = null
 	medical_record_text = "Patient has an untreatable impairment in motor function in the lower extremities."
+	int_cost_reduction = 2
 
 /datum/quirk/paraplegic/add()
 	var/datum/brain_trauma/severe/paralysis/paraplegic/T = new()

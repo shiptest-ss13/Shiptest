@@ -2180,3 +2180,19 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
  */
 /mob/living/proc/has_reagent(reagent, amount = -1, needs_metabolizing = FALSE)
 	return reagents.has_reagent(reagent, amount, needs_metabolizing)
+
+/// Checks the value of a mob's ability score. Defaults to ABILITY_MIDPOINT
+/mob/living/proc/get_ability(ability)
+	return ABILITY_MIDPOINT
+
+/// Sets a mob's ability score to a given amount.
+/mob/living/proc/set_ability(ability, value)
+	return
+
+/// Adjusts an ability by a given amount.
+/mob/living/proc/adjust_ability(ability, value)
+	return
+
+/// Checks the modifier of a mob's ability score. Defaults to zero.
+/mob/living/proc/get_ability_modifier(ability)
+	return 0

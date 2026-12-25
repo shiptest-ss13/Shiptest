@@ -8,6 +8,7 @@
 	taste_description = "bitterness"
 	taste_mult = 1.2
 	category = "Toxin"
+	safety_flags = REAGENT_DANGEROUS
 	var/toxpwr = 0.75
 	var/silent_toxin = FALSE //won't produce a pain message when processed by liver/life() if there isn't another non-silent toxin present.
 
@@ -253,14 +254,6 @@
 	metabolizer.adjustOxyLoss(1*REM, 0)
 	..()
 	. = 1
-
-/datum/reagent/toxin/mindbreaker
-	name = "Mindbreaker Toxin"
-	description = "A powerful hallucinogen. Not a thing to be messed with. For some mental patients. it counteracts their symptoms and anchors them to reality."
-	color = "#B31008" // rgb: 139, 166, 233
-	metabolization_rate = 0.1 * REAGENTS_METABOLISM
-	toxpwr = 0
-	taste_description = "sourness"
 
 /datum/reagent/toxin/plantbgone
 	name = "Plant-B-Gone"

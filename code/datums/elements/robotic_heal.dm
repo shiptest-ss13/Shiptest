@@ -77,7 +77,7 @@
 /**
  * Heal a robotic body part on a mob
  */
-/datum/element/robotic_heal/proc/item_heal_robotic(obj/item/tool, mob/living/carbon/patient, mob/user, obj/item/bodypart/part_to_repair, delay)
+/datum/element/robotic_heal/proc/item_heal_robotic(obj/item/tool, mob/living/carbon/patient, mob/living/user, obj/item/bodypart/part_to_repair, delay)
 	if(!tool.use_tool(patient, user, delay, amount = 1, volume = 50, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, is_exposed), user, user.zone_selected)))
 		return
 
@@ -85,7 +85,10 @@
 		to_chat(user, span_warning("[patient]'s [part_to_repair.plaintext_zone] is gone!"))
 		return
 
-	part_to_repair.heal_damage(brute_heal, burn_heal, FALSE, BODYTYPE_ROBOTIC)
+	if(!user.mind?.has_skill(/datum/skill/robotics))
+		part_to_repair.heal_damage(brute_heal * rand(), burn_heal * rand(), FALSE, BODYTYPE_ROBOTIC)
+	else
+		part_to_repair.heal_damage(brute_heal, burn_heal, FALSE, BODYTYPE_ROBOTIC)
 	patient.update_damage_overlays()
 	user.visible_message(
 		span_notice("[user] fixes some of the [heal_message] [patient]'s [part_to_repair.plaintext_zone]."),

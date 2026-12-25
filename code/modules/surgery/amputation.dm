@@ -21,7 +21,6 @@
 	preop_sound = 'sound/surgery/scalpel1.ogg'
 	success_sound = 'sound/surgery/organ2.ogg'
 	time = 64
-	experience_given = MEDICAL_SKILL_ORGAN_FIX
 
 /datum/surgery_step/sever_limb/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("You begin to sever [target]'s [parse_zone(target_zone)]..."),
@@ -36,6 +35,4 @@
 	if(surgery.operated_bodypart)
 		var/obj/item/bodypart/target_limb = surgery.operated_bodypart
 		target_limb.drop_limb()
-	if(user.mind)
-		user.mind.adjust_experience(/datum/skill/healing, experience_given)
 	return ..()

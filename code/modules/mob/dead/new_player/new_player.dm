@@ -338,8 +338,6 @@
 			give_guns(humanc)
 		if(GLOB.curse_of_madness_triggered)
 			give_madness(humanc, GLOB.curse_of_madness_triggered)
-		if(CONFIG_GET(flag/roundstart_traits))
-			SSquirks.AssignQuirks(humanc, humanc.client, TRUE)
 
 	GLOB.joined_player_list += character.ckey
 

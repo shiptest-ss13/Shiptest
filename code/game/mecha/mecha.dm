@@ -643,7 +643,8 @@
 
 	var/move_result = 0
 	var/oldloc = loc
-	if(internal_damage & MECHA_INT_CONTROL_LOST)
+	var/skilled = occupant?.mind?.has_skill(/datum/skill/exosuits)
+	if((internal_damage & MECHA_INT_CONTROL_LOST) || (!skilled && prob(10)))
 		set_glide_size(DELAY_TO_GLIDE_SIZE(step_in))
 		move_result = mechsteprand()
 	else if(dir != direction && (!strafe || occupant.client.keys_held["Alt"]))
@@ -654,8 +655,10 @@
 	if(move_result || loc != oldloc)// halfway done diagonal move still returns false
 		use_power(step_energy_drain)
 		can_move = world.time + step_in
-		return 1
-	return 0
+		if(!skilled)
+			can_move += step_in * rand()
+		return TRUE
+	return FALSE
 
 /obj/mecha/proc/mechturn(direction)
 	set_dir_mecha(direction)

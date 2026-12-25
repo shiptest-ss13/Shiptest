@@ -68,9 +68,7 @@
 	screen_loc = ui_skill_menu
 
 /atom/movable/screen/skills/Click()
-	if(ishuman(usr))
-		var/mob/living/carbon/human/H = usr
-		H.mind.print_levels(H)
+	//SSskills.ui_interact(usr)
 
 /atom/movable/screen/craft
 	name = "crafting menu"
