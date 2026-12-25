@@ -514,6 +514,8 @@
 	return ..()
 
 /datum/overmap/ship/controlled/get_max_acceleration()
+	if(!est_thrust)
+		refresh_engines()
 	return est_thrust
 
 /datum/overmap/ship/controlled/autopilot_announce(message, ship_wide = FALSE)
