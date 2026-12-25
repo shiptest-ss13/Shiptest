@@ -10,7 +10,7 @@
 		return FALSE
 	if(viewer_turf == target_turf)
 		return TRUE
-	if(ai_too_dark_to_see(viewer, target, target_turf, distance, range))
+	if(ai_too_dark_to_see(viewer, target, target_turf, distance, range) || smoke_blocks_ai_sight(viewer, target, distance))
 		return FALSE
 	return (viewer in ai_cached_hearers(target, range)) && !ai_sight_blocked(viewer_turf, target_turf)
 
@@ -55,6 +55,23 @@ GLOBAL_LIST_EMPTY(ai_sight_blocker_virtual_levels)
 	var/mob/living/basic/human/human_viewer = viewer
 	return istype(human_viewer) && human_viewer.see_in_dark < AI_NIGHT_VISION
 
+// whether tactical smoke stops viewer making out target
+/proc/smoke_blocks_ai_sight(atom/viewer, atom/target, distance)
+	if(distance <= AI_SMOKE_SPOTTING_RANGE)
+		return FALSE
+	var/turf/viewer_turf = get_turf(viewer)
+	if(!level_has_thick_tactical_smoke(viewer_turf))
+		return FALSE
+	var/turf/target_turf = get_turf(target)
+	if(has_thick_tactical_smoke(viewer_turf))
+		return distance > AI_INSIDE_SMOKE_VISION_RANGE && !is_ai_revealed_in_dark(target)
+	if(has_thick_tactical_smoke(target_turf))
+		return !is_ai_revealed_in_dark(target)
+	for(var/turf/line_turf as anything in get_ai_sense_line(viewer_turf, target_turf))
+		if(has_thick_tactical_smoke(line_turf))
+			return TRUE
+	return FALSE
+
 // hearers(range, target), worked out once a tick for each target and range, as several AI looking at the same someone in the same tick would otherwise each work out the same thing
 /proc/ai_cached_hearers(atom/target, range)
 	var/list/hearers_cache = ai_tick_cache("hearers")
@@ -79,8 +96,9 @@ GLOBAL_LIST_EMPTY(ai_sight_blocker_virtual_levels)
 			if(someone == viewer)
 				continue
 			var/turf/their_turf = get_turf(someone)
-			if(ai_too_dark_to_see(viewer, someone, their_turf, get_dist(our_turf, their_turf), range) || ai_sight_blocked(our_turf, their_turf))
-				continue // in sight, but too dark to make out from here, or a mapped vision blocker hit
+			var/distance = get_dist(our_turf, their_turf)
+			if(ai_too_dark_to_see(viewer, someone, their_turf, distance, range) || smoke_blocks_ai_sight(viewer, someone, distance) || ai_sight_blocked(our_turf, their_turf))
+				continue
 			visible += someone
 	visible_cache[key] = list(viewer.loc, visible)
 	return visible
