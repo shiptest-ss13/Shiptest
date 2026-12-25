@@ -77,15 +77,24 @@
 	var/side = zone == BODY_ZONE_R_ARM? RIGHT_HANDS : LEFT_HANDS
 	hand = owner.hand_bodyparts[side]
 	if(hand)
-		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(ui_action_click)) //If the limb gets an attack-self, open the menu. Only happens when hand is empty
-		RegisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
+		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_limb_attack_self)) //Listen for the "Activate in-hand" hotkey on empty hand, call the implant activation.
+		RegisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(on_dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
+		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(delete_signal)) //Delete listener on hand loss. (Potentially redundant, details at proc definition.)
+		RegisterSignal(M, COMSIG_CARBON_ATTACH_LIMB, PROC_REF(update_signal)) //If, somehow, the owner gets a new limb while the implant is still inside (usually a hot-swap).
 
 /obj/item/organ/cyberimp/arm/Remove(mob/living/carbon/M, special = 0)
 	Retract()
 	if(hand)
 		UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
 		UnregisterSignal(M, COMSIG_KB_MOB_DROPITEM_DOWN)
+		UnregisterSignal(M, COMSIG_CARBON_REMOVE_LIMB)
+		UnregisterSignal(M, COMSIG_CARBON_ATTACH_LIMB)
 	..()
+
+// Wrapper for the actual call, since the target proc can't be assigned as a signal handler
+/obj/item/organ/cyberimp/arm/proc/on_limb_attack_self(obj/item/bodypart/limb, mob/living/carbon/human/user)
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(ui_action_click))
 
 /**
  * Called when the mob uses the "drop item" hotkey
@@ -94,12 +103,40 @@
  * quick way to store implant items. In this case, we check to make sure the user has the correct arm
  * selected, and that the item is actually owned by us, and then we'll hand off the rest to Retract()
 **/
-/obj/item/organ/cyberimp/arm/proc/dropkey(mob/living/carbon/host)
+/obj/item/organ/cyberimp/arm/proc/on_dropkey(mob/living/carbon/host)
+	SIGNAL_HANDLER
 	if(!host)
 		return //How did we even get here
-	if(hand != host.hand_bodyparts[host.active_hand_index])
+	var/side = zone == BODY_ZONE_R_ARM ? RIGHT_HANDS : LEFT_HANDS
+	if(side != host.active_hand_index)
 		return //wrong hand
 	Retract()
+
+/**
+ * Called when the mob loses a limb
+ *
+ * Mainly intended to catch "special" drop_limb() performed through "remove bodypart" admin action, as it doesn't remove implants.
+ * That detached limb can be taken up as an item and "activated", triggering the implant - fun, but not good.
+ * There we're deleting that trigger.
+ * At the moment, this appears to be the only such scenario, other special cases are usually hot-swaps and can be covered by update_signal().
+**/
+/obj/item/organ/cyberimp/arm/proc/delete_signal(mob/living/carbon/host, obj/item/bodypart/dropped_limb, special, dismembered)
+	SIGNAL_HANDLER
+	if(!special) //Non-special drop_limb() should correctly use the default Remove() implant proc
+		return
+	if(hand != dropped_limb)
+		return
+	UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
+
+/obj/item/organ/cyberimp/arm/proc/update_signal(mob/living/carbon/host, obj/item/bodypart/new_limb)
+	SIGNAL_HANDLER
+	if(!host || !new_limb)
+		return
+	if(new_limb.body_zone != zone) //That's a wrong hand or not a hand at all
+		return
+	UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
+	hand = new_limb
+	RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_limb_attack_self))
 
 /obj/item/organ/cyberimp/arm/proc/Retract()
 	if(!active_item || (active_item in src))
@@ -128,13 +165,16 @@
 		var/obj/item/assembly/flash/F = active_item
 		F.set_light(7)
 
+	var/success = FALSE
 	var/side = zone == BODY_ZONE_R_ARM? RIGHT_HANDS : LEFT_HANDS
-	var/hand = owner.get_empty_held_index_for_side(side)
-	if(hand)
-		owner.put_in_hand(active_item, hand)
+	var/empty_hand = owner.get_empty_held_index_for_side(side)
+	if(empty_hand)
+		success = owner.put_in_hand(active_item, empty_hand)
+		if(!success)
+			to_chat(owner, span_warning("You feel [active_item] twitches, but it fails to extend from your [zone == BODY_ZONE_R_ARM ? "right" : "left"] arm!"))
+			return
 	else
 		var/list/hand_items = owner.get_held_items_for_side(side, all = TRUE)
-		var/success = FALSE
 		var/list/failure_message = list()
 		for(var/i in 1 to hand_items.len) //Can't just use *in* here.
 			var/I = hand_items[i]
