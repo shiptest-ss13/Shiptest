@@ -41,10 +41,12 @@ export class Window extends Component {
   }
 
   componentDidUpdate(prevProps) {
+    const { config } = useBackend(this.context);
     // prettier-ignore
     const shouldUpdateGeometry = (
       this.props.width !== prevProps.width
       || this.props.height !== prevProps.height
+      || config.window?.scale !== this.lastScale
     );
     if (shouldUpdateGeometry) {
       this.updateGeometry();
@@ -63,6 +65,7 @@ export class Window extends Component {
     if (config.window?.key) {
       setWindowKey(config.window.key);
     }
+    this.lastScale = config.window?.scale;
     recallWindowGeometry(options);
   }
 

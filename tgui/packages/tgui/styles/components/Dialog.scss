@@ -1,4 +1,5 @@
 @use '../base';
+@use '../functions.scss' as *;
 
 $background-color: base.$color-bg !default;
 
@@ -98,7 +99,7 @@ $background-color: base.$color-bg !default;
   display: inline-block;
   margin: 0 0 1rem 0;
   position: relative;
-  width: 6vh;
+  width: vp(6vh);
   height: auto;
   text-align: center;
   cursor: default;
