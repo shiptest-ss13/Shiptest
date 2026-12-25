@@ -105,5 +105,5 @@
 	name = "Underbarrel Flare Gun Crate"
 	desc = "Contains a single shot underbarrel flare gun to be mounted on a firearm. One box of flares included."
 	cost = 200
-	contains = list(/obj/item/attachment/gun/flare)
+	contains = list(/obj/item/attachment/gun/ballistic/flare)
 	crate_name = "underbarrel flare gun crate"
