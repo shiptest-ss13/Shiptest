@@ -26,6 +26,8 @@
 	Just as easy to repair as they are to destroy, they might just get their last laugh in as you're choking on neurotoxins. Beep Boop."
 	ass_image = 'icons/ass/assmachine.png'
 
+	species_pain_mod = 0.5
+
 	species_organs = list(
 		ORGAN_SLOT_BRAIN = /obj/item/organ/brain/mmi_holder/posibrain,
 		ORGAN_SLOT_HEART = /obj/item/organ/heart/cybernetic/ipc,
@@ -55,6 +57,8 @@
 	var/datum/action/innate/change_screen/change_screen
 	var/datum/action/innate/change_eye_color/change_eye_color
 
+	var/datum/action/innate/clear_pain/ipc_pain
+
 /datum/species/ipc/random_name(unique)
 	var/ipc_name = "[pick(GLOB.posibrain_names)]-[rand(100, 999)]"
 	return ipc_name
@@ -68,16 +72,22 @@
 		"[GLASSES_LAYER]" = list("[NORTH]" = list("x" = 0, "y" = 0), "[EAST]" = list("x" = 2, "y" = 0), "[SOUTH]" = list("x" = 0, "y" = 0), "[WEST]" = list("x" = -2, "y" = 0)),
 	)
 
-/datum/species/ipc/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load, robotic = TRUE) // Let's make that IPC actually robotic.
-	var/datum/sprite_accessory/body/ipc_chassis/chassis_of_choice = GLOB.ipc_chassis_list[C.dna.features["ipc_chassis"]]
+/datum/species/ipc/on_species_gain(mob/living/carbon/transformed_carbon, datum/species/old_species, pref_load, robotic = TRUE) // Let's make that IPC actually robotic.
+	var/datum/sprite_accessory/body/ipc_chassis/chassis_of_choice = GLOB.ipc_chassis_list[transformed_carbon.dna.features["ipc_chassis"]]
 	if(chassis_of_choice)
 		prosthetic_style = chassis_of_choice
 	else // in case of fuckery
-		stack_trace("Invalid IPC chassis: [C.dna.features["ipc_chassis"]]")
-	if(C.dna?.features["ipc_brain"] == "Man-Machine Interface")
+		stack_trace("Invalid IPC chassis: [transformed_carbon.dna.features["ipc_chassis"]]")
+	if(transformed_carbon.dna?.features["ipc_brain"] == "Man-Machine Interface")
 		species_organs[ORGAN_SLOT_BRAIN] = /obj/item/organ/brain/mmi_holder
-	. = ..(C, old_species, pref_load, robotic = TRUE)
-	update_screen_action(C)
+	. = ..(transformed_carbon, old_species, pref_load, robotic = TRUE)
+	update_screen_action(transformed_carbon)
+
+	//we do this for the pain cancelling stuff
+	//RegisterSignal(transformed_carbon, COMSIG_CARBON_PAIN_GAINED, PROC_REF(activate_pain_clearer)) //i said i would do it today but its too late + im drinking so we're doing it the shortened way
+
+	ipc_pain = new
+	ipc_pain.Grant(transformed_carbon)
 
 /datum/species/ipc/proc/update_screen_action(mob/living/carbon/robot)
 	if(ishuman(robot))
@@ -279,3 +289,19 @@
 /mob/living/carbon/proc/charge(datum/source, amount, repairs)
 	if(nutrition < NUTRITION_LEVEL_WELL_FED)
 		adjust_nutrition(amount / 10) // The original amount is capacitor_rating*100
+
+/datum/action/innate/clear_pain
+	name = "Clear System Alerts"
+	desc = "Suppress damage alerts coming from your components."
+	check_flags = AB_CHECK_CONSCIOUS
+	//placeholder
+	icon_icon = 'icons/mob/actions/actions_changeling.dmi'
+	button_icon_state = "fleshmend"
+
+/datum/action/innate/clear_pain/Activate()
+	var/mob/living/carbon/human/pain_clearer = owner
+	pain_clearer.play_screen_text(MAPTEXT("Clearing system alerts... Restoring nominal function..."))
+	if(do_after(pain_clearer, 12 SECONDS, pain_clearer, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE|IGNORE_HELD_ITEM)))
+		pain_clearer.pain_controller?.remove_all_pain()
+		return
+	return

@@ -263,10 +263,22 @@
 	contains = list(/obj/item/storage/medpack/epipens)
 
 /datum/supply_pack/medical/blood_loss
-	name = "hypovolemic-response Autoinjector Pack"
+	name = "Hypovolemic-response Autoinjector Pack"
 	desc = "Contains a pack of four hypovolemic-response autoinjectors for use in medical emergencies. Produced by Matahari Pharmaceuticals."
 	cost = 300
 	contains = list(/obj/item/storage/medpack/blood_loss)
+
+/datum/supply_pack/medical/temp_packs
+	name = "Temperature Packs"
+	desc = "Contains a pack of four temperature packs for use in mitigating pain."
+	cost = 300
+	contains = list(/obj/item/storage/medpack/temp_packs)
+
+/datum/supply_pack/medical/shock_blankets
+	name = "Shock Blanket Pack"
+	desc = "Contains a pack of four shock blankets for mitigating the shift in body temperature that shock brings."
+	cost = 300
+	contains = list(/obj/item/storage/medpack/shock_blankets)
 
 /datum/supply_pack/medical/crisis
 	name = "Crisis Stimpacks"

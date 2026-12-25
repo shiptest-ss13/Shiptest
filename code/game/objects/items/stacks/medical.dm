@@ -28,6 +28,8 @@
 	var/heal_brute
 	/// How much burn we heal per application
 	var/heal_burn
+	/// how much pain we heal per application
+	var/heal_pain
 	/// How much we reduce bleeding per application on cut wounds
 	var/stop_bleeding
 	/// How much we add to flesh_healing for burn wounds on application
@@ -111,6 +113,8 @@
 		var/previous_damage = affecting.get_damage()
 		if(affecting.heal_damage(brute, burn))
 			C.update_damage_overlays()
+		if(heal_pain)
+			C.cause_pain(check_zone(user.zone_selected), -heal_pain)
 		post_heal_effects(max(previous_damage - affecting.get_damage(), 0), C, user)
 		return TRUE
 
@@ -124,7 +128,7 @@
 /obj/item/stack/medical/bruise_pack
 	name = "bruise pack"
 	singular_name = "bruise pack"
-	desc = "A therapeutic gel pack and bandages designed to treat blunt-force trauma."
+	desc = "A therapeutic gel pack and bandages designed to treat blunt-force trauma and the pain it brings."
 	icon_state = "brutepack"
 	amount = 12
 	max_amount = 12
@@ -135,6 +139,7 @@
 	other_delay = 1.5 SECONDS
 	repeating = TRUE
 	heal_brute = 15
+	heal_pain = 5
 	grind_results = list(/datum/reagent/medicine/indomide = 5)
 	merge_type = /obj/item/stack/medical/bruise_pack
 
@@ -253,7 +258,7 @@
 
 /obj/item/stack/medical/ointment
 	name = "ointment"
-	desc = "Burn ointment, intended to stabilize burns and stimulate healing in severe burns in conjuction with bandages. Not terribly effective at clearing up surface burns, however."
+	desc = "Burn ointment, intended to stabilize burns and stimulate healing in severe burns in conjuction with bandages. Not terribly effective at clearing up surface burns, but does alleviate pain from them."
 	gender = PLURAL
 	singular_name = "ointment"
 	icon_state = "ointment"
@@ -265,8 +270,9 @@
 	other_delay = 1.5 SECONDS
 
 	heal_burn = 5
+	heal_pain = 5
 	flesh_regeneration = 6
-	// grind_results = list(/datum/reagent/medicine/C2/lenturi = 10)
+	grind_results = list(/datum/reagent/medicine/quardexane = 10)
 	merge_type = /obj/item/stack/medical/ointment
 
 /obj/item/stack/medical/mesh
@@ -361,6 +367,7 @@
 	repeating = TRUE
 	heal_brute = 3
 	heal_burn = 3
+	heal_pain = 6
 	grind_results = list(/datum/reagent/consumable/aloejuice = 1)
 	merge_type = /obj/item/stack/medical/aloe
 

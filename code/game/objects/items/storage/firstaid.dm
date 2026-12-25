@@ -45,6 +45,7 @@
 		/obj/item/stack/medical/bruise_pack = 1,
 		/obj/item/stack/medical/mesh = 2,
 		/obj/item/reagent_containers/hypospray/medipen = 1,
+		/obj/item/storage/pill_bottle/paracetamol = 1,
 		/obj/item/healthanalyzer = 1,
 	)
 	generate_items_inside(items_inside,src)
@@ -112,6 +113,8 @@
 		/obj/item/stack/medical/bone_gel,
 		/obj/item/med_stapler,
 		/obj/item/med_staple_cart,
+		/obj/item/shock_blanket,
+		/obj/item/temperature_pack
 	))
 
 /obj/item/storage/firstaid/medical/PopulateContents()
@@ -754,6 +757,25 @@
 
 /obj/item/storage/medpack/blood_loss/PopulateContents()
 	var/static/items_inside = list(/obj/item/reagent_containers/hypospray/medipen/blood_loss = 4)
+	generate_items_inside(items_inside,src)
+
+/obj/item/storage/medpack/temp_packs
+	name = "pack of temperature packs"
+	desc = "A sealed, sterile-white plastic package full of temperature packs. Used in regulating pain."
+
+/obj/item/storage/medpack/temp_packs/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/temperature_pack/heat = 2,
+		/obj/item/temperature_pack/cold = 2
+	)
+	generate_items_inside(items_inside,src)
+
+/obj/item/storage/medpack/shock_blankets
+	name = "pack of temperature packs"
+	desc = "A sealed, sterile-white plastic package full of shock blankets. Ideal for regulating temperature."
+
+/obj/item/storage/medpack/shock_blankets/PopulateContents()
+	var/static/items_inside = list(/obj/item/shock_blanket = 4)
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/medpack/gambling
