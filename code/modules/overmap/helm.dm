@@ -265,8 +265,11 @@
 	.["estThrust"] = current_ship.est_thrust
 	.["engineInfo"] = list()
 	.["aiControls"] = allow_ai_control
-	.["burnDirection"] = current_ship.burn_direction
+	.["burnDirection"] = current_ship.autopilot_dest_x ? current_ship.autopilot_burn_direction : current_ship.burn_direction
 	.["burnPercentage"] = current_ship.burn_percentage
+	.["autopilot"] = !!current_ship.autopilot_dest_x
+	.["autopilotTarget"] = current_ship.autopilot_dest_name
+	.["mapSize"] = current_overmap.size
 	.["cloaked"] = HAS_TRAIT_FROM(current_ship, TRAIT_CLOAKED, SHIPMODULE_CLOAKING)
 	.["outposts"] = list()
 	.["jump_points"] = list()
@@ -283,6 +286,7 @@
 			name = point.name,
 			x = point.x,
 			y = point.y,
+			ref = REF(point),
 		)
 		.["jump_points"] += list(point_data)
 
@@ -292,6 +296,7 @@
 			name = target_outpost.name,
 			x = target_outpost.x,
 			y = target_outpost.y,
+			ref = REF(target_outpost),
 		)
 		.["outposts"] += list(outpost_data)
 
@@ -395,6 +400,10 @@
 		cancel_jump()
 		return
 
+	if(action == "autopilot_disengage")
+		current_ship.disengage_autopilot("Autopilot disengaged.")
+		return
+
 	if(jump_state != JUMP_STATE_OFF)
 		say("Bluespace Jump in progress. Controls suspended.")
 		return
@@ -460,6 +469,17 @@
 					return
 			if("dock_empty")
 				current_ship.dock_in_empty_space(usr)
+				return
+			if("autopilot_object")
+				var/datum/overmap/target = locate(params["target"]) in (current_ship.current_overmap.outposts + current_ship.current_overmap.jump_points)
+				if(!target)
+					return
+				say(current_ship.engage_autopilot(target.x, target.y, target, target.name))
+				return
+			if("autopilot_coords")
+				var/dest_x = text2num(params["x"])
+				var/dest_y = text2num(params["y"])
+				say(current_ship.engage_autopilot(dest_x, dest_y, null, "X[dest_x]/Y[dest_y]"))
 				return
 	else if(current_ship.docked_to)
 		if(action == "undock")

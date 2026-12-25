@@ -48,6 +48,9 @@
 	///automatic addition to the sector's fun fact list (if it exists)
 	var/factoid
 
+	autopilot_hazard = AUTOPILOT_HAZARD_BLOCK
+	autopilot_hazard_radius = 1 // events spawn on the ring around stars
+
 
 /datum/overmap/star/Initialize(position, datum/overmap_star_system/system_spawned_in, ...)
 	var/name = gen_star_name()
