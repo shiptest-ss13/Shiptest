@@ -174,14 +174,6 @@
 "pg" = (
 /turf/template_noop,
 /area/template_noop)
-"pH" = (
-/obj/structure/window/plasma/reinforced/plastitanium,
-/obj/structure/grille,
-/obj/machinery/door/poddoor/shutters{
-	id = "vampwindow"
-	},
-/turf/open/floor/plating,
-/area/ship/bridge)
 "rd" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/on,
 /turf/open/floor/engine/hull/reinforced,
@@ -583,7 +575,7 @@
 /obj/structure/grille,
 /obj/machinery/atmospherics/pipe/layer_manifold,
 /obj/machinery/door/poddoor/shutters{
-	id = "Vampwindow"
+	id = "vampwindow"
 	},
 /turf/open/floor/plating,
 /area/ship/bridge)
@@ -669,7 +661,7 @@
 /obj/structure/window/plasma/reinforced/plastitanium,
 /obj/structure/grille,
 /obj/machinery/door/poddoor/shutters{
-	id = "Vampwindow"
+	id = "vampwindow"
 	},
 /turf/open/floor/plating,
 /area/ship/bridge)
@@ -815,9 +807,9 @@ pg
 (16,1,1) = {"
 pg
 pg
-pH
+WI
 VR
-pH
+WI
 pg
 pg
 "}
