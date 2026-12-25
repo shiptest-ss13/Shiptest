@@ -212,4 +212,6 @@
 	if(!any_bodypart_damage)
 		msg += "\t<span class='smallnotice'><i>[t_He] [t_Has] no significantly damaged bodyparts.</i></span>"
 
+	msg += jointext(., "")
+
 	return msg

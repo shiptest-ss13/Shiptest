@@ -121,6 +121,6 @@
 	..()
 
 /mob/living/carbon/alien/humanoid/set_name()
-	if(mob_id)
-		name = "[name] ([mob_id])"
+	if(random_id)
+		name = "[name] ([random_id])"
 		real_name = name
