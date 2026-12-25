@@ -15,12 +15,16 @@
 #define AI_EXPLOSIVE_NOTICE_RANGE 3
 // How much further than an explosive's blast AI gets clear by, and keeps clear of until it goes off
 #define AI_EXPLOSIVE_SAFETY_MARGIN 2
+// How often AI trapped near an explosive looks again for a way out, in case one's opened up
+#define AI_TRAPPED_LOOK_INTERVAL (1 SECONDS)
 
 // Blackboard keys
 ///The live explosive we're running from, like a primed grenade
 #define BB_BASIC_MOB_FLEEING_EXPLOSIVE "BB_basic_fleeing_explosive"
 ///Where the explosive was when we made our route, so we replan if it moves
 #define BB_BASIC_MOB_FLEEING_FROM_TURF "BB_basic_fleeing_from_turf"
+///When we next look for a way out, if we're trapped in reach of the explosive, as a world.time
+#define BB_BASIC_MOB_NEXT_ESCAPE_LOOK "BB_basic_next_escape_look"
 ///Percent chance we throw a grenade by us back rather than running from it, and TRUE while we're going to
 #define BB_BASIC_MOB_THROW_BACK_CHANCE "BB_basic_throw_back_chance"
 #define BB_BASIC_MOB_THROWING_BACK "BB_basic_throwing_back"
