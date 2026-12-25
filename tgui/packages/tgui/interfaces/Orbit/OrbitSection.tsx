@@ -1,4 +1,5 @@
 import { Collapsible, Flex, Tooltip } from '../../components';
+import { getReadableTextColor } from 'common/contrast';
 import { isNameOrFullNameOrJobMatch } from './helpers';
 import { OrbitItem } from './OrbitItem';
 import { OrbitTooltip } from './OrbitTooltip';
@@ -6,6 +7,7 @@ import { Observable } from './types';
 
 type Props = {
   color?: string;
+  headerColor?: string;
   section: Observable[];
   title: string;
   searchQuery: string;
@@ -17,7 +19,14 @@ type Props = {
  * Filters the results if there is a provided search query.
  */
 export const OrbitSection = (props: Props) => {
-  const { color, section = [], title, searchQuery, autoObserve } = props;
+  const {
+    color,
+    headerColor,
+    section = [],
+    title,
+    searchQuery,
+    autoObserve,
+  } = props;
 
   const filteredSection = section.filter((observable) =>
     isNameOrFullNameOrJobMatch(observable, searchQuery)
@@ -33,6 +42,8 @@ export const OrbitSection = (props: Props) => {
       color={color || 'grey'}
       open={!!color}
       title={title + ` - (${filteredSection.length})`}
+      backgroundColor={headerColor}
+      textColor={headerColor && getReadableTextColor(headerColor)}
     >
       <Flex wrap>
         {filteredSection.map((item) => {

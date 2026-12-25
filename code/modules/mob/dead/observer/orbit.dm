@@ -90,7 +90,14 @@
 			ghosts += list(serialized)
 			continue
 
+		var/datum/overmap/ship/controlled/crew_ship = mob_poi.mind?.original_ship?.resolve()
+		if(crew_ship)
+			serialized["ship"] = crew_ship.name
+			serialized["ship_ref"] = REF(crew_ship)
+			serialized["ship_color"] = crew_ship.source_template?.faction?.color
+
 		if(mob_poi.stat == DEAD)
+			serialized["dead"] = TRUE
 			dead += list(serialized)
 			continue
 
