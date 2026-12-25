@@ -15,6 +15,18 @@
 	caliber = ".45-70"
 	max_ammo = 6
 
+/obj/item/ammo_box/magazine/internal/cylinder/rev65
+	name = "oversized revolver cylinder"
+	ammo_type = /obj/item/ammo_casing/a65clip
+	caliber = "6.5mm CLIP"
+	max_ammo = 4
+
+/obj/item/ammo_box/magazine/internal/cylinder/rev50
+	name = "oversized revolver cylinder"
+	ammo_type = /obj/item/ammo_casing/p50
+	caliber = ".50 BMG"
+	max_ammo = 3
+
 /obj/item/ammo_box/magazine/internal/cylinder/rus357
 	name = "\improper Russian revolver cylinder"
 	ammo_type = /obj/item/ammo_casing/a357
