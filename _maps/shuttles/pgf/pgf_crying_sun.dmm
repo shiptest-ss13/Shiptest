@@ -859,6 +859,13 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
+	dir = 6;
+	pixel_y = 0
+	},
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "fa" = (
@@ -1355,7 +1362,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -1363,6 +1369,10 @@
 /obj/machinery/light/directional/east,
 /obj/structure/cable{
 	icon_state = "1-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
+	dir = 9;
+	pixel_y = 0
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -3443,13 +3453,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "6-9"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
-	dir = 8;
-	pixel_y = 0
-	},
 /obj/effect/turf_decal/siding/thinplating/dark/corner,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
@@ -3458,6 +3461,9 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer1{
 	name = "fuel tank injection port";
 	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -3712,6 +3718,10 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
+	dir = 8;
+	pixel_y = 0
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -4069,7 +4079,7 @@
 	},
 /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer4{
 	name = "scrubber injection port";
-	dir = 4
+	dir = 1
 	},
 /obj/machinery/portable_atmospherics/scrubber,
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
@@ -5460,18 +5470,14 @@
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
-	dir = 8;
-	pixel_y = 0
-	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 6
 	},
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
 	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -5907,11 +5913,8 @@
 "Dg" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	name = "air tank injection port";
-	dir = 4;
+	dir = 1;
 	piping_layer = 5
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
 	},
 /obj/machinery/portable_atmospherics/pump,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -6507,12 +6510,19 @@
 	dir = 4
 	},
 /obj/machinery/meter/atmos,
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 10
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
+	dir = 8;
+	pixel_y = 0
 	},
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
@@ -8977,6 +8987,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 6
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "QG" = (
@@ -9274,10 +9287,6 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
 	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer5{
-	dir = 9;
-	pixel_y = 0
 	},
 /obj/machinery/power/apc/auto_name/directional/east,
 /obj/structure/cable{

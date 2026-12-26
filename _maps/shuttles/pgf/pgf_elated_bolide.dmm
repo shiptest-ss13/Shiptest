@@ -1390,7 +1390,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/portable_atmospherics/scrubber,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "gi" = (
@@ -3657,6 +3656,7 @@
 	dir = 8;
 	name = "air tank siphon port"
 	},
+/obj/machinery/portable_atmospherics/scrubber,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "nA" = (
@@ -13293,10 +13293,6 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /turf/open/floor/plasteel/sepia,
 /area/ship/crew/canteen)
-"XZ" = (
-/obj/item/clothing/head/helmet/space/gezena,
-/turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/storage/eva)
 "Yd" = (
 /obj/structure/closet/secure_closet/armorycage{
 	anchored = 1;
@@ -14529,7 +14525,7 @@ bI
 UQ
 TU
 TU
-XZ
+TU
 TU
 TU
 TU
