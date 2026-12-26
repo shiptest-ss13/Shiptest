@@ -209,7 +209,7 @@
 		user.client.give_award(/datum/award/achievement/misc/selfouch, user)
 
 	user.do_attack_animation(target_mob)
-	target_mob.attacked_by(src, user, params)
+	. = target_mob.attacked_by(src, user, params)
 
 	SEND_SIGNAL(src, COMSIG_ITEM_POST_ATTACK, target_mob, user)
 
@@ -266,12 +266,7 @@
 	if(!attacking_item.force)
 		return FALSE
 
-	var/damage_bonus = 0
-	if(attacking_item.attack_cooldown < CLICK_CD_MELEE) // fast weapons can use finesse
-		damage_bonus = min(user.get_ability_modifier(ABILITY_STR), user.get_ability_modifier(ABILITY_FIN))
-	else
-		damage_bonus = user.get_ability_modifier(ABILITY_STR)
-	apply_damage(attacking_item.force + damage_bonus, attacking_item.damtype, blocked = armor_value)
+	apply_damage(attacking_item.calculate_damage(user), attacking_item.damtype, blocked = armor_value)
 
 	if(attacking_item.damtype == BRUTE && prob(33))
 		attacking_item.add_mob_blood(src)
@@ -281,7 +276,7 @@
 		if(get_dist(user, src) <= 1)	//people with TK won't get smeared with blood
 			user.add_mob_blood(src)
 
-		return TRUE //successful attack
+	return TRUE //successful attack
 
 /mob/living/simple_animal/attacked_by(obj/item/I, mob/living/user)
 	if(I.force < force_threshold || I.damtype == STAMINA)
@@ -318,6 +313,14 @@
  * * click_parameters - is the params string from byond [/atom/proc/Click] code, see that documentation.
  */
 /obj/item/proc/afterattack_secondary(atom/target, mob/user, proximity_flag, click_parameters)
+	var/signal_result = SEND_SIGNAL(src, COMSIG_ITEM_AFTERATTACK_SECONDARY, target, user, proximity_flag, click_parameters)
+
+	if(signal_result & COMPONENT_SECONDARY_CANCEL_ATTACK_CHAIN)
+		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+
+	if(signal_result & COMPONENT_SECONDARY_CONTINUE_ATTACK_CHAIN)
+		return SECONDARY_ATTACK_CONTINUE_CHAIN
+
 	return SECONDARY_ATTACK_CALL_NORMAL
 
 /// Called if the target gets deleted by our attack

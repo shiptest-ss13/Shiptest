@@ -786,8 +786,9 @@
 		Maximum deviation is +32 from wielding a Very Heavy weapon with 1 STR
 	*/
 	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
-	if(zoom_amt > DMR_ZOOM && HAS_TRAIT(user, TRAIT_AIMING) && user.mind?.has_skill(/datum/skill/marksman))
+	if(zoom_amt > DMR_ZOOM && wielded_fully && user.mind?.has_skill(/datum/skill/marksman))
 		strength_mod -= 2
+	recoil_bonus *= 10 / max(10 - strength_mod, 1)
 	if(strength_mod > 0)
 		recoil_bonus += strength_mod
 	else if(strength_mod < 0)
@@ -813,10 +814,9 @@
 	//We will then calculate gun spread depending on if we are fully wielding (after do_after) the gun or not
 	randomized_gun_spread =	rand(0, wielded_fully ? spread : spread_unwielded)
 
-	final_spread += randomized_gun_spread + randomized_bonus_spread
+	randomized_gun_spread -= user.get_ability_modifier(ABILITY_PER)
 
-	// Between 0.67x and 1.33x spread based on perception
-	final_spread *= 1 - user.get_ability_modifier(ABILITY_PER) / 12
+	final_spread += randomized_gun_spread + randomized_bonus_spread
 
 	//Clamp it down to avoid guns with negative spread to have worse recoil...
 	final_spread = clamp(final_spread, 0, INFINITY)

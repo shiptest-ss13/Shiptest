@@ -1309,7 +1309,9 @@
 		remove_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown)
 		remove_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown_flying)
 		return
-	var/health_deficiency = (maxHealth - health + staminaloss)		//WS Edit - Stamina and health damage stack
+
+	// 0.75x to 1.25x slowdown based on endurance
+	var/health_deficiency = (maxHealth - health + staminaloss) * (16 - get_ability_modifier(ABILITY_END)) / 16 //WS Edit - Stamina and health damage stack
 	if(health_deficiency >= 40)
 		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown, TRUE, multiplicative_slowdown = health_deficiency / 75)
 		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown_flying, TRUE, multiplicative_slowdown = health_deficiency / 25)

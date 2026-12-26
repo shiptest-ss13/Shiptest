@@ -19,6 +19,7 @@
 	. = ..()
 	AddComponent(/datum/component/butchering, 30, 95, 5) //fast and effective, but as a sword, it might damage the results.
 	AddComponent(/datum/component/jousting, max_tile_charge = 7, min_tile_charge = 4)
+	AddComponent(/datum/component/riposte)
 
 //cruft
 /obj/item/melee/sword/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
@@ -132,6 +133,14 @@
 /obj/item/melee/sword/podao/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/two_handed, force_unwielded = 25, force_wielded = 35, icon_wielded = "[base_icon_state]_w")
+	AddComponent(/datum/component/riposte, needs_wield = TRUE, on_riposte = CALLBACK(src, PROC_REF(do_riposte)), extra_examine = "A successful counter will <b>knock down</d> your opponent.")
+
+/obj/item/melee/sword/podao/proc/do_riposte(mob/living/user, mob/living/target)
+	target.Knockdown(1 SECONDS)
+	target.visible_message(
+		span_warning("[target] is thrown off-balance!"),
+		span_userdanger("You're floored by [user]'s counterattack!"),
+	)
 
 /obj/item/melee/sword/chainsaw
 	name = "sacred chainsaw sword"
@@ -155,6 +164,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	resistance_flags = FIRE_PROOF
 
+	item_flags = parent_type::item_flags | FINESSE_WEAPON
 	attack_cooldown = LIGHT_WEAPON_CD
 	force = 30
 	wound_bonus = 5
@@ -312,6 +322,7 @@
 	. = ..()
 	AddComponent(/datum/component/butchering, 20, 105)
 	AddComponent(/datum/component/two_handed, force_multiplier=2, icon_wielded="[base_icon_state]1")
+	AddComponent(/datum/component/riposte, needs_wield = TRUE)
 
 /obj/item/melee/sword/vibro/update_icon_state()
 	icon_state = "[base_icon_state]0"

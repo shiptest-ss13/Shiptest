@@ -22,6 +22,11 @@
 	demolition_mod = 1.25
 	var/force_opens = FALSE
 
+/obj/item/crowbar/calculate_damage(mob/living/user)
+	if(force == 0)
+		return 0
+	return force + max(user.get_ability_modifier(ABILITY_STR), user.get_ability_modifier(ABILITY_INT))
+
 /obj/item/crowbar/red
 	icon_state = "crowbar_red"
 	force = 8

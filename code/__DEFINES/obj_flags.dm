@@ -37,6 +37,8 @@
 #define NO_PIXEL_RANDOM_DROP (1<<13) //if dropped, it wont have a randomized pixel_x/pixel_y
 #define HAND_ITEM (1<<14) /// If an item is just your hand (circled hand, slapper) and shouldn't block things like riding
 #define PRESERVE_THROUGH_OUTFITS (1<<15) /// Prevents admin equipment changes from deleting this item
+#define FINESSE_WEAPON (1<<16) /// This weapon can use finesse instead of strength for damage
+#define NO_BLOCK_CD (1<<17) /// This item has no block cooldown
 
 // Flags for the clothing_flags var on /obj/item/clothing
 

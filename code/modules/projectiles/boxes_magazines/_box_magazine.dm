@@ -126,16 +126,18 @@
 		return FALSE
 	return TRUE
 
-/obj/item/ammo_box/attackby(obj/item/attacking_obj, mob/user, params, silent = FALSE, replace_spent = FALSE)
+/obj/item/ammo_box/attackby(obj/item/attacking_obj, mob/living/user, params, silent = FALSE, replace_spent = FALSE)
 	var/num_loaded = 0
 
 	if(!can_load(user))
 		return
 
+	// 0.5x to 1.5x load time based on finesse
+	var/load_time = (1 - user.get_ability_modifier(ABILITY_FIN) / 8) * 0.5 SECONDS
 	if(istype(attacking_obj, /obj/item/ammo_box))
 		var/obj/item/ammo_box/attacking_box = attacking_obj
 		for(var/obj/item/ammo_casing/casing_to_insert in attacking_box.stored_ammo)
-			if(!((instant_load && attacking_box.instant_load) || (stored_ammo.len >= max_ammo) || istype(attacking_obj, /obj/item/ammo_box/magazine/ammo_stack) && do_after(user, 0.5 SECONDS, attacking_box, timed_action_flags = IGNORE_USER_LOC_CHANGE)))
+			if(!((instant_load && attacking_box.instant_load) || (stored_ammo.len >= max_ammo) || istype(attacking_obj, /obj/item/ammo_box/magazine/ammo_stack) && do_after(user, load_time, attacking_box, timed_action_flags = IGNORE_USER_LOC_CHANGE)))
 				break
 			if(casing_to_insert.loc != attacking_box) // make sure bullet has not left stack
 				break

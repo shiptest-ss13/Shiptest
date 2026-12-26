@@ -9,19 +9,18 @@
 	. = ..()
 	if(!ishuman(target))
 		return ELEMENT_INCOMPATIBLE
-	RegisterSignal(target, COMSIG_MOB_CLICKON, PROC_REF(on_user_click))
+	RegisterSignal(target, COMSIG_HUMAN_EARLY_UNARMED_ATTACK, PROC_REF(on_user_click))
 
 /datum/element/tail_attack/Detach(datum/source, ...)
-	UnregisterSignal(source, list(COMSIG_MOB_CLICKON, COMSIG_ATOM_DIR_CHANGE))
+	UnregisterSignal(source, list(COMSIG_HUMAN_EARLY_UNARMED_ATTACK, COMSIG_ATOM_DIR_CHANGE))
 	return ..()
 
-/datum/element/tail_attack/proc/on_user_click(mob/living/carbon/human/user, atom/target, params)
+/datum/element/tail_attack/proc/on_user_click(mob/living/carbon/human/user, atom/target, list/modifiers)
 	SIGNAL_HANDLER
 	if(user.a_intent != INTENT_HARM && user.a_intent != INTENT_DISARM)
 		return NONE
 	if(!target || isnull(get_turf(target)))
 		return NONE
-	var/list/modifiers = params2list(params)
 	if(!modifiers[RIGHT_CLICK])
 		return NONE
 	if(modifiers[CTRL_CLICK] || modifiers[SHIFT_CLICK])
@@ -55,13 +54,19 @@
 	// round 2 (hit! 180 degrees)
 	attack_dir = turn(attack_dir, -90)
 	lizard.setDir(attack_dir, forced = TRUE)
-	var/turf/attack_turf = get_step(lizard, get_dir(lizard, target))
-	var/datum/species/spec = lizard.dna.species
-	lizard.do_item_attack_animation(attack_turf, ATTACK_EFFECT_KICK)
-	play_fov_effect(attack_turf, 5, "attack")
-	for(var/mob/living/victim in attack_turf)
-		on_hit(lizard, victim, spec, original_dir)
-		break
+
+	if(ismob(target))
+		lizard.do_item_attack_animation(target, ATTACK_EFFECT_KICK)
+		play_fov_effect(target, 5, "attack")
+		on_hit(lizard, target, lizard.dna.species, original_dir)
+	else
+		var/turf/attack_turf = get_step(lizard, get_dir(lizard, target))
+		lizard.do_item_attack_animation(attack_turf, ATTACK_EFFECT_KICK)
+		var/datum/species/spec = lizard.dna.species
+		play_fov_effect(attack_turf, 5, "attack")
+		for(var/mob/living/victim in attack_turf)
+			on_hit(lizard, victim, spec, original_dir)
+			break
 	sleep(attack_turn_delay)
 
 	// round 3 (270 degrees)

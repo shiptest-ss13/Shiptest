@@ -14,6 +14,7 @@
 	throw_speed = 3
 	throw_range = 5
 	custom_materials = list(/datum/material/iron=75)
+	item_flags = parent_type::item_flags | FINESSE_WEAPON
 	attack_cooldown = LIGHT_WEAPON_CD
 	attack_verb = list("stabbed")
 	hitsound = 'sound/weapons/bladeslice.ogg'

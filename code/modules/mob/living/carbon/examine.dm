@@ -156,7 +156,8 @@
 	var/t_He = p_they(TRUE)
 	var/t_Has = p_have()
 
-	var/skilled = user.mind?.has_skill(/datum/skill/examination)
+	var/med_skill = user.mind?.has_skill(/datum/skill/examination)
+	var/eng_skill = user.mind?.has_skill(/datum/skill/robotics)
 
 	var/any_bodypart_damage = FALSE
 	var/obj/item/bodypart/limb
@@ -166,15 +167,16 @@
 			continue
 		if(limb.is_pseudopart)
 			continue
+		var/skilled = (IS_ROBOTIC_LIMB(limb) ? eng_skill : med_skill)
 		var/limb_max_damage = limb.max_damage
 		var/list/status = list()
 		var/brutedamage = round(limb.brute_dam/limb_max_damage*100)
 		var/burndamage = round(limb.burn_dam/limb_max_damage*100)
 		if(skilled)
 			switch(brutedamage)
-				if(5 to 10)
-					status += "barely [limb.light_brute_msg]"
-				if(10 to 20)
+				if(DAMAGE_PRECISION to 5)
+					status += "barely scratched"
+				if(5 to 20)
 					status += "slightly [limb.light_brute_msg]"
 				if(20 to 40)
 					status += "mildly [limb.medium_brute_msg]"
@@ -188,9 +190,9 @@
 					status += "completely mutilated"
 
 			switch(burndamage)
-				if(5 to 10)
-					status += "barely [limb.light_burn_msg]"
-				if(10 to 20)
+				if(DAMAGE_PRECISION to 5)
+					status += "barely singed"
+				if(5 to 20)
 					status += "slightly [limb.light_burn_msg]"
 				if(20 to 40)
 					status += "mildly [limb.medium_burn_msg]"

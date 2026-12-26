@@ -1,6 +1,6 @@
 /datum/skill/pain_resist
 	name = "Pain Tolerance"
-	desc = "You're tough, and can handle pain better than the average person."
+	desc = "Rigorous training or some physiological anomaly has made you much more resilient to pain."
 	category = SKILL_CAT_COMBAT
 	ability_costs = list(
 		ABILITY_END = 5,

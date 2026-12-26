@@ -2,7 +2,7 @@
 	name = "Linguist"
 	desc = "You know many of the most commonly spoken languages."
 	category = SKILL_CAT_LANGUAGE
-	ability_costs = list(ABILITY_INT = 6)
+	ability_costs = list(ABILITY_INT = 7)
 
 // it's much faster to do this than have to check for eight different skills
 /datum/skill/linguist/can_select(datum/preferences/user_pref)
