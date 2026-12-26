@@ -12,10 +12,6 @@
 /obj/item/clothing/glasses/meson{
 	pixel_y = 11
 	},
-/obj/item/storage/belt/utility/full{
-	pixel_x = -6;
-	pixel_y = -6
-	},
 /obj/item/storage/backpack/duffelbag/engineering{
 	pixel_x = 5;
 	pixel_y = -6
@@ -57,6 +53,8 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/siding/thinplating/dark,
+/obj/item/analyzer,
+/obj/item/storage/belt/utility/full/engi,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering)
 "ad" = (
@@ -2414,6 +2412,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
+/obj/machinery/computer/helm/viewscreen/directional/west,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "jS" = (
@@ -7705,10 +7704,6 @@
 /obj/item/clothing/glasses/meson{
 	pixel_y = 11
 	},
-/obj/item/storage/belt/utility/full{
-	pixel_x = -6;
-	pixel_y = -6
-	},
 /obj/item/storage/backpack/duffelbag/engineering{
 	pixel_x = 5;
 	pixel_y = -6
@@ -7746,6 +7741,8 @@
 	dir = 10
 	},
 /obj/effect/turf_decal/siding/thinplating/dark,
+/obj/item/analyzer,
+/obj/item/storage/belt/utility/full/engi,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering)
 "Cw" = (
@@ -8876,7 +8873,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "GC" = (
@@ -13293,9 +13289,7 @@
 /turf/open/floor/plasteel/sepia,
 /area/ship/crew/canteen)
 "XZ" = (
-/obj/structure/closet/crate/bin{
-	pixel_y = 4
-	},
+/obj/item/clothing/head/helmet/space/gezena,
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/storage/eva)
 "Yd" = (
@@ -14530,7 +14524,7 @@ bI
 UQ
 TU
 TU
-TU
+XZ
 TU
 TU
 TU
@@ -14787,7 +14781,7 @@ AW
 (19,1,1) = {"
 AW
 TU
-XZ
+TU
 AQ
 YC
 OY
