@@ -234,7 +234,7 @@
 
 /obj/item/food/cornchips
 	name = "boritos corn chips"
-	desc = "Triangular corn chips. They do seem a bit bland but would probably go well with some kind of dipping sauce."
+	desc = "Triangular corn chips. They do seem a bit bland, but would probably go well with some kind of dipping sauce."
 	icon_state = "boritos"
 	trash_type = /obj/item/trash/boritos
 	bite_consumption = 2
@@ -250,7 +250,7 @@
 //todo: sort these into correct files
 /obj/item/food/stuffed_refa
 	name = "Stuffed Refa"
-	desc = "Tiris cheese is removed from its crust and added to the fruits of a Refa-Li plant before being baked"
+	desc = "A Tecetian treat, made by removing the crust from a Tiris cheese, then stuffing it into a refa-li prior to baking."
 	icon_state = "stuff-refa"
 	bite_consumption = 2
 	food_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 1)

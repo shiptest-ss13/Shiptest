@@ -650,7 +650,7 @@
 			return FALSE
 
 		if (target.stat == DEAD || HAS_TRAIT(target, TRAIT_FAKEDEATH))
-			to_chat(src, span_warning("[target.name] is dead!"))
+			to_chat(src, span_warning("[target] is dead!"))
 			return FALSE
 
 		if (is_mouth_covered())
@@ -669,8 +669,8 @@
 			to_chat(src, span_warning("You do not breathe, so you cannot perform CPR!"))
 			return FALSE
 
-		visible_message(span_notice("[src] is trying to perform CPR on [target.name]!"), \
-						span_notice("You try to perform CPR on [target.name]... Hold still!"))
+		visible_message(span_notice("[src] is trying to perform CPR on [target]!"), \
+						span_notice("You try to perform CPR on [target]... Hold still!"))
 
 		if (!do_after(src, delay = panicking ? CPR_PANIC_SPEED : (3 SECONDS), target = target))
 			to_chat(src, span_warning("You fail to perform CPR on [target]!"))
@@ -679,7 +679,7 @@
 		if (target.health > target.crit_threshold)
 			return FALSE
 
-		visible_message(span_notice("[src] performs CPR on [target.name]!"), span_notice("You perform CPR on [target.name]."))
+		visible_message(span_notice("[src] performs CPR on [target]!"), span_notice("You perform CPR on [target]."))
 		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "perform_cpr", /datum/mood_event/perform_cpr)
 		log_combat(src, target, "CPRed")
 
@@ -1202,14 +1202,14 @@
 	var/skills_space = "" //cobby told me to do this
 	if(HAS_TRAIT(src, TRAIT_QUICKER_CARRY))
 		carrydelay = 3 SECONDS
-		skills_space = "expertly"
+		skills_space = "expertly "
 	else if(HAS_TRAIT(src, TRAIT_QUICK_CARRY))
 		carrydelay = 4 SECONDS
-		skills_space = "quickly"
+		skills_space = "quickly "
 
-	visible_message(span_notice("[src] starts [skills_space] lifting [target] onto their back.."),
+	visible_message(span_notice("[src] starts [skills_space]lifting [target] onto their back.."),
 	//Joe Medic starts quickly/expertly lifting Grey Tider onto their back..
-	span_notice("[carrydelay < 35 ? "Using your gloves' nanochips, you" : "You"] [skills_space] start to lift [target] onto your back[carrydelay == 40 ? ", while assisted by the nanochips in your gloves.." : "..."]"))
+	span_notice("[carrydelay < 35 ? "Using your gloves' nanochips, you" : "You"] [skills_space]start to lift [target] onto your back[carrydelay == 40 ? ", while assisted by the nanochips in your gloves.." : "..."]"))
 	//(Using your gloves' nanochips, you/You) (/quickly/expertly) start to lift Grey Tider onto your back(, while assisted by the nanochips in your gloves../...)
 	if(!do_after(src, carrydelay, target))
 		to_chat(src, span_warning("You can't fireman carry [target] while they're standing!"))

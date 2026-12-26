@@ -59,16 +59,12 @@
 	path = /obj/item/clothing/under/shorts/compression
 
 /datum/gear/uniform/jorts
-	display_name = "jorts"
+	display_name = "jean shorts, colorable"
 	path = /obj/item/clothing/under/shorts/jorts
 
-/datum/gear/uniform/explorershorts
-	display_name = "explorer shorts"
-	path = /obj/item/clothing/under/shorts/explorer
-
-/datum/gear/uniform/brownjorts
-	display_name = "brown jorts"
-	path = /obj/item/clothing/under/shorts/brownjorts
+/datum/gear/uniform/minishorts
+	display_name = "mini shorts, colorable"
+	path = /obj/item/clothing/under/shorts/minishorts
 
 //Pants
 /datum/gear/uniform/pants
@@ -174,6 +170,10 @@
 /datum/gear/uniform/suit/charcoalskirt
 	display_name = "skirt, charcoal"
 	path = /obj/item/clothing/under/suit/charcoal/skirt
+
+/datum/gear/uniform/suit/unbuttoned
+	display_name = "suit, unbuttoned"
+	path = /obj/item/clothing/under/suit/unbuttoned
 
 /datum/gear/uniform/suit/white_skirt
 	display_name = "suitskirt, white shirt"
@@ -347,3 +347,7 @@
 /datum/gear/uniform/pencilskirt
 	display_name = "pencil skirt (colorable)"
 	path = /obj/item/clothing/under/shorts/pencilskirt
+
+/datum/gear/uniform/leatherskirt
+	display_name = "leather skirt (colorable)"
+	path = /obj/item/clothing/under/shorts/leatherskirt
