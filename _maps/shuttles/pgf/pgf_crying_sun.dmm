@@ -2149,9 +2149,6 @@
 /obj/structure/reagent_dispensers/foamtank{
 	pixel_y = 5
 	},
-/obj/structure/sign/poster/contraband/hacking_guide{
-	pixel_y = 32
-	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering)
 "ki" = (
@@ -3073,6 +3070,9 @@
 /obj/effect/turf_decal/industrial/traffic,
 /obj/machinery/light/small/directional/west{
 	pixel_y = -8
+	},
+/obj/item/storage/wall_firstaid/burn/directional/west{
+	pixel_y = 5
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
@@ -5336,7 +5336,7 @@
 "Bc" = (
 /obj/structure/chair/bench/blue/directional/south,
 /obj/effect/turf_decal/industrial/hatch/yellow,
-/obj/item/radio/intercom/directional/north,
+/obj/item/storage/wall_firstaid/directional/north,
 /turf/open/floor/mineral/titanium/tiled,
 /area/ship/hallway/central)
 "Bl" = (
@@ -6022,6 +6022,10 @@
 /area/ship/engineering/engine)
 "DJ" = (
 /obj/structure/table/reinforced,
+/obj/item/rcl/pre_loaded{
+	pixel_x = 0;
+	pixel_y = 2
+	},
 /obj/item/pipe_dispenser{
 	pixel_x = 0;
 	pixel_y = 11
@@ -10076,6 +10080,7 @@
 	},
 /obj/effect/turf_decal/spline/fancy/opaque/green,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/radio/intercom/directional/south,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/hallway/central)
 "UK" = (

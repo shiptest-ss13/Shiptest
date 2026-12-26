@@ -1730,11 +1730,13 @@
 	pixel_y = 23;
 	layer = 3.01
 	},
-/obj/machinery/camera/autoname/directional/south,
 /obj/machinery/light_switch{
 	pixel_x = 10;
 	pixel_y = -19;
 	dir = 1
+	},
+/obj/item/storage/wall_firstaid/directional/south{
+	pixel_x = -1
 	},
 /turf/open/floor/plasteel,
 /area/ship/medical/recovery)
@@ -5368,6 +5370,7 @@
 	pixel_x = -20;
 	pixel_y = 11
 	},
+/obj/item/storage/wall_firstaid/burn/directional/west,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/maintenance/starboard)
 "ud" = (
@@ -10597,6 +10600,7 @@
 /area/ship/maintenance/starboard)
 "NL" = (
 /obj/structure/rack,
+/obj/item/rcl/pre_loaded,
 /obj/item/gear_pack/anglegrinder{
 	pixel_x = -7;
 	pixel_y = 4
@@ -11542,6 +11546,7 @@
 	pixel_x = -10;
 	layer = 3.21
 	},
+/obj/machinery/camera/autoname/directional/west,
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical/recovery)
 "RA" = (
