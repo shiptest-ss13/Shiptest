@@ -170,13 +170,13 @@
 /obj/effect/turf_decal/trimline/opaque/green/filled/corner,
 /obj/effect/turf_decal/trimline/opaque/neutral/corner,
 /obj/machinery/light/small/directional/west,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
 "aW" = (
@@ -756,18 +756,12 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/hallway/central)
 "ex" = (
-/obj/structure/table/reinforced,
-/obj/machinery/cell_charger{
-	pixel_x = -3;
-	pixel_y = 1
-	},
-/obj/item/stock_parts/cell/high{
-	pixel_x = 2;
-	pixel_y = 4
-	},
-/obj/item/stock_parts/cell/high{
-	pixel_x = -5;
-	pixel_y = -1
+/obj/machinery/computer/atmos_control/tank/mix_tank{
+	dir = 4;
+	name = "Fuel Mix Chamber Control";
+	sensors = list("mix_sensor" = "Starboard Fuel Tank");
+	pixel_y = 0;
+	pixel_x = -6
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
@@ -1100,22 +1094,22 @@
 	id = "c-sun_docking_holo"
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/obj/structure/cable/yellow,
 /obj/effect/turf_decal/techfloor/orange,
 /obj/effect/turf_decal/techfloor/orange{
 	dir = 1
-	},
-/obj/machinery/door/poddoor{
-	id = "c-sun_docking_blast"
 	},
 /obj/docking_port/mobile{
 	port_direction = 4;
 	preferred_direction = 4;
 	name = "c-sun docking port";
 	launch_status = 0
+	},
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/obj/structure/cable,
+/obj/machinery/door/poddoor{
+	id = "c-sun_docking_blast"
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/storage/eva)
@@ -1708,6 +1702,10 @@
 /obj/structure/cable{
 	icon_state = "0-6"
 	},
+/obj/machinery/computer/helm/viewscreen/directional/north{
+	layer = 2.7;
+	pixel_y = 23
+	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "iP" = (
@@ -1748,22 +1746,12 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/hallway/port)
 "iW" = (
-/obj/machinery/computer/atmos_control/tank/mix_tank{
-	dir = 1;
-	name = "Fuel Mix Chamber Control";
-	sensors = list("mix_sensor" = "Starboard Fuel Tank");
-	pixel_y = -4;
-	layer = 3.09;
-	pixel_x = -2
-	},
 /obj/machinery/power/terminal{
 	dir = 8
 	},
 /obj/structure/platform/ship_three{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/orange/hidden,
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 2
 	},
@@ -1772,6 +1760,11 @@
 	dir = 4;
 	layer = 3.09
 	},
+/obj/machinery/atmospherics/components/binary/valve/digital{
+	name = "Fuel Tank Flow Valve";
+	dir = 1
+	},
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "iX" = (
@@ -1971,15 +1964,18 @@
 	pixel_x = 9
 	},
 /obj/item/clothing/glasses/welding,
-/obj/structure/closet/secure_closet/engineering_personal{
-	populate = 0;
-	anchored = 1
-	},
 /obj/effect/turf_decal/corner_techfloor_gray{
 	dir = 9
 	},
 /obj/item/analyzer,
 /obj/item/storage/belt/utility/full/engi,
+/obj/structure/closet/secure_closet/wall/directional/east{
+	req_access_txt = "10";
+	name = "engineer's locker";
+	icon_door = "engi_wall";
+	icon_state = "engi_wall"
+	},
+/obj/item/t_scanner,
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/engineering/engine)
 "jC" = (
@@ -2084,11 +2080,6 @@
 /obj/machinery/power/terminal{
 	dir = 8
 	},
-/obj/machinery/atmospherics/components/binary/valve/digital{
-	name = "Fuel Tank Flow Valve";
-	dir = 1
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 2
 	},
@@ -2098,6 +2089,8 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/machinery/atmospherics/pipe/simple/orange/hidden,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "ka" = (
@@ -3155,15 +3148,17 @@
 	pixel_x = 9
 	},
 /obj/item/clothing/glasses/welding,
-/obj/structure/closet/secure_closet/engineering_personal{
-	populate = 0;
-	anchored = 1
-	},
 /obj/effect/turf_decal/corner_techfloor_gray{
 	dir = 6
 	},
 /obj/item/analyzer,
 /obj/item/storage/belt/utility/full/engi,
+/obj/structure/closet/secure_closet/wall/directional/west{
+	icon_state = "engi_wall";
+	icon_door = "engi_wall";
+	name = "engineer's locker"
+	},
+/obj/item/t_scanner,
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/engineering/engine)
 "qt" = (
@@ -3425,24 +3420,27 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
 	},
+/obj/machinery/power/shieldwallgen/atmos/roundstart{
+	id = "c-sun_inner_holo"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
 /obj/machinery/door/poddoor{
 	dir = 4;
 	id = "c-sun_inner_blast"
-	},
-/obj/machinery/power/shieldwallgen/atmos/roundstart{
-	id = "c-sun_inner_holo"
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/storage/eva)
@@ -3737,6 +3735,19 @@
 	name = "Storage Shutters";
 	pixel_y = -20;
 	dir = 1
+	},
+/obj/structure/rack,
+/obj/item/rcl/pre_loaded{
+	pixel_x = 1;
+	pixel_y = -4
+	},
+/obj/item/pipe_dispenser{
+	pixel_x = 1;
+	pixel_y = 7
+	},
+/obj/item/hand_labeler{
+	pixel_x = 1;
+	pixel_y = -3
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -4207,7 +4218,6 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow,
 /obj/machinery/power/shieldwallgen/atmos/roundstart{
 	id = "c-sun_shuttle_holo";
 	dir = 1
@@ -4218,6 +4228,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "5-8"
 	},
+/obj/structure/cable,
 /obj/machinery/door/poddoor{
 	dir = 4;
 	id = "c-sun_shuttle_blast"
@@ -4757,11 +4768,11 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow,
 /obj/machinery/power/shieldwallgen/atmos/roundstart{
 	id = "c-sun_inner_holo";
 	dir = 1
 	},
+/obj/structure/cable,
 /obj/machinery/door/poddoor{
 	dir = 4;
 	id = "c-sun_inner_blast"
@@ -4865,18 +4876,23 @@
 "yw" = (
 /obj/structure/table/reinforced,
 /obj/item/desk_flag/gezena{
-	pixel_x = 10;
+	pixel_x = 11;
 	pixel_y = 15;
 	layer = 3.1;
 	anchored = 1
 	},
-/obj/item/paper_bin{
-	pixel_y = 5;
-	pixel_x = -1
+/obj/machinery/cell_charger{
+	pixel_x = -5;
+	pixel_y = 6;
+	layer = 3
 	},
-/obj/item/pen{
-	pixel_y = 7;
-	pixel_x = -2
+/obj/item/stock_parts/cell/high{
+	pixel_x = -1;
+	pixel_y = 11
+	},
+/obj/item/stock_parts/cell/high{
+	pixel_x = -6;
+	pixel_y = 5
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
@@ -5670,12 +5686,6 @@
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/crew/canteen/kitchen)
 "Cg" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 1
 	},
@@ -5694,6 +5704,9 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -5957,25 +5970,20 @@
 /obj/structure/platform/ship_three{
 	dir = 4
 	},
-/obj/machinery/computer/atmos_control/tank/toxin_tank{
-	name = "Fuel Mix Chamber Control";
-	sensors = list("tox_sensor" = "Port Fuel Tank");
-	dir = 2;
-	pixel_y = 4;
-	layer = 30.9;
-	pixel_x = -2
-	},
 /obj/machinery/power/terminal{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/orange/hidden,
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 2
 	},
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
+/obj/machinery/atmospherics/components/binary/valve/digital{
+	name = "Fuel Tank Flow Valve";
+	dir = 1
+	},
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Dy" = (
@@ -5988,7 +5996,6 @@
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 5
 	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 5
 	},
@@ -5998,6 +6005,7 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "DD" = (
@@ -6025,14 +6033,6 @@
 /area/ship/engineering/engine)
 "DJ" = (
 /obj/structure/table/reinforced,
-/obj/item/rcl/pre_loaded{
-	pixel_x = 0;
-	pixel_y = 2
-	},
-/obj/item/pipe_dispenser{
-	pixel_x = 0;
-	pixel_y = 11
-	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "DK" = (
@@ -6316,13 +6316,13 @@
 	layer = 3.1;
 	anchored = 1
 	},
-/obj/item/t_scanner{
-	pixel_x = 10;
-	pixel_y = 9
+/obj/item/paper_bin{
+	pixel_y = 5;
+	pixel_x = 10
 	},
-/obj/item/hand_labeler{
-	pixel_x = -2;
-	pixel_y = -3
+/obj/item/pen{
+	pixel_y = 7;
+	pixel_x = 9
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
@@ -6473,13 +6473,7 @@
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Fm" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
 /obj/machinery/light/small/directional/north,
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 1
 	},
@@ -6490,6 +6484,12 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	icon_state = "2-8"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -6848,6 +6848,9 @@
 	icon_state = "1-8"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/storage/eva)
 "HB" = (
@@ -7315,9 +7318,6 @@
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/bridge/cool)
 "JG" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
@@ -7327,6 +7327,9 @@
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -7518,17 +7521,17 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
 /obj/machinery/power/shieldwallgen/atmos/roundstart{
 	id = "c-sun_shuttle_holo"
+	},
+/obj/structure/cable{
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
 /obj/machinery/door/poddoor{
 	dir = 4;
@@ -7945,9 +7948,6 @@
 /area/ship/storage/eva)
 "Ma" = (
 /obj/machinery/door/firedoor/heavy,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
 /obj/machinery/power/shieldwallgen/atmos/roundstart{
 	dir = 8;
 	id = "c-sun_docking_holo"
@@ -7955,6 +7955,9 @@
 /obj/effect/turf_decal/techfloor/orange,
 /obj/effect/turf_decal/techfloor/orange{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
 /obj/machinery/door/poddoor{
 	id = "c-sun_docking_blast"
@@ -8305,13 +8308,13 @@
 	dir = 4;
 	pixel_x = -30
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
 "NJ" = (
@@ -8569,19 +8572,16 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/techfloor/orange,
 /obj/effect/turf_decal/techfloor/orange{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/storage/eva)
 "Pk" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 8
 	},
@@ -8591,6 +8591,9 @@
 	},
 /obj/structure/chair/handrail{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -9162,8 +9165,13 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/machinery/computer/helm/viewscreen/directional/north{
-	layer = 2.7
+/obj/machinery/computer/atmos_control/tank/toxin_tank{
+	name = "Fuel Mix Chamber Control";
+	sensors = list("tox_sensor" = "Port Fuel Tank");
+	dir = 2;
+	pixel_y = 15;
+	pixel_x = 1;
+	density = 0
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
@@ -9563,6 +9571,9 @@
 	dir = 8
 	},
 /obj/machinery/firealarm/directional/north,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/storage/eva)
 "Tb" = (
@@ -9581,9 +9592,6 @@
 "Te" = (
 /obj/effect/turf_decal/trimline/opaque/green/filled/corner,
 /obj/effect/turf_decal/trimline/opaque/neutral/corner,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 8
 	},
@@ -9593,6 +9601,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
 "Tg" = (
@@ -9603,15 +9614,15 @@
 	dir = 4
 	},
 /obj/machinery/light/small/directional/west,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/warning{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -10793,9 +10804,6 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/engineering)
 "XO" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/trimline/opaque/bottlegreen/filled/corner{
 	dir = 8
 	},
@@ -10808,6 +10816,9 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/eva)
@@ -10823,11 +10834,6 @@
 /obj/structure/platform/ship_three{
 	dir = 4
 	},
-/obj/machinery/atmospherics/components/binary/valve/digital{
-	name = "Fuel Tank Flow Valve";
-	dir = 1
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 2
 	},
@@ -10839,6 +10845,8 @@
 	dir = 4;
 	layer = 3.09
 	},
+/obj/machinery/atmospherics/pipe/simple/orange/hidden,
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Yc" = (

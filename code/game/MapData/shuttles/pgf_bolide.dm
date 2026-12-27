@@ -307,8 +307,8 @@
 			<b>"{#1 Intended recipient}, this is {#2 Identity of sender}, {#2.5 optional intent} {#3 intended message}, {#4 disposition}"</b><br><br>
 			For the sake of simplicity in this refresher, a brief radio conversation between a squad leader, Porter Lead, and their commanding officer, Baron Actual, is simulated below.<br>
 			<hr>
-			<b>(Porter Lead)</b> "<b>{#1}</b> Baron Actual, <b>{#2}</b> Porter Lead. b>{#4}</b> Over."<br><br>
-			<b>(Baron Actual)</b> "<b>{#1}</b> Porter Lead, this is <b>{#2}</b> Baron Actual. {#3}</b> Go ahead. <b>{#4}</b> Over."<br><br>
+			<b>(Porter Lead)</b> "<b>{#1}</b> Baron Actual, <b>{#2}</b> Porter Lead. <b>{#4}</b> Over."<br><br>
+			<b>(Baron Actual)</b> "<b>{#1}</b> Porter Lead, <b>{#2}</b> this is Baron Actual. <b>{#3}</b> Go ahead. <b>{#4}</b> Over."<br><br>
 			<b>(Porter Lead)</b> "<b>{#1}</b> Baron Actual, <b>{#3}</b> hostile compound is now clear. <b>{#4}</b> Awaiting orders, over."<br><br>
 			<b>(Baron Actual)</b> "<b>{#1}</b> Porter Lead, <b>{#2}</b> Baron Actual. <b>{#2.5}</b> Interrogative. <b>{#3}</b> How many casualties? <b>{#4}</b> Over."<br><br>
 			<b>(Porter Lead)</b> "<b>{#3}</b> Six hostile casualties. <b>{#4}</b> Break."<br><br>
