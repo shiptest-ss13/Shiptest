@@ -98,7 +98,7 @@
 			return
 	return ..()
 
-/obj/structure/closet/secure/loot/dive_into(mob/living/user)
+/obj/structure/closet/crate/secure/loot/dive_into(mob/living/user)
 	if(!locked)
 		return ..()
 	to_chat(user, span_notice("That seems like a stupid idea."))
@@ -111,10 +111,11 @@
 /obj/structure/closet/crate/secure/loot/togglelock(mob/user)
 	if(locked)
 		boom(user)
-	else
-		if (qdel_on_open)
-			qdel(src)
-		..()
+		return
+	if(qdel_on_open)
+		qdel(src)
+		return
+	to_chat(user, span_notice("[src]'s Deca-code lock has been disabled."))
 
 /obj/structure/closet/crate/secure/loot/deconstruct(disassembled = TRUE)
 	if(locked)

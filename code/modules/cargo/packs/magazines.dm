@@ -64,7 +64,7 @@
 /datum/supply_pack/magazine/invictus_mag
 	name = "Invictus Magazine Crate"
 	desc = "Contains a 20-round magazine for the Hunter's Pride Invictus Automatic Rifle."
-	contains = list(/obj/item/ammo_box/magazine/invictus_308_mag)
+	contains = list(/obj/item/ammo_box/magazine/invictus_308_mag/empty)
 	cost = 300
 	faction = /datum/faction/srm
 
@@ -326,22 +326,22 @@
 /* SolGov */
 
 /datum/supply_pack/magazine/mag_556mm
-	name = "5.56 Pistole C Magazine Crate"
-	desc = "Contains a 5.56mm magazine for the Pistole C, with a capacity of twelve rounds."
+	name = "Model Eiger Magazine Crate"
+	desc = "Contains a 5.56mm magazine for the Model Eiger handgun, with a capacity of twelve rounds."
 	contains = list(/obj/item/ammo_box/magazine/pistol556mm/empty)
 	cost = 150
 	faction = /datum/faction/solgov
 
 /datum/supply_pack/magazine/fms_mag
-	name = "Ferromagnetic Slug Magazine Crate"
-	desc = "Contains a ferromagnetic slug magazine for the Model H pistol, with a capacity of ten rounds."
+	name = "Model Hasenmatt Ferromagnetic Slug Magazine Crate"
+	desc = "Contains a ferromagnetic slug magazine for the Model Hasenmatt pistol, with a capacity of ten rounds."
 	contains = list(/obj/item/ammo_box/magazine/modelh/empty)
 	cost = 350
 	faction = /datum/faction/solgov
 
 /datum/supply_pack/magazine/lucerne_ammo
-	name = "Model L Ferromagnetic Lance Magazine Crate"
-	desc = "Contains a ferromagnetic lance magazine for the Model L carbine, with a capacity of thirty two rounds."
+	name = "Model Lucerne Ferromagnetic Lance Magazine Crate"
+	desc = "Contains a ferromagnetic lance magazine for the Model Lucerne carbine, with a capacity of thirty two rounds."
 	contains = list(/obj/item/ammo_box/magazine/lucerne/empty)
 	cost = 500
 	faction = /datum/faction/solgov

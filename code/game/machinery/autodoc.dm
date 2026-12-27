@@ -374,6 +374,13 @@
 	total_damage = 0
 	if(!patient)
 		return
+	var/mob/living/carbon/human/human_patient = patient
+	var/datum/species/patient_species = human_patient.dna.species
+	var/unsafe_temperature = human_patient.coretemperature > patient_species.bodytemp_heat_damage_limit || human_patient.coretemperature < patient_species.bodytemp_cold_damage_limit || human_patient.bodytemperature > HUMAN_BODYTEMP_HEAT_WOUND_LIMIT
+	if(operating && unsafe_temperature) // otherwise a cooked or frozen body takes burns again once stasis ends
+		human_patient.coretemperature = human_patient.get_body_temp_normal()
+		human_patient.bodytemperature = human_patient.get_body_temp_normal()
+
 	if(proc_disk.heal_flags & DO_BRUTE && patient.getBruteLoss(BODYTYPE_ORGANIC) > 0)
 		if(operating)
 			patient.adjustBruteLoss(heal_amount * seconds_per_tick)

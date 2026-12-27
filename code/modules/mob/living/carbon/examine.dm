@@ -176,8 +176,8 @@
 			if(66 to 100)
 				status += limb.heavy_brute_msg
 
-		if(burndamage >= 20 && status)
-			status += "and "
+		if(burndamage >= 10 && status)
+			status += " and "
 		switch(burndamage)
 			if(10 to 35)
 				status += limb.light_burn_msg
