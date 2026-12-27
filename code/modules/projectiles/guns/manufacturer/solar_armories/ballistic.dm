@@ -36,7 +36,7 @@
 		/obj/item/attachment/ammo_counter,
 	)
 	slot_available = list(
-		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1,
 	)
 
 	autowiki_hidden = FALSE
