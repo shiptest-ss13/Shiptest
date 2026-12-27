@@ -384,7 +384,7 @@
 	if(!instant)
 		to_chat(user, span_notice("You finish drawing \the [temp]."))
 	else
-		to_chat(user, span_notice("You spray a [temp] on \the [target.name]"))
+		to_chat(user, span_notice("You spray a [temp] on \the [target.name]."))
 
 	if(length(text_buffer) > 1)
 		text_buffer = copytext(text_buffer, length(text_buffer[1]) + 1)

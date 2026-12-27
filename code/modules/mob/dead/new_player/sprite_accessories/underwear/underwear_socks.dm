@@ -17,13 +17,25 @@
 	name = "Knee-High Socks (Greyscale)"
 	icon_state = "knee"
 
+/datum/sprite_accessory/socks/socks_kneeone
+	name = "Knee-High Socks (Greyscale, One Leg)"
+	icon_state = "kneeone"
+
 /datum/sprite_accessory/socks/socks_thigh
 	name = "Thigh-High Socks (Greyscale)"
 	icon_state = "thigh"
 
+/datum/sprite_accessory/socks/socks_thighone
+	name = "Thigh-High Socks (Greyscale, One Leg)"
+	icon_state = "thighone"
+
 /datum/sprite_accessory/socks/socks_thighalt
 	name = "Thigh-High Socks (Alt)"
 	icon_state = "thighalt"
+
+/datum/sprite_accessory/socks/socks_thighaltone
+	name = "Thigh-High Socks (Alt, One Leg)"
+	icon_state = "thighaltone"
 
 /datum/sprite_accessory/socks/striped_knee
 	name = "Striped Knee-Highs (Greyscale)"
