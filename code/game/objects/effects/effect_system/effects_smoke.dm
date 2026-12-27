@@ -218,7 +218,6 @@
 /obj/effect/particle_effect/smoke/chem/thin
 	alpha = 100
 	opaque = FALSE
-	opaque = TRUE
 
 /obj/effect/particle_effect/smoke/chem/process(seconds_per_tick)
 	if(..())
