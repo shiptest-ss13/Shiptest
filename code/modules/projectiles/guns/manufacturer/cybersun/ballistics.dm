@@ -139,7 +139,7 @@
 
 /obj/item/gun/ballistic/cs_gauss/rectifier
 	name = "\improper SG27 Rectifier"
-	desc = "The successor to the iconic 'SG11 Amend' gauss pistol manufactured by Tadeusz Armory. Virtual Solutions Troubleshooters demanded an version with enhanced target tracking for indoor complex indoor combat context. Payload was reduced, and digitalized targetting system was added to coordinate fire, leading to the SG27 Rectifier."
+	desc = "The successor to the iconic 'SG11 Amend' gauss pistol manufactured by Tadeusz Armory. Virtual Solutions Troubleshooters demanded a version with enhanced target tracking for indoor complex indoor combat context. Payload was reduced, and digitalized targetting system was added to coordinate fire, leading to the SG27 Rectifier."
 	base_icon_state = "rectifier"
 	icon_state = "rectifier"
 	item_state = "small"

@@ -52,7 +52,7 @@
 
 		//Handle temperature/pressure differences between body and environment
 		var/datum/gas_mixture/environment = loc.return_air()
-		if(environment)
+		if(environment && !is_mindless_corpse())
 			handle_environment(environment, seconds_per_tick, times_fired)
 
 		handle_gravity(seconds_per_tick, times_fired)
@@ -61,13 +61,22 @@
 			handle_traits(seconds_per_tick, times_fired) // eye, ear, brain damages
 			handle_status_effects(seconds_per_tick, times_fired) //all special effects, stun, knockdown, jitteryness, hallucination, sleeping, etc
 
-	handle_wounds(seconds_per_tick, times_fired)
+	if(!is_mindless_corpse())
+		handle_wounds(seconds_per_tick, times_fired)
 
 	if(machine)
 		machine.check_eye(src)
 
 	if(stat != DEAD)
 		return 1
+
+/// Whether we're a dead body that no player has ever been or can come back to.
+/mob/living/proc/is_mindless_corpse()
+	return stat == DEAD && !mind && !client
+
+/// Whether our AI is dormant, so Life() can run less often.
+/mob/living/proc/life_can_slow_down()
+	return FALSE
 
 /mob/living/proc/handle_breathing(seconds_per_tick = SSMOBS_DT, times_fired)
 	SEND_SIGNAL(src, COMSIG_LIVING_HANDLE_BREATHING, seconds_per_tick, times_fired)

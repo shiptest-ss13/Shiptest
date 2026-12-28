@@ -8,6 +8,7 @@
 	var/viewing_category
 	var/viewing_market
 	var/selected_item
+	var/item_key
 	var/buying
 
 	/// How much money is inserted into the uplink.
@@ -16,6 +17,7 @@
 	var/list/accessible_markets = list(/datum/blackmarket_market/blackmarket)
 	// Linked LTSRBT for uplink to send to.
 	var/obj/machinery/ltsrbt/target
+	var/market_timer
 
 /obj/item/blackmarket_uplink/Initialize()
 	. = ..()
@@ -24,6 +26,12 @@
 		var/list/categories = SSblackmarket.markets[viewing_market].categories
 		if(categories && categories.len)
 			viewing_category = categories[1]
+
+/obj/item/blackmarket_uplink/examine(mob/user)
+	. = ..()
+	if(viewing_market)
+		var/datum/blackmarket_market/to_view = SSblackmarket.markets[viewing_market]
+		. += span_notice("New sellers arrive in: [time2text(timeleft(to_view.cycle_timer),"mm:ss")].")
 
 /obj/item/blackmarket_uplink/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/holochip) || istype(I, /obj/item/spacecash/bundle) || istype(I, /obj/item/coin))
@@ -88,7 +96,8 @@
 						"name" = I.name,
 						"cost" = I.cost,
 						"amount" = I.stock == INFINITY ? "INF" : I.stock,
-						"desc" = I.desc || I.name
+						"desc" = I.desc || I.name,
+						"key"= I.key
 					))
 	return data
 
@@ -105,7 +114,7 @@
 		))
 	return data
 
-/obj/item/blackmarket_uplink/ui_act(action, params)
+/obj/item/blackmarket_uplink/ui_act(action, list/params)
 	. = ..()
 	if(.)
 		return
@@ -139,10 +148,12 @@
 				return
 			var/item = text2path(params["item"])
 			selected_item = item
+			item_key = params["key"]
 			buying = TRUE
 			. = TRUE
 		if("cancel")
 			selected_item = null
+			item_key = null
 			buying = FALSE
 			. = TRUE
 		if("buy")
@@ -152,10 +163,11 @@
 				buying = FALSE
 				return
 			var/datum/blackmarket_market/market = SSblackmarket.markets[viewing_market]
-			market.purchase(selected_item, viewing_category, params["method"], src, usr)
+			market.purchase(selected_item, viewing_category, params["method"], item_key, src, usr)
 
 			buying = FALSE
 			selected_item = null
+			item_key = null
 
 /datum/crafting_recipe/blackmarket_uplink
 	name = "Black Market Uplink"

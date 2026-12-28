@@ -87,6 +87,13 @@
 	spawn_loot_count = 7
 	spawn_loot_double = TRUE
 
+/obj/effect/spawner/random/chicken/awebo/flock
+	loot = list(
+		/mob/living/simple_animal/hostile/retaliate/chicken/awebo
+	)
+	spawn_loot_count = 7
+	spawn_loot_double = TRUE
+
 /obj/effect/spawner/random/polar_bear
 	name = "bear spawner"
 	loot = list(

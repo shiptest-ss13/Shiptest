@@ -1197,7 +1197,8 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse{
 	faction = list("neutral","New Gorlex Republic");
 	environment_smash = 0;
-	name = "Gideon"
+	name = "Gideon";
+	stop_automated_movement_when_pulled = 1
 	},
 /obj/machinery/firealarm/directional/south{
 	pixel_x = 6
@@ -2387,13 +2388,6 @@
 	},
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/engineering/communications/room)
-"OP" = (
-/obj/effect/turf_decal/corner/opaque/tan/border{
-	dir = 1
-	},
-/obj/effect/turf_decal/trimline/opaque/bar/arrow_ccw,
-/turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/cargo)
 "OU" = (
 /obj/structure/window,
 /obj/structure/toilet{
@@ -2446,7 +2440,7 @@
 	pixel_x = 9;
 	pixel_y = 3
 	},
-/obj/structure/closet/syndicate/personal{
+/obj/structure/closet/syndicate{
 	name = "captain's closet";
 	populate = 0
 	},
@@ -3531,7 +3525,7 @@ Tf
 "}
 (18,1,1) = {"
 Tf
-OP
+iH
 iH
 Ik
 GS

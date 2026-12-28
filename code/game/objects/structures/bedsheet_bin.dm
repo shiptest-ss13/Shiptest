@@ -207,13 +207,6 @@ LINEN BINS
 	item_state = "sheetwiz"
 	dream_messages = list("a book", "an explosion", "lightning", "a staff", "a skeleton", "a robe", "magic")
 
-/obj/item/bedsheet/warra
-	name = "\improper Makosso-Warra bedsheet"
-	desc = "It has the Makosso-Warra logo on it and has an aura of duty."
-	icon_state = "sheetwarra"
-	item_state = "sheetwarra"
-	dream_messages = list("authority", "an ending")
-
 /obj/item/bedsheet/solgov
 	name = "\improper SolGov bedsheet"
 	desc = "It has the emblem of the Solar Confederation emblazoned upon it!"

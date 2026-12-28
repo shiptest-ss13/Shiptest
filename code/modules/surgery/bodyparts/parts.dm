@@ -145,6 +145,13 @@
 	max_damage = 100
 	animal_origin = ALIEN_BODYPART
 
+/obj/item/bodypart/l_arm/furred
+	name = "furred left arm"
+	icon_state = "furred_l_arm"
+	overlay_icon_state = TRUE
+	limb_id = "furred"
+	furred_limb = TRUE
+
 /obj/item/bodypart/r_arm
 	name = "right arm"
 	desc = "Over 87% of humans are right handed. That figure is much lower \
@@ -236,6 +243,13 @@
 	can_be_disabled = FALSE
 	max_damage = 100
 	animal_origin = ALIEN_BODYPART
+
+/obj/item/bodypart/r_arm/furred
+	name = "furred right arm"
+	icon_state = "furred_r_arm"
+	overlay_icon_state = TRUE
+	limb_id = "furred"
+	furred_limb = TRUE
 
 /obj/item/bodypart/leg
 	biological_state = BIO_STANDARD_JOINTED
@@ -425,7 +439,7 @@
 /obj/item/bodypart/leg/left/clawed
 	name = "clawed left leg"
 	icon_state = "human_l_leg_digitigrade_clawed"
-	digitigrade_clawed = TRUE
+	furred_limb = TRUE
 	overlay_icon_state = TRUE
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ORGANIC | BODYTYPE_DIGITIGRADE
 	footstep_type = FOOTSTEP_MOB_CLAW
@@ -433,7 +447,7 @@
 /obj/item/bodypart/leg/right/clawed
 	name = "clawed right leg"
 	icon_state = "human_r_leg_digitigrade_clawed"
-	digitigrade_clawed = TRUE
+	furred_limb = TRUE
 	overlay_icon_state = TRUE
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ORGANIC | BODYTYPE_DIGITIGRADE
 	footstep_type = FOOTSTEP_MOB_CLAW

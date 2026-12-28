@@ -472,8 +472,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/smokebombs
-	name = "box of smoke grenades (WARNING)"
-	desc = "<B>WARNING: Do not use in enclosed areas. Protective mask must be worn when in smoke cloud.</B>"
+	name = "box of smoke grenades"
+	desc = "Advanced tactical smoke grenades for enhanced screening and signaling."
 	icon_state = "secbox"
 	item_state = "secbox"
 	illustration = "smoke"

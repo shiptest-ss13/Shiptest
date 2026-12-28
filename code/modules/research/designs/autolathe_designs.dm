@@ -1137,6 +1137,14 @@
 	build_path = /obj/item/disk/holodisk
 	category = list("initial", "Misc")
 
+/datum/design/holodisk
+	name = "Handheld Catalog"
+	id = "catalog"
+	build_type = AUTOLATHE
+	materials = list(/datum/material/iron = 2000, /datum/material/glass = 2000)
+	build_path = /obj/item/catalog_handheld
+	category = list("initial", "Misc")
+
 /datum/design/circuit
 	name = "Blue Circuit Tile"
 	id = "circuit"
@@ -1445,6 +1453,7 @@
 	id = "space_heater"
 	build_path = /obj/item/circuitboard/machine/space_heater
 	build_type = AUTOLATHE
+	materials = list(/datum/material/glass = 500)
 	category = list ("initial", "Machinery")
 	departmental_flags = ALL
 
@@ -1454,6 +1463,7 @@
 	id = "ship_gravity"
 	build_type = AUTOLATHE
 	build_path = /obj/item/circuitboard/machine/ship_gravity
+	materials = list(/datum/material/glass = 500)
 	category = list("initial", "Machinery")
 
 /datum/design/chem_pack

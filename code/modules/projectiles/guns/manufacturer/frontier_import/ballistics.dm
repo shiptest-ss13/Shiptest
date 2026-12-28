@@ -67,7 +67,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/mauler/regular
 	name = "Mauler pistol"
-	desc = "A toned down semi-auto version of the Mauler. Still fast to fire still with better accuracy than it's auto counterpart, but it's still innaccurate compared to most modern pistols. Chambered in 9mm."
+	desc = "A toned down semi-auto version of the Mauler. Still fast to fire still with better accuracy than its auto counterpart, but it's still inaccurate compared to most modern pistols. Chambered in 9mm."
 
 	icon_state = "mauler"
 

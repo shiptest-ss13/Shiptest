@@ -81,6 +81,7 @@
 #define MANUFACTURER_IMPORT "Lanchester Import Co."
 #define MANUFACTURER_SERENE "the Serene Outdoors logo"
 #define MANUFACTURER_CYBERSUN "the Tadeusz Armory logo"
+#define MANUFACTURER_WORKSHOP "Lixsur'sha Worskhop stamp"
 
 // Misfire chances if the gun's safety is off
 #define GUN_NO_SAFETY_MALFUNCTION_CHANCE_LOW 5
@@ -239,7 +240,6 @@
 #define FIREMODE_FULLAUTO "auto"
 #define FIREMODE_AIMED "aim"
 #define FIREMODE_OTHER "other"
-#define FIREMODE_OTHER_TWO "other2"
 
 #define GUN_CLICK_BUFFER_WINDOW (0.2 SECONDS) //Fire click within this time of the cooldown reset will be buffered instead of thrown away
 

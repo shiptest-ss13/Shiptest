@@ -85,6 +85,13 @@
 	faction_locked = TRUE
 	faction_discount = 20
 
+/datum/supply_pack/tools/rcl
+	name = "Rapid Cable Layer Crate"
+	desc = "Contains one rapid cable spool for quick deployment of power lines into the field"
+	cost = 400
+	contains = list(/obj/item/rcl)
+	crate_name = "cable layer crate"
+
 /datum/supply_pack/tools/jackhammer
 	name = "Jackhammer Crate"
 	desc = "Contains a jackhammer, ideal for breaking rocks."
@@ -150,6 +157,20 @@
 	cost = 850
 	contains = list(/obj/item/weldingtool/electric)
 	crate_name = "electric welder crate"
+
+/datum/supply_pack/tools/jaws
+	name = "Jaws of Life"
+	desc = "Contains a one set of Jaws of Life, a heavy duty tool for forcing open doors or precision cutting."
+	cost = 850
+	contains = list(/obj/item/crowbar/power)
+	crate_name = "jaws of life crate"
+
+/datum/supply_pack/tools/power_drill
+	name = "Hand Drill"
+	desc = "Contains a hand drill, complete with with both interchangable screw and bolt bits."
+	cost = 850
+	contains = list(/obj/item/screwdriver/power)
+	crate_name = "hand drill crate"
 
 /datum/supply_pack/tools/welding_goggles
 	name = "Welding Goggles"

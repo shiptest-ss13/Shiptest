@@ -37,7 +37,9 @@
 
 	var/power = time_left_in_seconds / 10
 	if(power > 4)
-		animate(owner.get_filter("chronoblur"), 5, x = rand(-2, 2), y = rand(-2, 2))
+		var/chronoblur = owner.get_filter("chronoblur")
+		if(chronoblur)
+			animate(chronoblur, 5, x = rand(-2, 2), y = rand(-2, 2))
 		intensity = 0
 
 	//don't run the est for nonhumans
@@ -66,8 +68,7 @@
 		if(SPT_PROB(5, seconds_between_ticks))
 			to_chat(owner, span_userdanger("A year slips away from you."))
 			beached.age += 1
-		for(var/i in beached.all_wounds)
-			var/datum/wound/iter_wound = i
+		for(var/datum/wound/iter_wound as anything in beached.all_wounds)
 			iter_wound.remove_wound()
 		beached.hair_color = "#FFFFFF"
 		beached.facial_hair_color = "#FFFFFF"

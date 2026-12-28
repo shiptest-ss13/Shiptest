@@ -434,6 +434,7 @@
 		/obj/item/binoculars,
 		/obj/item/tank/internals/emergency_oxygen,
 		/obj/item/trench_tool,
+		/obj/item/ammo_box,
 		))
 
 
@@ -485,6 +486,11 @@
 		"Woodland" = "militarywebbing_woodland",
 		"Snow" = "militarywebbing_snow",
 		"Urban" = "militarywebbing_urban",
+		"Harness" = "militarywebbing_alt",
+		"Desert Harness" = "militarywebbing_altdesert",
+		"Woodland Harness" = "militarywebbing_altwood",
+		"Snow Harness" = "militarywebbing_altsnow",
+		"Urban Harness" = "militarywebbing_alturban",
 		)
 
 //this might seem obtuse instead of allowing infinte reskins, but then the reskin menu would open every alt click, which is not good for a storage item such as this

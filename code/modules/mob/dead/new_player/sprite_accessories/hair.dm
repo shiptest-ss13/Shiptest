@@ -22,6 +22,10 @@
 	name = "Balding Hair"
 	icon_state = "hair_balding"
 
+/datum/sprite_accessory/hair/receding
+	name = "Balding Hair (Receding)"
+	icon_state = "hair_receding"
+
 /datum/sprite_accessory/hair/bedhead
 	name = "Bedhead"
 	icon_state = "hair_bedhead"
@@ -310,6 +314,10 @@
 	name = "Messy"
 	icon_state = "hair_messy"
 
+/datum/sprite_accessory/hair/messylong
+	name = "Messy (long)"
+	icon_state = "hair_messylong"
+
 /datum/sprite_accessory/hair/messychop
 	name = "Messy Chop"
 	icon_state = "hair_messychop"
@@ -537,6 +545,10 @@
 /datum/sprite_accessory/hair/twintailslong
 	name = "Twintails (Long)"
 	icon_state = "hair_twintaillong"
+
+/datum/sprite_accessory/hair/twintailslow
+	name = "Twintails (Low)"
+	icon_state = "hair_twintailslow"
 
 /datum/sprite_accessory/hair/twintailsbang
 	name = "Twintail Bangs"

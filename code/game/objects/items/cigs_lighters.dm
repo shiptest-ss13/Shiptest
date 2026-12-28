@@ -243,8 +243,8 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(reagents.total_volume)
 		var/to_smoke = REAGENTS_METABOLISM
 		if(iscarbon(loc))
-			var/mob/living/carbon/C = loc
-			if (src == C.wear_mask) // if it's in the human/monkey mouth, transfer reagents to the mob
+			var/mob/living/carbon/smoker = loc
+			if (src == smoker.wear_mask) // if it's in the human/monkey mouth, transfer reagents to the mob
 				/*
 				* Given the amount of time the cig will last, and how often we take a hit, find the number
 				* of chems to give them each time so they'll have smoked it all by the end.
@@ -254,13 +254,13 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 				var/fraction = min(to_smoke / reagents.total_volume, 1)
 
-				reagents.expose(C, INHALE, fraction)
-				var/obj/item/organ/lungs/L = C.getorganslot(ORGAN_SLOT_LUNGS)
-				if(L && !(L.organ_flags & ORGAN_SYNTHETIC))
-					C.adjustOrganLoss(ORGAN_SLOT_LUNGS, lung_harm)
+				reagents.expose(smoker, INHALE, fraction)
+				var/obj/item/organ/lungs/lungs = smoker.getorganslot(ORGAN_SLOT_LUNGS)
+				if(lungs && !(lungs.organ_flags & ORGAN_SYNTHETIC))
+					smoker.adjustOrganLoss(ORGAN_SLOT_LUNGS, lung_harm)
 
-				var/obj/item/clothing/headwear = C.get_item_by_slot(ITEM_SLOT_HEAD)
-				if(headwear?.clothing_flags & STOPSPRESSUREDAMAGE)
+				var/obj/item/clothing/headwear = smoker.get_item_by_slot(ITEM_SLOT_HEAD)
+				if(istype(headwear) && (headwear.clothing_flags & STOPSPRESSUREDAMAGE))
 					enclosed = TRUE
 
 		if(!enclosed)

@@ -146,7 +146,7 @@
 	icon_state = "psychiatrist-white"
 	roll_down = FALSE
 	permeability_coefficient = 0.5
-	armor = list("melee" = 0, "bullet" = 0, "laser" = 0,"energy" = 0, "bomb" = 0, "bio" = 10, "rad" = 0, "fire" = 0, "acid" = 0)
+	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 10, "rad" = 0, "fire" = 0, "acid" = 0)
 
 /obj/item/clothing/under/rank/medical/paramedic/emt
 	name = "emergency medical technician jumpsuit"
@@ -165,7 +165,9 @@
 	desc = "A light white gown that allows easy access to any patient who wears this."
 	icon_state = "gownwhite"
 	item_state = "gownwhite"
+	body_parts_covered = NONE // so you can do surgery through them. due to under/Initialize() this makes it use the skirt as a grayscale fallback but thats fine imo
 	supports_variations = DIGITIGRADE_VARIATION_NO_NEW_ICON | VOX_VARIATION
+	greyscale_colors = list(list(15, 17), list(14, 12), list(15, 9))
 	roll_down = FALSE
 
 /obj/item/clothing/under/rank/medical/gown/green

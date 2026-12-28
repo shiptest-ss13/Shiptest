@@ -171,6 +171,7 @@
 	icon_state = "claris-sl-1"
 	base_icon_state = "claris-sl"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss
+	caliber = "pellet"
 	max_ammo = 22
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	item_flags = NO_MAT_REDEMPTION

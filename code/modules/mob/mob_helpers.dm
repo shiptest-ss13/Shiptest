@@ -99,6 +99,29 @@
 	return sanitize(.)
 
 /**
+ * Convert random characters that are part of words in a passed message to stars
+ *
+ * * phrase - the string to process
+ * * probability - probability a character in a word gets changed
+ *
+ * Should be faster than stars() for very long strings but that shouldn't be a big deal
+*/
+/proc/sign_language_stars(phrase) // letters and numbers in sign language are done with one hand! let's emulate that
+	phrase = html_decode(phrase)
+
+	var/regex/star_regex = GLOB.sign_language_words
+
+	phrase = star_regex.Replace_char(phrase, /proc/star_char)
+
+	return sanitize(phrase)
+
+/proc/star_char(char)
+	if(prob(35))
+		return "*"
+	else
+		return char
+
+/**
  * Makes you speak like you're drunk
  */
 /proc/slur(phrase)
@@ -342,7 +365,7 @@
 		a_intent = possible_a_intents[current_intent]
 
 
-	if (a_intent == INTENT_HARM)
+	if (a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		var/obj/pulled_obj = pulling
 		if (!iscarbon(src) && istype(pulled_obj) && (pulled_obj.density || pulled_obj.drag_slowdown)) // carbons face what they drag while moving instead
 			face_mouse = FALSE

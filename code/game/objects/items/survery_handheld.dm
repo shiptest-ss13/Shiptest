@@ -33,7 +33,7 @@
 		user.visible_message(span_notice("[user] begins scanning the [O]."), span_notice("You begin scanning [O]."), span_notice("Analytic rustles quickly start and stop"))
 		if(do_after(user, 3 SECONDS, O, show_progress = TRUE))
 			if(increment_scan())
-				to_chat(user, span_notice("You add [O] to the scanner's databank"))
+				to_chat(user, span_notice("You add [O] to the scanner's databank."))
 				flick("[base_icon_state]-print", src)
 				playsound(src, 'sound/machines/whirr_beep.ogg', 20)
 				O?:mission_scanned = TRUE

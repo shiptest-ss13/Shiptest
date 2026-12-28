@@ -205,3 +205,23 @@
 	G.prime()
 	return ..()
 
+/obj/projectile/bullet/slug/needle
+	name = "needle flechette"
+	damage = 7
+	armour_penetration = 20
+	bullet_identifier = "small pellet"
+	speed = BULLET_SPEED_RIFLE
+
+/obj/projectile/bullet/slug/thorn
+	name = "thorn flechette"
+	damage = 5
+	armour_penetration = 0
+	bullet_identifier = "small pellet"
+	speed = BULLET_SPEED_RIFLE
+
+/obj/projectile/bullet/slug/nail
+	name = "nail flechette"
+	damage = 11
+	armour_penetration = 30
+	bullet_identifier = "small pellet"
+	speed = BULLET_SPEED_RIFLE
