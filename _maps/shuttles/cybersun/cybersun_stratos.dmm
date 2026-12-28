@@ -2043,7 +2043,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/door/airlock/hatch{
 	name = "Monitoring";
-	req_access = list(11, 19)
+	req_one_access = list(11, 19)
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/structure/cable/cyan{
@@ -2091,7 +2091,7 @@
 /obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	name = "Gear Room";
-	req_access = list(11, 19)
+	req_one_access = list(11, 19)
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/storage)
@@ -2393,7 +2393,7 @@
 /obj/machinery/door/airlock/hatch{
 	name = "GEC-Mandated Break Room";
 	dir = 4;
-	req_access = list(11, 19)
+	req_one_access = list(11, 19)
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 4
@@ -3937,7 +3937,7 @@
 /obj/machinery/door/airlock/hatch{
 	dir = 4;
 	name = "Engineering Compartment";
-	req_access = list(11, 19)
+	req_one_access = list(11, 19)
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 4
