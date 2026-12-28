@@ -5453,6 +5453,11 @@
 	icon_state = "plant-16"
 	},
 /obj/machinery/light/directional/north,
+/obj/machinery/light_switch{
+	dir = 4;
+	pixel_x = -20;
+	pixel_y = -9
+	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/hallway/aft)
 "Bk" = (
