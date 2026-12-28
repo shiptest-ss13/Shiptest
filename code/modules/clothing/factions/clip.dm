@@ -792,6 +792,7 @@
 	item_state = "ponchoclip"
 	body_parts_covered = CHEST|ARMS
 	hoodtype = /obj/item/clothing/head/hooded/poncho/clip
+	unique_reskin = null
 
 /obj/item/clothing/head/hooded/poncho/clip
 	name = "CLIP poncho"
