@@ -115,6 +115,7 @@
 	var/list/purchases
 	var/total_cost = null
 	resistance_flags = FLAMMABLE
+	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/order_punchcard/Initialize(mapload, purchasing, totaled_cost)
 	. = ..()

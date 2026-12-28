@@ -46,6 +46,7 @@
 	allowed_ammo_types = list(
 		/obj/item/ammo_box/magazine/zip_ammo_9mm,
 	)
+	bolt_type = BOLT_TYPE_OPEN
 	actions_types = list()
 	show_magazine_on_sprite = TRUE
 	weapon_weight = WEAPON_LIGHT

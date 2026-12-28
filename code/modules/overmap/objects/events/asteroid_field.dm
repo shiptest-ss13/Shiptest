@@ -2,7 +2,7 @@
 ///METEOR STORMS - explodes your ship if you go too fast
 /datum/overmap/event/meteor
 	name = "asteroid field (moderate)"
-	desc = "An area of space rich with asteroids, going fast through here could prove dangerous"
+	desc = "An area of space rich with asteroids. Going fast through here could prove dangerous."
 	base_icon_state = "meteor_medium_"
 	default_color = "#a08444"
 	chance_to_affect = 15

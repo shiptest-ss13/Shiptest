@@ -404,55 +404,67 @@
 		return TRUE
 	qdel(src) // we didnt find any smoke, so remove status
 
-/datum/status_effect/synthflesh
-	id = "Synthflesh"
-	tick_interval = 20
-	alert_type = /atom/movable/screen/alert/status_effect/synthflesh
-	var/Rampup = 1
+/datum/status_effect/smoke_concealed
+	id = "smoke_concealed"
+	alert_type = null
+	tick_interval = 2
+	var/concealment_power = 0
+	var/hidden_concealment_power = 40
+	var/hidden = FALSE
+	var/revealed = FALSE
 
-/atom/movable/screen/alert/status_effect/synthflesh
-	name = "Synthflesh Regeneration"
-	desc = "Your body is currently regenerating due to the effects of Synthflesh. However during this time you are more vulnerable to damage!"
-	icon_state = "synthflesh"
+/atom/movable/screen/alert/status_effect/smoke_concealed
+	name = "Hidden in Smoke"
+	desc = "You're hidden from those outside the smoke and harder to hit. Shooting nullifies this bonus."
+	icon_state = "concealed"
 
-//Handles changing our rampup value, which scales how much hp we regenerate per tick.
-/datum/status_effect/synthflesh/proc/stack(value)
-	Rampup = (Rampup + value)
-
-//Flavortext
-/datum/status_effect/synthflesh/on_apply()
+/datum/status_effect/smoke_concealed/on_apply()
 	. = ..()
-	to_chat(owner, span_warning("Your flesh starts to feel like a liquid as your wounds begin to close."))
-	if(!ishuman(owner))
-		return FALSE
+	see_through_smoke(TRUE)
+	set_hidden(has_thick_tactical_smoke(get_turf(owner)))
+	set_revealed(is_ai_revealed_in_dark(owner))
 
-/datum/status_effect/synthflesh/tick(mob/living/carbon/human/M)
-	. = ..()
-	var/mob/living/carbon/human/subject = owner
-	//Heal whoever has the status effect based on how many stacks we have, gaining and losing stacks is handled below.
-	owner.adjustBruteLoss(-0.1 * Rampup)
-	owner.adjustFireLoss(-0.1 * Rampup)
-	//Handles the ramping up and ramping down. We gain a multiplicitave 3% damage vulnerability each tick its going up, and lose the same each tick its going down.
-	//We check if there is synthflesh in the body and if the person using this is alive, if either of these are untrue we tick down. We check for living because if someone died with synthflesh in their system they'd gain an ungodly ammount of stacks which would suck.
-	if((owner.reagents.has_reagent(/datum/reagent/medicine/regenchem)) && (owner.stat != DEAD))
-		subject.physiology.burn_mod *= 1.03
-		subject.physiology.brute_mod *= 1.03
-		stack(1)
-	else
-	//Rampdown, does the opposite of rampup, lowers the damage multiplier and stack count.
-		stack(-1)
-		subject.physiology.burn_mod /= 1.03
-		subject.physiology.brute_mod /= 1.03
-	//The lose stack part of code fires one more time than the gainstack, so this handles destroying the effect at 0 stacks and making sure we have the same damage mult as when we started.
-	if(Rampup < 1)
+/datum/status_effect/smoke_concealed/on_remove()
+	see_through_smoke(can_see_through_tactical_smoke(owner))
+	set_hidden(FALSE)
+	set_revealed(FALSE)
+	return ..()
+
+/datum/status_effect/smoke_concealed/tick(seconds_between_ticks)
+	if(!(locate(/obj/effect/particle_effect/smoke/tactical) in get_turf(owner)))
 		qdel(src)
-		subject.physiology.burn_mod *= 1.03
-		subject.physiology.brute_mod *= 1.03
+		return
+	set_hidden(has_thick_tactical_smoke(get_turf(owner)))
+	set_revealed(is_ai_revealed_in_dark(owner))
 
-//flavortext 2
-/datum/status_effect/synthflesh/on_remove()
-	. = ..()
-	to_chat(owner, span_notice("Your flesh once again feels solid."))
+/datum/status_effect/smoke_concealed/proc/set_hidden(new_hidden)
+	if(hidden == new_hidden)
+		return
+	hidden = new_hidden
+	update_concealment_power()
+	if(hidden)
+		linked_alert = owner.throw_alert(id, /atom/movable/screen/alert/status_effect/smoke_concealed)
+		linked_alert?.attached_effect = src
+	else
+		linked_alert = null
+		owner.clear_alert(id)
 
+/datum/status_effect/smoke_concealed/proc/update_concealment_power()
+	concealment_power = (hidden && !revealed) ? hidden_concealment_power : 0
 
+/datum/status_effect/smoke_concealed/proc/see_through_smoke(inside)
+	var/atom/movable/screen/plane_master/tactical_smoke/smoke_plane = owner.hud_used?.plane_masters["[TACTICAL_SMOKE_PLANE]"]
+	smoke_plane?.set_inside(inside)
+	var/datum/component/smoke_shadows/shadows = owner.GetComponent(/datum/component/smoke_shadows)
+	if(inside)
+		shadows?.clear_shadows()
+	else
+		shadows?.update()
 
+/datum/status_effect/smoke_concealed/proc/set_revealed(new_revealed)
+	if(revealed == new_revealed)
+		return
+	revealed = new_revealed
+	update_concealment_power()
+	smoke_sight_changed(get_turf(owner))
+	owner.plane = revealed ? ABOVE_TACTICAL_SMOKE_PLANE : initial(owner.plane)

@@ -59,16 +59,12 @@
 	path = /obj/item/clothing/under/shorts/compression
 
 /datum/gear/uniform/jorts
-	display_name = "jorts"
+	display_name = "jean shorts, colorable"
 	path = /obj/item/clothing/under/shorts/jorts
 
-/datum/gear/uniform/explorershorts
-	display_name = "explorer shorts"
-	path = /obj/item/clothing/under/shorts/explorer
-
-/datum/gear/uniform/brownjorts
-	display_name = "brown jorts"
-	path = /obj/item/clothing/under/shorts/brownjorts
+/datum/gear/uniform/minishorts
+	display_name = "mini shorts, colorable"
+	path = /obj/item/clothing/under/shorts/minishorts
 
 //Pants
 /datum/gear/uniform/pants
@@ -318,6 +314,8 @@
 	path = /obj/item/clothing/under/suit/dresssuit/skirt
 
 // Overalls
+/datum/gear/uniform/overalls
+	subtype_path = /datum/gear/uniform/overalls
 
 /datum/gear/uniform/overalls_denim
 	display_name = "overalls, denim"

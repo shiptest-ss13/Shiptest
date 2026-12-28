@@ -459,6 +459,8 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	refresh_actions()
 
 /datum/action_group/proc/refresh_actions()
+	// One hard deleted button would otherwise stop every button after it from being placed
+	listclearnulls(actions)
 
 	// We don't use size() here because landings are not canon
 	var/total_rows = ROUND_UP(length(actions) / column_max)
