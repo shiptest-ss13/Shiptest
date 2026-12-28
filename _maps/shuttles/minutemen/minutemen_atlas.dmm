@@ -3106,9 +3106,9 @@
 /obj/effect/turf_decal/industrial/warning/green{
 	dir = 6
 	},
-/obj/item/clothing/head/hardhat/dblue{
+/obj/item/clothing/head/hardhat/clip{
 	pixel_x = 9;
-	pixel_y = 12
+	pixel_y = 8
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering)
@@ -3782,18 +3782,6 @@
 	dir = 9
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/item/clothing/head/soft/utility_navy{
-	pixel_x = -10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/soft/utility_navy{
-	pixel_x = -10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/soft/utility_navy{
-	pixel_x = -10;
-	pixel_y = 7
-	},
 /obj/item/clothing/under/clip{
 	pixel_x = -10;
 	pixel_y = -4
@@ -3860,6 +3848,18 @@
 /obj/item/clothing/head/clip{
 	pixel_x = 10;
 	pixel_y = 7
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -7;
+	pixel_y = 10
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -7;
+	pixel_y = 10
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -7;
+	pixel_y = 10
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/crew/dorm)

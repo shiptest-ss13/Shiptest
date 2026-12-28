@@ -19,7 +19,7 @@
 
 /obj/item/clothing/under/clip/minutemen
 	name = "\improper Minutemen combat fatigues"
-	desc = "The distinctive blue uniform of the Confederated League Minutemen, worn during field work and battle. Smells faintly of blueberries."
+	desc = "The distinctive black and blue uniform of the Confederated League Minutemen, worn during field work and battle. Smells faintly of blueberries."
 
 	icon_state = "clip_minuteman"
 
@@ -30,9 +30,21 @@
 	roll_down = TRUE
 	supports_variations = DIGITIGRADE_VARIATION_SAME_ICON_FILE | VOX_VARIATION
 
+/obj/item/clothing/under/clip/minutemen/medic
+	name = "\improper Minutemen medic combat fatigues"
+	desc = "A variant blue and white uniform utilized by combat medics of the Confederated League Minutemen, ready-made for high-stress triage. Smells faintly of blueberries."
+
+	icon_state = "clip_minuteman_medic"
+
+/obj/item/clothing/under/clip/minutemen/command
+	name = "\improper Minutemen command combat fatigues"
+	desc = "A unique combat uniform when high-ranking officers of the Confederated League's Minutemen need a field presence. The sleeves are in their distinct tan color. Smells faintly of blueberries."
+
+	icon_state = "clip_minuteman_command"
+
 /obj/item/clothing/under/clip/formal
 	name = "\improper CLIP service uniform"
-	desc = "A formal outfit consisting of CLIP-issued navy slacks and white dress shirt. Commonly seen on white-collar CLIP bureaucrats, but also worn by minutemen outside of combat."
+	desc = "A formal outfit consisting of CLIP-issued black slacks and white dress shirt. Commonly seen on white-collar CLIP bureaucrats, but also worn by minutemen outside of combat."
 
 	icon_state = "clip_formal"
 
@@ -40,7 +52,7 @@
 	supports_variations = DIGITIGRADE_VARIATION_SAME_ICON_FILE | VOX_VARIATION
 
 /obj/item/clothing/under/clip/formal/alt
-	desc = "A formal outfit consisting of a CLIP-issued navy skirt and white dress shirt. Commonly seen on white-collar CLIP bureaucrats, but also worn by minutemen outside of combat."
+	desc = "A formal outfit consisting of a CLIP-issued black skirt and white dress shirt. Commonly seen on white-collar CLIP bureaucrats, but also worn by minutemen outside of combat."
 
 	icon_state = "clip_formal_skirt"
 
@@ -56,7 +68,7 @@
 
 /obj/item/clothing/under/clip/medic
 	name = "\improper CLIP medic uniform"
-	desc = "A Confederated League uniform with navy slacks and a blue button-down shirt, embroidered with white shoulder patches. The patches feature a medical cross, denoting the wearer as medical personnel. "
+	desc = "A Confederated League black jumpsuit with blue sleeves, embroidered with white shoulder patches. The patches feature a medical cross, denoting the wearer as medical personnel."
 	icon_state = "clip_medic"
 
 	supports_variations = DIGITIGRADE_VARIATION_SAME_ICON_FILE | VOX_VARIATION
@@ -90,6 +102,14 @@
 	if(!allowed)
 		allowed = GLOB.security_vest_allowed //it's hop-equivalent gear after all
 
+/obj/item/clothing/suit/toggle/lawyer/clip/field
+	name = "\improper CLIP field commander suit jacket"
+	desc = "A fancy buttoned dress jacket issued to both field commanders and sergeants of CLIP."
+
+	icon_state = "suitjacket_clip_fieldcom"
+	base_icon_state = "suitjacket_clip_fieldcom"
+	item_state = "suitjacket_clip_fieldcom"
+
 /obj/item/clothing/suit/toggle/lawyer/clip/command
 	name = "\improper CLIP senior officer suit jacket"
 	desc = "A fancy buttoned dress jacket issued to senior officers of CLIP."
@@ -97,6 +117,38 @@
 	icon_state = "suitjacket_clip_command"
 	base_icon_state = "suitjacket_clip_command"
 	item_state = "suitjacket_clip_command"
+
+/obj/item/clothing/suit/jacket/miljacket/clip
+	name = "CLIP field jacket"
+	desc = "A black and blue canvas jacket favored by mechanized divisions of the Minutemen. Stylish and practical."
+	icon_state = "clip_jacket"
+	item_state = "clip_jacket"
+	icon = 'icons/obj/clothing/faction/clip/suits.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/suits.dmi'
+
+/obj/item/clothing/suit/jacket/miljacket/clip/command
+	name = "military jacket"
+	desc = "A canvas jacket decorated with the tan of CLIP officers, issued exclusively to commanders of mechanized divisions of the Minutemen."
+	icon_state = "clip_jacket_command"
+	item_state = "clip_jacket_command"
+
+/obj/item/clothing/suit/hooded/parka/clip
+	name = "CLIP parka"
+	desc = "A thick parka befitting Serenian sensibilities, commonly issued for Minutemen. It is made with the fur of native Serene fauna, and the zipper boasts the five-star emblem of the League."
+	icon_state = "clip_coat"
+	item_state = "clip_coat"
+	icon = 'icons/obj/clothing/faction/clip/suits.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/suits.dmi'
+	hoodtype = /obj/item/clothing/head/hooded/parka/clip
+	unique_reskin = null
+
+/obj/item/clothing/head/hooded/parka/clip
+	name = "hood"
+	desc = "A hood for your parka."
+	icon = 'icons/obj/clothing/faction/clip/head.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/head.dmi'
+	icon_state = "clip_coat"
+	item_state = "clip_coat"
 
 //armor
 
@@ -114,7 +166,7 @@
 
 /obj/item/clothing/suit/armor/vest/capcarapace/clip/admiral
 	name = "Minutemen admiral trenchcoat"
-	desc = "A very fancy trenchcoat used by naval admirals of the CLIP Minutemen."
+	desc = "A fancy and flamboyant tan overcoat utilized only by the finest Admirals of the CLIP Minutemen's navy."
 
 	icon_state = "clip_admiral"
 	item_state = "clip_admiral"
@@ -157,6 +209,13 @@
 	heat_protection = CHEST|LEGS|ARMS
 
 	supports_variations = DIGITIGRADE_VARIATION_SAME_ICON_FILE
+
+/obj/item/clothing/suit/armor/clip_capcoat/major
+	name = "Minutemen major's coat"
+	desc = "A heavy and thick navy coat utilized by ground-force officers worthy of the rank of Major. Features thick padding which, while protective, does not replace proper armor."
+
+	icon_state = "clip_majorcoat"
+	item_state = "clip_majorcoat"
 
 /obj/item/clothing/suit/armor/vest/clip_correspondent
 	name = "\improper correspondent armor vest"
@@ -407,12 +466,39 @@
 
 	supports_variations = VOX_VARIATION
 
+/obj/item/clothing/head/clip/ushanka
+	name = "CLIP ushanka"
+	desc = "A Serenian staple, brought to the League's Minutemen to protect their heads from the cold. It is made from thick, natural fur."
+	icon_state = "clip_ushanka"
+
+/obj/item/clothing/head/clip/utility_cover
+	name = "CLIP utility cover"
+	desc = "A practical utility cover, used by deckhands and engineers within League vessels."
+	icon_state = "clip_utility_cover"
+
+/obj/item/clothing/head/clip/paramedic
+	name = "CLIP paramedic cap"
+	desc = "A stylish-looking cap, used by medical technicians of the Confederated League."
+	icon_state = "clip_paramedic"
+
+/obj/item/clothing/head/hardhat/clip
+	name = "CLIP hard hat"
+	desc = "Painted in the distinctive League blue, this hardhat is used by all maintenance staff within CLIP."
+	icon_state = "clip_hardhat"
+	icon = 'icons/obj/clothing/faction/clip/head.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/head.dmi'
+
 /obj/item/clothing/head/clip/bicorne
 	name = "\improper Minutemen General bicorne"
 	desc = "A large, flashy bicorne used by generals of the CLIP Minutemen."
 	icon_state = "clip_general_hat"
 
 	supports_variations = VOX_VARIATION
+
+/obj/item/clothing/head/clip/peaked_cap
+	name = "\improper Minutemen Admiral peaked cap"
+	desc = "A stout, sharp peaked cap used to denote the rank of Admiral of the CLIP Minutemen's navy."
+	icon_state = "clip_admiral_hat"
 
 /obj/item/clothing/head/helmet/bulletproof/x11/clip
 	name = "\improper Minutemen CM-11 Helmet"
@@ -430,11 +516,19 @@
 	unique_reskin = list(
 		"Standard Issue" = "clip_x11",
 		"Blank" = "clip_x11_blank",
-		"White Stripe" = "clip_x11_stripe"
+		"White Stripe" = "clip_x11_stripe",
+		"Medic" = "clip_x11_medic"
 		)
 	can_flashlight = TRUE
 
 	supports_variations = VOX_VARIATION | KEPORI_VARIATION
+
+/obj/item/clothing/head/helmet/bulletproof/x11/clip/medic
+	name = "\improper Minutemen CM-11 Medic Helmet"
+	desc = "A large, bulky bulletproof helmet in the distinctive white coloring to denote Minutemen combat medics. Features a little attachment rail on the side where you can mount a flashlight."
+
+	icon_state = "clip_x11_medic"
+	item_state = "clip_x11_medic"
 
 /obj/item/clothing/head/helmet/m10/clip
 	name = "\improper Minutemen CM-10 Helmet"
@@ -447,10 +541,16 @@
 	unique_reskin = list(
 		"Standard Issue" = "clip_m10",
 		"Blank" = "clip_m10_blank",
-		"Triple Column" = "clip_m10_triple"
+		"Triple Column" = "clip_m10_triple",
+		"Medic" = "clip_m10_medic"
 		)
 
 	supports_variations = VOX_VARIATION
+
+/obj/item/clothing/head/helmet/m10/clip/medic
+	name = "\improper Minutemen CM-10 Medic Helmet"
+	desc = "A cheap, but comfortable and light helmet painted in white Minutemen medic colors, often seen in the hands of the reserves or Minutemen in the backline. Features a little attachment rail on the side where you can mount a flashlight."
+	icon_state = "clip_m10_medic"
 
 /obj/item/clothing/head/helmet/m10/clip_vc
 	name = "\improper Minutemen CM-12 Helmet"
@@ -634,11 +734,30 @@
 	mob_overlay_icon = 'icons/mob/clothing/faction/clip/belt.dmi'
 	vox_override_icon = 'icons/mob/clothing/faction/clip/vox.dmi'
 
-	icon_state = "clip-medwebbing"
+	icon_state = "clip_medwebbing"
+
+	unique_reskin = list("Suspenders Up" = "clip_medwebbing",
+						"Suspenders Down" = "clip_medwebbing-alt"
+						)
 
 	supports_variations = VOX_VARIATION
 
 /obj/item/storage/belt/medical/webbing/clip/prefilled/PopulateContents()
+	new /obj/item/reagent_containers/medigel/hadrakine(src)
+	new /obj/item/reagent_containers/medigel/hadrakine(src)
+	new /obj/item/reagent_containers/medigel/quardexane(src)
+	new /obj/item/reagent_containers/medigel/quardexane(src)
+	new /obj/item/reagent_containers/medigel/synthflesh(src)
+	new /obj/item/reagent_containers/medigel/synthflesh(src)
+	new /obj/item/stack/medical/splint(src)
+
+/obj/item/storage/belt/medical/webbing/clip/alt
+	name = "\improper CLIP medical belt rig"
+	desc = "This medical belt features many large pouches colored in Confederated League white. The bulk of the pouches makes it only slightly uncomfortable to wear."
+
+	icon_state = "clip_medwebbing-alt"
+
+/obj/item/storage/belt/medical/webbing/clip/alt/prefilled/PopulateContents()
 	new /obj/item/reagent_containers/medigel/hadrakine(src)
 	new /obj/item/reagent_containers/medigel/hadrakine(src)
 	new /obj/item/reagent_containers/medigel/quardexane(src)
@@ -663,6 +782,21 @@
 
 
 //neck
+
+//gloves
+
+/obj/item/clothing/gloves/nitrile/clip
+	name = "CLIP white nitrile gloves"
+	desc = "Thick sterile gloves that reach up to the elbows. This design is used by medics of the Confederated League."
+	icon_state = "nitrile_clip"
+
+	icon = 'icons/obj/clothing/faction/clip/hands.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/hands.dmi'
+
+/obj/item/clothing/gloves/nitrile/clip/alt
+	name = "CLIP blue nitrile gloves"
+	desc = "Thick sterile gloves that reach up to the elbows. The blue color indicates that it is part of the uniform of Minutemen Combat Medics."
+	icon_state = "nitrile_clip_blue"
 
 //accessories
 

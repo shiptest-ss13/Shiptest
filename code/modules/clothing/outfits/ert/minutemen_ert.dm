@@ -181,7 +181,7 @@
 	jobtype = /datum/job/ert/commander
 
 	head = /obj/item/clothing/head/clip/slouch/officer
-	uniform = /obj/item/clothing/under/clip/officer
+	uniform = /obj/item/clothing/under/clip/minutemen/command
 	ears = /obj/item/radio/headset/clip/alt/captain
 
 /datum/outfit/job/clip/minutemen/military_police/leader/riot

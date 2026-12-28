@@ -4457,10 +4457,9 @@
 	pixel_x = -2;
 	pixel_y = 7
 	},
-/obj/item/clothing/gloves/nitrile{
-	pixel_x = 2;
-	pixel_y = -7
-	},
+/obj/item/clothing/gloves/nitrile/clip,
+/obj/item/clothing/gloves/nitrile/clip/alt,
+/obj/item/clothing/under/clip/minutemen/medic,
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "zG" = (
@@ -6524,6 +6523,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/turf_decal/siding/wood/walnut,
+/obj/item/clothing/under/clip/minutemen/command,
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm/captain)
 "Lh" = (

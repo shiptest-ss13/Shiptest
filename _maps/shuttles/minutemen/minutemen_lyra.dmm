@@ -4891,10 +4891,6 @@
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/bridge)
 "KM" = (
-/obj/item/clothing/gloves/nitrile{
-	pixel_x = -11;
-	pixel_y = 5
-	},
 /obj/item/storage/backpack/medic{
 	pixel_x = 9;
 	pixel_y = -14
@@ -4924,6 +4920,10 @@
 /obj/item/storage/belt/medical{
 	pixel_x = -8;
 	pixel_y = -10
+	},
+/obj/item/clothing/gloves/nitrile/clip{
+	pixel_x = -11;
+	pixel_y = 5
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/medical)
