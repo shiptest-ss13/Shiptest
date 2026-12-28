@@ -6111,7 +6111,7 @@
 /area/ship/crew/ccommons)
 "EC" = (
 /obj/structure/window/reinforced/fulltile/shuttle,
-/obj/machinery/door/poddoor{
+/obj/machinery/door/poddoor/shutters{
 	id = "sd2"
 	},
 /turf/open/floor/plating,
@@ -9551,7 +9551,8 @@
 	dir = 1;
 	pixel_y = -21;
 	pixel_x = -11;
-	id = "sd2"
+	id = "sd2";
+	name = "window shutters"
 	},
 /obj/item/storage/backpack/satchel/leather{
 	pixel_x = -7;
