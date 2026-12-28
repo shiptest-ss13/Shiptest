@@ -131,7 +131,7 @@
 
 			ui.close()
 
-			var/ship_name = tgui_input_text(lobby_mob, "Give your ship a name?", "Name your vessel", null, 32, FALSE)
+			var/ship_name = tgui_input_text(lobby_mob, "Give your ship a name? Leave blank for a random name.", "Name your vessel", null, 32, FALSE)
 			if(isnull(ship_name))
 				return
 
