@@ -783,6 +783,24 @@
 
 //neck
 
+/obj/item/clothing/neck/poncho/clip
+	name = "CLIP poncho"
+	desc = "Popularized by the permanent population of Arrowsong, this tactical blue poncho provides excellent cover against the rain."
+	icon = 'icons/obj/clothing/faction/clip/neck.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/neck.dmi'
+	icon_state = "ponchoclip"
+	item_state = "ponchoclip"
+	body_parts_covered = CHEST|ARMS
+	hoodtype = /obj/item/clothing/head/hooded/poncho/clip
+
+/obj/item/clothing/head/hooded/poncho/clip
+	name = "CLIP poncho"
+	desc = "Popularized by the permanent population of Arrowsong, this tactical blue poncho provides excellent cover against the rain."
+	icon = 'icons/obj/clothing/faction/clip/head.dmi'
+	mob_overlay_icon = 'icons/mob/clothing/faction/clip/head.dmi'
+	icon_state = "ponchoclip"
+	item_state = "ponchoclip"
+
 //gloves
 
 /obj/item/clothing/gloves/nitrile/clip
