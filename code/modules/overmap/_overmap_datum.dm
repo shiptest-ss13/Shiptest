@@ -408,9 +408,13 @@
 	var/input = stripped_input(user, "Please choose a message to hail the target with.", "Hailing Vessel")
 	if(!input)
 		return
-	if(docked_to == interact_target.docked_to) // if we're docked on the same thing, dont repeat
-		if(isnull(docked_to)) // we're both docked to nothing, so we're on the overmap. Hail.
+	if(istype(interact_target, /datum/overmap/ship/controlled))
+		var/datum/overmap/ship/controlled/target_vessel = interact_target
+		if(shuttle_port.virtual_z() != target_vessel.shuttle_port.virtual_z()) // if we're docked on the same virtual Z, dont repeat
 			priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+	else if(docked_to != interact_target.docked_to || (isnull(docked_to) && isnull(interact_target.docked_to))) // if it's not another ship we'll just check the docks.
+		priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+
 	interact_target.relay_message(user,interact_target, input, src)
 	deadchat_broadcast(" hailed the <span class='name'>[interact_target.name]</span>: [input]", "<span class='name'>[user.real_name]</span>", user, message_type=DEADCHAT_ANNOUNCEMENT)
 	return
