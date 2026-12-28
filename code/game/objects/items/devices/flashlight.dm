@@ -419,14 +419,13 @@
 /obj/item/flashlight/flare/projectile_flare/Initialize(mapload)
 	. = ..()
 	START_PROCESSING(SSobj, src)
+
 //destroy it if its turned off or extinguished
 /obj/item/flashlight/flare/projectile_flare/turn_off()
 	. = ..()
 	if(fuel && !QDELETED(src))
 		new trash_type(loc)
 		qdel(src)
-	new trash_type(loc)
-	qdel(src)
 
 /obj/item/flashlight/flare/candle
 	name = "red candle"
