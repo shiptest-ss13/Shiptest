@@ -775,20 +775,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/crew/canteen)
-"jY" = (
-/obj/structure/table/optable,
-/obj/item/reagent_containers/glass/rag{
-	pixel_y = 4;
-	pixel_x = -5
-	},
-/obj/machinery/defibrillator_mount/charging{
-	pixel_y = 23;
-	pixel_x = 0
-	},
-/obj/effect/turf_decal/corner/transparent/navyblue/mono,
-/obj/machinery/light/small/directional/east,
-/turf/open/floor/plasteel/mono/white,
-/area/ship/medical)
 "kh" = (
 /obj/machinery/atmospherics/components/unary/tank/air{
 	dir = 8;
@@ -1212,6 +1198,45 @@
 	},
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/bridge)
+"ra" = (
+/obj/structure/closet/wall/red/directional/south{
+	name = "gear closet";
+	pixel_x = 5;
+	pixel_y = -27
+	},
+/obj/item/storage/pouch/ammo{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/storage/pouch/ammo{
+	pixel_x = 4;
+	pixel_y = -6
+	},
+/obj/item/attachment/gun/ballistic/flare{
+	pixel_y = 9;
+	pixel_x = 6
+	},
+/obj/item/storage/box/flares{
+	pixel_y = 7;
+	pixel_x = -10
+	},
+/obj/machinery/button/door{
+	id = "bunnygun";
+	pixel_x = -11;
+	dir = 1;
+	name = "Armory Shutter";
+	pixel_y = -19
+	},
+/obj/item/clothing/suit/armor/vest/alt{
+	pixel_x = -1;
+	pixel_y = -3
+	},
+/obj/item/clothing/head/helmet/m10{
+	pixel_x = 8;
+	pixel_y = 2
+	},
+/turf/open/floor/plasteel/tech/techmaint,
+/area/ship/cargo)
 "rb" = (
 /obj/effect/turf_decal/corner/transparent/navyblue/full,
 /turf/open/floor/plasteel/dark,
@@ -2225,45 +2250,6 @@
 	},
 /turf/open/floor/wood/ebony,
 /area/ship/crew/canteen)
-"Ja" = (
-/obj/structure/closet/wall/red/directional/south{
-	name = "gear closet";
-	pixel_x = 5;
-	pixel_y = -27
-	},
-/obj/item/storage/pouch/ammo{
-	pixel_x = -6;
-	pixel_y = -6
-	},
-/obj/item/storage/pouch/ammo{
-	pixel_x = 4;
-	pixel_y = -6
-	},
-/obj/item/attachment/gun/ballistic/flare{
-	pixel_y = 9;
-	pixel_x = 6
-	},
-/obj/item/storage/box/flares{
-	pixel_y = 7;
-	pixel_x = -10
-	},
-/obj/machinery/button/door{
-	id = "bunnygun";
-	pixel_x = -11;
-	dir = 1;
-	name = "Armory Shutter";
-	pixel_y = -19
-	},
-/obj/item/clothing/suit/armor/vest/alt{
-	pixel_x = -1;
-	pixel_y = -3
-	},
-/obj/item/clothing/head/helmet/m10{
-	pixel_x = 8;
-	pixel_y = 2
-	},
-/turf/open/floor/plasteel/tech/techmaint,
-/area/ship/cargo)
 "Jo" = (
 /obj/structure/cable{
 	icon_state = "0-8"
@@ -3170,6 +3156,24 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/central)
+"Yy" = (
+/obj/structure/table/optable,
+/obj/item/reagent_containers/glass/rag{
+	pixel_y = 4;
+	pixel_x = -5
+	},
+/obj/machinery/defibrillator_mount/charging{
+	pixel_y = 23;
+	pixel_x = 0
+	},
+/obj/effect/turf_decal/corner/transparent/navyblue/mono,
+/obj/machinery/light/small/directional/east,
+/obj/machinery/iv_drip{
+	pixel_x = -13;
+	pixel_y = 21
+	},
+/turf/open/floor/plasteel/mono/white,
+/area/ship/medical)
 "Zk" = (
 /obj/machinery/computer/operating{
 	dir = 8
@@ -3587,7 +3591,7 @@ Hi
 qb
 xP
 gJ
-Ja
+ra
 Nw
 "}
 (20,1,1) = {"
@@ -3639,7 +3643,7 @@ bE
 Kz
 Hk
 xL
-jY
+Yy
 Zk
 xL
 Go

@@ -98,7 +98,8 @@
 
 /datum/ai_behavior/run_away_from_target/perform(seconds_per_tick, datum/ai_controller/controller, target_key, flee_distance)
 	var/atom/target = controller.blackboard[target_key]
-	if(QDELETED(target) || get_dist(controller.pawn, target) >= flee_distance)
+	var/turf/danger_turf = QDELETED(target) ? null : get_danger_turf(target)
+	if(!danger_turf || get_dist(controller.pawn, danger_turf) >= flee_distance)
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED // they're gone, or we're far enough away
 	if(get_turf(controller.pawn) == controller.current_movement_target && !plot_path_away(controller, target, flee_distance))
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED // got where we were going, but there's nowhere further to run
@@ -108,9 +109,13 @@
 	. = ..()
 	stop_our_movement(controller)
 
+// where we're keeping away from
+/datum/ai_behavior/run_away_from_target/proc/get_danger_turf(atom/target)
+	return get_turf(target)
+
 /datum/ai_behavior/run_away_from_target/proc/plot_path_away(datum/ai_controller/controller, atom/target, flee_distance)
 	var/static/list/angle_offsets = list(0, 45, -45, 90, -90)
-	var/list/spots = ai_spots_away_from(controller.pawn, get_turf(controller.pawn), get_turf(target), flee_distance, angle_offsets)
+	var/list/spots = ai_spots_away_from(controller.pawn, get_turf(controller.pawn), get_danger_turf(target), flee_distance, angle_offsets)
 	if(!length(spots))
 		return FALSE
 	set_movement_target(controller, spots[1])

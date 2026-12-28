@@ -197,11 +197,12 @@
 	if(!current_overmap)
 		current_overmap = SSovermap.tracked_star_systems[1]
 		CRASH("Overmap datum [src] tried to move() with no valid overmap! What?? Moving to the default sector of SSovermap as a failsafe!")
-	//no overmap looping hack
-	if(new_x > current_overmap.size || new_x == 0) // I don't know how to do this better atm
-		return
-	if(new_y > current_overmap.size || new_y == 0)
-		return
+	new_x %= current_overmap.size
+	new_y %= current_overmap.size
+	if(new_x == 0) // I don't know how to do this better atm
+		new_x = current_overmap.size
+	if(new_y == 0)
+		new_y = current_overmap.size
 	try
 		current_overmap.overmap_container[x][y] -= src
 	catch(var/exception/error)
@@ -407,8 +408,13 @@
 	var/input = stripped_input(user, "Please choose a message to hail the target with.", "Hailing Vessel")
 	if(!input)
 		return
-	if(docked_to != interact_target.docked_to) // if we're docked on the same thing, dont repeat
+	if(istype(interact_target, /datum/overmap/ship/controlled))
+		var/datum/overmap/ship/controlled/target_vessel = interact_target
+		if(shuttle_port.virtual_z() != target_vessel.shuttle_port.virtual_z()) // if we're docked on the same virtual Z, dont repeat
+			priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+	else if(docked_to != interact_target.docked_to || (isnull(docked_to) && isnull(interact_target.docked_to))) // if it's not another ship we'll just check the docks.
 		priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+
 	interact_target.relay_message(user,interact_target, input, src)
 	deadchat_broadcast(" hailed the <span class='name'>[interact_target.name]</span>: [input]", "<span class='name'>[user.real_name]</span>", user, message_type=DEADCHAT_ANNOUNCEMENT)
 	return

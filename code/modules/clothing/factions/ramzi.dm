@@ -247,8 +247,8 @@
 	unique_reskin = null
 
 /obj/item/clothing/head/helmet/ramzi
-	name = "\improper Ramzi Clique reinforced welding helmet"
-	desc = "A heavy, reinforced welding helmet with significant frontal plating. The welding visor seems to be useless now."
+	name = "\improper Ramzi Clique reinforced helmet"
+	desc = "A heavy, reinforced helmet with significant frontal plating built from used to be a welding helmet. The welding visor seems to be useless now."
 	icon = 'icons/obj/clothing/faction/ramzi/head.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/faction/ramzi/head.dmi'
 	icon_state = "ramzi_welder"
