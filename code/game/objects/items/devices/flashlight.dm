@@ -416,7 +416,9 @@
 	randomize_fuel = TRUE
 
 	trash_type = /obj/item/flashlight/flare/burnt/projectile_flare
-
+/obj/item/flashlight/flare/projectile_flare/Initialize(mapload)
+	. = ..()
+	START_PROCESSING(SSobj, src)
 //destroy it if its turned off or extinguished
 /obj/item/flashlight/flare/projectile_flare/turn_off()
 	. = ..()
