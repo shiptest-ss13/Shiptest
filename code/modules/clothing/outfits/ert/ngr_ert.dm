@@ -283,7 +283,7 @@
 	box = /obj/item/storage/box/survival
 
 	l_hand = /obj/item/gun/ballistic/shotgun/gaboon/empty
-	r_hand = /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/rubber
+	r_hand = /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_rubbershot
 
 	l_pocket = /obj/item/storage/pouch/ammo/police
 	r_pocket = /obj/item/tank/internals/emergency_oxygen/double
@@ -314,7 +314,7 @@
 	box = /obj/item/storage/box/survival
 
 	l_hand = /obj/item/gun/ballistic/shotgun/gaboon/empty
-	r_hand = /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/rubber
+	r_hand = /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_rubbershot
 
 	l_pocket = /obj/item/storage/pouch/ammo/police
 	r_pocket = /obj/item/tank/internals/emergency_oxygen/double

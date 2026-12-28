@@ -1,7 +1,23 @@
+// macro for automatically creating a prefab ammo stack and filling a box with it
+// box_path - path of the box we want to populate with the generated stack
+//			  the prefab stack subtype is also generated at this path
+// casing_path - which ammo casing we're putting in the stack
+#define PREFAB_STACK_HELPER(box_path, casing_path) \
+	/obj/item/storage/box/ammo/##box_path/PopulateContents() { \
+		var/static/items_inside = list(\
+			/obj/item/ammo_box/magazine/ammo_stack/prefilled/##box_path = 4); \
+		generate_items_inside(items_inside, src); \
+	}\
+	/obj/item/ammo_box/magazine/ammo_stack/prefilled/##box_path { \
+		ammo_type = /obj/item/ammo_casing/##casing_path; \
+	} \
+
 /obj/item/ammo_box/magazine/ammo_stack/prefilled
 	var/load_override //if we want the stack to spawn with a certain amount of ammo for whatever reason
 
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/Initialize(mapload, amt, to_copy)
+	if(ammo_type)
+		max_ammo = ammo_type.stack_size
 	if(amt)
 		load_override = amt
 	if(to_copy)
