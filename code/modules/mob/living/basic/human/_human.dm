@@ -208,6 +208,8 @@
 		ADD_TRAIT(src, TRAIT_SPACEWALK, INNATE_TRAIT) // a jetpack lets us steer in space, not just path across it
 	if(in_hardsuit)
 		set_light(4)
+	if(melee_knockback)
+		AddElement(/datum/element/knockback, 1, melee_knockback, gentle = gentle_knockback)
 	pressure_sealed = in_hardsuit || (mob_spawner && spawner_is_pressure_sealed(mob_spawner)) // a gas mask gives us air, not pressure, so it takes a suit and helmet like a player
 	pepper_proof = in_hardsuit || (mob_spawner && spawner_is_pepper_proof(mob_spawner))
 	if(mob_spawner)

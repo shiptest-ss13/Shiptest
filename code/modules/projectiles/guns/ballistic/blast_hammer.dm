@@ -31,7 +31,7 @@
 	actually_shoots = FALSE
 	door_breaching_weapon = FALSE //this doesn't breach doors. it OBLITERATES THEM
 	manufacturer = null
-	gunslinger_recoil_bonus = 0
+	skill_used = null
 	wield_slowdown = 0
 	zoomable = FALSE
 	ammo_counter = TRUE

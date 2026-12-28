@@ -96,7 +96,7 @@
 
 /obj/item/food/grown/examine_more(mob/user)
 	. = ..()
-	if(user.mind?.has_skill(/datum/skill/foraging) && reagents)
+	if(HAS_SKILL(user, /datum/skill/foraging) && reagents)
 		for(var/datum/reagent/chem as anything in reagents.reagent_list)
 			if(chem.safety_flags & REAGENT_DANGEROUS)
 				. += span_danger("\The [src] is poisonous!")

@@ -257,11 +257,11 @@
 		reveal_wires = TRUE
 
 	// Bomb defusal experts always know.
-	else if(randomize && user.mind?.has_skill(/datum/skill/eod))
+	else if(randomize && HAS_SKILL(user, /datum/skill/eod))
 		reveal_wires = TRUE
 
 	// Engineers can see wires unless sufficiently obfuscated.
-	else if(!randomize && user.mind?.has_skill(/datum/skill/electronics))
+	else if(!randomize && HAS_SKILL(user, /datum/skill/electronics))
 		reveal_wires = TRUE
 
 	// Station blueprints do that too, but only if the wires are not randomized.

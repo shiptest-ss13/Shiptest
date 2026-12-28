@@ -117,7 +117,7 @@
 
 /obj/item/pickaxe/drill/jackhammer/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/knockback, 1, FALSE, FALSE)
+	AddComponent(/datum/element/knockback, 1, 2, FALSE)
 
 //The fist of justice
 /obj/item/pickaxe/drill/jackhammer/brigador

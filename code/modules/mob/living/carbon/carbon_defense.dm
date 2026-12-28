@@ -313,7 +313,7 @@
 		addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, SetKnockdown), 0), SHOVE_CHAIN_PARALYZE)
 		log_combat(src, target, "kicks", "onto their side (paralyzing)")
 
-	if(shove_blocked && !target.is_shove_knockdown_blocked() && !target.buckled)
+	if(shove_blocked && !target.is_shove_knockdown_blocked() && !target.buckled && !HAS_SKILL(target, /datum/skill/indomitable))
 		var/directional_blocked = FALSE
 		if(shove_dir in GLOB.cardinals) //Directional checks to make sure that we're not shoving through a windoor or something like that
 			var/target_turf = get_turf(target)

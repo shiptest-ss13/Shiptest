@@ -42,7 +42,8 @@
 	recoil = 1
 	recoil_unwielded = 4
 
-	gunslinger_recoil_bonus = -1
+	skill_used = /datum/skill/gunslinger
+	skill_recoil_bonus = -1
 
 	min_recoil = 0.1
 	wear_rate = 0
@@ -110,7 +111,7 @@
 	manufacturer = MANUFACTURER_NONE
 	semi_auto = TRUE
 
-	gunslinger_recoil_bonus = 1
+	skill_used = null
 	wear_rate = 1
 	wear_minor_threshold = 60
 	wear_major_threshold = 180

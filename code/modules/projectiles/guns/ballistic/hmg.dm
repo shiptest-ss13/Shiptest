@@ -20,9 +20,6 @@
 	recoil = 1
 	recoil_unwielded = 4
 
-	gunslinger_recoil_bonus = 2
-	gunslinger_spread_bonus = 20
-
 	///does this have a bipod?
 	var/has_bipod = FALSE
 	///is the bipod deployed?

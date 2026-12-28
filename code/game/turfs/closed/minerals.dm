@@ -507,7 +507,7 @@
 	if(!ishuman(user))
 		to_chat(usr, span_warning("Only a more advanced species could break a rock such as this one!"))
 		return FALSE
-	if(user.mind?.has_skill(/datum/skill/mining))
+	if(HAS_SKILL(user, /datum/skill/mining))
 		. = ..()
 	else
 		to_chat(usr, span_warning("The rock seems to be too strong to destroy. Maybe I can break it once I become a master miner."))
@@ -516,7 +516,7 @@
 /turf/closed/mineral/strong/gets_drilled(mob/user)
 	if(!ishuman(user))
 		return // see attackby
-	if(!user.mind?.has_skill(/datum/skill/mining))
+	if(!HAS_SKILL(user, /datum/skill/mining))
 		return
 	drop_ores()
 	var/flags = NONE

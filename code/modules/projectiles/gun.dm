@@ -107,8 +107,9 @@
 	var/min_recoil = 0 // recoil is always at least this
 	var/min_recoil_aimed = 0 // do we have a min recoil while aiming
 
-	var/gunslinger_recoil_bonus = 0 // recoil adjustment for gunslinger quirk
-	var/gunslinger_spread_bonus = 0 // spread adjustment for gunslinger quirk
+	var/datum/skill/skill_used
+	var/skill_recoil_bonus = 0 // recoil adjustment for having the requisite skill
+	var/skill_spread_bonus = 0 // spread adjustment for having the requisite skill
 
 	var/burst_size = 3 // shots per burst for burst firing
 	var/burst_delay = 0.15 SECONDS // delay between shots in a burst
@@ -775,20 +776,19 @@
 	return
 
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
-	if(user.mind?.has_skill(/datum/skill/gunslinger))
-		recoil_bonus += gunslinger_recoil_bonus
+	if(skill_used && HAS_SKILL(user, skill_used))
+		recoil_bonus += skill_recoil_bonus
 	/*
 		Guns require a minimum strength or will suffer higher recoil
 		Light - STR 3
 		Medium - STR 5
 		Heavy - STR 7
 		Very Heavy - STR 9
-		Maximum deviation is +32 from wielding a Very Heavy weapon with 1 STR
+		Maximum penalty is +8 from wielding a Very Heavy weapon with 1 STR
 	*/
 	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
-	if(zoom_amt > DMR_ZOOM && wielded_fully && user.mind?.has_skill(/datum/skill/marksman))
+	if(zoom_amt > DMR_ZOOM && wielded_fully && HAS_SKILL(user, /datum/skill/marksman))
 		strength_mod -= 2
-	recoil_bonus *= 10 / max(10 - strength_mod, 1)
 	if(strength_mod > 0)
 		recoil_bonus += strength_mod
 	else if(strength_mod < 0)
@@ -803,8 +803,8 @@
 
 	final_spread += bonus_spread
 
-	if(gunslinger_spread_bonus != 0 && user.mind?.has_skill(/datum/skill/gunslinger))
-		randomized_bonus_spread += min(gunslinger_spread_bonus, rand(0, gunslinger_spread_bonus))
+	if(skill_used && skill_spread_bonus != 0 && HAS_SKILL(user, skill_used))
+		randomized_bonus_spread += min(skill_spread_bonus, rand(0, skill_spread_bonus))
 
 	if(HAS_TRAIT(user, TRAIT_POOR_AIM))
 		randomized_bonus_spread += rand(0, 25)

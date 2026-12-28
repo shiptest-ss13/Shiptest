@@ -156,8 +156,8 @@
 	var/t_He = p_they(TRUE)
 	var/t_Has = p_have()
 
-	var/med_skill = user.mind?.has_skill(/datum/skill/examination)
-	var/eng_skill = user.mind?.has_skill(/datum/skill/robotics)
+	var/med_skill = HAS_SKILL(user, /datum/skill/examination)
+	var/eng_skill = HAS_SKILL(user, /datum/skill/robotics)
 
 	var/any_bodypart_damage = FALSE
 	var/obj/item/bodypart/limb
@@ -225,18 +225,19 @@
 			any_bodypart_damage = TRUE
 			msg += "\t<span class='warning'>[t_His] [limb.name] is [english_list(status)].</span>"
 
-		for(var/thing in limb.wounds)
+		for(var/datum/wound/wound as anything in limb.wounds)
 			any_bodypart_damage = TRUE
-			var/datum/wound/W = thing
-			switch(W.severity)
+			switch(wound.severity)
 				if(WOUND_SEVERITY_TRIVIAL)
-					msg += "\t<span class='warning'>[t_His] [limb.name] is suffering [W.a_or_from] [W.get_topic_name(user)].</span>"
+					msg += "\t<span class='warning'>[t_His] [limb.name] is suffering [wound.a_or_from] [wound.get_topic_name(user)].</span>"
 				if(WOUND_SEVERITY_MODERATE)
-					msg += "\t<span class='warning'>[t_His] [limb.name] is suffering [W.a_or_from] [W.get_topic_name(user)]!</span>"
+					msg += "\t<span class='warning'>[t_His] [limb.name] is suffering [wound.a_or_from] [wound.get_topic_name(user)]!</span>"
 				if(WOUND_SEVERITY_SEVERE)
-					msg += "\t<span class='warning'><b>[t_His] [limb.name] is suffering [W.a_or_from] [W.get_topic_name(user)]!</b></span>"
+					msg += "\t<span class='warning'><b>[t_His] [limb.name] is suffering [wound.a_or_from] [wound.get_topic_name(user)]!</b></span>"
 				if(WOUND_SEVERITY_CRITICAL)
-					msg += "\t<span class='warning'><b>[t_His] [limb.name] is suffering [W.a_or_from] [W.get_topic_name(user)]!!</b></span>"
+					msg += "\t<span class='warning'><b>[t_His] [limb.name] is suffering [wound.a_or_from] [wound.get_topic_name(user)]!!</b></span>"
+			if(skilled)
+				msg += span_warning("\t[wound.get_scanner_description(user)]")
 		if(limb.current_gauze)
 			var/datum/bodypart_aid/current_gauze = limb.current_gauze
 			msg += "\t<span class='notice'><i>[t_His] [limb.name] is [current_gauze.desc_prefix] with <a href='byond://?src=[REF(current_gauze)];remove=1'>[current_gauze.get_description()]</a>.</i></span>"

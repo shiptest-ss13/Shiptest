@@ -73,7 +73,7 @@
 
 /obj/item/stack/medical/proc/heal(mob/living/patient, mob/user)
 	var/heal_mod = 1
-	if(skill_req && !user.mind?.has_skill(skill_req))
+	if(skill_req && !HAS_SKILL(user, skill_req))
 		heal_mod = sqrt(rand())
 
 	if(isanimal(patient) && heal_brute) // only brute can heal

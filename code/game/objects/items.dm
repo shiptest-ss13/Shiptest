@@ -1002,7 +1002,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 
 	SEND_SIGNAL(user, COMSIG_MOB_USE_TOOL, src, target, delay, amount, volume, extra_checks)
 
-	if(tool_behaviour == TOOL_MINING && user.mind?.has_skill(/datum/skill/mining))
+	if(tool_behaviour == TOOL_MINING && HAS_SKILL(user, /datum/skill/mining))
 		mineral_scan_pulse(get_turf(user), 2)
 
 	delay *= toolspeed * skill_modifier

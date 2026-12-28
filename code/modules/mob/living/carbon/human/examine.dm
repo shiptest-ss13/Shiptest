@@ -406,11 +406,11 @@
 	var/list/examine_msg = ..()
 
 	if(mob_biotypes & MOB_ROBOTIC)
-		if(user.mind?.has_skill(/datum/skill/robotics))
+		if(HAS_SKILL(user, /datum/skill/robotics))
 			return robotics_examine(user, examine_msg)
 		return examine_msg
 
-	if(user.mind?.has_skill(/datum/skill/examination))
+	if(HAS_SKILL(user, /datum/skill/examination))
 		return medical_examine(user, examine_msg)
 
 	return examine_msg
@@ -421,39 +421,39 @@
 
 	// Damage
 	if(getOxyLoss() >= 10)
-		examine_msg += "[they] seem[use_s] winded." // needs work
+		examine_msg += span_warning("\t[they] seem[use_s] winded.") // needs work
 	if(getToxLoss() >= 10)
-		examine_msg += "[they] seem[use_s] sickly." // needs work
+		examine_msg += span_warning("\t[they] seem[use_s] sickly.") // needs work
 
 	// Disabilities
-	if(is_blind())
-		examine_msg += "[they] appear[use_s] to be staring off into space."
+	if(is_blind(TRUE))
+		examine_msg += span_warning("\t[they] appear[use_s] to be staring off into space.")
 	if(HAS_TRAIT(src, TRAIT_DEAF))
-		examine_msg += "[they] appear[use_s] to not be responding to noises."
+		examine_msg += span_warning("\t[they] appear[use_s] to not be responding to noises.")
 
 	// Organ Problems
 	var/obj/item/organ/liver/dier = getorganslot(ORGAN_SLOT_LIVER)
 	if(isnull(dier) || (dier.organ_flags & ORGAN_FAILING))
-		examine_msg += "<b>[p_their(TRUE)] skin is turning yellow!</b>"
+		examine_msg += span_warning("\t<b>[p_their(TRUE)] skin is turning yellow!</b>")
 	var/obj/item/organ/lungs/lungs = getorganslot(ORGAN_SLOT_LUNGS)
 	if(isnull(lungs) || lungs.received_pressure_mult <= 0 || (lungs.organ_flags & ORGAN_FAILING))
-		examine_msg += "<b>[they] [p_are()]n't breathing!</b>"
+		examine_msg += span_warning("\t<b>[they] [p_are()]n't breathing!</b>")
 	else
 		switch(lungs.received_pressure_mult)
 			if(0 to 0.3)
-				examine_msg += "[they] [p_are()] is hardly breathing at all!"
+				examine_msg += span_danger("\t<b>[they] [p_are()] is hardly breathing at all!</b>")
 			if(0.3 to 0.7)
-				examine_msg += "[they] [p_are()] is struggling for air."
+				examine_msg += span_danger("\t[they] [p_are()] is struggling for air.")
 			if(0.7 to 0.95)
-				examine_msg += "[p_their(TRUE)] breathing is labored."
+				examine_msg += span_danger("\t[p_their(TRUE)] breathing is labored.")
 
 	return examine_msg
 
 /mob/living/carbon/human/proc/robotics_examine(mob/user, list/examine_msg)
 	if(is_blind())
-		examine_msg += "[p_their(TRUE)] 'check optical sensors' light is blinking."
+		examine_msg += span_warning("\t[p_their(TRUE)] 'check optical sensors' light is blinking.")
 	if(HAS_TRAIT(src, TRAIT_DEAF))
-		examine_msg += "[p_their(TRUE)] 'check audio sensors' light is blinking."
+		examine_msg += span_warning("\t[p_their(TRUE)] 'check audio sensors' light is blinking.")
 
 	return examine_msg
 

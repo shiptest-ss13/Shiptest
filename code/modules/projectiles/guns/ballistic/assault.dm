@@ -22,9 +22,6 @@
 	rack_sound = 'sound/weapons/gun/rifle/ar_cock.ogg'
 	spread_unwielded = 20
 
-	gunslinger_recoil_bonus = 2
-	gunslinger_spread_bonus = 16
-
 	light_range = 2
 	wear_minor_threshold = 200
 	wear_major_threshold = 600

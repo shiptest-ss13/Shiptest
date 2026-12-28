@@ -171,24 +171,30 @@
 /datum/mind/proc/set_original_character(new_original_character)
 	original_character = WEAKREF(new_original_character)
 
+/datum/mind/proc/clear_skills()
+	if(!skills.len)
+		return
+	var/datum/skill/old_skill
+	for(var/skill_type in skills)
+		old_skill = SSskills.all_skills[skill_type]
+		if(!old_skill)
+			stack_trace("Invalid skill [skill_type]!")
+		old_skill.on_remove(current)
+	skills = list()
+
 /datum/mind/proc/add_skill(skill_type)
 	var/datum/skill/new_skill = SSskills.all_skills[skill_type]
 	if(!new_skill)
 		CRASH("Invalid skill [skill_type]")
-	skills.Add(skill_type)
+	skills[skill_type] = TRUE
 	new_skill.on_apply(current)
 
 /datum/mind/proc/remove_skill(skill_type)
-	var/datum/skill/new_skill = SSskills.all_skills[skill_type]
-	if(!new_skill)
+	var/datum/skill/old_skill = SSskills.all_skills[skill_type]
+	if(!old_skill)
 		CRASH("Invalid skill [skill_type]")
 	skills.Remove(skill_type)
-	new_skill.on_remove(current)
-
-/datum/mind/proc/has_skill(skill_type)
-	if(skill_type in skills)
-		return TRUE
-	return TRUE
+	old_skill.on_remove(current)
 
 /datum/mind/proc/set_death_time()
 	SIGNAL_HANDLER

@@ -22,3 +22,5 @@
 #define ABILITY_MIDPOINT 5
 #define ABILITY_MAX 9
 #define ABILITY_POINTS_TOTAL 25
+
+#define HAS_SKILL(mob, skill) (mob?.mind?.skills[skill])

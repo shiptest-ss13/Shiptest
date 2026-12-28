@@ -25,6 +25,7 @@
 
 /obj/item/melee/sledgehammer/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/knockback, throw_min, throw_max, TRUE)
 	AddComponent(/datum/component/two_handed, force_unwielded = force, force_wielded = 40, icon_wielded="[base_icon_state]_w")
 
 /obj/item/melee/sledgehammer/update_icon_state()
@@ -56,14 +57,6 @@
 	SIGNAL_HANDLER
 
 	tool_behaviour = null
-
-/obj/item/melee/sledgehammer/gorlex/attack(mob/living/target, mob/living/user)
-	. = ..()
-	if(!HAS_TRAIT(src, TRAIT_WIELDED))
-		return
-	var/atom/throw_target = get_edge_target_turf(target, user.dir)
-	if(!target.anchored)
-		target.throw_at(throw_target, rand(throw_min,throw_max), 2, user, gentle = TRUE)
 
 /obj/item/melee/sledgehammer/gorlex/afterattack(atom/A, mob/user, proximity)
 	. = ..()
@@ -106,7 +99,7 @@
 	if(!ishuman(user))
 		return force
 	var/mob/living/carbon/human/goon = user
-	var/skilled_attacker = goon.mind?.has_skill(/datum/skill/hand_to_hand)
+	var/skilled_attacker = HAS_SKILL(goon, /datum/skill/hand_to_hand)
 	var/damageroll = rand()
 	if(skilled_attacker)
 		damageroll = max(damageroll, rand())

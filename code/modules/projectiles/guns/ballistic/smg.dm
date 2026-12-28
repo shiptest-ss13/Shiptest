@@ -27,8 +27,6 @@
 	eject_empty_sound = 'sound/weapons/gun/smg/smg_unload.ogg'
 	suppressed_sound = 'sound/weapons/gun/pistol/shot_suppressed.ogg'
 
-	gunslinger_recoil_bonus = 2
-	gunslinger_spread_bonus = 16
 	wear_minor_threshold = 240
 	wear_major_threshold = 720
 	wear_maximum = 1200

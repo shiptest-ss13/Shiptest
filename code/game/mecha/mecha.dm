@@ -643,7 +643,7 @@
 
 	var/move_result = 0
 	var/oldloc = loc
-	var/skilled = occupant?.mind?.has_skill(/datum/skill/exosuits)
+	var/skilled = HAS_SKILL(occupant, /datum/skill/exosuits)
 	if((internal_damage & MECHA_INT_CONTROL_LOST) || (!skilled && prob(10)))
 		set_glide_size(DELAY_TO_GLIDE_SIZE(step_in))
 		move_result = mechsteprand()

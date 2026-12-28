@@ -5,3 +5,4 @@
 	ability_costs = list(
 		ABILITY_PER = 3,
 	)
+	skill_req = list(/datum/skill/first_aid)

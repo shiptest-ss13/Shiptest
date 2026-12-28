@@ -85,7 +85,7 @@
 		to_chat(user, span_warning("[patient]'s [part_to_repair.plaintext_zone] is gone!"))
 		return
 
-	if(!user.mind?.has_skill(/datum/skill/robotics))
+	if(!HAS_SKILL(user, /datum/skill/robotics))
 		part_to_repair.heal_damage(brute_heal * rand(), burn_heal * rand(), FALSE, BODYTYPE_ROBOTIC)
 	else
 		part_to_repair.heal_damage(brute_heal, burn_heal, FALSE, BODYTYPE_ROBOTIC)

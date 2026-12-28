@@ -8,7 +8,6 @@
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_BACK
 	w_class = WEIGHT_CLASS_BULKY
-	block_chance = 10
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	sharpness = SHARP_EDGED
 	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0, "fire" = 100, "acid" = 50)
@@ -32,9 +31,7 @@
 	desc = "What are you standing around staring at this for? Get to killing!"
 	icon_state = "claymore"
 	item_state = "claymore"
-	force = 30
 	throwforce = 10
-	block_chance = 40
 	max_integrity = 200
 
 /obj/item/melee/sword/claymore/Initialize()
@@ -126,14 +123,13 @@
 	throwforce = 10
 	armour_penetration = 30
 	w_class = WEIGHT_CLASS_HUGE
-	block_chance = 10
 	max_integrity = 200
 	attack_cooldown = HEAVY_WEAPON_CD
 
 /obj/item/melee/sword/podao/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/two_handed, force_unwielded = 25, force_wielded = 35, icon_wielded = "[base_icon_state]_w")
-	AddComponent(/datum/component/riposte, needs_wield = TRUE, on_riposte = CALLBACK(src, PROC_REF(do_riposte)), extra_examine = "A successful counter will <b>knock down</d> your opponent.")
+	AddComponent(/datum/component/riposte, needs_wield = TRUE, on_riposte = CALLBACK(src, PROC_REF(do_riposte)), extra_examine = "A successful counter will <b>knock down</b> your opponent.")
 
 /obj/item/melee/sword/podao/proc/do_riposte(mob/living/user, mob/living/target)
 	target.Knockdown(1 SECONDS)
@@ -170,7 +166,6 @@
 	wound_bonus = 5
 	bare_wound_bonus = 10
 	throwforce = 10
-	block_chance = 10
 
 /obj/item/melee/sword/kukri/on_enter_storage(datum/component/storage/concrete/S)
 	var/obj/item/storage/belt/sabre/B = S.real_location()
@@ -274,7 +269,6 @@
 	slot_flags = ITEM_SLOT_BACK
 	force = 15
 	throwforce = 8
-	block_chance = 30
 	attack_verb = list("struck", "slashed", "mall-ninjad", "tided", "multi-shanked", "shredded")
 
 	var/prick_chance = 50
@@ -309,7 +303,6 @@
 	name = "vibro sword"
 	desc = "A potent weapon capable of cutting through nearly anything. Wielding it in two hands will allow you to deflect gunfire."
 	armour_penetration = 100
-	block_chance = 30
 	force = 20
 	throwforce = 20
 	throw_speed = 4
@@ -353,18 +346,12 @@
 	throw_speed = 4
 	throw_range = 5
 	throwforce = 12
-	block_chance = 20
 	armour_penetration = 50
 	hitsound = 'sound/weapons/anime_slash.ogg'
 
 /obj/item/melee/sword/weebstick/Initialize()
 	. = ..()
 	AddComponent(/datum/component/butchering, 25, 90, 5) //Not made for scalping victims, but will work nonetheless
-
-/obj/item/melee/sword/weebstick/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
-	if(attack_type == PROJECTILE_ATTACK)
-		final_block_chance = block_chance / 2 //Pretty good...
-	return ..()
 
 /obj/item/melee/sword/weebstick/on_exit_storage(datum/component/storage/concrete/S)
 	var/obj/item/storage/belt/weebstick/B = S.real_location()

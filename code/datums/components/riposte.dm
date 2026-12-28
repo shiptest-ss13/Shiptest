@@ -34,7 +34,7 @@
 
 /datum/component/riposte/proc/on_examine(datum/source, mob/user, list/examine_text)
 	SIGNAL_HANDLER
-	if(!user.mind?.has_skill(/datum/skill/swordfighting))
+	if(!HAS_SKILL(user, /datum/skill/swordfighting))
 		return
 	examine_text += span_nicegreen("<b>Right-Clicking</b> with this weapon before an incoming melee attack will interrupt it with a riposte![extra_examine ? " [extra_examine]" : ""]")
 
@@ -53,7 +53,7 @@
 /datum/component/riposte/proc/start_parry(obj/item/weapon, mob/user)
 	if(!COOLDOWN_FINISHED(src, riposte_cd))
 		return
-	if(!user.mind?.has_skill(/datum/skill/swordfighting))
+	if(!HAS_SKILL(user, /datum/skill/swordfighting))
 		return
 	if(needs_wield && !HAS_TRAIT(weapon, TRAIT_WIELDED))
 		weapon.balloon_alert(user, "wield it first!")
