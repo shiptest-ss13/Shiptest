@@ -33,11 +33,12 @@
 	can_hit_turfs = TRUE
 
 /obj/projectile/flare/signal/Range()
-	animate(src, time = 1, pixel_z = pixel_z+4, alpha = alpha-20, easing = SINE_EASING)
 	var/area/our_area = get_area(src)
 	if(!our_area?.outdoors)
 		on_hit(loc)
-		qdel(src)
+		return
+	animate(src, time = speed, pixel_z = pixel_z + 4, alpha = alpha - 20, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	return ..()
 
 /obj/projectile/flare/signal/on_hit(atom/target)
 	new /obj/effect/temp_visual/signal_flare(loc)
