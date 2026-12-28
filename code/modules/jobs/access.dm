@@ -239,7 +239,7 @@
 			return "Research"
 		if(REGION_ACCESS_ENGI) //engineering and maintenance
 			return "Engineering"
-		if(REGION_ACCESS_ENGI) //supply
+		if(REGION_ACCESS_SUPPLY) //supply
 			return "Supply"
 		if(REGION_ACCESS_COMMAND) //command
 			return "Command"
