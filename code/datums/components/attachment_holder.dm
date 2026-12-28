@@ -123,7 +123,11 @@
 			examine_list += span_notice("\t- [attach.name]")
 	if(length(valid_types))
 		examine_list += span_notice("It can accept:")
-		for(var/obj/attach_type as anything in valid_types)
+		for(var/obj/item/attachment/attach_type as anything in valid_types)
+			if(attach_type == initial(attach_type.bad_type))
+				continue
+			if(initial(attach_type.examine_list_hidden))
+				continue
 			examine_list += span_notice("\t- [initial(attach_type.name)]")
 	for(var/obj/item/attach as anything in attachments)
 		SEND_SIGNAL(attach, COMSIG_ATTACHMENT_EXAMINE_MORE, user, examine_list)
