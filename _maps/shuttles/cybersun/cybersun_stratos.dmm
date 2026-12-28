@@ -1400,13 +1400,6 @@
 /obj/structure/table/chem{
 	name = "kitchen counter"
 	},
-/obj/item/storage/box/modglasses{
-	pixel_y = 5
-	},
-/obj/item/reagent_containers/glass/rag{
-	pixel_y = 3;
-	pixel_x = 7
-	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
 "hf" = (
@@ -1611,27 +1604,10 @@
 	name = "kitchen counter"
 	},
 /obj/structure/noticeboard/directional/west,
-/obj/item/storage/fancy/egg_box{
-	pixel_y = 16
-	},
-/obj/item/storage/fancy/egg_box{
-	pixel_y = 9
-	},
-/obj/item/reagent_containers/food/drinks/bottle/tomatojuice{
-	pixel_x = 7;
-	pixel_y = 1
-	},
-/obj/item/reagent_containers/condiment/milk{
-	pixel_x = -8
-	},
-/obj/item/reagent_containers/condiment/milk{
-	pixel_x = -4
-	},
-/obj/item/reagent_containers/condiment/milk{
-	pixel_x = -8
-	},
-/obj/item/reagent_containers/condiment/milk{
-	pixel_x = -4
+/obj/structure/sink/kitchen/counter{
+	pixel_y = 0;
+	dir = 4;
+	pixel_x = 4
 	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
@@ -2744,6 +2720,71 @@
 /obj/item/food/meat/slab,
 /obj/item/food/meat/slab,
 /obj/item/food/meat/slab,
+/obj/item/reagent_containers/condiment/rice{
+	pixel_x = 8;
+	pixel_y = -9
+	},
+/obj/item/reagent_containers/condiment/rice{
+	pixel_x = 8;
+	pixel_y = -5
+	},
+/obj/item/reagent_containers/condiment/rice{
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/condiment/enzyme{
+	pixel_y = 11;
+	pixel_x = 9
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/item/food/canned/peaches{
+	pixel_x = -7;
+	pixel_y = -3
+	},
+/obj/item/food/canned/peaches{
+	pixel_x = -7;
+	pixel_y = -3
+	},
+/obj/item/reagent_containers/condiment/sugar{
+	pixel_x = -8
+	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -4
+	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -8
+	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -4
+	},
+/obj/item/reagent_containers/condiment/milk{
+	pixel_x = -8
+	},
+/obj/item/reagent_containers/food/drinks/bottle/tomatojuice{
+	pixel_x = 7;
+	pixel_y = 1
+	},
+/obj/item/storage/fancy/egg_box{
+	pixel_y = 9
+	},
+/obj/item/storage/fancy/egg_box{
+	pixel_y = 16
+	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
 "mS" = (
@@ -2891,22 +2932,6 @@
 /area/ship/cargo)
 "nH" = (
 /obj/machinery/griddle,
-/obj/item/plate{
-	pixel_y = 6;
-	pixel_x = -6
-	},
-/obj/item/plate{
-	pixel_y = 8;
-	pixel_x = -6
-	},
-/obj/item/plate{
-	pixel_y = 10;
-	pixel_x = -6
-	},
-/obj/item/melee/knife/kitchen{
-	pixel_x = 6;
-	pixel_y = 2
-	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
 "nK" = (
@@ -3762,6 +3787,10 @@
 	pixel_x = 7;
 	pixel_y = 2
 	},
+/obj/machinery/jukebox/boombox{
+	pixel_y = 8;
+	pixel_x = 12
+	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/engineering/communications/room)
 "rq" = (
@@ -4569,10 +4598,6 @@
 /obj/structure/cable/cyan{
 	icon_state = "2-8"
 	},
-/obj/machinery/jukebox/boombox{
-	pixel_y = 11;
-	pixel_x = -4
-	},
 /turf/open/floor/fancy/hatch/maple,
 /area/ship/engineering/communications/room)
 "vQ" = (
@@ -4788,13 +4813,19 @@
 /area/ship/storage/eva)
 "xD" = (
 /obj/item/cutting_board{
-	pixel_y = 7;
-	pixel_x = -3
+	pixel_y = 3
 	},
 /obj/structure/table/chem{
 	name = "kitchen counter"
 	},
-/obj/item/kitchen/rollingpin,
+/obj/item/kitchen/rollingpin{
+	pixel_y = 3;
+	pixel_x = -4
+	},
+/obj/item/melee/knife/kitchen{
+	pixel_x = 3;
+	pixel_y = 2
+	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
 "xG" = (
@@ -9496,51 +9527,44 @@
 	name = "kitchen counter"
 	},
 /obj/structure/closet/wall/freezer/directional/north,
-/obj/item/reagent_containers/condiment/flour{
-	pixel_x = -5;
-	pixel_y = 6
-	},
-/obj/item/reagent_containers/condiment/flour{
-	pixel_x = -8;
-	pixel_y = 6
-	},
-/obj/item/reagent_containers/condiment/sugar{
-	pixel_x = -8
-	},
-/obj/item/reagent_containers/condiment/enzyme{
-	pixel_y = 11;
-	pixel_x = 9
-	},
-/obj/item/reagent_containers/condiment/rice{
-	pixel_x = 8;
-	pixel_y = -2
-	},
 /obj/structure/sign/poster/contraband/diet_guide{
 	pixel_x = -28
 	},
-/obj/item/reagent_containers/condiment/rice{
+/obj/item/plate{
+	pixel_y = 10;
+	pixel_x = -6
+	},
+/obj/item/plate{
+	pixel_y = 8;
+	pixel_x = -6
+	},
+/obj/item/plate{
+	pixel_y = 6;
+	pixel_x = -6
+	},
+/obj/item/plate{
+	pixel_y = 4;
+	pixel_x = -6
+	},
+/obj/item/plate{
+	pixel_y = 2;
+	pixel_x = -6
+	},
+/obj/item/storage/box/modglasses{
+	pixel_y = 12;
+	pixel_x = 8
+	},
+/obj/item/storage/box/drinkingglasses{
 	pixel_x = 8;
-	pixel_y = -5
+	pixel_y = -4
 	},
-/obj/item/food/canned/peaches{
-	pixel_x = -7;
-	pixel_y = -3
+/obj/item/reagent_containers/glass/beaker/large{
+	pixel_x = -10;
+	pixel_y = -6
 	},
-/obj/item/food/canned/peaches{
-	pixel_x = -7;
-	pixel_y = -3
-	},
-/obj/item/reagent_containers/condiment/flour{
-	pixel_x = -8;
-	pixel_y = 6
-	},
-/obj/item/reagent_containers/condiment/flour{
-	pixel_x = -5;
-	pixel_y = 6
-	},
-/obj/item/reagent_containers/condiment/rice{
-	pixel_x = 8;
-	pixel_y = -9
+/obj/item/reagent_containers/glass/rag{
+	pixel_y = -6;
+	pixel_x = -2
 	},
 /turf/open/floor/fancy/dark/plain,
 /area/ship/crew/ccommons)
