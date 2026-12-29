@@ -321,12 +321,13 @@
  * Middle click
  * Mainly used for swapping hands
  */
-/mob/proc/MiddleClickOn(atom/target)
-	if(SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, target) & COMSIG_MOB_CANCEL_CLICKON)
-		return TRUE
+/mob/proc/MiddleClickOn(atom/A)
+	. = SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, A)
+	if(. & COMSIG_MOB_CANCEL_CLICKON)
+		return
 
 /mob/living/MiddleClickOn(atom/target)
-	if(..())
+	if(..() & COMSIG_MOB_CANCEL_CLICKON)
 		return
 
 	var/current_pref = src.client?.prefs.middle_mouse_action
