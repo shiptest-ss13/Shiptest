@@ -84,7 +84,7 @@
 
 	speech_args[SPEECH_MESSAGE] = message
 
-// Phorid (sadly)
+// Skeleton
 /obj/item/organ/tongue/bone
 	name = "bone \"tongue\""
 	desc = "Apparently skeletons alter the sounds they produce through oscillation of their teeth, hence their characteristic rattling."

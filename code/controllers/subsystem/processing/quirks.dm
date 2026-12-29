@@ -33,7 +33,7 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	)
 
 	species_blacklist = list(
-		"Blood Deficiency" = list(SPECIES_IPC,  SPECIES_VAMPIRE),
+		"Blood Deficiency" = list(SPECIES_IPC, SPECIES_VAMPIRE),
 		"Alcohol Tolerance" = list(SPECIES_IPC),
 		"Light Drinker" = list(SPECIES_IPC),
 		"Smoker" = list(SPECIES_IPC),

@@ -27,10 +27,6 @@ const TARGET_SPECIES_LIST = [
     value: 'fly',
   },
   {
-    name: 'Plasmaman',
-    value: 'plasma',
-  },
-  {
     name: 'Mothperson',
     value: 'moth',
   },

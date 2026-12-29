@@ -246,7 +246,7 @@
 
 /datum/supply_pack/tools/foamtank
 	name = "Firefighting Foam Tank Crate"
-	desc = "Contains a tank of firefighting foam. Great for putting out fires, among other things.."
+	desc = "Contains a tank of firefighting foam. Great for putting out fires, among other things."
 	cost = 1500
 	contains = list(/obj/structure/reagent_dispensers/foamtank)
 	crate_name = "foam tank crate"
