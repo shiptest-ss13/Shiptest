@@ -957,18 +957,19 @@
 /mob/living/proc/execute_resist()
 	if(!can_resist())
 		return
-	changeNext_move(CLICK_CD_RESIST)
 
 	SEND_SIGNAL(src, COMSIG_LIVING_RESIST, src)
 	//resisting grabs (as if it helps anyone...)
 	if(!HAS_TRAIT(src, TRAIT_RESTRAINED) && pulledby)
 		log_combat(src, pulledby, "resisted grab")
 		resist_grab()
+		changeNext_move(CLICK_CD_RESIST)
 		return
 
 	//unbuckling yourself
 	if(buckled && last_special <= world.time)
 		resist_buckle()
+		return
 
 	//Breaking out of a container (Locker, sleeper, cryo...)
 	else if(loc != get_turf(src))
@@ -977,8 +978,14 @@
 	else if(mobility_flags & MOBILITY_MOVE)
 		if(on_fire)
 			resist_fire() //stop, drop, and roll
+
 		else if(last_special <= world.time)
-			resist_restraints() //trying to remove cuffs.
+			if(!resist_restraints() && !buckled) //trying to remove cuffs. if we dont try to uncuff ourselves, try to buckle to something
+				for(var/obj/target in loc) //buckle yourself to a thing
+					if(target.can_buckle && target.user_buckle_mob(src, src))
+						return
+
+	changeNext_move(CLICK_CD_RESIST)
 
 /mob/proc/resist_grab(moving_resist)
 	return 1 //returning 0 means we successfully broke free
