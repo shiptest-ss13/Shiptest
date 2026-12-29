@@ -1741,6 +1741,92 @@
 	},
 /turf/open/floor/engine/air,
 /area/ship/engineering/engine)
+"mI" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/structure/closet/wall/directional/west,
+/obj/item/clothing/under/clip{
+	pixel_x = -10;
+	pixel_y = -4
+	},
+/obj/item/clothing/under/clip{
+	pixel_x = -1;
+	pixel_y = -5
+	},
+/obj/item/clothing/under/clip{
+	pixel_x = 8;
+	pixel_y = -5
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_y = 7
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -12;
+	pixel_y = -8
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -1;
+	pixel_y = -9
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = 10;
+	pixel_y = -9
+	},
+/obj/item/clothing/under/clip/formal{
+	pixel_x = -11;
+	pixel_y = -1
+	},
+/obj/item/clothing/under/clip/formal{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/obj/item/clothing/under/clip/formal{
+	pixel_x = 6;
+	pixel_y = -2
+	},
+/obj/item/clothing/under/clip/formal/alt{
+	pixel_x = -11;
+	pixel_y = -7
+	},
+/obj/item/clothing/under/clip/formal/alt{
+	pixel_x = -3;
+	pixel_y = -8
+	},
+/obj/item/clothing/under/clip/formal/alt{
+	pixel_x = 5;
+	pixel_y = -8
+	},
+/obj/item/clothing/shoes/laceup{
+	pixel_x = -12;
+	pixel_y = -15
+	},
+/obj/item/clothing/shoes/laceup{
+	pixel_x = -1;
+	pixel_y = -15
+	},
+/obj/item/clothing/shoes/laceup{
+	pixel_x = 10;
+	pixel_y = -17
+	},
+/obj/item/clothing/accessory/clip_formal_overshirt{
+	pixel_x = -8;
+	pixel_y = -9
+	},
+/obj/item/clothing/accessory/clip_formal_overshirt{
+	pixel_x = -2;
+	pixel_y = -7
+	},
+/obj/item/clothing/accessory/clip_formal_overshirt{
+	pixel_x = 3;
+	pixel_y = -9
+	},
+/turf/open/floor/carpet/blue,
+/area/ship/crew/dorm/dormtwo)
 "mM" = (
 /obj/effect/turf_decal/trimline/opaque/lime/filled/arrow_cw{
 	dir = 1
@@ -3292,6 +3378,49 @@
 	},
 /turf/open/floor/engine,
 /area/ship/science/workshop)
+"yz" = (
+/obj/structure/closet/secure_closet/clip/minutemen/combat_medic{
+	populate = 0;
+	req_access = list(1)
+	},
+/obj/item/clothing/under/clip/medic,
+/obj/item/pinpointer/crew,
+/obj/item/sensor_device,
+/obj/item/clothing/gloves/nitrile/clip{
+	pixel_x = -11;
+	pixel_y = 5
+	},
+/obj/item/clothing/head/clip/corpsman{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/obj/item/storage/belt/medical/webbing/clip{
+	pixel_y = -7
+	},
+/obj/item/clothing/shoes/combat{
+	pixel_y = -7;
+	pixel_x = -5
+	},
+/obj/item/storage/backpack/satchel/sec/clip,
+/obj/item/storage/backpack/security/clip,
+/obj/item/storage/pouch/ammo,
+/obj/item/clothing/head/clip/boonie{
+	pixel_x = 11;
+	pixel_y = -8
+	},
+/obj/item/storage/firstaid/brute{
+	pixel_x = 12;
+	pixel_y = 8
+	},
+/obj/item/storage/firstaid/regular{
+	pixel_x = 12;
+	pixel_y = -6
+	},
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 1
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/security/armory)
 "yF" = (
 /obj/machinery/photocopier,
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -4342,6 +4471,47 @@
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer4,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
+"Gn" = (
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/structure/table/chem,
+/obj/item/storage/firstaid/brute{
+	pixel_x = -7;
+	pixel_y = 9
+	},
+/obj/item/storage/firstaid/fire{
+	pixel_x = 10;
+	pixel_y = 9
+	},
+/obj/item/storage/firstaid/radiation{
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/obj/item/storage/firstaid/toxin{
+	pixel_x = 10
+	},
+/obj/item/storage/firstaid/medical{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/storage/firstaid/o2{
+	pixel_x = 8;
+	pixel_y = 2
+	},
+/obj/structure/closet/secure_closet/wall/directional/south{
+	req_access = list(45);
+	name = "medical supplies"
+	},
+/obj/item/tank/internals/anesthetic{
+	pixel_x = -6;
+	pixel_y = -4
+	},
+/obj/item/clothing/mask/breath/medical{
+	pixel_x = 8;
+	pixel_y = -9
+	},
+/obj/item/reagent_containers/chem_pack/anesthetic,
+/turf/open/floor/plasteel/mono/white,
+/area/ship/medical/surgery)
 "Gr" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/crew/dorm/dormfour)
@@ -4890,43 +5060,6 @@
 	},
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/bridge)
-"KM" = (
-/obj/item/storage/backpack/medic{
-	pixel_x = 9;
-	pixel_y = -14
-	},
-/obj/item/clothing/under/clip/medic{
-	pixel_x = 9;
-	pixel_y = -4
-	},
-/obj/item/storage/backpack/messenger/med{
-	pixel_x = 10;
-	pixel_y = -10
-	},
-/obj/item/storage/backpack/medic{
-	pixel_x = 9;
-	pixel_y = -14
-	},
-/obj/structure/closet/secure_closet/medical{
-	populate = 0
-	},
-/obj/item/clothing/suit/toggle/labcoat,
-/obj/effect/turf_decal/trimline/transparent/blue/filled,
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 1
-	},
-/obj/machinery/power/apc/auto_name/directional/east,
-/obj/structure/cable,
-/obj/item/storage/belt/medical{
-	pixel_x = -8;
-	pixel_y = -10
-	},
-/obj/item/clothing/gloves/nitrile/clip{
-	pixel_x = -11;
-	pixel_y = 5
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/medical)
 "KT" = (
 /obj/structure/table/reinforced,
 /obj/item/radio/intercom/wideband/table{
@@ -5039,6 +5172,43 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/cargo)
+"LW" = (
+/obj/item/storage/backpack/medic{
+	pixel_x = 9;
+	pixel_y = -14
+	},
+/obj/item/clothing/under/clip/medic{
+	pixel_x = 9;
+	pixel_y = -4
+	},
+/obj/item/storage/backpack/messenger/med{
+	pixel_x = 10;
+	pixel_y = -10
+	},
+/obj/item/storage/backpack/medic{
+	pixel_x = 9;
+	pixel_y = -14
+	},
+/obj/structure/closet/secure_closet/medical{
+	populate = 0
+	},
+/obj/item/clothing/suit/toggle/labcoat,
+/obj/effect/turf_decal/trimline/transparent/blue/filled,
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
+	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/structure/cable,
+/obj/item/storage/belt/medical{
+	pixel_x = -8;
+	pixel_y = -10
+	},
+/obj/item/clothing/gloves/nitrile/clip{
+	pixel_x = -11;
+	pixel_y = 5
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/ship/medical)
 "Mo" = (
 /obj/structure/closet/secure_closet/armorycage,
 /obj/item/ammo_box/magazine/cm15_12g,
@@ -5746,46 +5916,6 @@
 /obj/effect/turf_decal/trimline/transparent/blue/line,
 /turf/open/floor/plasteel/dark,
 /area/ship/crew/canteen)
-"SO" = (
-/obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/structure/table/chem,
-/obj/item/storage/firstaid/brute{
-	pixel_x = -7;
-	pixel_y = 9
-	},
-/obj/item/storage/firstaid/fire{
-	pixel_x = 10;
-	pixel_y = 9
-	},
-/obj/item/storage/firstaid/radiation{
-	pixel_x = -7;
-	pixel_y = 1
-	},
-/obj/item/storage/firstaid/toxin{
-	pixel_x = 10
-	},
-/obj/item/storage/firstaid/medical{
-	pixel_x = -6;
-	pixel_y = 2
-	},
-/obj/item/storage/firstaid/o2{
-	pixel_x = 8;
-	pixel_y = 2
-	},
-/obj/structure/closet/secure_closet/wall/directional/south{
-	req_access = list(45);
-	name = "medical supplies"
-	},
-/obj/item/tank/internals/anesthetic{
-	pixel_x = -6;
-	pixel_y = -4
-	},
-/obj/item/clothing/mask/breath/medical{
-	pixel_x = 8;
-	pixel_y = -9
-	},
-/turf/open/floor/plasteel/mono/white,
-/area/ship/medical/surgery)
 "SX" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
@@ -6282,92 +6412,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/central)
-"XP" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/structure/closet/wall/directional/west,
-/obj/item/clothing/under/clip{
-	pixel_x = -10;
-	pixel_y = -4
-	},
-/obj/item/clothing/under/clip{
-	pixel_x = -1;
-	pixel_y = -5
-	},
-/obj/item/clothing/under/clip{
-	pixel_x = 8;
-	pixel_y = -5
-	},
-/obj/item/clothing/head/clip/utility_cover{
-	pixel_x = -9;
-	pixel_y = 9
-	},
-/obj/item/clothing/head/clip/utility_cover{
-	pixel_y = 7
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -12;
-	pixel_y = -8
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -1;
-	pixel_y = -9
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = 10;
-	pixel_y = -9
-	},
-/obj/item/clothing/under/clip/formal{
-	pixel_x = -11;
-	pixel_y = -1
-	},
-/obj/item/clothing/under/clip/formal{
-	pixel_x = -4;
-	pixel_y = -1
-	},
-/obj/item/clothing/under/clip/formal{
-	pixel_x = 6;
-	pixel_y = -2
-	},
-/obj/item/clothing/under/clip/formal/alt{
-	pixel_x = -11;
-	pixel_y = -7
-	},
-/obj/item/clothing/under/clip/formal/alt{
-	pixel_x = -3;
-	pixel_y = -8
-	},
-/obj/item/clothing/under/clip/formal/alt{
-	pixel_x = 5;
-	pixel_y = -8
-	},
-/obj/item/clothing/shoes/laceup{
-	pixel_x = -12;
-	pixel_y = -15
-	},
-/obj/item/clothing/shoes/laceup{
-	pixel_x = -1;
-	pixel_y = -15
-	},
-/obj/item/clothing/shoes/laceup{
-	pixel_x = 10;
-	pixel_y = -17
-	},
-/obj/item/clothing/accessory/clip_formal_overshirt{
-	pixel_x = -8;
-	pixel_y = -9
-	},
-/obj/item/clothing/accessory/clip_formal_overshirt{
-	pixel_x = -2;
-	pixel_y = -7
-	},
-/obj/item/clothing/accessory/clip_formal_overshirt{
-	pixel_x = 3;
-	pixel_y = -9
-	},
-/turf/open/floor/carpet/blue,
-/area/ship/crew/dorm/dormtwo)
 "XU" = (
 /obj/effect/turf_decal/corner/transparent/blue/diagonal,
 /obj/machinery/oven,
@@ -6484,49 +6528,6 @@
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/cargo)
-"Ze" = (
-/obj/structure/closet/secure_closet/clip/minutemen/combat_medic{
-	populate = 0;
-	req_access = list(1)
-	},
-/obj/item/clothing/under/clip/medic,
-/obj/item/pinpointer/crew,
-/obj/item/sensor_device,
-/obj/item/clothing/gloves/nitrile/clip{
-	pixel_x = -11;
-	pixel_y = 5
-	},
-/obj/item/clothing/head/clip/corpsman{
-	pixel_x = 6;
-	pixel_y = -4
-	},
-/obj/item/storage/belt/medical/webbing/clip{
-	pixel_y = -7
-	},
-/obj/item/clothing/shoes/combat{
-	pixel_y = -7;
-	pixel_x = -5
-	},
-/obj/item/storage/backpack/satchel/sec/clip,
-/obj/item/storage/backpack/security/clip,
-/obj/item/storage/pouch/ammo,
-/obj/item/clothing/head/clip/boonie{
-	pixel_x = 11;
-	pixel_y = -8
-	},
-/obj/item/storage/firstaid/brute{
-	pixel_x = 12;
-	pixel_y = 8
-	},
-/obj/item/storage/firstaid/regular{
-	pixel_x = 12;
-	pixel_y = -6
-	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/security/armory)
 "Zj" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/machinery/light/small/directional/north,
@@ -6938,7 +6939,7 @@ sh
 sh
 WS
 rA
-XP
+mI
 eF
 ii
 WS
@@ -7265,7 +7266,7 @@ xK
 NR
 ks
 xC
-Ze
+yz
 hE
 rD
 "}
@@ -7590,7 +7591,7 @@ EE
 fu
 Jp
 fx
-KM
+LW
 pj
 rD
 rD
@@ -7714,7 +7715,7 @@ DD
 ic
 rI
 rI
-SO
+Gn
 DD
 rD
 rD

@@ -139,9 +139,7 @@
 
 	var/datum/language/language = GLOB.language_datum_instances[message_language]
 	if(language?.display_icon(owner))
-		var/icon/l_icon = icon(language.icon, icon_state = language.icon_state)
-		l_icon.Scale(CHAT_LANGUAGE_ICON_SIZE, CHAT_LANGUAGE_ICON_SIZE)
-		text = "\icon[l_icon]&nbsp;[text]"
+		text = "<img class=icon src=\ref[language.icon] iconstate='[language.icon_state]' width=[CHAT_LANGUAGE_ICON_SIZE] height=[CHAT_LANGUAGE_ICON_SIZE]>&nbsp;[text]"
 
 	if(isnull(chat_color_name_to_use))
 		if(initial(language?.flags) & SIGNED_LANGUAGE)

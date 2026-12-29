@@ -31,29 +31,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/storage/equip)
-"aG" = (
-/obj/structure/rack,
-/obj/item/clothing/under/rank/medical/gown/blue{
-	pixel_x = 10;
-	pixel_y = 2
-	},
-/obj/item/clothing/under/rank/medical/gown/blue{
-	pixel_x = 5;
-	pixel_y = 2
-	},
-/obj/item/tank/internals/anesthetic{
-	pixel_x = -5;
-	pixel_y = -2
-	},
-/obj/item/clothing/mask/breath/medical{
-	pixel_x = 8;
-	pixel_y = -7
-	},
-/obj/effect/turf_decal/corner/transparent/blue/mono,
-/obj/machinery/airalarm/directional/south,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plasteel/white,
-/area/ship/medical/surgery)
 "aH" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
@@ -2237,6 +2214,30 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/canteen)
+"nr" = (
+/obj/structure/rack,
+/obj/item/clothing/under/rank/medical/gown/blue{
+	pixel_x = 10;
+	pixel_y = 2
+	},
+/obj/item/clothing/under/rank/medical/gown/blue{
+	pixel_x = 5;
+	pixel_y = 2
+	},
+/obj/item/tank/internals/anesthetic{
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/obj/item/clothing/mask/breath/medical{
+	pixel_x = 8;
+	pixel_y = -7
+	},
+/obj/effect/turf_decal/corner/transparent/blue/mono,
+/obj/machinery/airalarm/directional/south,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/reagent_containers/chem_pack/anesthetic,
+/turf/open/floor/plasteel/white,
+/area/ship/medical/surgery)
 "nB" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/computer/helm{
@@ -4414,54 +4415,6 @@
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/security)
-"zF" = (
-/obj/structure/closet/secure_closet/clip/minutemen/combat_medic{
-	populate = 0
-	},
-/obj/effect/turf_decal/corner/transparent/blue/diagonal,
-/obj/effect/turf_decal/siding/white{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/item/storage/box/syringes{
-	pixel_y = -3
-	},
-/obj/item/storage/box/bodybags{
-	pixel_y = 5
-	},
-/obj/item/pinpointer/crew{
-	pixel_x = 10;
-	pixel_y = 9
-	},
-/obj/item/sensor_device{
-	pixel_x = 12;
-	pixel_y = -5
-	},
-/obj/item/clothing/shoes/combat{
-	pixel_y = -10;
-	pixel_x = -4
-	},
-/obj/item/clothing/under/clip/medic{
-	pixel_x = -2
-	},
-/obj/item/storage/belt/medical/webbing/clip{
-	pixel_y = -1;
-	pixel_x = -3
-	},
-/obj/item/clothing/head/clip/corpsman{
-	pixel_x = -2;
-	pixel_y = 7
-	},
-/obj/item/clothing/gloves/nitrile/clip,
-/obj/item/clothing/gloves/nitrile/clip/alt,
-/obj/item/clothing/under/clip/minutemen/medic,
-/turf/open/floor/plasteel/white,
-/area/ship/medical)
 "zG" = (
 /obj/effect/turf_decal/industrial/warning/green{
 	dir = 1
@@ -5094,6 +5047,79 @@
 "Dn" = (
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ship/hallway/port)
+"Dp" = (
+/obj/item/clothing/suit/armor/clip_capcoat{
+	pixel_x = -14
+	},
+/obj/item/clothing/under/clip/officer{
+	pixel_x = 13
+	},
+/obj/item/clothing/under/clip/officer/alt{
+	pixel_x = 13
+	},
+/obj/item/clothing/head/clip/slouch/officer{
+	pixel_y = 13
+	},
+/obj/item/storage/backpack/satchel/sec/clip{
+	pixel_y = -2;
+	pixel_x = -1
+	},
+/obj/item/storage/backpack/security/clip{
+	pixel_y = -2
+	},
+/obj/item/megaphone/command,
+/obj/item/storage/pouch/squad{
+	pixel_x = -12;
+	pixel_y = -6
+	},
+/obj/structure/closet/secure_closet/wall/directional/west{
+	req_access_txt = "20";
+	icon_state = "solgov_wall";
+	name = "Captain's Closet";
+	dir = 1;
+	pixel_x = 0;
+	pixel_y = 28
+	},
+/obj/item/storage/guncase/pistol/cm357{
+	pixel_x = -1;
+	pixel_y = 5;
+	mag_count = 3
+	},
+/obj/item/storage/box/ammo/a357{
+	pixel_y = 6
+	},
+/obj/item/clothing/accessory/holster,
+/obj/item/radio/headset/clip/alt/captain{
+	pixel_x = 8;
+	pixel_y = -6
+	},
+/obj/item/radio/headset/clip/captain{
+	pixel_x = 7;
+	pixel_y = -10
+	},
+/obj/item/clothing/shoes/jackboots{
+	pixel_x = -6;
+	pixel_y = -7
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/button/door{
+	pixel_y = 20;
+	pixel_x = 16;
+	id = "typhon_captain_windows";
+	name = "Window Shutters"
+	},
+/obj/structure/cable/cyan{
+	icon_state = "4-8"
+	},
+/obj/effect/turf_decal/siding/wood/walnut,
+/obj/item/clothing/under/clip/minutemen/command,
+/turf/open/floor/wood/walnut,
+/area/ship/crew/dorm/captain)
 "DC" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 4
@@ -5732,6 +5758,124 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
+"Hf" = (
+/obj/effect/turf_decal/siding/black/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/black{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable/cyan{
+	icon_state = "1-2"
+	},
+/obj/structure/closet/wall/directional/west{
+	name = "uniform locker";
+	dir = 4;
+	pixel_x = 28
+	},
+/obj/item/storage/backpack/duffelbag{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/obj/item/storage/backpack/duffelbag{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/obj/item/storage/backpack/duffelbag{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/obj/item/storage/backpack/satchel/sec/clip,
+/obj/item/storage/backpack/satchel/sec/clip,
+/obj/item/storage/backpack/satchel/sec/clip,
+/obj/item/storage/backpack/security/clip{
+	pixel_x = -7;
+	pixel_y = -7
+	},
+/obj/item/storage/backpack/security/clip{
+	pixel_x = -7;
+	pixel_y = -7
+	},
+/obj/item/storage/backpack/security/clip{
+	pixel_x = -7;
+	pixel_y = -7
+	},
+/obj/item/clothing/under/clip{
+	pixel_x = -10;
+	pixel_y = -4
+	},
+/obj/item/clothing/under/clip{
+	pixel_x = -10;
+	pixel_y = -4
+	},
+/obj/item/clothing/under/clip{
+	pixel_x = -10;
+	pixel_y = -4
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -9;
+	pixel_y = -9
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -9;
+	pixel_y = -9
+	},
+/obj/item/clothing/shoes/workboots{
+	pixel_x = -9;
+	pixel_y = -9
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -10;
+	pixel_y = 7
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -10;
+	pixel_y = 7
+	},
+/obj/item/clothing/head/clip/utility_cover{
+	pixel_x = -10;
+	pixel_y = 7
+	},
+/obj/item/clothing/shoes/combat{
+	pixel_y = -9;
+	pixel_x = 9
+	},
+/obj/item/clothing/shoes/combat{
+	pixel_y = -9;
+	pixel_x = 9
+	},
+/obj/item/clothing/shoes/combat{
+	pixel_y = -9;
+	pixel_x = 9
+	},
+/obj/item/clothing/under/clip/minutemen{
+	pixel_x = 10;
+	pixel_y = -5
+	},
+/obj/item/clothing/under/clip/minutemen{
+	pixel_x = 10;
+	pixel_y = -5
+	},
+/obj/item/clothing/under/clip/minutemen{
+	pixel_x = 10;
+	pixel_y = -5
+	},
+/obj/item/clothing/head/clip{
+	pixel_x = 10;
+	pixel_y = 7
+	},
+/obj/item/clothing/head/clip{
+	pixel_x = 10;
+	pixel_y = 7
+	},
+/obj/item/clothing/head/clip{
+	pixel_x = 10;
+	pixel_y = 7
+	},
+/turf/open/floor/plasteel/dark,
+/area/ship/crew/dorm)
 "Hp" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -6453,79 +6597,6 @@
 	},
 /turf/open/floor/engine/hull/reinforced/interior,
 /area/ship/cargo)
-"KQ" = (
-/obj/item/clothing/suit/armor/clip_capcoat{
-	pixel_x = -14
-	},
-/obj/item/clothing/under/clip/officer{
-	pixel_x = 13
-	},
-/obj/item/clothing/under/clip/officer/alt{
-	pixel_x = 13
-	},
-/obj/item/clothing/head/clip/slouch/officer{
-	pixel_y = 13
-	},
-/obj/item/storage/backpack/satchel/sec/clip{
-	pixel_y = -2;
-	pixel_x = -1
-	},
-/obj/item/storage/backpack/security/clip{
-	pixel_y = -2
-	},
-/obj/item/megaphone/command,
-/obj/item/storage/pouch/squad{
-	pixel_x = -12;
-	pixel_y = -6
-	},
-/obj/structure/closet/secure_closet/wall/directional/west{
-	req_access_txt = "20";
-	icon_state = "solgov_wall";
-	name = "Captain's Closet";
-	dir = 1;
-	pixel_x = 0;
-	pixel_y = 28
-	},
-/obj/item/storage/guncase/pistol/cm357{
-	pixel_x = -1;
-	pixel_y = 5;
-	mag_count = 3
-	},
-/obj/item/storage/box/ammo/a357{
-	pixel_y = 6
-	},
-/obj/item/clothing/accessory/holster,
-/obj/item/radio/headset/clip/alt/captain{
-	pixel_x = 8;
-	pixel_y = -6
-	},
-/obj/item/radio/headset/clip/captain{
-	pixel_x = 7;
-	pixel_y = -10
-	},
-/obj/item/clothing/shoes/jackboots{
-	pixel_x = -6;
-	pixel_y = -7
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/obj/machinery/button/door{
-	pixel_y = 20;
-	pixel_x = 16;
-	id = "typhon_captain_windows";
-	name = "Window Shutters"
-	},
-/obj/structure/cable/cyan{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/siding/wood/walnut,
-/obj/item/clothing/under/clip/minutemen/command,
-/turf/open/floor/wood/walnut,
-/area/ship/crew/dorm/captain)
 "Lh" = (
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 5
@@ -8751,6 +8822,54 @@
 /obj/structure/cable/cyan,
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
+"Xn" = (
+/obj/structure/closet/secure_closet/clip/minutemen/combat_medic{
+	populate = 0
+	},
+/obj/effect/turf_decal/corner/transparent/blue/diagonal,
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 9
+	},
+/obj/item/storage/box/syringes{
+	pixel_y = -3
+	},
+/obj/item/storage/box/bodybags{
+	pixel_y = 5
+	},
+/obj/item/pinpointer/crew{
+	pixel_x = 10;
+	pixel_y = 9
+	},
+/obj/item/sensor_device{
+	pixel_x = 12;
+	pixel_y = -5
+	},
+/obj/item/clothing/shoes/combat{
+	pixel_y = -10;
+	pixel_x = -4
+	},
+/obj/item/clothing/under/clip/medic{
+	pixel_x = -2
+	},
+/obj/item/storage/belt/medical/webbing/clip{
+	pixel_y = -1;
+	pixel_x = -3
+	},
+/obj/item/clothing/head/clip/corpsman{
+	pixel_x = -2;
+	pixel_y = 7
+	},
+/obj/item/clothing/gloves/nitrile/clip,
+/obj/item/clothing/gloves/nitrile/clip/alt,
+/obj/item/clothing/under/clip/minutemen/medic,
+/turf/open/floor/plasteel/white,
+/area/ship/medical)
 "Xs" = (
 /obj/structure/table/reinforced,
 /obj/item/radio/intercom/wideband/table{
@@ -9189,124 +9308,6 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
-"ZH" = (
-/obj/effect/turf_decal/siding/black/corner{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/black{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/cable/cyan{
-	icon_state = "1-2"
-	},
-/obj/structure/closet/wall/directional/west{
-	name = "uniform locker";
-	dir = 4;
-	pixel_x = 28
-	},
-/obj/item/storage/backpack/duffelbag{
-	pixel_x = 6;
-	pixel_y = -6
-	},
-/obj/item/storage/backpack/duffelbag{
-	pixel_x = 6;
-	pixel_y = -6
-	},
-/obj/item/storage/backpack/duffelbag{
-	pixel_x = 6;
-	pixel_y = -6
-	},
-/obj/item/storage/backpack/satchel/sec/clip,
-/obj/item/storage/backpack/satchel/sec/clip,
-/obj/item/storage/backpack/satchel/sec/clip,
-/obj/item/storage/backpack/security/clip{
-	pixel_x = -7;
-	pixel_y = -7
-	},
-/obj/item/storage/backpack/security/clip{
-	pixel_x = -7;
-	pixel_y = -7
-	},
-/obj/item/storage/backpack/security/clip{
-	pixel_x = -7;
-	pixel_y = -7
-	},
-/obj/item/clothing/under/clip{
-	pixel_x = -10;
-	pixel_y = -4
-	},
-/obj/item/clothing/under/clip{
-	pixel_x = -10;
-	pixel_y = -4
-	},
-/obj/item/clothing/under/clip{
-	pixel_x = -10;
-	pixel_y = -4
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -9;
-	pixel_y = -9
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -9;
-	pixel_y = -9
-	},
-/obj/item/clothing/shoes/workboots{
-	pixel_x = -9;
-	pixel_y = -9
-	},
-/obj/item/clothing/head/clip/utility_cover{
-	pixel_x = -10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/clip/utility_cover{
-	pixel_x = -10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/clip/utility_cover{
-	pixel_x = -10;
-	pixel_y = 7
-	},
-/obj/item/clothing/shoes/combat{
-	pixel_y = -9;
-	pixel_x = 9
-	},
-/obj/item/clothing/shoes/combat{
-	pixel_y = -9;
-	pixel_x = 9
-	},
-/obj/item/clothing/shoes/combat{
-	pixel_y = -9;
-	pixel_x = 9
-	},
-/obj/item/clothing/under/clip/minutemen{
-	pixel_x = 10;
-	pixel_y = -5
-	},
-/obj/item/clothing/under/clip/minutemen{
-	pixel_x = 10;
-	pixel_y = -5
-	},
-/obj/item/clothing/under/clip/minutemen{
-	pixel_x = 10;
-	pixel_y = -5
-	},
-/obj/item/clothing/head/clip{
-	pixel_x = 10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/clip{
-	pixel_x = 10;
-	pixel_y = 7
-	},
-/obj/item/clothing/head/clip{
-	pixel_x = 10;
-	pixel_y = 7
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/crew/dorm)
 "ZI" = (
 /obj/effect/turf_decal/industrial/warning/green{
 	dir = 10
@@ -9901,7 +9902,7 @@ dM
 dM
 Ck
 gO
-ZH
+Hf
 BI
 iE
 Rc
@@ -10021,7 +10022,7 @@ xF
 Sr
 Gb
 xn
-KQ
+Dp
 NG
 Ek
 Bb
@@ -10464,7 +10465,7 @@ Bb
 jk
 AQ
 Zu
-zF
+Xn
 jk
 RQ
 PA
@@ -10596,7 +10597,7 @@ Bb
 gA
 qu
 fk
-aG
+nr
 gA
 JE
 Vz

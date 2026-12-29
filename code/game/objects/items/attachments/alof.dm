@@ -1,4 +1,5 @@
-// TODO is this thing even obtainable
+// this thing doesn't work and has a placeholder sprite
+// either we need to fix it or remove it
 /obj/item/attachment/alof
 	name = "alof tube"
 	desc = "An antiquated spring operated magazine attachment for the HP Beacon. Has a capacity of three rounds."
@@ -8,6 +9,7 @@
 	pixel_shift_x = 10
 	pixel_shift_y = 0
 	wield_delay = 0.1 SECONDS
+	examine_list_hidden = TRUE // currently broken
 	var/obj/item/ammo_box/magazine/internal/shot/alof/mag
 
 /obj/item/attachment/alof/Initialize()
