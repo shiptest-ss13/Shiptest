@@ -95,3 +95,8 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+// Default for vp(), overridden when UI scaling is off
+:root {
+  --scaling-amount: 1;
+}
