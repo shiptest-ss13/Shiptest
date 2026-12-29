@@ -559,6 +559,17 @@
 	stock_max = 2
 	availability_prob = 30
 
+/datum/blackmarket_item/weapon/guncase/tsuchinoko
+	name = "Tsuchinoko-24 Bigass Revolver"
+	desc = "Some pal hit me up with a thing he was working on in the workshop, and by the lords - This fuckin' revolver shouldnt even work but it does. Giant ass 6.5 deliverer with four shots. Might've broke my wrist shootin' it, shits been limp for a week. Aint no guy that'll live gettin' hit by it though, trust me."
+	item = /obj/item/gun/ballistic/revolver/tsuchinoko
+
+	cost_min = 3250
+	cost_max = 3750
+	stock_min = 1
+	stock_max = 2
+	availability_prob = 30
+
 /datum/blackmarket_item/weapon/guncase/bockadam
 	name = "SG-60db Bockadam Combat Shotgun"
 	desc = "Some Ramzi tinkerers have been playing around with the idea of making a Bulldog fire in two-round bursts - twice the 12 gauge for the same amount of gun. It wears like hell, but no one wants to be on the receiving end."
