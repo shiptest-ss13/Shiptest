@@ -21,6 +21,7 @@
 
 #define ABILITY_MIDPOINT 5
 #define ABILITY_MAX 9
-#define ABILITY_POINTS_TOTAL 25
+#define ABILITY_POINTS_TOTAL 27
 
+/// Checks for a skill in a mob's mind.
 #define HAS_SKILL(mob, skill) (mob?.mind?.skills[skill])

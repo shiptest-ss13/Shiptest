@@ -784,15 +784,16 @@
 		Medium - STR 5
 		Heavy - STR 7
 		Very Heavy - STR 9
-		Maximum penalty is +8 from wielding a Very Heavy weapon with 1 STR
+		Maximum penalty is +4 from wielding a Very Heavy weapon with 1 STR
+		Maximum bonus is -75% recoil when wielding a Light weapon with 9 STR
 	*/
-	var/strength_mod = 1 + weapon_weight * 2 - user.get_ability(ABILITY_STR)
+	var/strength_mod = 0.5 + weapon_weight - user.get_ability(ABILITY_STR) / 2
 	if(zoom_amt > DMR_ZOOM && wielded_fully && HAS_SKILL(user, /datum/skill/marksman))
-		strength_mod -= 2
+		strength_mod -= 1
 	if(strength_mod > 0)
 		recoil_bonus += strength_mod
 	else if(strength_mod < 0)
-		recoil_bonus *= 1 - strength_mod / 10
+		recoil_bonus *= 1 + strength_mod / 4
 	recoil_bonus *= user.recoil_effect
 	return clamp(recoil_bonus, min_recoil, INFINITY)
 
@@ -814,7 +815,11 @@
 	//We will then calculate gun spread depending on if we are fully wielding (after do_after) the gun or not
 	randomized_gun_spread =	rand(0, wielded_fully ? spread : spread_unwielded)
 
-	randomized_gun_spread -= user.get_ability_modifier(ABILITY_PER)
+	var/perception_mod = user.get_ability_modifier(ABILITY_PER)
+	if(perception_mod > 0)
+		randomized_gun_spread -= rand(0, perception_mod)
+	else if(perception_mod < 0)
+		randomized_gun_spread += rand(0, -perception_mod)
 
 	final_spread += randomized_gun_spread + randomized_bonus_spread
 

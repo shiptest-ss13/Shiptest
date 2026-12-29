@@ -42,7 +42,9 @@
 	if(!patient.can_inject(user))
 		return
 
-	var/delay_mod = 1 - user.get_ability_modifier(ABILITY_INT) / 8
+	var/delay_mod = 1.25 - user.get_ability_modifier(ABILITY_INT) / 16
+	if(skill_req && HAS_SKILL(user, skill_req))
+		delay_mod -= 0.5
 
 	if(patient == user)
 		playsound(src, islist(apply_sounds) ? pick(apply_sounds) : apply_sounds, 25)
@@ -71,11 +73,7 @@
 		if(repeating && amount > 0)
 			try_heal(patient, user, TRUE)
 
-/obj/item/stack/medical/proc/heal(mob/living/patient, mob/user)
-	var/heal_mod = 1
-	if(skill_req && !HAS_SKILL(user, skill_req))
-		heal_mod = sqrt(rand())
-
+/obj/item/stack/medical/proc/heal(mob/living/patient, mob/living/user)
 	if(isanimal(patient) && heal_brute) // only brute can heal
 		var/mob/living/simple_animal/critter = patient
 
@@ -89,15 +87,15 @@
 			span_green("[user] applies [src] on [patient]."),
 			span_green("You apply [src] on [patient]."),
 		)
-		patient.heal_bodypart_damage((heal_brute * heal_mod * 0.5))
+		patient.heal_bodypart_damage((heal_brute * 0.5))
 		return TRUE
 
 	if(iscarbon(patient))
-		return heal_carbon(patient, user, heal_brute * heal_mod, heal_burn * heal_mod, heal_mod == 1)
+		return heal_carbon(patient, user, heal_brute, heal_burn)
 	to_chat(user, span_warning("You can't heal [patient] with [src]!"))
 
 /// The healing effects on a carbon patient. Since we have extra details for dealing with bodyparts, we get our own fancy proc. Still returns TRUE on success and FALSE on fail
-/obj/item/stack/medical/proc/heal_carbon(mob/living/carbon/C, mob/user, brute, burn, skilled = TRUE)
+/obj/item/stack/medical/proc/heal_carbon(mob/living/carbon/C, mob/user, brute, burn)
 	var/obj/item/bodypart/affecting = C.get_bodypart(check_zone(user.zone_selected))
 
 	if(!affecting) //Missing limb?

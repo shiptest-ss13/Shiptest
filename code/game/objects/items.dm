@@ -755,7 +755,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		return 0
 	var/damage_bonus = user.get_ability_modifier(ABILITY_STR)
 	if((item_flags & FINESSE_WEAPON) || (attack_cooldown < CLICK_CD_MELEE)) // fast weapons can use finesse
-		damage_bonus = min(damage_bonus, user.get_ability_modifier(ABILITY_FIN))
+		damage_bonus = max(damage_bonus, user.get_ability_modifier(ABILITY_FIN))
 	return force + damage_bonus
 
 /obj/item/proc/remove_item_from_storage(atom/newLoc) //please use this if you're going to snowflake an item out of a obj/item/storage
@@ -1004,6 +1004,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 
 	if(tool_behaviour == TOOL_MINING && HAS_SKILL(user, /datum/skill/mining))
 		mineral_scan_pulse(get_turf(user), 2)
+		skill_modifier *= 0.6
 
 	delay *= toolspeed * skill_modifier
 

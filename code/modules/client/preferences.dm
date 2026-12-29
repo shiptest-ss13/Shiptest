@@ -165,7 +165,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 							BODY_ZONE_R_LEG = PROSTHETIC_NORMAL,
 							BODY_ZONE_TAIL = PROSTHETIC_NORMAL,
 						)
-	/// Physical/Mental attributes of this character. (1-10)
+	/// Physical/Mental attributes of this character. (1-9)
 	var/list/abilities = list(
 		ABILITY_STR = ABILITY_MIDPOINT,
 		ABILITY_FIN = ABILITY_MIDPOINT,
@@ -351,7 +351,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<a href='byond://?_src_=prefs;preference=trait;task=menu'>Configure Quirks</a><br></center>"
 				dat += "<center><b>Current Quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
 
-			dat += "<a href='byond://?_src_=prefs;preference=skills'>Skills Setup</a>"
+			dat += "<center><h2>Skills / Abilities</h2><a href='byond://?_src_=prefs;preference=skills'>Open Skills</a></center>"
 
 			dat += "<h2>Identity</h2>"
 			dat += "<table width='100%'><tr><td width='24%' valign='top'>"
