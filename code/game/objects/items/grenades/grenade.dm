@@ -119,6 +119,9 @@
 	ai_note_live_explosive(src, ai_grenade_danger_radius(src), isnull(delayoverride)? det_time : delayoverride) // notify nearby mobs/AI
 	addtimer(CALLBACK(src, PROC_REF(prime)), isnull(delayoverride)? det_time : delayoverride)
 
+/obj/item/grenade/proc/get_blast_turf()
+	return get_turf(src)
+
 /obj/item/grenade/proc/prime()
 	if(shrapnel_type && shrapnel_radius && !shrapnel_initialized) // add a second check for adding the component in case whatever triggered the grenade went straight to prime (badminnery for example)
 		shrapnel_initialized = TRUE

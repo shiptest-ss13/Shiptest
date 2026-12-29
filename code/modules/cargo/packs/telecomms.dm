@@ -121,7 +121,6 @@
 		/obj/item/stock_parts/subspace/transmitter,
 		/obj/item/stock_parts/subspace/transmitter
 	)
-	faction_locked = TRUE
 
 /datum/supply_pack/tcomms/hub
 	name = "Telecommunications Hub Crate"
@@ -136,7 +135,6 @@
 		/obj/item/stock_parts/subspace/transmitter,
 		/obj/item/stock_parts/subspace/transmitter
 	)
-	faction_locked = TRUE
 
 /datum/supply_pack/tcomms/server_monitor
 	name = "Telecommunications Monitor Crate"

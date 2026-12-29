@@ -43,6 +43,10 @@
 #define AI_NOISE_LEASH_DISTANCE 15
 ///Below this much light, as from /turf/proc/get_lumcount(), AI only makes someone out up close, see ai_can_see()
 #define AI_DARKNESS_THRESHOLD SHADOW_SPECIES_LIGHT_THRESHOLD
+/// How far AI sees into or through tactical smoke
+#define AI_SMOKE_SPOTTING_RANGE 2
+/// How far AI sees while stood in tactical smoke
+#define AI_INSIDE_SMOKE_VISION_RANGE 4
 ///With at least this see_in_dark, AI sees in the dark as well as the light
 #define AI_NIGHT_VISION 8
 ///How far AI sees, unless its sensor or BB_BASIC_MOB_VISION_RANGE says otherwise

@@ -579,13 +579,15 @@
 				our_turf = closer
 		else
 			var/target_dir = get_dir(our_turf, target)
-			for(var/d in list(0, -45, 45))
-				var/turf/closer = get_step(our_turf, turn(target_dir, d))
+			for(var/turn_angle in list(0, -45, 45))
+				var/turf/closer = get_step(our_turf, turn(target_dir, turn_angle))
 				if(istype(closer) && !closer.is_blocked_turf() && our_turf.Adjacent(closer))
 					our_turf = closer
 					break
 
 	if(!can_see(our_turf, target, scan_range))
+		return FALSE
+	if(!manual_control && smoke_blocks_ai_sight(our_turf, target, get_dist(our_turf, target)))
 		return FALSE
 
 	var/what_we_are_gonna_hit = get_firing_line_object(our_turf, target, lethal ? lethal_projectile : stun_projectile)
