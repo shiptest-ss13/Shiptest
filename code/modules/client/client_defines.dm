@@ -204,3 +204,6 @@
 
 	/// If this client has been fully initialized or not
 	var/fully_created = FALSE
+
+	/// The client's display scale, 1 is 100% and 1.5 is 150%
+	var/window_scaling = 1

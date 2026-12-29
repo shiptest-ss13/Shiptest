@@ -19,5 +19,6 @@
 
 /obj/item/attachment/silencer/cobra
 	autowiki_hidden = TRUE //integral to cobra
+	examine_list_hidden = TRUE // ditto
 	size_mod = 0
 	attach_features_flags = ATTACH_NO_SPRITE

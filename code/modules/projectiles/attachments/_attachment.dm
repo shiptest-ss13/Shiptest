@@ -56,6 +56,11 @@
 	///Sound to play when attached
 	var/attach_sound = 'sound/weapons/gun/pistol/mag_insert_alt.ogg'
 
+	///Whether this attachment should show up among the examine list of possible attachments. Bad types are hidden regardless of this var.
+	var/examine_list_hidden = FALSE
+
+	bad_type = /obj/item/attachment
+
 /obj/item/attachment/Initialize()
 	. = ..()
 	attachment_comp = AddComponent( \
