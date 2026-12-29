@@ -1378,7 +1378,7 @@ NO_MAG_GUN_HELPER(automatic/assault/invictus)
 	base_icon_state = "invictus_mag"
 	icon_state = "invictus_mag-1"
 	ammo_type = /obj/item/ammo_casing/a308
-	caliber = ".308"
+	caliber = CALIBER_308
 	max_ammo = 20
 	w_class = WEIGHT_CLASS_SMALL
 

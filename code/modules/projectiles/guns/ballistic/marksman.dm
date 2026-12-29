@@ -54,7 +54,7 @@ NO_MAG_GUN_HELPER(automatic/marksman/nail)
 	icon_state = "nailmag-1"
 	base_icon_state = "nailmag"
 	ammo_type = /obj/item/ammo_casing/nail
-	caliber = "nail"
+	caliber = CALIBER_NAIL
 	max_ammo = 15
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

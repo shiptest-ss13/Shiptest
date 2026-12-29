@@ -4,7 +4,7 @@
 	icon_state = "candor_mag-8"
 	base_icon_state = "candor_mag"
 	ammo_type = /obj/item/ammo_casing/a44roum
-	caliber = ".44 Roumain"
+	caliber = CALIBER_44
 	max_ammo = 8
 
 /obj/item/ammo_box/magazine/m44/empty
@@ -31,7 +31,7 @@
 	icon_state = "pistolec_mag-12" //ok i did it
 	base_icon_state = "pistolec_mag"
 	ammo_type = /obj/item/ammo_casing/caseless/c6mm
-	caliber = "6mm caseless"
+	caliber = CALIBER_6MM
 	max_ammo = 12
 
 /obj/item/ammo_box/magazine/pistol556mm/update_icon_state()
@@ -56,7 +56,7 @@
 	icon_state = "himehabu_mag-10"
 	base_icon_state = "himehabu_mag"
 	ammo_type = /obj/item/ammo_casing/c22lr
-	caliber = ".22lr"
+	caliber = CALIBER_22LR
 	max_ammo = 10
 	w_class = WEIGHT_CLASS_TINY
 
@@ -66,7 +66,7 @@
 	icon_state = "zip_mag-1"
 	base_icon_state = "zip_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm/surplus
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 8
 	custom_materials = list(/datum/material/iron = 20000)
 

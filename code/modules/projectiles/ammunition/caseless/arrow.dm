@@ -2,7 +2,7 @@
 	name = "arrow"
 	desc = "A finely crafted wooden arrow."
 	projectile_type = /obj/projectile/bullet/reusable/arrow
-	caliber = "arrow"
+	caliber = CALIBER_ARROW
 	icon_state = "arrow"
 	force = 12 // it's sharp!
 	sharpness = SHARP_POINTY
@@ -33,7 +33,7 @@
 	icon_state = "dma-rod"
 	force = 12 // pointy!
 	sharpness = SHARP_POINTY
-	caliber = "dmarod"
+	caliber = CALIBER_DMA_ROD
 	projectile_type = /obj/projectile/bullet/dma_rod
 	auto_rotate = FALSE
 	can_cookoff = FALSE

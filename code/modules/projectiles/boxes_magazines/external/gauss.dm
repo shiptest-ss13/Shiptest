@@ -1,21 +1,9 @@
-/obj/item/ammo_box/magazine/gauss
-	name = "gauss magazine (ferromagnetic pellets)"
-	desc = "A 24-round magazine for the prototype gauss rifle. Ferromagnetic pellets do okay damage with significant armor penetration."
-	icon_state = "mediummagmag"
-	ammo_type = /obj/item/ammo_casing/caseless/gauss
-	caliber = "pellet"
-	max_ammo = 24
-	multiple_sprites = AMMO_BOX_FULL_EMPTY
-
-/obj/item/ammo_box/magazine/gauss/empty
-	start_empty = TRUE
-
 /obj/item/ammo_box/magazine/modelh
 	name = "Model 'Hasenmatt' magazine (ferromagnetic slugs)"
 	desc = "A 10-round magazine for the Model H pistol. Ferromagnetic slugs are slow and powerful bullets that struggle somewhat against armor."
 	icon_state = "smallmagmag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/slug
-	caliber = "slug"
+	caliber = CALIBER_GAUSS_SLUG
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -27,7 +15,7 @@
 	desc = "A 32-round magazined for the Model 'Lucerne' gauss carbine. Ferromagnetic lances do good damage with significant armor penetration."
 	icon_state = "gar-mag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/lance
-	caliber = "lance"
+	caliber = CALIBER_GAUSS_LANCE
 	max_ammo = 32
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -43,7 +31,7 @@
 	desc = "A stamped 50-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :)\" is engraved into the flip-side. 2x15mm Tav'Sha does low damage and relies on volume of fire."
 	icon_state = "convergence_mag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/tavsha
-	caliber = "no"
+	caliber = CALIBER_NULL
 	max_ammo = 50
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	sealed = TRUE
@@ -56,7 +44,7 @@
 	desc = "A stamped 50-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :)\" is engraved into the flip-side. 2x15mm Tav'Sha does low damage and relies on volume of fire."
 	icon_state = "convergence_shock_mag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/tavsha/shock
-	caliber = "no"
+	caliber = CALIBER_NULL
 	max_ammo = 50
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	sealed = TRUE
@@ -74,7 +62,7 @@
 	name = "gauss box (2x15mm Tav'Sha)"
 	desc = "A stamped 30-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :3\" is engraved into the flip-side. 2x15mm Tav'Sha does low damage and relies on volume of fire."
 	icon_state = "rectifier_mag"
-	caliber = "loading"
+	caliber = CALIBER_NULL
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	w_class = WEIGHT_CLASS_SMALL
@@ -83,7 +71,7 @@
 	name = "gauss box (2x15mm Tav'Sha)"
 	desc = "A stamped 30-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :3\" is engraved into the flip-side. 2x15mm Tav'Sha does low damage and relies on volume of fire."
 	icon_state = "rectifier_shock_mag"
-	caliber = "loading"
+	caliber = CALIBER_NULL
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/tavsha/shock
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
@@ -100,7 +88,7 @@
 	desc = "A stamped 40-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :)\" is engraved into the flip-side. 3x20mm Deu'Sha does low damage and relies on volume of fire."
 	icon_state = "vector_mag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/deusha
-	caliber = "these"
+	caliber = CALIBER_NULL
 	max_ammo = 40
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -109,7 +97,7 @@
 	desc = "A stamped 40-round magazine combined with a limited-use cell. \"PLEASE RECYCLE ME :)\" is engraved into the flip-side. 3x20mm Deu'Sha does low damage and relies on volume of fire."
 	icon_state = "vector_shock_mag"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss/deusha/shock
-	caliber = "these"
+	caliber = CALIBER_NULL
 	max_ammo = 40
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

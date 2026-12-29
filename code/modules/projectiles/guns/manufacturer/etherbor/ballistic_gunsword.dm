@@ -65,7 +65,7 @@
 	icon_state = "g12_mag-1"
 	base_icon_state = "g12_mag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 4
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

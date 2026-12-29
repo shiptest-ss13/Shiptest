@@ -5,7 +5,7 @@
 	base_icon_state = "50bmgsniper_mag"
 	ammo_type = /obj/item/ammo_casing/p50
 	max_ammo = 6
-	caliber = ".50 BMG"
+	caliber = CALIBER_50
 	w_class = WEIGHT_CLASS_NORMAL
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

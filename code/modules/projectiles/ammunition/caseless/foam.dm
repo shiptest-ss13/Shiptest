@@ -2,7 +2,7 @@
 	name = "foam dart"
 	desc = "It's nerf or nothing! Ages 8 and up."
 	projectile_type = /obj/projectile/bullet/reusable/foam_dart
-	caliber = "foam_force"
+	caliber = CALIBER_FOAM_DART
 	icon = 'icons/obj/guns/toy.dmi'
 	icon_state = "foamdart"
 	base_icon_state = "foamdart"

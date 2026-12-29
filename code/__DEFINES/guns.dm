@@ -245,3 +245,69 @@
 
 #define GUN_LEFTHAND_ICON 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 #define GUN_RIGHTHAND_ICON 'icons/mob/inhands/weapons/guns_righthand.dmi'
+
+///////////////////
+// AMMO CALIBERS //
+///////////////////
+
+// PISTOL //
+#define CALIBER_10MM "10mm"
+#define CALIBER_9MM "9mm"
+#define CALIBER_22LR "22lr"
+#define CALIBER_6MM "6mm caseless"
+
+// REVOLVER //
+#define CALIBER_357 ".357"
+#define CALIBER_4570 ".45-70"
+#define CALIBER_38 ".38"
+#define CALIBER_44 ".44 Roumain"
+
+// RIFLE //
+#define CALIBER_850 "8x50mmR"
+#define CALIBER_858 "a858"
+#define CALIBER_556 "5.56x42mm"
+#define CALIBER_762 "7.62x40mm"
+#define CALIBER_308 ".308"
+#define CALIBER_299 ".299 caseless"
+#define CALIBER_473 "4.73x33mm caseless"
+
+// SHOTGUN //
+#define CALIBER_12GA "12ga"
+#define CALIBER_2BORE "twobore"
+#define CALIBER_4BORE "fourbore"
+
+// FLECHETTES //
+#define CALIBER_NEEDLE "needle"
+#define CALIBER_THORN "thorn"
+#define CALIBER_NAIL "nail"
+
+// PDWS //
+#define CALIBER_57 "5.7x39mm"
+#define CALIBER_46 "4.6x30mm"
+
+// SNIPER //
+#define CALIBER_50 ".50 BMG"
+#define CALIBER_300 "a300"
+#define CALIBER_65 "6.5mm CLIP"
+
+// LAUNCHERS //
+#define CALIBER_ARROW "arrow"
+#define CALIBER_FOAM_DART "foam_force"
+#define CALIBER_GRENADE "40mm"
+#define CALIBER_ROCKET "84mm"
+#define CALIBER_MAKO_ROCKET "70mm"
+#define CALIBER_FLARE "flare"
+#define CALIBER_DMA_ROD "dmarod"
+
+// GAUSS //
+#define CALIBER_GAUSS_PELLET "pellet"
+#define CALIBER_GAUSS_LANCE "lance"
+#define CALIBER_GAUSS_SLUG "slug"
+#define CALIBER_GAUSS_ROD "rod"
+#define CALIBER_GAUSS_FLECHETTE "flechette"
+#define CALIBER_GAUSS_TAVSHA "dart"
+#define CALIBER_GAUSS_DESHUA "dart"
+
+// MISC //
+#define CALIBER_NULL "no loading these"
+#define CALIBER_GLOCKROACH "0.9mm"

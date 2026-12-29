@@ -3,7 +3,7 @@
 /obj/item/ammo_casing/a357
 	name = ".357 bullet casing"
 	desc = "A .357 bullet casing."
-	caliber = ".357"
+	caliber = CALIBER_357
 	icon_state = "magnum-brass"
 	projectile_type = /obj/projectile/bullet/a357
 	stack_size = 12
@@ -11,7 +11,6 @@
 /obj/item/ammo_casing/a357/match
 	name = ".357 match bullet casing"
 	desc = "A .357 match bullet casing."
-	caliber = ".357"
 	projectile_type = /obj/projectile/bullet/a357/match
 
 /obj/item/ammo_casing/a357/hp
@@ -26,7 +25,7 @@
 /obj/item/ammo_casing/a4570
 	name = ".45-70 bullet casing"
 	desc = "A .45-70 bullet casing."
-	caliber = ".45-70"
+	caliber = CALIBER_4570
 	icon_state = "magnum-brass"
 	projectile_type = /obj/projectile/bullet/a4570
 	stack_size = 6
@@ -53,7 +52,7 @@
 /obj/item/ammo_casing/c38
 	name = ".38 Special bullet casing"
 	desc = "A .38 Special bullet casing."
-	caliber = ".38"
+	caliber = CALIBER_38
 	projectile_type = /obj/projectile/bullet/c38
 
 /obj/item/ammo_casing/c38/surplus
@@ -121,7 +120,7 @@
 /obj/item/ammo_casing/a44roum
 	name = ".44 roumain bullet casing"
 	desc = "A .44 roumain bullet casing."
-	caliber = ".44 Roumain"
+	caliber = CALIBER_44
 	icon_state = "pistol-steel"
 	projectile_type = /obj/projectile/bullet/a44roum
 	stack_size = 12

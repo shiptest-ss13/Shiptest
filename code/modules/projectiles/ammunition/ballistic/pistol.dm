@@ -4,7 +4,7 @@
 	name = "10mm bullet casing"
 	desc = "A 10mm bullet casing."
 	icon_state = "pistol-steel"
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	projectile_type = /obj/projectile/bullet/c10mm
 
 /obj/item/ammo_casing/c10mm/surplus
@@ -38,7 +38,7 @@
 	name = "9mm bullet casing"
 	desc = "A 9mm bullet casing."
 	icon_state = "pistol-brass"
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	projectile_type = /obj/projectile/bullet/c9mm
 	stack_size = 15
 
@@ -73,7 +73,7 @@
 	name = ".22 LR bullet casing"
 	desc = "A .22 LR bullet casing."
 	projectile_type = /obj/projectile/bullet/c22lr
-	caliber = "22lr"
+	caliber = CALIBER_22LR
 	stack_size = 25
 
 /obj/item/ammo_casing/c22lr/surplus
