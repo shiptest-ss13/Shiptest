@@ -31,7 +31,7 @@
 	var/error_message = "Unknown."
 	///Changes depending on outcome.
 	var/end_sound = 'sound/machines/defib_success.ogg'
-	///Amount healed per second
+	///Amount healed per second. Adjusts the damage value, so it should be negative.
 	var/heal_amount = -4
 	///Amount of delay for organ replacements / wound heals post-procedure.
 	var/post_delay = 3 SECONDS
