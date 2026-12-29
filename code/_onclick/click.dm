@@ -335,7 +335,12 @@
 		return
 
 	if(current_pref != MIDDLE_MOUSE_SWAP_HANDS && src.Adjacent(target) && !is_incapacitated(src)) // either toggle storage or try both
-		var/obj/structure/closet/storage = locate(/obj/structure/closet) in get_turf(target)
+		var/obj/structure/closet/storage
+
+		if(istype(target, /obj/structure/closet))
+			storage = target
+		else
+			storage = locate(/obj/structure/closet) in get_turf(target)
 
 		if(storage)
 			storage.attack_hand(src)
