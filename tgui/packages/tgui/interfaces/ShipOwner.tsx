@@ -78,7 +78,7 @@ const ShipOwnerContent = (_, context: any) => {
       buttons={
         <Tabs>
           <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-            Ship, Applications
+            Ship Applications
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
             Ship Owner Options
