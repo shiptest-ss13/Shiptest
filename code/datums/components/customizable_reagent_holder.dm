@@ -201,7 +201,7 @@
 		if(0 to 2)
 			return "small"
 		if(3 to 5)
-			return "standard"
+			return "medium"
 		if(6 to 8)
 			return "big"
 		if(8 to 11)
