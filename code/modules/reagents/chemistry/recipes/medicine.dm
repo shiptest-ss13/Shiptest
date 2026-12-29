@@ -209,6 +209,11 @@
 	required_temp = 730
 	mix_message = "The mixture rapidly incorporates, leaving a layer of liquid hydrogen atop!"
 
+/datum/chemical_reaction/surgical_anesthetic
+	results = list(/datum/reagent/medicine/surgical_anesthetic = 5)
+	required_reagents = list(/datum/reagent/medicine/dimorlin = 2, /datum/reagent/medicine/salglu_solution = 2, /datum/reagent/stable_plasma = 1)
+	required_temp = 510
+
 /// status chems
 
 /datum/chemical_reaction/antibiotic

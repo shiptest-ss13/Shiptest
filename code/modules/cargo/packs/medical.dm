@@ -173,13 +173,21 @@
 	contains = list(/obj/item/circuitboard/computer/operating)
 	crate_name = "surgical supplies crate"
 
-/datum/supply_pack/medical/anesthetic
-	name = "Anesthetics Crate"
+/datum/supply_pack/medical/nitrus
+	name = "Nitrous Oxide Anesthetic Tank"
 	desc = "Contains a standard anesthetics tank, for standard surgical procedures."
 	cost = 500
 	contains = list(/obj/item/clothing/mask/breath/medical,
 					/obj/item/tank/internals/anesthetic)
 	crate_name = "anesthetics crate"
+
+/datum/supply_pack/medical/iv_anesthetic
+	name = "Anesthetic Bag"
+	desc = "Contains a bag of chemical anesthetic for surgical procedures. Requires constant application via an IV drip, sold separately."
+	cost = 500
+	contains = list(/obj/item/reagent_containers/chem_pack/anesthetic)
+	crate_name = "anesthetics crate"
+
 
 /*
 		Bundles and supplies
