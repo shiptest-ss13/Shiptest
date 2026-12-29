@@ -969,6 +969,7 @@
 	//unbuckling yourself
 	if(buckled && last_special <= world.time)
 		resist_buckle()
+		return
 
 	//Breaking out of a container (Locker, sleeper, cryo...)
 	else if(loc != get_turf(src))
