@@ -353,20 +353,24 @@
 // ----------------------------
 //  Food smartfridge
 // ----------------------------
-/obj/machinery/smartfridge/food/inherit
+/obj/machinery/smartfridge/food
 	desc = "A refrigerated storage unit for food."
+
+/obj/machinery/smartfridge/food/accept_check(obj/item/O)
+	if(IS_EDIBLE(O) || istype(O, /obj/item/reagent_containers/food) || istype(O, /obj/item/reagent_containers/condiment) || istype(O, /obj/item/storage/fancy/egg_box))
+		return TRUE
+	return FALSE
 
 /obj/machinery/smartfridge/food/inherit/Initialize(mapload)
 	. = ..()
 	if(mapload)
-		for(var/obj/item/food_to_snag in loc)
-			if(accept_check(food_to_snag))
-				load(food_to_snag)
+		. = INITIALIZE_HINT_LATELOAD
 
-/obj/machinery/smartfridge/food/accept_check(obj/item/O)
-	if(IS_EDIBLE(O))
-		return TRUE
-	return FALSE
+/obj/machinery/smartfridge/food/inherit/LateInitialize()
+	. = ..()
+	for(var/obj/item/food_to_snag in loc)
+		if(accept_check(food_to_snag))
+			load(food_to_snag)
 
 // -------------------------
 // Organ Surgery Smartfridge

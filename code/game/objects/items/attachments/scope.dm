@@ -22,6 +22,7 @@
 
 /obj/item/attachment/scope/old
 	icon_state = "small_scope_old"
+	examine_list_hidden = TRUE // identical to scope, no need to list both separately
 
 /obj/item/attachment/long_scope
 	name = "long range scope"

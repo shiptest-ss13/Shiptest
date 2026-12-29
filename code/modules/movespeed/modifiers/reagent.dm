@@ -60,3 +60,6 @@
 
 /datum/movespeed_modifier/reagent/silfrine_od
 	multiplicative_slowdown = 0.4
+
+/datum/movespeed_modifier/reagent/surgical_anesthetic
+	multiplicative_slowdown = 0.6

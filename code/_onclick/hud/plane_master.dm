@@ -64,6 +64,32 @@
 	. = ..()
 	add_filter("vision_cone", 1, alpha_mask_filter(render_source = FIELD_OF_VISION_BLOCKER_RENDER_TARGET, flags = MASK_INVERSE))
 
+/atom/movable/screen/plane_master/tactical_smoke
+	name = "tactical smoke plane master"
+	plane = TACTICAL_SMOKE_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/inside_alpha = 150
+	var/inside = FALSE
+
+/atom/movable/screen/plane_master/tactical_smoke/backdrop(mob/mymob)
+	inside = mymob && can_see_through_tactical_smoke(mymob)
+	alpha = inside ? inside_alpha : show_alpha
+
+/atom/movable/screen/plane_master/tactical_smoke/proc/set_inside(new_inside)
+	if(inside == new_inside)
+		return
+	inside = new_inside
+	animate(src, alpha = inside ? inside_alpha : show_alpha, time = 3)
+
+// if we need to draw something above the smoke
+/atom/movable/screen/plane_master/above_tactical_smoke
+	name = "above tactical smoke plane master"
+	plane = ABOVE_TACTICAL_SMOKE_PLANE
+
+/atom/movable/screen/plane_master/above_tactical_smoke/Initialize()
+	. = ..()
+	add_filter("vision_cone", 1, alpha_mask_filter(render_source = FIELD_OF_VISION_BLOCKER_RENDER_TARGET, flags = MASK_INVERSE))
+
 ///Contains all lighting objects
 /atom/movable/screen/plane_master/lighting
 	name = "lighting plane master"

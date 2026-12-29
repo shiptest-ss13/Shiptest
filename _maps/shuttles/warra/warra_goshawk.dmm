@@ -573,7 +573,6 @@
 /area/ship/engineering/electrical)
 "dq" = (
 /obj/structure/chair/bench/red/directional/south{
-	pixel_x = 0;
 	pixel_y = 6
 	},
 /turf/open/floor/carpet/red_gold,
@@ -587,8 +586,7 @@
 	pixel_x = -10
 	},
 /obj/item/clothing/suit/space/fragile{
-	pixel_x = 5;
-	pixel_y = 0
+	pixel_x = 5
 	},
 /obj/item/clothing/head/helmet/space/fragile{
 	pixel_x = -5;
@@ -631,7 +629,6 @@
 /area/ship/hallway/central)
 "dA" = (
 /obj/structure/chair/sofa/red/corpo/right{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/machinery/airalarm/directional/north,
@@ -659,7 +656,6 @@
 	},
 /obj/structure/table/glass,
 /obj/item/ashtray{
-	pixel_x = 0;
 	pixel_y = 5
 	},
 /obj/machinery/light/small/directional/west,
@@ -765,8 +761,7 @@
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/machinery/coffeemaker{
-	pixel_y = 12;
-	pixel_x = 0
+	pixel_y = 12
 	},
 /obj/item/coffee_cartridge/fancy/blue{
 	pixel_x = -5;
@@ -894,7 +889,6 @@
 /area/ship/hallway/aft)
 "eL" = (
 /obj/structure/chair/sofa/red/corpo/right{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/effect/turf_decal/siding/wood/mahogany{
@@ -993,7 +987,6 @@
 	pixel_y = 2
 	},
 /obj/item/stack/sheet/glass/twenty{
-	pixel_x = 0;
 	pixel_y = 2
 	},
 /obj/item/stack/sheet/plastic/five{
@@ -1053,7 +1046,6 @@
 /area/ship/hallway/aft)
 "fB" = (
 /obj/structure/chair/sofa/red/corpo/left{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/machinery/light_switch{
@@ -1576,7 +1568,6 @@
 /obj/effect/turf_decal/trimline/opaque/vired/filled/line,
 /obj/effect/turf_decal/trimline/opaque/white/line,
 /obj/structure/chair/stool/bar{
-	pixel_x = 0;
 	pixel_y = 4
 	},
 /obj/structure/cable/white{
@@ -1702,7 +1693,6 @@
 /obj/structure/sign/number/one{
 	color = "Black";
 	pixel_y = -25;
-	pixel_x = 0;
 	dir = 1
 	},
 /obj/structure/cable/white{
@@ -1791,7 +1781,6 @@
 /area/ship/crew/smoking)
 "kf" = (
 /obj/structure/closet/secure_closet/freezer{
-	anchored = 1;
 	locked = 0;
 	name = "fridge"
 	},
@@ -1951,8 +1940,7 @@
 	},
 /obj/structure/filingcabinet/double{
 	dir = 1;
-	pixel_x = -5;
-	pixel_y = 0
+	pixel_x = -5
 	},
 /obj/item/clipboard{
 	pixel_y = 8
@@ -2132,8 +2120,7 @@
 	id = "goshawk_cargo_window"
 	},
 /obj/machinery/light/directional/south{
-	pixel_x = 9;
-	pixel_y = -32
+	pixel_x = 9
 	},
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/medical)
@@ -2214,7 +2201,6 @@
 "lT" = (
 /obj/structure/chair/office{
 	dir = 1;
-	pixel_x = 0;
 	pixel_y = 10
 	},
 /obj/structure/cable/white{
@@ -2257,7 +2243,6 @@
 	},
 /obj/structure/railing{
 	dir = 8;
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/effect/turf_decal/siding/black{
@@ -2299,7 +2284,6 @@
 	pixel_y = 8
 	},
 /obj/item/gun/ballistic/automatic/pistol/podium/no_mag{
-	pixel_x = 0;
 	pixel_y = 2
 	},
 /obj/effect/turf_decal/corner/opaque/vired/full,
@@ -2343,8 +2327,7 @@
 	pixel_y = 6
 	},
 /obj/item/gun/energy/sharplite/surge/resistor{
-	pixel_x = -2;
-	pixel_y = 0
+	pixel_x = -2
 	},
 /obj/item/gun/energy/sharplite/amperage{
 	pixel_x = -5;
@@ -2431,17 +2414,14 @@
 	dir = 4
 	},
 /obj/machinery/coffeemaker{
-	pixel_x = 0;
 	pixel_y = 10
 	},
 /obj/item/coffee_cartridge/fancy,
 /obj/item/coffee_cartridge/fancy/roast{
-	pixel_x = 3;
-	pixel_y = 0
+	pixel_x = 3
 	},
 /obj/item/coffee_cartridge/fancy/blue{
-	pixel_x = 6;
-	pixel_y = 0
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/lightgrey,
 /area/ship/crew/canteen)
@@ -2470,7 +2450,6 @@
 	pixel_y = 14
 	},
 /obj/item/bodycamera{
-	pixel_x = 0;
 	pixel_y = 11
 	},
 /obj/item/bodycamera{
@@ -2478,7 +2457,6 @@
 	pixel_y = 8
 	},
 /obj/item/bodycamera{
-	pixel_x = 0;
 	pixel_y = 5
 	},
 /obj/item/bodycamera{
@@ -2498,9 +2476,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
 "nu" = (
-/obj/machinery/power/shuttle/engine/electric{
-	dir = 4
-	},
+/obj/machinery/power/shuttle/engine/electric,
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
@@ -2615,8 +2591,7 @@
 	id = "goshawk_port_cargo"
 	},
 /obj/machinery/airalarm/directional/north{
-	pixel_x = 6;
-	pixel_y = 28
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo)
@@ -2803,7 +2778,6 @@
 	dir = 4
 	},
 /obj/structure/closet/secure_closet/armorycage{
-	anchored = 1;
 	req_access = list(1);
 	name = "weapon locker"
 	},
@@ -2933,7 +2907,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/security{
-	dir = 2;
 	name = "Equipment Room"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -3041,7 +3014,6 @@
 /area/ship/hallway/central)
 "qJ" = (
 /obj/structure/chair/sofa/grey/left/directional/south{
-	pixel_x = 0;
 	pixel_y = 4
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -3509,10 +3481,7 @@
 /obj/effect/turf_decal/trimline/transparent/white/filled/line{
 	dir = 10
 	},
-/obj/structure/table{
-	pixel_x = 0;
-	pixel_y = 0
-	},
+/obj/structure/table,
 /obj/machinery/newscaster/directional/west,
 /obj/item/reagent_containers/hypospray/medipen/stimpack/crisis{
 	pixel_x = -2;
@@ -3581,7 +3550,6 @@
 	},
 /obj/machinery/turretid/ship{
 	pixel_x = 28;
-	pixel_y = 0;
 	id = "goshawk_grid"
 	},
 /turf/open/floor/plasteel/tech/grid,
@@ -3751,7 +3719,6 @@
 	dir = 1
 	},
 /obj/machinery/light/small/directional/west{
-	pixel_x = -28;
 	pixel_y = 11
 	},
 /turf/open/floor/plasteel/tech/techmaint,
@@ -3982,11 +3949,9 @@
 	name = "dry goods"
 	},
 /obj/item/food/bread/plain{
-	pixel_x = 0;
 	pixel_y = 13
 	},
 /obj/item/food/bread/plain{
-	pixel_x = 0;
 	pixel_y = 10
 	},
 /obj/item/reagent_containers/condiment/saltshaker{
@@ -4041,8 +4006,7 @@
 	pixel_y = 22
 	},
 /obj/machinery/light/directional/north{
-	pixel_x = 5;
-	pixel_y = 32
+	pixel_x = 5
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
@@ -4416,8 +4380,7 @@
 	pixel_y = -2
 	},
 /obj/item/storage/fancy/cigarettes/cigars{
-	pixel_x = -4;
-	pixel_y = 0
+	pixel_x = -4
 	},
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo)
@@ -4585,7 +4548,6 @@
 /area/ship/crew/dorm/commad)
 "zU" = (
 /obj/structure/chair/sofa/grey/right/directional/south{
-	pixel_x = 0;
 	pixel_y = 4
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -4781,8 +4743,7 @@
 	pixel_y = -19
 	},
 /obj/machinery/light/directional/south{
-	pixel_x = 9;
-	pixel_y = -32
+	pixel_x = 9
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
@@ -5064,7 +5025,6 @@
 	dir = 4
 	},
 /obj/structure/closet{
-	anchored = 1;
 	name = "janitorial closet"
 	},
 /obj/item/storage/belt/janitor,
@@ -5128,7 +5088,6 @@
 	width = 60;
 	height = 60;
 	dwidth = 30;
-	dir = 1;
 	dheight = 1;
 	disable_on_owner_ship_dock = 1;
 	name = "Goshawk Primary Dock"
@@ -5517,7 +5476,6 @@
 /obj/structure/table,
 /obj/item/plate/large,
 /obj/item/food/pizza/pineapple{
-	pixel_x = 0;
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/dark,
@@ -5616,11 +5574,9 @@
 	pixel_y = -3
 	},
 /obj/item/stock_parts/cell/gun/sharplite{
-	pixel_x = 0;
 	pixel_y = -3
 	},
 /obj/item/stock_parts/cell/gun/sharplite{
-	pixel_x = 0;
 	pixel_y = -3
 	},
 /obj/item/stock_parts/cell/gun/sharplite{
@@ -5648,15 +5604,12 @@
 	pixel_y = 5
 	},
 /obj/item/ammo_box/magazine/wt550m9{
-	pixel_x = 0;
 	pixel_y = 2
 	},
 /obj/item/ammo_box/magazine/wt550m9{
-	pixel_x = 0;
 	pixel_y = 2
 	},
 /obj/item/ammo_box/magazine/wt550m9{
-	pixel_x = 0;
 	pixel_y = 2
 	},
 /obj/effect/turf_decal/corner/opaque/vired/full,
@@ -5669,7 +5622,6 @@
 	},
 /obj/item/radio/intercom/wideband/table{
 	dir = 4;
-	pixel_x = 0;
 	pixel_y = 18;
 	layer = 2.89
 	},
@@ -5681,7 +5633,6 @@
 "Gr" = (
 /obj/structure/closet/secure_closet/hos{
 	populate = 0;
-	anchored = 1;
 	name = "security director's locker"
 	},
 /obj/item/storage/backpack/duffelbag/sec,
@@ -5830,8 +5781,7 @@
 "HC" = (
 /obj/structure/dresser{
 	dir = 8;
-	pixel_x = -4;
-	pixel_y = 0
+	pixel_x = -4
 	},
 /obj/machinery/light/dim/directional/west,
 /obj/effect/decal/cleanable/dirt,
@@ -5919,7 +5869,6 @@
 	},
 /obj/structure/railing{
 	dir = 8;
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/effect/turf_decal/siding/black{
@@ -6032,19 +5981,15 @@
 	name = "glasses"
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass{
-	pixel_x = 0;
 	pixel_y = 1
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass{
-	pixel_x = 0;
 	pixel_y = 1
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass{
-	pixel_x = 0;
 	pixel_y = 1
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass{
-	pixel_x = 0;
 	pixel_y = 1
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
@@ -6074,9 +6019,7 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/canteen)
 "IU" = (
-/obj/machinery/power/shuttle/engine/electric{
-	dir = 4
-	},
+/obj/machinery/power/shuttle/engine/electric,
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
@@ -6117,7 +6060,6 @@
 	},
 /obj/machinery/button/door{
 	dir = 1;
-	pixel_x = 0;
 	pixel_y = -22;
 	name = "thruster shield control";
 	id = "goshawk_starboard_ion"
@@ -6519,8 +6461,7 @@
 	id = "goshawk_tube_window"
 	},
 /obj/machinery/door/window/brigdoor/westright{
-	req_access = list(3);
-	dir = 8
+	req_access = list(3)
 	},
 /turf/open/floor/plating,
 /area/ship/security)
@@ -6715,7 +6656,6 @@
 	},
 /obj/structure/chair/stool/bar{
 	dir = 4;
-	pixel_x = 0;
 	pixel_y = 9
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -6740,7 +6680,6 @@
 	},
 /obj/item/radio/intercom/table{
 	pixel_y = 18;
-	pixel_x = 0;
 	dir = 4;
 	layer = 2.89
 	},
@@ -6820,7 +6759,6 @@
 /area/ship/hallway/central)
 "NW" = (
 /obj/structure/chair/sofa/red/corpo/left{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/machinery/light_switch{
@@ -6837,8 +6775,7 @@
 "Om" = (
 /obj/structure/dresser,
 /obj/item/radio/intercom/directional/north{
-	pixel_x = -4;
-	pixel_y = 31
+	pixel_x = -4
 	},
 /obj/machinery/button/door{
 	pixel_x = 10;
@@ -6998,19 +6935,15 @@
 	pixel_y = -2
 	},
 /obj/item/attachment/rail_light{
-	pixel_x = 0;
 	pixel_y = -8
 	},
 /obj/item/attachment/rail_light{
-	pixel_x = 0;
 	pixel_y = -8
 	},
 /obj/item/attachment/rail_light{
-	pixel_x = 0;
 	pixel_y = -8
 	},
 /obj/item/attachment/rail_light{
-	pixel_x = 0;
 	pixel_y = -8
 	},
 /obj/item/binoculars{
@@ -7121,8 +7054,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor/westleft{
-	req_access = list(3);
-	dir = 8
+	req_access = list(3)
 	},
 /turf/open/floor/plating,
 /area/ship/security)
@@ -7341,16 +7273,19 @@
 	pixel_y = -5
 	},
 /obj/item/storage/pouch/grenade{
-	pixel_x = 4;
-	pixel_y = 0
-	},
-/obj/item/attachment/gun/flare{
-	pixel_x = -5;
-	pixel_y = -2
+	pixel_x = 4
 	},
 /obj/item/storage/toolbox/mechanical{
 	pixel_x = 5;
 	pixel_y = 10
+	},
+/obj/item/attachment/gun/ballistic/flare{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/obj/item/storage/box/flares/gun/signal{
+	pixel_x = -8;
+	pixel_y = 6
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/security/armory)
@@ -7534,8 +7469,7 @@
 "Rz" = (
 /obj/structure/dresser{
 	dir = 4;
-	pixel_x = 4;
-	pixel_y = 0
+	pixel_x = 4
 	},
 /turf/open/floor/carpet/red_gold,
 /area/ship/crew/dorm/commad)
@@ -7624,7 +7558,6 @@
 /area/ship/security/armory)
 "St" = (
 /obj/structure/chair/sofa/red/corpo/left{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/effect/turf_decal/siding/wood/mahogany{
@@ -7651,7 +7584,6 @@
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark/open,
 /obj/machinery/button/door{
-	pixel_x = 0;
 	pixel_y = 23;
 	name = "thruster shield control";
 	id = "goshawk_port_plasma"
@@ -7763,20 +7695,16 @@
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/item/reagent_containers/food/drinks/mug{
-	pixel_x = 7;
-	pixel_y = 0
+	pixel_x = 7
 	},
 /obj/item/reagent_containers/food/drinks/mug{
-	pixel_x = 7;
-	pixel_y = 0
+	pixel_x = 7
 	},
 /obj/item/reagent_containers/food/drinks/mug{
-	pixel_x = 7;
-	pixel_y = 0
+	pixel_x = 7
 	},
 /obj/item/reagent_containers/food/drinks/mug{
-	pixel_x = 7;
-	pixel_y = 0
+	pixel_x = 7
 	},
 /obj/item/reagent_containers/food/drinks/teacup,
 /obj/item/reagent_containers/food/drinks/teacup,
@@ -8186,7 +8114,6 @@
 	pixel_y = 3
 	},
 /obj/item/reagent_containers/glass/rag{
-	pixel_y = 0;
 	pixel_x = 7
 	},
 /obj/machinery/light/small/directional/north,
@@ -8207,7 +8134,6 @@
 /area/ship/cargo)
 "VW" = (
 /obj/structure/closet/secure_closet/engineering_personal{
-	anchored = 1;
 	populate = 0
 	},
 /obj/item/storage/backpack/duffelbag/engineering,
@@ -8264,8 +8190,7 @@
 	pixel_y = 7
 	},
 /obj/item/reagent_containers/glass/rag{
-	pixel_x = -5;
-	pixel_y = 0
+	pixel_x = -5
 	},
 /obj/machinery/airalarm/directional/north,
 /turf/open/floor/plasteel/dark,
@@ -8275,7 +8200,6 @@
 	dir = 5
 	},
 /obj/structure/filingcabinet/double{
-	pixel_y = 0;
 	density = 0;
 	pixel_x = -5
 	},
@@ -8387,7 +8311,6 @@
 /area/ship/security)
 "Xt" = (
 /obj/structure/chair/sofa/red/corpo/right{
-	pixel_x = 0;
 	pixel_y = 7
 	},
 /obj/machinery/airalarm/directional/north,
@@ -8655,7 +8578,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/item/radio/intercom/directional/west{
-	pixel_x = -31;
 	pixel_y = -2
 	},
 /obj/machinery/light_switch{
