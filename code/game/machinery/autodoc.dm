@@ -301,19 +301,17 @@
 		error_message = "Patient is not compatible."
 		return FALSE
 
-	//Check whether we're capable of directly restoring health.
-	if(!heal_tick())
-		if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()) //If we're dead, revive flag is enabled, and can defib.
-			return TRUE
-		else if((proc_disk.heal_flags & DO_REPLACE) && get_replacements()) //If replace flag is enabled and we have valid organ/limb replacements
-			return TRUE
-		else if((proc_disk.heal_flags & DO_WOUNDS) && patient.all_wounds) //If wound flag is enabled and we have wounds
-			return TRUE
-		else
-			error_message = "Patient cannot be tended by current procedure."
-			return FALSE
-
-	return TRUE
+	if(heal_tick()) //Check whether we're capable of directly healing damage to limbs or organs. Handles DO_BRUTE, DO_BURN, DO_TOX, DO_OXY, DO_CLONE, and DO_ORGANS.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()) //If we're dead, revive flag is enabled, and can defib.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_REPLACE) && get_replacements()) //If replace flag is enabled and we have valid organ/limb replacements.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_WOUNDS) && patient.all_wounds) //If wound flag is enabled and we have wounds.
+		return TRUE
+	else // Nothing to do, boss.
+		error_message = "Patient cannot be tended by current procedure."
+		return FALSE
 
 //If our patient mysteriously departs, stop operating.
 /obj/machinery/autodoc/Exited(atom/movable/AM, atom/newloc)
