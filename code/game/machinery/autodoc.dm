@@ -303,11 +303,15 @@
 
 	//Check whether we're capable of directly restoring health.
 	if(!heal_tick())
-		//If we're dead, revive flag is enabled, and can defib. 								//If replace flag is enabled and we have valid organ/limb replacements
-		if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()|| (proc_disk.heal_flags & DO_REPLACE) && get_replacements())
+		if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()) //If we're dead, revive flag is enabled, and can defib.
 			return TRUE
-		error_message = "Patient cannot be tended by current procedure."
-		return FALSE
+		else if((proc_disk.heal_flags & DO_REPLACE) && get_replacements()) //If replace flag is enabled and we have valid organ/limb replacements
+			return TRUE
+		else if((proc_disk.heal_flags & DO_WOUNDS) && patient.all_wounds) //If wound flag is enabled and we have wounds
+			return TRUE
+		else
+			error_message = "Patient cannot be tended by current procedure."
+			return FALSE
 
 	return TRUE
 
@@ -367,7 +371,7 @@
 		get_replacements()
 		end_procedure()
 
-//Used to check whether we're capable of healing, and also executing that healing. Organ and wound stuff is handled in post procedure.
+//Used to check whether we're capable of healing, and also executing that healing. Replacing organs and wound stuff is handled in post procedure.
 //Total_damage is used in procedure length calculations.
 /obj/machinery/autodoc/proc/heal_tick(seconds_per_tick)
 	var/mob/living/carbon/patient = occupant
