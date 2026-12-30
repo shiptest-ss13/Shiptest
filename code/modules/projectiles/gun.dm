@@ -526,9 +526,9 @@
 
 	//if we have a fire delay, set up a cooldown
 	if(fire_delay && (!burst_firing && !currently_firing_burst))
-		start_fire_cooldown(fire_delay)
+		start_fire_cooldown(fire_delay, user)
 	if(burst_firing && iteration >= burst_size)
-		start_fire_cooldown(fire_delay + burst_delay)
+		start_fire_cooldown(fire_delay + burst_delay, user)
 		currently_firing_burst = FALSE
 
 	// update our inhands...
@@ -538,7 +538,7 @@
 	SSblackbox.record_feedback("tally", "gun_fired", 1, type)
 	return TRUE
 
-/obj/item/gun/proc/start_fire_cooldown(duration)
+/obj/item/gun/proc/start_fire_cooldown(duration, mob/living/user)
 	fire_cooldown_end = world.time + duration
 
 /obj/item/gun/proc/on_fire_cooldown()
@@ -725,7 +725,7 @@
 	// lock the gun while the do_after runs
 	var/suicide_delay = 10 SECONDS
 	if(!bypass_timer)
-		start_fire_cooldown(suicide_delay * user.do_after_coefficent() + 1 SECONDS)
+		start_fire_cooldown(suicide_delay * user.do_after_coefficent() + 1 SECONDS, user)
 
 	if(!bypass_timer && (!do_after(user, suicide_delay, target) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
 		if(user)

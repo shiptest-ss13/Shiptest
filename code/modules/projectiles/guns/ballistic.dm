@@ -142,6 +142,13 @@
 		QDEL_NULL(magazine)
 	return ..()
 
+/obj/item/gun/ballistic/start_fire_cooldown(duration, mob/living/user)
+	if(!semi_auto)
+		// 0.67x to 1.33x cycle time based on finesse for manual action guns
+		fire_cooldown_end = world.time + (duration * (1 - user.get_ability_modifier(ABILITY_FIN) / 12))
+		return
+	return ..()
+
 /obj/item/gun/ballistic/update_icon_state()
 	if(current_skin)
 		icon_state = "[unique_reskin[current_skin]][sawn_off ? "_sawn" : ""]"
