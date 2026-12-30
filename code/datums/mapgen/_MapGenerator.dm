@@ -41,6 +41,7 @@
 	for(var/turf/gen_turf as anything in turfs)
 		// deferring AfterChange() means we don't get huge atmos flows in the middle of making changes
 		generate_turf(gen_turf, CHANGETURF_IGNORE_AIR|CHANGETURF_DEFER_CHANGE|CHANGETURF_DEFER_BATCH)
+		gen_turf.smoothing_flags &= ~SMOOTH_QUEUED // its neighbours aren't made yet, so it's smoothed once they are
 		CHECK_TICK
 
 	message = "MAPGEN: MAPGEN REF [REF(src)] ([type]) HAS FINISHED TURF GEN IN [(REALTIMEOFDAY - start_time)/10]s"

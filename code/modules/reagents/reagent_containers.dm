@@ -68,22 +68,6 @@
 
 	update_appearance()
 
-/obj/item/reagent_containers/equipped(mob/user, slot, initial)
-	. = ..()
-	if(can_have_cap)
-		cap_overlay.plane = plane
-		cap_overlay.layer = layer // ohoho its not working!! guess i'll just set the layer to 50 on init!! lol
-
-		update_appearance()
-
-/obj/item/reagent_containers/dropped(mob/user, silent)
-	. = ..()
-	if(can_have_cap)
-		cap_overlay.plane = plane
-		cap_overlay.layer = layer
-
-		update_appearance()
-
 /obj/item/reagent_containers/examine(mob/user)
 	. = ..()
 	if(istype(src, /obj/item/reagent_containers/glass))

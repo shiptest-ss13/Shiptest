@@ -38,14 +38,21 @@ SUBSYSTEM_DEF(sound_cache)
 
 /// Cache a list of sound lengths.
 /datum/controller/subsystem/sound_cache/proc/cache_sounds(list/paths)
+	if(!length(paths) || !(RUST_G))
+		return
 	var/list/reconstructed = list()
 	reconstructed.len = length(paths)
 
-	for(var/i in 1 to length(paths))
-		reconstructed[i] = "[paths[i]]"
+	for(var/path_index in 1 to length(paths))
+		reconstructed[path_index] = "[paths[path_index]]"
 
-	var/list/out = rustg_sound_length_list(paths)
-	var/list/successes = out[RUSTG_SOUNDLEN_SUCCESSES]
+	// rust_g returns plain text instead of json when it fails outright
+	var/raw_result = RUSTG_CALL(RUST_G, "sound_len_list")(json_encode(reconstructed))
+	if(!istext(raw_result) || copytext(raw_result, 1, 2) != "{")
+		log_world("Sound Cache: sound_len_list failed: [raw_result]")
+		return
+	var/list/result = json_decode(raw_result)
+	var/list/successes = result[RUSTG_SOUNDLEN_SUCCESSES]
 	for(var/sound_path in successes)
 		sound_lengths[sound_path] = text2num(successes[sound_path])
 

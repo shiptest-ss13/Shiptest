@@ -8,6 +8,8 @@
 	pixel_shift_x = 17
 	pixel_shift_y = 18
 
+	examine_list_hidden = TRUE // all of these are integrated into the gun, no need
+
 	var/toggled_slowdown = 0.10
 	var/toggled_wield_delay = -0.4 SECONDS
 	var/toggled_recoil_bonus = -2

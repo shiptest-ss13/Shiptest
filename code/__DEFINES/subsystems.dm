@@ -264,4 +264,6 @@
 #define SSMOBS_DT (SSmobs.wait/10)
 /// How often a dead carbon with no client or mind gets a Life()
 #define CORPSE_LIFE_INTERVAL (10 SECONDS)
+/// How often a mob whose AI is resting with no player near gets a Life()
+#define DORMANT_LIFE_INTERVAL (10 SECONDS)
 #define SSOBJ_DT (SSobj.wait/10)

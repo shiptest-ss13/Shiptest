@@ -115,6 +115,15 @@
 			continue
 		. += AM
 
+		if(istype(AM, /obj/machinery/griddle))
+			var/obj/machinery/griddle/grill = AM
+			. += grill.griddled_objects
+
+		else if(istype(AM, /obj/machinery/oven))
+			var/obj/machinery/oven/hoteatthefood = AM
+			if(hoteatthefood.open && hoteatthefood.used_tray)
+				. += hoteatthefood.used_tray.contents
+
 /datum/component/personal_crafting/proc/get_surroundings(atom/a)
 	. = list()
 	.["tool_behaviour"] = list()

@@ -300,7 +300,7 @@
 
 /datum/supply_pack/ammo/c6mmHITP_ammo_box
 	name = "6mm Caseless Ammo Box Crate"
-	desc = "Contains a 48-round 6mm caseless box for SolGov sidearms like the Pistole C."
+	desc = "Contains a 48-round 6mm caseless box for SolGov sidearms like the Model Eiger."
 	contains = list(/obj/item/storage/box/ammo/c6mm)
 	cost = 165 //5.7 ammo efficiency at 20 damage
 

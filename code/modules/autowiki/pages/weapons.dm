@@ -30,7 +30,6 @@
 		FIREMODE_FULLAUTO = "Full-auto",
 		FIREMODE_AIMED = "Aimed",
 		FIREMODE_OTHER = "Other",
-		FIREMODE_OTHER_TWO = "Other 2",
 	)
 
 	var/static/list/stock_names

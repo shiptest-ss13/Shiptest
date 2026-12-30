@@ -183,6 +183,9 @@ GLOBAL_LIST_EMPTY(basic_mobs_awaiting_level)
 		return armor.getRating(type)
 	return FALSE
 
+/mob/living/basic/life_can_slow_down()
+	return ai_controller?.ai_status == AI_STATUS_IDLE
+
 /mob/living/basic/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	. = ..()
 	///Automatic stamina re-gain

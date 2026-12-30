@@ -65,24 +65,31 @@ SUBSYSTEM_DEF(jukeboxes)
 	return FALSE
 
 /datum/controller/subsystem/jukeboxes/Initialize()
-	var/list/tracks = flist("[global.config.directory]/jukebox_music/sounds/")
+	var/sounds_dir = "[global.config.directory]/jukebox_music/sounds/"
+	var/list/tracks = list()
+	var/list/track_paths = list()
+	for(var/track_file in flist(sounds_dir))
+		if(copytext(track_file, -1) == "/") // skip subfolders
+			continue
+		tracks += track_file
+		track_paths += "[sounds_dir][track_file]"
 	//Cache all the sounds ahead of time so we minimize rust calls
-	SSsound_cache.cache_sounds(tracks)
+	SSsound_cache.cache_sounds(track_paths)
 
-	for(var/S in tracks)
-		var/datum/track/T = new()
-		T.song_path = file("[global.config.directory]/jukebox_music/sounds/[S]")
-		T.song_length = SSsound_cache.get_sound_length(T.song_path)
-		var/list/L = splittext(S,"+")
-		T.song_name = L[1]
+	for(var/track_file in tracks)
+		var/datum/track/new_track = new()
+		new_track.song_path = file("[sounds_dir][track_file]")
+		new_track.song_length = SSsound_cache.get_sound_length(new_track.song_path)
+		var/list/name_parts = splittext(track_file, "+")
+		new_track.song_name = name_parts[1]
 		var/bpm
-		if(L.len > 1)
-			bpm = text2num(L[2])
+		if(name_parts.len > 1)
+			bpm = text2num(name_parts[2])
 		if(isnum(bpm))
-			T.song_beat_deciseconds = 600 / bpm
-		songs |= T
-	for(var/i in CHANNEL_JUKEBOX_START to CHANNEL_JUKEBOX)
-		freejukeboxchannels |= i
+			new_track.song_beat_deciseconds = 600 / bpm
+		songs |= new_track
+	for(var/channel in CHANNEL_JUKEBOX_START to CHANNEL_JUKEBOX)
+		freejukeboxchannels |= channel
 	return ..()
 
 /datum/controller/subsystem/jukeboxes/fire()

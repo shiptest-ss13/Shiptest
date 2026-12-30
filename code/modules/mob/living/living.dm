@@ -373,7 +373,7 @@
 	..()
 	update_pull_movespeed()
 	update_pull_hud_icon()
-	if(a_intent == INTENT_HARM)
+	if(a_intent == INTENT_HARM || a_intent == INTENT_GRAB)
 		face_mouse = TRUE
 
 /mob/living/verb/stop_pulling1()
@@ -956,18 +956,19 @@
 /mob/living/proc/execute_resist()
 	if(!can_resist())
 		return
-	changeNext_move(CLICK_CD_RESIST)
 
 	SEND_SIGNAL(src, COMSIG_LIVING_RESIST, src)
 	//resisting grabs (as if it helps anyone...)
 	if(!HAS_TRAIT(src, TRAIT_RESTRAINED) && pulledby)
 		log_combat(src, pulledby, "resisted grab")
 		resist_grab()
+		changeNext_move(CLICK_CD_RESIST)
 		return
 
 	//unbuckling yourself
 	if(buckled && last_special <= world.time)
 		resist_buckle()
+		return
 
 	//Breaking out of a container (Locker, sleeper, cryo...)
 	else if(loc != get_turf(src))
@@ -976,8 +977,14 @@
 	else if(mobility_flags & MOBILITY_MOVE)
 		if(on_fire)
 			resist_fire() //stop, drop, and roll
+
 		else if(last_special <= world.time)
-			resist_restraints() //trying to remove cuffs.
+			if(!resist_restraints() && !buckled) //trying to remove cuffs. if we dont try to uncuff ourselves, try to buckle to something
+				for(var/obj/target in loc) //buckle yourself to a thing
+					if(target.can_buckle && target.user_buckle_mob(src, src))
+						return
+
+	changeNext_move(CLICK_CD_RESIST)
 
 /mob/proc/resist_grab(moving_resist)
 	return 1 //returning 0 means we successfully broke free
@@ -1221,11 +1228,38 @@
 	amount -= RAD_BACKGROUND_RADIATION // This will always be at least 1 because of how skin protection is calculated
 
 	var/blocked = getarmor(null, "rad")
+	var/incoming_damage = 0
 
 	if(amount > RAD_BURN_THRESHOLD)
-		apply_damage(RAD_BURN_CURVE(amount), BURN, null, blocked)
+		incoming_damage = round(RAD_BURN_CURVE(amount) * max(0, 100 - blocked) / 100, 0.1)
+	apply_damage(incoming_damage, BURN) // armour is already applied above
 
-	apply_effect((amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION), EFFECT_IRRADIATE, blocked)
+	if(COOLDOWN_FINISHED(src, rad_burn_msg_cooldown))
+		//inconsequential radiation burn warning
+		if(incoming_damage >= 0.1 && incoming_damage < 0.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("You see minor visual static."))
+			else
+				to_chat(src, span_warning("You feel an uncomfortable warmth."))
+
+		//minor radiation burn warning
+		if(incoming_damage >= 0.5 && incoming_damage < 1.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("Minor memory and processing related error codes flash in your mind."))
+			else
+				to_chat(src, span_warning("You feel a tingling sensation across your skin."))
+
+		//moderate to severe radiation burn warning
+		if(incoming_damage >= 1.5)
+			if(src.mob_biotypes & MOB_ROBOTIC)	//for IPCs
+				to_chat(src, span_warning("Internal error codes flash across your mind, indicating a potential component-level electrical fault."))
+			else
+				to_chat(src, span_warning("You feel a wave of heat pass over you as fresh welts form across your skin."))
+
+		COOLDOWN_START(src, rad_burn_msg_cooldown, 10 SECONDS)
+
+	if(!(mob_biotypes & MOB_ROBOTIC))
+		apply_effect((amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION), EFFECT_IRRADIATE, blocked)
 
 /mob/living/anti_magic_check(magic = TRUE, holy = FALSE, tinfoil = FALSE, chargecost = 1, self = FALSE)
 	. = ..()
@@ -1554,6 +1588,9 @@ GLOBAL_VAR_INIT(ssd_indicator_overlay, mutable_appearance('icons/mob/ssd_indicat
 	var/ssd_indicator = FALSE
 	var/ignore_SSD = FALSE
 	var/lastclienttime = 0
+
+///Rad burn message cooldown
+	COOLDOWN_DECLARE(rad_burn_msg_cooldown)
 
 /mob/living/proc/set_ssd_indicator(state)
 	if(state == ssd_indicator)

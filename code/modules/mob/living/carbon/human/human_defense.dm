@@ -501,8 +501,8 @@
 			brute_loss = heavy_dam/2
 			burn_loss = heavy_dam/2
 			if(bomb_armor)
-				brute_loss = 20*(2 - round(bomb_armor*0.01, 0.05))
-				burn_loss = brute_loss				//damage gets reduced from 120 to up to 60 combined brute+burn
+				brute_loss = (heavy_dam/4)*(2 - round(bomb_armor*0.01, 0.05))
+				burn_loss = brute_loss				//damage gets reduced to as little as half, 80 to 40 combined brute+burn by default
 			intensity = 2
 			ear_damage = heavy_dam/3
 			deafness_power = heavy_dam * (3/2)
@@ -514,8 +514,8 @@
 			brute_loss = light_dam/2
 			burn_loss = light_dam/2
 			if(bomb_armor)
-				brute_loss = 15*(2 - round(bomb_armor*0.01, 0.05))
-				burn_loss = bruteloss
+				brute_loss = (light_dam/4)*(2 - round(bomb_armor*0.01, 0.05))
+				burn_loss = brute_loss
 			damage_clothes(max(light_item_dam - bomb_armor, 0), BRUTE, "bomb")
 			intensity = 1.5
 			ear_damage = light_dam/3

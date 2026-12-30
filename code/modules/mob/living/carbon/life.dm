@@ -36,7 +36,8 @@
 
 		if(stat != DEAD)
 			var/bprv = handle_bodyparts(seconds_per_tick, times_fired)
-			if(bprv & BODYPART_LIFE_UPDATE_HEALTH)
+			var/did_passive_healing = handle_passive_healing(seconds_per_tick, times_fired)
+			if(bprv & BODYPART_LIFE_UPDATE_HEALTH || did_passive_healing)
 				update_stamina() //needs to go before updatehealth to remove stamcrit
 				updatehealth()
 
@@ -380,6 +381,40 @@
 	if(radiation > RAD_MOB_SAFE)
 		adjustToxLoss(log(radiation-RAD_MOB_SAFE)*RAD_TOX_COEFFICIENT)
 
+/mob/living/carbon/proc/handle_passive_healing(seconds_per_tick, times_fired)
+	var/passive_heal_chance_per_second = nutrition > NUTRITION_LEVEL_STARVING ? ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_NORMAL : ORGANIC_PASSIVE_REGEN_CHANCE_PER_SECOND_STARVING
+
+	if(!SPT_PROB(passive_heal_chance_per_second, seconds_per_tick))
+		return // stop here if we didnt roll it
+
+	var/list/damaged_organic_parts = get_damaged_bodyparts(TRUE, TRUE, FALSE, BODYTYPE_ORGANIC)
+
+	if(!damaged_organic_parts.len)
+		return // stop here if we have no damaged organic body parts
+
+	var/organic_damage = getToxLoss() + getOxyLoss()
+
+	for(var/obj/item/bodypart/limb in damaged_organic_parts)
+		organic_damage += limb.brute_dam + limb.burn_dam
+
+	if(round(organic_damage, DAMAGE_PRECISION) > ORGANIC_PASSIVE_REGEN_THRESHOLD)
+		return // stop here if the damage is too high
+
+	var/obj/item/bodypart/limb = pick(damaged_organic_parts)
+
+	if(limb.brute_dam && limb.burn_dam) // return true in here if we actually did some healing, don't update health cause Life() will do it
+		if(prob(50))
+			limb.heal_damage(brute = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
+			return TRUE
+		else
+			limb.heal_damage(burn = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
+			return TRUE
+	else if(limb.brute_dam)
+		limb.heal_damage(brute = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
+		return TRUE
+	else if(limb.burn_dam)
+		limb.heal_damage(burn = ORGANIC_PASSIVE_REGEN_AMOUNT, updating_health = FALSE)
+		return TRUE
 
 /*
 Alcohol Poisoning Chart
