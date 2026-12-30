@@ -498,7 +498,7 @@
 	end_processing()
 	post_procedure = TRUE
 
-//If any of our internal organs are missing, insert prosthetic replacements. This probably shouldn't manifest organs from thin air, but it's functional.
+	//If any of our internal organs are missing, insert prosthetic replacements. This probably shouldn't manifest organs from thin air, but it's functional.
 	if(proc_disk.heal_flags & DO_REPLACE && replacing_organs || replacing_limbs)
 		if(replacing_organs)
 			var/missing_organ = pick(replacing_organs) //Pick a random missing organ from our available candidates.
@@ -513,15 +513,15 @@
 		addtimer(CALLBACK(src, PROC_REF(post_procedure)), post_delay)
 		return
 
-//Magic brain surgery to fix traumas
+	//Magic brain surgery to fix traumas
 	if(proc_disk.heal_flags & DO_ORGANS)
 		patient.cure_all_traumas(TRAUMA_RESILIENCE_SURGERY)
 
-//Cure mutations
+	//Cure mutations
 	if(proc_disk.heal_flags & DO_CLONE)
 		patient.dna.remove_all_mutations()
 
-//Cycle through and repair patient's wounds.
+	//Cycle through and repair patient's wounds.
 	if(proc_disk.heal_flags & DO_WOUNDS)
 		patient.remove_status_effect(STATUS_EFFECT_DETERMINED)
 		for(var/datum/wound/current_wound in patient.all_wounds)
@@ -531,7 +531,7 @@
 			addtimer(CALLBACK(src, PROC_REF(post_procedure)), post_delay)
 			return
 
-//Attempt revival. If we've already made an attempt, give it up.
+	//Attempt revival. If we've already made an attempt, give it up.
 	if(patient && patient.stat == DEAD)
 		if(proc_disk.heal_flags & DO_REVIVE && !revved)
 			addtimer(CALLBACK(src, PROC_REF(attempt_revive)), 30)
