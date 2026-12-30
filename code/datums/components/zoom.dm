@@ -27,18 +27,18 @@
 	if(!isnull(zoom_out_offset))
 		src.zoom_out_offset = zoom_out_offset
 
-/datum/component/zoom/proc/toggle_zoom(mob/user)
+/datum/component/zoom/proc/toggle_zoom(mob/living/user)
 	if(!current_mob_zoomed)
 		do_zoom(user)
 	else
 		do_unzoom(current_mob_zoomed)
 
-/datum/component/zoom/proc/do_zoom(mob/user, zoom_radius = zoom_out_radius, zoom_offset = zoom_out_offset)
+/datum/component/zoom/proc/do_zoom(mob/living/user, zoom_radius = zoom_out_radius, zoom_offset = zoom_out_offset)
 	var/perception_mod = user.get_ability_modifier(ABILITY_PER)
 	current_mob_zoomed = user
 	user.client.view_size.zoomOut(zoom_radius + perception_mod / 2, zoom_offset + perception_mod, user.dir)
 
-/datum/component/zoom/proc/do_unzoom(mob/user)
+/datum/component/zoom/proc/do_unzoom(mob/living/user)
 	current_mob_zoomed = null
 	user.client.view_size.zoomIn()
 
@@ -152,7 +152,7 @@
 
 	. = ..()
 
-/datum/component/zoom/standalone/do_unzoom(mob/user)
+/datum/component/zoom/standalone/do_unzoom(mob/living/user)
 	if(current_mob_zoomed)
 		UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_ATOM_DIR_CHANGE, COMSIG_MOB_SWAP_HANDS))
 

@@ -28,6 +28,9 @@
 				return FALSE
 	return TRUE
 
+/datum/skill/proc/can_unselect(datum/preferences/user_pref)
+	return TRUE
+
 /datum/skill/proc/get_costs(datum/preferences/user_pref)
 	return ability_costs
 

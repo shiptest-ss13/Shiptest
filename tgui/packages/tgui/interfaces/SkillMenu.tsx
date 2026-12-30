@@ -35,7 +35,7 @@ type Skill = {
   reqs: string;
   cost: string;
   selected: boolean;
-  canSelect: boolean;
+  canToggle: boolean;
 };
 
 type AbilityData = {
@@ -155,7 +155,7 @@ export const SkillMenuContent = (_, context: any) => {
                     <Button
                       mr={1}
                       selected={skill.selected}
-                      disabled={!skill.canSelect && !skill.selected}
+                      disabled={!skill.canToggle}
                       onClick={() =>
                         act('skillToggle', {
                           skillRef: skill.ref,

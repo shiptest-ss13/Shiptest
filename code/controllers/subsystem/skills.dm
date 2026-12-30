@@ -84,14 +84,15 @@ SUBSYSTEM_DEF(skills)
 			var/list/req_skillnames = list()
 			for(var/datum/skill/req as anything in skill.skill_req)
 				req_skillnames += req::name
+			var/is_selected = (skill.type in user_prefs.skills)
 			skills_data += list(list(
 				"name" = skill.name,
 				"desc" = skill.desc,
 				"ref" = REF(skill),
 				"reqs" = req_skillnames.len ? "(Requires [english_list(req_skillnames)])" : null,
 				"cost" = ab_string,
-				"selected" = (skill.type in user_prefs.skills),
-				"canSelect" = skill.can_select(user_prefs)
+				"selected" = is_selected,
+				"canToggle" = is_selected ? skill.can_unselect(user_prefs) : skill.can_select(user_prefs)
 			))
 		cat_data += list(list(
 			"name" = cat,
@@ -124,6 +125,8 @@ SUBSYSTEM_DEF(skills)
 			if(!skill)
 				return
 			if(skill.type in user_prefs.skills)
+				if(!skill.can_unselect(user_prefs))
+					return TRUE
 				user_prefs.skills -= skill.type
 				var/datum/skill/req
 				for(var/req_type in user_prefs.skills)
