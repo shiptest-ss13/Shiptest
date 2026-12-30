@@ -57,7 +57,38 @@
 	desc = "Short shorts made for blistering hot days and athletic use."
 	icon_state = "dolphin"
 	supports_variations = KEPORI_VARIATION | DIGITIGRADE_VARIATION
-	unique_reskin = null
+	unique_reskin = list("black dolphin shorts" = "dolphin",
+						"white dolphin shorts" = "dolphinwhite",
+						"red dolphin shorts" = "dolphinred",
+						"blue dolphin shorts" = "dolphinblue",
+						"pink dolphin shorts" = "dolphinpink",
+						"purple dolphin shorts" = "dolphinpurple",
+						"teal dolphin shorts" = "dolphinteal",
+						)
+
+/obj/item/clothing/under/shorts/dolphin/white
+	current_skin = "white dolphin shorts"
+	icon_state = "dolphinwhite"
+
+/obj/item/clothing/under/shorts/dolphin/red
+	current_skin = "red dolphin shorts"
+	icon_state = "dolphinred"
+
+/obj/item/clothing/under/shorts/dolphin/blue
+	current_skin = "blue short skirt"
+	icon_state = "dolphinblue"
+
+/obj/item/clothing/under/shorts/dolphin/teal
+	current_skin = "teal dolphin shorts"
+	icon_state = "dolphinteal"
+
+/obj/item/clothing/under/shorts/dolphin/purple
+	current_skin = "purple dolphin shorts"
+	icon_state = "dolphinpurple"
+
+/obj/item/clothing/under/shorts/dolphin/pink
+	current_skin = "pink dolphin shorts"
+	icon_state = "dolphinpink"
 
 /obj/item/clothing/under/shorts/compression
 	name = "compression shorts"
