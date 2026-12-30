@@ -12,6 +12,14 @@ SUBSYSTEM_DEF(skills)
 	var/list/categories
 	///Prefs that should be updated on init
 	var/list/datum/preferences/deferred_pref_updates
+	///Static list for referencing the abbreviations of each ability
+	var/static/list/ability_shorthand = list(
+		ABILITY_STR = "STR",
+		ABILITY_FIN = "FIN",
+		ABILITY_END = "END",
+		ABILITY_INT = "INT",
+		ABILITY_PER = "PER",
+	)
 
 /datum/controller/subsystem/skills/Initialize(timeofday)
 	InitializeSkills(timeofday)

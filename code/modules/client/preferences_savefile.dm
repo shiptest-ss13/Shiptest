@@ -505,7 +505,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["custom_limbs"], custom_limbs)
 	READ_FILE(S["abilities"], abilities)
 	READ_FILE(S["skills"], skills)
-	READ_FILE(S["learned_languages"], learned_languages)
 	READ_FILE(S["native_language"], native_language)
 	native_language ||= /datum/language/galactic_common
 	READ_FILE(S["feature_mcolor"], features["mcolor"])
@@ -742,7 +741,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["custom_limbs"]				, custom_limbs)
 	WRITE_FILE(S["abilities"]					, abilities)
 	WRITE_FILE(S["skills"]						, skills)
-	WRITE_FILE(S["learned_languages"]			, learned_languages)
 	WRITE_FILE(S["native_language"]				, native_language)
 	WRITE_FILE(S["feature_mcolor"]				, features["mcolor"])
 	WRITE_FILE(S["feature_mcolor2"]				, features["mcolor2"])

@@ -1,6 +1,6 @@
 /datum/quirk/blindness
 	name = "Blind"
-	desc = "You are completely blind, nothing can counteract this. Refunds 4 INT from your total skill costs."
+	desc = "You are completely blind, nothing can counteract this."
 	gain_text = span_danger("You can't see anything.")
 	lose_text = span_notice("You miraculously gain back your vision.")
 	medical_record_text = "Patient has permanent blindness."

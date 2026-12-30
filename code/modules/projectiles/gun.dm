@@ -939,9 +939,10 @@
 /obj/item/gun/proc/rotate(atom/thing, old_dir, new_dir)
 	SIGNAL_HANDLER
 
-	if(ismob(thing))
-		var/mob/lad = thing
-		lad.client.view_size.zoomOut(zoom_out_amt, zoom_amt, new_dir)
+	if(isliving(thing))
+		var/mob/living/lad = thing
+		var/perception_mod = lad.get_ability_modifier(ABILITY_PER)
+		lad.client.view_size.zoomOut(max(zoom_out_amt + perception_mod / 2, 0), zoom_amt + perception_mod, new_dir)
 
 /obj/item/gun/proc/zoom(mob/living/user, direc, forced_zoom)
 	if(!user || !user.client)
@@ -956,10 +957,16 @@
 	else
 		zoomed = forced_zoom
 
+	var/perception_mod = user.get_ability_modifier(ABILITY_PER)
+	var/zoom_range = zoom_amt + perception_mod
+	if(zoom_range <= 0)
+		to_chat(user, span_danger("You can't see any further!"))
+		zoomed = FALSE
+
 	if(zoomed)
 		RegisterSignal(user, COMSIG_ATOM_DIR_CHANGE, PROC_REF(rotate))
 		ADD_TRAIT(user, TRAIT_AIMING, ref(src))
-		user.client.view_size.zoomOut(zoom_out_amt, zoom_amt, direc)
+		user.client.view_size.zoomOut(max(zoom_out_amt + perception_mod / 2, 0), zoom_range, direc)
 		min_recoil = min_recoil_aimed
 		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/aiming, multiplicative_slowdown = aimed_wield_slowdown)
 	else
@@ -969,6 +976,7 @@
 		min_recoil = initial(min_recoil)
 		user.remove_movespeed_modifier(/datum/movespeed_modifier/aiming)
 	return zoomed
+
 
 //Proc, so that gun accessories/scopes/etc. can easily add zooming.
 /obj/item/gun/proc/build_zooming()

@@ -1,6 +1,6 @@
 /datum/quirk/paraplegic
 	name = "Paraplegic"
-	desc = "Your legs do not function. Nothing will ever fix this. But hey, free wheelchair! Refunds 2 INT from your total skill costs."
+	desc = "Your legs do not function. Nothing will ever fix this. But hey, free wheelchair!"
 	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_NEGATIVE
 	gain_text = null // Handled by trauma.
 	lose_text = null

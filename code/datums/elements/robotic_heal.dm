@@ -78,7 +78,12 @@
  * Heal a robotic body part on a mob
  */
 /datum/element/robotic_heal/proc/item_heal_robotic(obj/item/tool, mob/living/carbon/patient, mob/living/user, obj/item/bodypart/part_to_repair, delay)
-	if(!tool.use_tool(patient, user, delay, amount = 1, volume = 50, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, is_exposed), user, user.zone_selected)))
+	var/mechanic = HAS_SKILL(user, /datum/skill/robotics)
+	var/delay_mod = 0.75 - user.get_ability_modifier(ABILITY_INT) / 16
+	if(!mechanic)
+		delay_mod += 0.5
+
+	if(!tool.use_tool(patient, user, delay * delay_mod, amount = 1, volume = 50, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, is_exposed), user, user.zone_selected)))
 		return
 
 	if(QDELETED(part_to_repair))
@@ -86,7 +91,8 @@
 		return
 
 	if(!HAS_SKILL(user, /datum/skill/robotics))
-		part_to_repair.heal_damage(brute_heal * rand(), burn_heal * rand(), FALSE, BODYTYPE_ROBOTIC)
+		var/heal_mod = 1 + rand() / 2
+		part_to_repair.heal_damage(brute_heal * heal_mod, burn_heal * heal_mod, FALSE, BODYTYPE_ROBOTIC)
 	else
 		part_to_repair.heal_damage(brute_heal, burn_heal, FALSE, BODYTYPE_ROBOTIC)
 	patient.update_damage_overlays()

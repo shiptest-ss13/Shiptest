@@ -754,7 +754,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	if(force == 0)
 		return 0
 	var/damage_bonus = user.get_ability_modifier(ABILITY_STR)
-	if((item_flags & FINESSE_WEAPON) || (attack_cooldown < CLICK_CD_MELEE)) // fast weapons can use finesse
+	if(item_flags & FINESSE_WEAPON)
 		damage_bonus = max(damage_bonus, user.get_ability_modifier(ABILITY_FIN))
 	return force + damage_bonus
 

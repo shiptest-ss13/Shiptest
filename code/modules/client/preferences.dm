@@ -189,8 +189,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	//Job preferences 2.0 - indexed by job title , no key or value implies never
 	var/list/job_preferences = list()
 
-	/// Languages this character knows besides their native language.
-	var/list/learned_languages = list()
+	/// Static list of all selectable languages.
+	var/static/list/roundstart_languages = list()
 
 	/// This character's native language.
 	var/datum/language/native_language = /datum/language/galactic_common
@@ -267,6 +267,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 /datum/preferences/New(client/C)
 	parent = C
+
+	if(!roundstart_languages.len)
+		for(var/datum/language/lang_type as anything in subtypesof(/datum/language))
+			if(!(lang_type::flags & ROUNDSTART_LANGUAGE))
+				continue
+			roundstart_languages.Add(lang_type)
 
 	for(var/custom_name_id in GLOB.preferences_custom_names)
 		custom_names[custom_name_id] = get_default_name(custom_name_id)
@@ -351,7 +357,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<a href='byond://?_src_=prefs;preference=trait;task=menu'>Configure Quirks</a><br></center>"
 				dat += "<center><b>Current Quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
 
-			dat += "<center><h2>Skills / Abilities</h2><a href='byond://?_src_=prefs;preference=skills'>Open Skills</a></center>"
+			dat += "<center><h2>Skills / Abilities</h2><a href='byond://?_src_=prefs;preference=skills'>Open Skills</a><br>"
+			var/ability_idx = 0
+			var/ability_string = ""
+			for(var/ability in abilities)
+				ability_idx++
+				ability_string += "[SSskills.ability_shorthand[ability]] [abilities[ability]]"
+				if(ability_idx != abilities.len)
+					ability_string += " | "
+				else
+					ability_string += "</center>"
+			dat += ability_string
 
 			dat += "<h2>Identity</h2>"
 			dat += "<table width='100%'><tr><td width='24%' valign='top'>"
@@ -1413,9 +1429,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			var/font_color = "#AAAAFF"
 			if(quirk_datum.quirk_flags & QUIRK_NEGATIVE)
 				font_color = "#FFAAAA"
+			var/quirk_desc = quirk_datum::desc
+			if(quirk_datum::int_cost_reduction)
+				quirk_desc += " Refunds [quirk_datum::int_cost_reduction] INT from your total skill costs."
 			if(quirk_conflicts[initial(quirk_datum.name)])
 				if(!has_quirk)
-					dat += "<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [initial(quirk_datum.desc)] \
+					dat += "<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [quirk_desc] \
 					<font color='red'><b>LOCKED: [quirk_conflicts[initial(quirk_datum.name)]]</b></font><br>"
 				else
 					alert(user, "Something went wrong, you had somehow had a conflicting quirk that didn't get cleared during conflict checks, please open an issue or otherwise notify coders of such.")
@@ -1426,10 +1445,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			else
 				if(has_quirk)
 					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"]</a> \
-					<b><font color='[font_color]'>[initial(quirk_datum.name)]</font></b> - [initial(quirk_datum.desc)]<br>"
+					<b><font color='[font_color]'>[initial(quirk_datum.name)]</font></b> - [quirk_desc]<br>"
 				else
 					dat += "<a href='byond://?_src_=prefs;preference=trait;task=update;trait=[initial(quirk_datum.name)]'>[has_quirk ? "Remove" : "Take"]</a> \
-					<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [initial(quirk_datum.desc)]<br>"
+					<font color='[font_color]'>[initial(quirk_datum.name)]</font> - [quirk_desc]<br>"
 		dat += "<br><center><a href='byond://?_src_=prefs;preference=trait;task=reset'>Reset Quirks</a></center>"
 
 	var/datum/browser/popup = new(user, "mob_trait", "<div align='center'>Quirk Preferences</div>", 900, 650) //no reason not to reuse the occupation window, as it's cleaner that way
@@ -2264,7 +2283,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 				if("native_language")
 					var/list/language_list = list()
-					for(var/datum/language/lang_type as anything in learned_languages)
+					for(var/datum/language/lang_type as anything in roundstart_languages)
 						language_list[initial(lang_type.name)] = lang_type
 					var/datum/language/new_lang = language_list[tgui_input_list(user, "Select a native language:", "Native Language", language_list)]
 					if(ispath(new_lang, /datum/language) && (initial(new_lang.flags) & ROUNDSTART_LANGUAGE)) // double-check to prevent exploits to gain codespeak or something as a native language
@@ -2276,6 +2295,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 								continue
 							if(lang_skill::lang_type == native_language)
 								skills -= skill_type
+								update_skill_costs()
 								break
 
 				if ("clientfps")

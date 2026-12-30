@@ -279,6 +279,13 @@
 		var/mob/living/carbon/human/human_target = target
 		human_target.w_uniform?.add_fingerprint(src)
 
+	if(HAS_SKILL(target, /datum/skill/indomitable))
+		target.visible_message(
+			span_danger("[src] tries to shove [target]."),
+			span_warning("[src] tries you shove you.")
+		)
+		return
+
 	SEND_SIGNAL(target, COMSIG_HUMAN_DISARM_HIT, src, zone_selected)
 
 	var/turf/target_oldturf = target.loc
@@ -341,7 +348,8 @@
 			log_combat(src, target, "shoved", "onto [target_table] (table)")
 		else if(target_collateral_carbon)
 			target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
-			target_collateral_carbon.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
+			if(!HAS_SKILL(target_collateral_carbon, /datum/skill/indomitable))
+				target_collateral_carbon.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
 			target.visible_message(span_danger("[name] shoves [target.name] into [target_collateral_carbon.name]!"),
 				span_userdanger("You're shoved into [target_collateral_carbon.name] by [name]!"), span_hear("You hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, src)
 			to_chat(src, span_danger("You shove [target.name] into [target_collateral_carbon.name]!"))

@@ -23,7 +23,7 @@
 	listeningTo = null
 	return ..()
 
-/obj/item/binoculars/proc/on_wield(obj/item/source, mob/user)
+/obj/item/binoculars/proc/on_wield(obj/item/source, mob/living/user)
 	SIGNAL_HANDLER
 
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_walk))
@@ -32,15 +32,15 @@
 	user.visible_message(span_notice("[user] holds [src] up to [user.p_their()] eyes."), span_notice("You hold [src] up to your eyes."))
 	item_state = "binoculars_wielded"
 	user.regenerate_icons()
-	user.client.view_size.zoomOut(zoom_out_amt, zoom_amt, user.dir)
+	user.client.view_size.zoomOut(zoom_out_amt, zoom_amt + user.get_ability_modifier(ABILITY_PER), user.dir)
 
 /obj/item/binoculars/proc/rotate(atom/thing, old_dir, new_dir)
 	SIGNAL_HANDLER
 
-	if(ismob(thing))
-		var/mob/lad = thing
+	if(isliving(thing))
+		var/mob/living/lad = thing
 		lad.regenerate_icons()
-		lad.client.view_size.zoomOut(zoom_out_amt, zoom_amt, new_dir)
+		lad.client.view_size.zoomOut(zoom_out_amt, zoom_amt + lad.get_ability_modifier(ABILITY_PER), new_dir)
 
 /obj/item/binoculars/proc/on_walk()
 	SIGNAL_HANDLER

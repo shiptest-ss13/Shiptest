@@ -8,6 +8,7 @@
 	//hardcore_value = 2
 	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_NEGATIVE
 	mob_traits = list(TRAIT_ASTHMATIC)
+	int_cost_reduction = 1
 
 	/// The amount of inflammation we will receive when our owner breathes smoke.
 	var/inflammation_on_smoke = 7.5

@@ -4,6 +4,11 @@
 	element_flags = ELEMENT_DETACH
 	var/static/attack_turn_delay = 1
 	var/static/list/attack_msg = list("smacks", "slaps", "whips")
+	var/static/list/floor_msg = list(
+		"knocks you over",
+		"floors you",
+		"sweeps you off your feet",
+	)
 
 /datum/element/tail_attack/Attach(datum/target)
 	. = ..()
@@ -100,7 +105,7 @@
 		victim.Knockdown(1 SECONDS)
 		victim.visible_message(
 			span_danger("[lizard] [msg] [victim] with [lizard.p_their()] tail, knocking [victim.p_them()] over!"),
-			span_userdanger("[lizard]'s tail sends you to the floor!"),
+			span_userdanger("[lizard]'s tail [pick(floor_msg)]!"),
 			span_hear("You hear a swish followed by a loud slap and a thud."),
 		)
 	else

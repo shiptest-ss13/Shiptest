@@ -6,3 +6,4 @@
 	gain_text = span_danger("You feel frail.")
 	lose_text = span_notice("You feel sturdy again.")
 	medical_record_text = "Patient is absurdly easy to injure. Please take all due dilligence to avoid possible malpractice suits."
+	int_cost_reduction = 1
