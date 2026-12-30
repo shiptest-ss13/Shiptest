@@ -10,8 +10,7 @@
 	blood_overlay_type = "mask"
 	greyscale_colors = list(list(15, 20), list(16, 21), list(14, 19))
 	greyscale_icon_state = "scarf"
-	var/clippable = FALSE // true if it can be clipped to another piece of neckwear
-	var/obj/item/clothing/neck/attached_neckwear
+	var/obj/item/clothing/attached_neckwear
 
 /obj/item/clothing/neck/Destroy()
 	// drop the clipped item instead of deleting it, unless primary holder is being deleted too
@@ -45,17 +44,9 @@
 	stop_wearing(user)
 	attached_neckwear?.stop_wearing(user)
 
-// runs for both direct wearing, or while attached/attaching to a neckpice
-/obj/item/clothing/neck/proc/start_wearing(mob/user)
-	return
-
-// reverse of above, not reliant on above having run
-/obj/item/clothing/neck/proc/stop_wearing(mob/user)
-	return
-
 /obj/item/clothing/neck/attackby(obj/item/tool, mob/user, params)
-	if(!clippable && istype(tool, /obj/item/clothing/neck))
-		var/obj/item/clothing/neck/neckwear = tool
+	if(!clippable && istype(tool, /obj/item/clothing))
+		var/obj/item/clothing/neckwear = tool
 		if(neckwear.clippable)
 			attach_neckwear(neckwear, user)
 			return TRUE
@@ -70,8 +61,6 @@
 
 /obj/item/clothing/neck/examine(mob/user)
 	. = ..()
-	if(clippable)
-		. += span_notice("It can be clipped onto other neckwear, such as a cape or scarf.")
 	if(attached_neckwear)
 		. += span_notice("\A [attached_neckwear] is clipped to it. You could Ctrl-click on [src] while holding or wearing it to remove it.")
 		if(length(attached_neckwear.examine_more(user)))
@@ -82,7 +71,7 @@
 	if(attached_neckwear)
 		. += attached_neckwear.examine_more(user)
 
-/obj/item/clothing/neck/proc/attach_neckwear(obj/item/clothing/neck/neckwear, mob/user)
+/obj/item/clothing/neck/proc/attach_neckwear(obj/item/clothing/neckwear, mob/user)
 	if(attached_neckwear)
 		to_chat(user, span_warning("[src] already has \a [attached_neckwear] clipped to it."))
 		return FALSE
@@ -95,7 +84,7 @@
 	return TRUE
 
 /obj/item/clothing/neck/proc/detach_neckwear(mob/user)
-	var/obj/item/clothing/neck/neckwear = attached_neckwear
+	var/obj/item/clothing/neckwear = attached_neckwear
 	if(user.put_in_hands(neckwear))
 		to_chat(user, span_notice("You unclip [neckwear] from [src]."))
 	else
