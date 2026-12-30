@@ -371,7 +371,7 @@
 		get_replacements()
 		end_procedure()
 
-//Used to check whether we're capable of healing, and also executing that healing. Replacing organs and wound stuff is handled in post procedure.
+//Used to check whether we're capable of healing, and also executing that healing. Replacing limbs/organs and wound stuff is handled in post procedure.
 //Total_damage is used in procedure length calculations.
 /obj/machinery/autodoc/proc/heal_tick(seconds_per_tick)
 	var/mob/living/carbon/patient = occupant
