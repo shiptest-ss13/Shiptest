@@ -22,8 +22,9 @@
 			if(skill_type in user_pref.skills)
 				return FALSE
 	if(ability_costs && !ignore_costs)
-		for(var/ability in get_costs(user_pref))
-			if(user_pref.abilities[ability] - user_pref.cached_skill_costs[ability] < ability_costs[ability])
+		var/list/adj_costs = get_costs(user_pref)
+		for(var/ability in adj_costs)
+			if(user_pref.abilities[ability] - user_pref.cached_skill_costs[ability] < adj_costs[ability])
 				return FALSE
 	return TRUE
 

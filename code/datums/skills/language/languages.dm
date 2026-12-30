@@ -2,13 +2,18 @@
 	desc = "You should make a bug report NOW."
 	category = SKILL_CAT_LANGUAGE
 	ability_costs = list(ABILITY_INT = 2)
-	incompatible = list(/datum/skill/linguist)
+	var/static/discount_cost = list(ABILITY_INT = 1)
 	var/datum/language/lang_type
 
 /datum/skill/language/New()
 	. = ..()
 	name = lang_type::name
 	desc = lang_type::desc
+
+/datum/skill/language/get_costs(datum/preferences/user_pref)
+	if(/datum/skill/polyglot in user_pref.skills)
+		return discount_cost
+	return ..()
 
 /datum/skill/language/can_select(datum/preferences/user_pref)
 	if(user_pref.native_language == lang_type)
