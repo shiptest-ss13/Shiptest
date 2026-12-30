@@ -31,7 +31,7 @@
 	var/error_message = "Unknown."
 	///Changes depending on outcome.
 	var/end_sound = 'sound/machines/defib_success.ogg'
-	///Amount healed per second
+	///Amount healed per second. Adjusts the damage value, so it should be negative.
 	var/heal_amount = -4
 	///Amount of delay for organ replacements / wound heals post-procedure.
 	var/post_delay = 3 SECONDS
@@ -233,7 +233,7 @@
 				user.visible_message(span_notice("You see [user] tapping on [src]'s interface."), \
 				span_notice("You begin enabling the manual stop on [src]'s interface."), \
 				span_hear("You hear a series of taps coming from [src]'s direction."))
-			if(do_after(user, 30, target = src))
+			if(do_after(user, 3 SECONDS, target = src))
 				if(operating) //check again, in case the operation has ended.
 					end_message = "Manual stop engaged. Operation concluded."
 					end_sound = 'sound/machines/defib_success.ogg'
@@ -241,7 +241,7 @@
 
 		if(can_operate() && !broken)
 			to_chat(user, span_notice("You start turning [src] on."))
-			if(do_after(user, 20, target = src, extra_checks = CALLBACK(src, PROC_REF(can_operate))))
+			if(do_after(user, 2 SECONDS, target = src, extra_checks = CALLBACK(src, PROC_REF(can_operate))))
 				begin_procedure()
 		else
 			if(broken)
@@ -301,15 +301,17 @@
 		error_message = "Patient is not compatible."
 		return FALSE
 
-	//Check whether we're capable of directly restoring health.
-	if(!heal_tick())
-		//If we're dead, revive flag is enabled, and can defib. 								//If replace flag is enabled and we have valid organ/limb replacements
-		if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()|| (proc_disk.heal_flags & DO_REPLACE) && get_replacements())
-			return TRUE
+	if(heal_tick()) //Check whether we're capable of directly healing damage to limbs or organs. Handles DO_BRUTE, DO_BURN, DO_TOX, DO_OXY, DO_CLONE, and DO_ORGANS.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_REVIVE) && patient.stat == DEAD && patient.can_defib()) //If we're dead, revive flag is enabled, and can defib.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_REPLACE) && get_replacements()) //If replace flag is enabled and we have valid organ/limb replacements.
+		return TRUE
+	else if((proc_disk.heal_flags & DO_WOUNDS) && patient.all_wounds) //If wound flag is enabled and we have wounds.
+		return TRUE
+	else // Nothing to do, boss.
 		error_message = "Patient cannot be tended by current procedure."
 		return FALSE
-
-	return TRUE
 
 //If our patient mysteriously departs, stop operating.
 /obj/machinery/autodoc/Exited(atom/movable/AM, atom/newloc)
@@ -367,7 +369,7 @@
 		get_replacements()
 		end_procedure()
 
-//Used to check whether we're capable of healing, and also executing that healing. Organ and wound stuff is handled in post procedure.
+//Used to check whether we're capable of healing, and also executing that healing. Replacing limbs/organs and wound stuff is handled in post procedure.
 //Total_damage is used in procedure length calculations.
 /obj/machinery/autodoc/proc/heal_tick(seconds_per_tick)
 	var/mob/living/carbon/patient = occupant
@@ -498,7 +500,7 @@
 	end_processing()
 	post_procedure = TRUE
 
-//If any of our internal organs are missing, insert prosthetic replacements. This probably shouldn't manifest organs from thin air, but it's functional.
+	//If any of our internal organs are missing, insert prosthetic replacements. This probably shouldn't manifest organs from thin air, but it's functional.
 	if(proc_disk.heal_flags & DO_REPLACE && replacing_organs || replacing_limbs)
 		if(replacing_organs)
 			var/missing_organ = pick(replacing_organs) //Pick a random missing organ from our available candidates.
@@ -513,15 +515,15 @@
 		addtimer(CALLBACK(src, PROC_REF(post_procedure)), post_delay)
 		return
 
-//Magic brain surgery to fix traumas
+	//Magic brain surgery to fix traumas
 	if(proc_disk.heal_flags & DO_ORGANS)
 		patient.cure_all_traumas(TRAUMA_RESILIENCE_SURGERY)
 
-//Cure mutations
+	//Cure mutations
 	if(proc_disk.heal_flags & DO_CLONE)
 		patient.dna.remove_all_mutations()
 
-//Cycle through and repair patient's wounds.
+	//Cycle through and repair patient's wounds.
 	if(proc_disk.heal_flags & DO_WOUNDS)
 		patient.remove_status_effect(STATUS_EFFECT_DETERMINED)
 		for(var/datum/wound/current_wound in patient.all_wounds)
@@ -531,7 +533,7 @@
 			addtimer(CALLBACK(src, PROC_REF(post_procedure)), post_delay)
 			return
 
-//Attempt revival. If we've already made an attempt, give it up.
+	//Attempt revival. If we've already made an attempt, give it up.
 	if(patient && patient.stat == DEAD)
 		if(proc_disk.heal_flags & DO_REVIVE && !revved)
 			addtimer(CALLBACK(src, PROC_REF(attempt_revive)), 30)
