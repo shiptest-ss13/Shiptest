@@ -153,7 +153,7 @@ FLOOR SAFES
 	if(!user.canUseTopic(src, BE_CLOSE))
 		return
 
-	var/canhear = (HAS_SKILL(user, /datum/skill/safecracking) || user.is_holding_item_of_type(/obj/item/clothing/neck/stethoscope))
+	var/canhear = (user.skill_check(/datum/skill/safecracking) || user.is_holding_item_of_type(/obj/item/clothing/neck/stethoscope))
 
 	switch(action)
 		if("open")

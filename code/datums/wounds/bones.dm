@@ -238,7 +238,7 @@
 	if(user.pulling != victim || user.zone_selected != limb.body_zone || user.a_intent == INTENT_GRAB)
 		return FALSE
 
-	var/skilled = HAS_SKILL(user, /datum/skill/first_aid)
+	var/skilled = user.skill_check(/datum/skill/first_aid)
 
 	if(user.grab_state == GRAB_PASSIVE)
 		to_chat(user, span_warning("You must have [victim] in an aggressive grab to manipulate [victim.p_their()] [lowertext(name)]!"))

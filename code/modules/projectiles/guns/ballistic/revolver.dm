@@ -317,7 +317,7 @@
 	var/image/editing_image = chamber_options[gate_load_direction]
 	editing_image.icon_state = "radial_revolver_auto_[gate_load_direction == REVOLVER_AUTO_ROTATE_RIGHT_LOADING ? "right":"left"]_on"
 
-	if(!HAS_SKILL(user, /datum/skill/gunslinger)) //only gunslingers are allowed to flip
+	if(!user.skill_check(/datum/skill/gunslinger)) //only gunslingers are allowed to flip
 		chamber_options -= REVOLVER_FLIP
 
 	if(!gate_loaded) //these are completely redundant if you can reload everything with a speedloader
@@ -420,7 +420,7 @@
 // hammer fanning behavior for gunslingers
 /obj/item/gun/ballistic/revolver/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	var/fan = FALSE
-	if(HAS_SKILL(user, /datum/skill/gunslinger) && !semi_auto && !wielded && loc == user && !safety && !user.get_inactive_held_item())
+	if(user.skill_check(/datum/skill/gunslinger) && !semi_auto && !wielded && loc == user && !safety && !user.get_inactive_held_item())
 		fan = TRUE
 		fire_delay = 0 SECONDS
 	. = ..()
@@ -452,7 +452,7 @@
 	tryflip(user)
 
 /obj/item/gun/ballistic/revolver/proc/tryflip(mob/living/user)
-	if(HAS_SKILL(user, /datum/skill/gunslinger))
+	if(user.skill_check(/datum/skill/gunslinger))
 		if(COOLDOWN_FINISHED(src, flip_cooldown))
 			COOLDOWN_START(src, flip_cooldown, 0.3 SECONDS)
 			SpinAnimation(5,1)

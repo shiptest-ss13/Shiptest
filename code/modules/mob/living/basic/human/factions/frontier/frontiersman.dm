@@ -105,6 +105,7 @@
 	r_hand = null
 	mob_spawner = /obj/effect/mob_spawn/human/corpse/frontier/hullpiercer
 	on_aggro_say = list("IN OUR HEARTS AND IN OUR BLOOD, I'LL KILL UNTIL OUR FREEDOM'S WON!!")
+	mob_skills = list(/datum/skill/indomitable)
 
 /mob/living/basic/human/frontier/ranged
 	name = "Frontiersman Quickdraw"

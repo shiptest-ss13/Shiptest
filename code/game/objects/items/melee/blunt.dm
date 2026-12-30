@@ -99,7 +99,7 @@
 	if(!ishuman(user))
 		return force
 	var/mob/living/carbon/human/goon = user
-	var/skilled_attacker = HAS_SKILL(goon, /datum/skill/hand_to_hand)
+	var/skilled_attacker = goon.skill_check(/datum/skill/hand_to_hand)
 	var/damageroll = rand()
 	if(skilled_attacker)
 		damageroll = max(damageroll, rand())

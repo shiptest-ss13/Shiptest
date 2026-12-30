@@ -279,7 +279,7 @@
 		var/mob/living/carbon/human/human_target = target
 		human_target.w_uniform?.add_fingerprint(src)
 
-	if(HAS_SKILL(target, /datum/skill/indomitable))
+	if(target.skill_check(/datum/skill/indomitable))
 		target.visible_message(
 			span_danger("[src] tries to shove [target]."),
 			span_warning("[src] tries you shove you.")
@@ -320,7 +320,7 @@
 		addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, SetKnockdown), 0), SHOVE_CHAIN_PARALYZE)
 		log_combat(src, target, "kicks", "onto their side (paralyzing)")
 
-	if(shove_blocked && !target.is_shove_knockdown_blocked() && !target.buckled && !HAS_SKILL(target, /datum/skill/indomitable))
+	if(shove_blocked && !target.is_shove_knockdown_blocked() && !target.buckled && !target.skill_check(/datum/skill/indomitable))
 		var/directional_blocked = FALSE
 		if(shove_dir in GLOB.cardinals) //Directional checks to make sure that we're not shoving through a windoor or something like that
 			var/target_turf = get_turf(target)
@@ -348,7 +348,7 @@
 			log_combat(src, target, "shoved", "onto [target_table] (table)")
 		else if(target_collateral_carbon)
 			target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
-			if(!HAS_SKILL(target_collateral_carbon, /datum/skill/indomitable))
+			if(!target_collateral_carbon.skill_check(/datum/skill/indomitable))
 				target_collateral_carbon.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
 			target.visible_message(span_danger("[name] shoves [target.name] into [target_collateral_carbon.name]!"),
 				span_userdanger("You're shoved into [target_collateral_carbon.name] by [name]!"), span_hear("You hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, src)

@@ -29,7 +29,7 @@
 	return ..()
 
 /datum/element/knockback/proc/do_knockback(mob/living/user, mob/living/victim)
-	if(HAS_SKILL(victim, /datum/skill/indomitable))
+	if(victim.skill_check(/datum/skill/indomitable))
 		return
 	var/atom/throw_target = get_edge_target_turf(victim, get_dir(user, victim))
 	if(!victim.anchored)

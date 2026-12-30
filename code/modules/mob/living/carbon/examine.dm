@@ -156,8 +156,8 @@
 	var/t_He = p_they(TRUE)
 	var/t_Has = p_have()
 
-	var/med_skill = HAS_SKILL(user, /datum/skill/examination)
-	var/eng_skill = HAS_SKILL(user, /datum/skill/robotics)
+	var/med_skill = user.skill_check(/datum/skill/examination)
+	var/eng_skill = user.skill_check(/datum/skill/robotics)
 
 	var/any_bodypart_damage = FALSE
 	var/obj/item/bodypart/limb

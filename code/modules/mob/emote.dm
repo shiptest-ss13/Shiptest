@@ -33,11 +33,12 @@
 		return
 	emote("scream")
 
-/mob/proc/force_pain_noise(power)
+/mob/living/proc/force_pain_noise(power)
 	if(HAS_TRAIT(src, TRAIT_ANALGESIA))
 		power = power/4
 	if(HAS_TRAIT(src, TRAIT_PAIN_RESIST))
 		power = power/2
+	power *= 8 / (8 + get_ability_modifier(ABILITY_END))
 	switch(power)
 		if(0 to 10)
 			EMPTY_BLOCK_GUARD

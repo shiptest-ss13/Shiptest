@@ -405,25 +405,27 @@
 /mob/living/carbon/human/examine_more(mob/user)
 	var/list/examine_msg = ..()
 
-	var/str_msg
+	// Physique
 	switch(get_ability(ABILITY_STR))
 		if(-INFINITY to 1)
-			str_msg = "[p_they(TRUE)] look[p_s()] like a gust of wind could blow [p_them()] over!"
+			examine_msg += span_smallwarning("\t[p_they(TRUE)] look[p_s()] like a gust of wind could blow [p_them()] over!")
 		if(2, 3)
-			str_msg = "[p_they(TRUE)] [p_do()]n't look particularly strong."
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] [p_do()]n't look particularly strong.")
 		if(4 to 6)
-			str_msg = "[p_they(TRUE)] [p_have()] an average build."
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] [p_have()] an average build.")
 		if(7, 8)
-			str_msg = "[p_they(TRUE)] look[p_s()] pretty tough."
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] look[p_s()] pretty tough.")
 		if(9 to INFINITY)
-			str_msg = "[p_they(TRUE)] has a truly imposing figure!"
+			examine_msg += span_boldnotice("\t<i>[p_they(TRUE)] [p_have()] a truly imposing figure!</i>")
+		else
+			stack_trace("get_ability returned a strength level outside the bounds of -INF to +INF!")
 
 	if(mob_biotypes & MOB_ROBOTIC)
-		if(HAS_SKILL(user, /datum/skill/robotics))
+		if(user.skill_check(/datum/skill/robotics))
 			return robotics_examine(user, examine_msg)
 		return examine_msg
 
-	if(HAS_SKILL(user, /datum/skill/examination))
+	if(user.skill_check(/datum/skill/examination))
 		return medical_examine(user, examine_msg)
 
 	return examine_msg

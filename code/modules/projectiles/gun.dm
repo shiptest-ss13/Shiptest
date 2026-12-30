@@ -776,7 +776,7 @@
 	return
 
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
-	if(skill_used && HAS_SKILL(user, skill_used))
+	if(skill_used && user.skill_check(skill_used))
 		recoil_bonus += skill_recoil_bonus
 	/*
 		Guns require a minimum strength or will suffer higher recoil
@@ -788,7 +788,7 @@
 		Maximum bonus is -75% recoil when wielding a Light weapon with 9 STR
 	*/
 	var/strength_mod = 0.5 + weapon_weight - user.get_ability(ABILITY_STR) / 2
-	if(zoom_amt > DMR_ZOOM && wielded_fully && HAS_SKILL(user, /datum/skill/marksman))
+	if(zoom_amt >= DMR_ZOOM && wielded_fully && user.skill_check(/datum/skill/marksman))
 		strength_mod -= 1
 	if(strength_mod > 0)
 		recoil_bonus += strength_mod
@@ -804,7 +804,7 @@
 
 	final_spread += bonus_spread
 
-	if(skill_used && skill_spread_bonus != 0 && HAS_SKILL(user, skill_used))
+	if(skill_used && skill_spread_bonus != 0 && user.skill_check(skill_used))
 		randomized_bonus_spread += min(skill_spread_bonus, rand(0, skill_spread_bonus))
 
 	if(HAS_TRAIT(user, TRAIT_POOR_AIM))

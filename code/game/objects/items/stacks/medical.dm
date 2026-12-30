@@ -43,7 +43,7 @@
 		return
 
 	var/delay_mod = 1.25 - user.get_ability_modifier(ABILITY_INT) / 16
-	if(skill_req && HAS_SKILL(user, skill_req))
+	if(skill_req && user.skill_check(skill_req))
 		delay_mod -= 0.5
 
 	if(patient == user)

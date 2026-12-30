@@ -1504,8 +1504,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			else
 				user.do_attack_animation(target, ATTACK_EFFECT_PUNCH)
 
-		var/skilled_attacker = HAS_SKILL(user, /datum/skill/hand_to_hand)
-		var/skilled_defender = HAS_SKILL(target, /datum/skill/hand_to_hand)
+		var/skilled_attacker = user.skill_check(/datum/skill/hand_to_hand)
+		var/skilled_defender = target.skill_check(/datum/skill/hand_to_hand)
 
 		var/endurance_mod = target.get_ability_modifier(ABILITY_END)
 
@@ -1571,7 +1571,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			target.apply_damage(damage*1.5, STAMINA, affecting, armor_block)
 			log_combat(user, target, "punched")
 
-		if((target.stat != DEAD) && damage_roll >= user.dna.species.punchstunthreshold && !HAS_SKILL(target, /datum/skill/indomitable))
+		if((target.stat != DEAD) && damage_roll >= user.dna.species.punchstunthreshold && !target.skill_check(/datum/skill/indomitable))
 			target.visible_message(
 				span_danger("[user] knocks [target] down!"),
 				span_userdanger("You're knocked down by [user]!"),

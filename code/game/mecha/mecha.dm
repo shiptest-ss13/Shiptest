@@ -643,7 +643,7 @@
 
 	var/move_result = 0
 	var/oldloc = loc
-	var/skilled = HAS_SKILL(occupant, /datum/skill/exosuits)
+	var/skilled = occupant?.skill_check(/datum/skill/exosuits)
 	if((internal_damage & MECHA_INT_CONTROL_LOST) || (!skilled && prob(10)))
 		set_glide_size(DELAY_TO_GLIDE_SIZE(step_in))
 		move_result = mechsteprand()
@@ -989,7 +989,7 @@
 			var/obj/item/clothing/suit/S = H.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 			if(S.clothing_flags & FAST_EMBARK)
 				final_delay = enter_delay/2
-	if(HAS_SKILL(user, /datum/skill/exosuits))
+	if(user.skill_check(/datum/skill/exosuits))
 		final_delay *= 0.5
 
 	if(do_after(user, final_delay, target = src))
@@ -1089,7 +1089,7 @@
 			var/obj/item/clothing/suit/S = H.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 			if(S.clothing_flags & FAST_EMBARK)
 				final_exit_delay = exit_delay/2
-	if(HAS_SKILL(user, /datum/skill/exosuits))
+	if(user.skill_check(/datum/skill/exosuits))
 		final_exit_delay *= 0.5
 
 	if(do_after(occupant, has_gravity() ? final_exit_delay : 0 , target = src))

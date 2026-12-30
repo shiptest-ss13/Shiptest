@@ -35,7 +35,7 @@
 						span_userdanger("[user] [response_harm_continuous] you!"), null, COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_danger("You [response_harm_simple] [src]!"))
 
-		var/skilled_attacker = HAS_SKILL(user, /datum/skill/hand_to_hand)
+		var/skilled_attacker = user.skill_check(/datum/skill/hand_to_hand)
 		var/damage_roll = rand()
 		if(skilled_attacker)
 			damage_roll = max(damage_roll, rand())

@@ -16,9 +16,9 @@
 	miss_sound = 'sound/weapons/slashmiss.ogg'
 	species_clothing_path = 'icons/mob/clothing/species/vox.dmi'
 	species_eye_path = 'icons/mob/species/vox/vox_parts.dmi'
-	punchdamagelow = 6
+	punchdamagelow = 4
 	punchdamagehigh = 12
-	punchstunthreshold = 0.75
+	punchstunthreshold = 0.8
 	species_language_holder = /datum/language_holder/vox
 
 	bodytemp_heat_divisor = VOX_BODYTEMP_HEAT_DIVISOR

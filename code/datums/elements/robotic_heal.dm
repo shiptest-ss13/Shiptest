@@ -78,7 +78,7 @@
  * Heal a robotic body part on a mob
  */
 /datum/element/robotic_heal/proc/item_heal_robotic(obj/item/tool, mob/living/carbon/patient, mob/living/user, obj/item/bodypart/part_to_repair, delay)
-	var/mechanic = HAS_SKILL(user, /datum/skill/robotics)
+	var/mechanic = user.skill_check(/datum/skill/robotics)
 	var/delay_mod = 0.75 - user.get_ability_modifier(ABILITY_INT) / 16
 	if(!mechanic)
 		delay_mod += 0.5
@@ -90,8 +90,8 @@
 		to_chat(user, span_warning("[patient]'s [part_to_repair.plaintext_zone] is gone!"))
 		return
 
-	if(!HAS_SKILL(user, /datum/skill/robotics))
-		var/heal_mod = 1 + rand() / 2
+	if(!user.skill_check(/datum/skill/robotics))
+		var/heal_mod = (1 + rand()) / 2
 		part_to_repair.heal_damage(brute_heal * heal_mod, burn_heal * heal_mod, FALSE, BODYTYPE_ROBOTIC)
 	else
 		part_to_repair.heal_damage(brute_heal, burn_heal, FALSE, BODYTYPE_ROBOTIC)

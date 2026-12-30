@@ -722,6 +722,11 @@
 /mob/dead/observer/sync_mind()
 	return
 
+/mob/proc/skill_check(skill_type)
+	if(!mind)
+		return FALSE
+	return mind.skills[skill_type]
+
 //Initialisation procs
 /mob/proc/mind_initialize()
 	if(mind)
