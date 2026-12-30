@@ -233,7 +233,7 @@
 				user.visible_message(span_notice("You see [user] tapping on [src]'s interface."), \
 				span_notice("You begin enabling the manual stop on [src]'s interface."), \
 				span_hear("You hear a series of taps coming from [src]'s direction."))
-			if(do_after(user, 30, target = src))
+			if(do_after(user, 3 SECONDS, target = src))
 				if(operating) //check again, in case the operation has ended.
 					end_message = "Manual stop engaged. Operation concluded."
 					end_sound = 'sound/machines/defib_success.ogg'
@@ -241,7 +241,7 @@
 
 		if(can_operate() && !broken)
 			to_chat(user, span_notice("You start turning [src] on."))
-			if(do_after(user, 20, target = src, extra_checks = CALLBACK(src, PROC_REF(can_operate))))
+			if(do_after(user, 2 SECONDS, target = src, extra_checks = CALLBACK(src, PROC_REF(can_operate))))
 				begin_procedure()
 		else
 			if(broken)
