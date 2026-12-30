@@ -89,6 +89,7 @@
 	attack_verb = list("chopped", "torn", "cut")
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	sharpness = SHARP_EDGED
+	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/hatchet/Initialize()
 	. = ..()

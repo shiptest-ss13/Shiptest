@@ -472,8 +472,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/smokebombs
-	name = "box of smoke grenades (WARNING)"
-	desc = "<B>WARNING: Do not use in enclosed areas. Protective mask must be worn when in smoke cloud.</B>"
+	name = "box of smoke grenades"
+	desc = "Advanced tactical smoke grenades for enhanced screening and signaling."
 	icon_state = "secbox"
 	item_state = "secbox"
 	illustration = "smoke"
@@ -915,8 +915,8 @@
 
 /obj/item/storage/box/flares
 	name = "box of flares"
-	desc = "A box made to hold flares - and nothing else."
-	illustration = "flare"
+	desc = "A box made to hold flares and nothing else."
+	icon_state = "flarebox"
 
 /obj/item/storage/box/flares/ComponentInitialize()
 	. = ..()
@@ -924,11 +924,32 @@
 	STR.storage_flags = STORAGE_FLAGS_LEGACY_DEFAULT
 	STR.max_combined_w_class = 24
 	STR.max_items = 8
-	STR.set_holdable(list(/obj/item/flashlight/flare))
+	STR.set_holdable(list(
+		/obj/item/flashlight/flare,
+		/obj/item/ammo_casing/flare
+	))
 
 /obj/item/storage/box/flares/PopulateContents()
 	for(var/i in 1 to 8)
 		new /obj/item/flashlight/flare(src)
+
+/obj/item/storage/box/flares/gun
+	name = "box of flare shells"
+	desc = "A box made to hold flare shells for a flare gun."
+	icon_state = "shellflarebox"
+
+/obj/item/storage/box/flares/gun/PopulateContents()
+	for(var/i in 1 to 8)
+		new /obj/item/ammo_casing/flare(src)
+
+/obj/item/storage/box/flares/gun/signal
+	name = "box of signal flare shells"
+	desc = "A box made to hold flare shells for a flare gun."
+	icon_state = "signalflarebox"
+
+/obj/item/storage/box/flares/gun/signal/PopulateContents()
+	for(var/i in 1 to 8)
+		new /obj/item/ammo_casing/flare/signal(src)
 
 /obj/item/storage/box/glowsticks
 	name = "box of glowsticks"

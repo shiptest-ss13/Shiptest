@@ -107,8 +107,11 @@
 /obj/structure/catwalk/welder_act(mob/living/user, obj/item/tool)
 	if(..() || (resistance_flags & INDESTRUCTIBLE))
 		return TRUE
-	to_chat(user, span_notice("You slice off [src]"))
-	deconstruct()
+	if(!tool.tool_start_check(user, src, amount=0))
+		return TRUE
+	if(tool.use_tool(src, user, 1 SECONDS, volume=50))
+		to_chat(user, span_notice("You slice off [src]."))
+		deconstruct()
 	return TRUE
 
 /obj/structure/catwalk/Move(atom/newloc)

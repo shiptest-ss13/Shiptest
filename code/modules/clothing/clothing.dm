@@ -37,6 +37,8 @@
 
 	var/can_be_bloody = TRUE
 
+	var/clippable = FALSE // true if it can be clipped to another piece of neckwear
+
 	//set during equip_to_slot, removed when taking off.
 	//here lies some of the most batshit insane reference code I've ever seen. Look it up in the commit history
 	var/datum/weakref/wearer
@@ -200,8 +202,19 @@
 		for(var/new_trait in trait_or_traits)
 			REMOVE_CLOTHING_TRAIT(wearer, new_trait)
 
+// runs for both direct wearing, or while attached/attaching to a neckpice. non neck items only get it while clipped
+/obj/item/clothing/proc/start_wearing(mob/user)
+	return
+
+// reverse of above, not reliant on above having run
+/obj/item/clothing/proc/stop_wearing(mob/user)
+	return
+
 /obj/item/clothing/examine(mob/user)
 	. = ..()
+
+	if(clippable)
+		. += span_notice("It can be clipped onto other neckwear, such as a cape or scarf.")
 
 	switch(max_heat_protection_temperature)
 		if (400 to 1000)

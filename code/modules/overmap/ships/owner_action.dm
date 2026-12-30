@@ -172,10 +172,10 @@
 			return TRUE
 
 		if("memo")
-			var/memo_result = sanitize(stripped_multiline_input(
+			var/memo_result = sanitize_simple(stripped_multiline_input(
 				user, "Enter a message for prospective players joining your ship. This information could include your goals for the outing, or details about the way your ship may play.",
-				"Ship Memo", parent_ship.memo
-			))
+				"Ship Memo", html_decode(parent_ship.memo)
+			), repl_chars = list("\n" = " ", "\t" = " "))
 			// stripped_multiline_input returns an empty string if people press Cancel, but
 			// we don't want to delete the current memo if people press Cancel unwittingly.
 			if(memo_result && length(memo_result))

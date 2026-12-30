@@ -106,7 +106,7 @@
 /datum/blackmarket_item/consumable/synthflesh
 	name = "Jug of Synthflesh"
 	desc = "A 150u jug of synthflesh. That's like half a person in liquid form!"
-	item = /datum/reagent/medicine/synthflesh
+	item = /obj/item/reagent_containers/glass/chem_jug/synthflesh
 
 	cost_min = 400
 	cost_max = 600

@@ -58,6 +58,15 @@
 	// a turf's biome for populating it without having to recalculate (which is impossible, due to drift)
 	var/list/turf_biome_cache
 
+	// Tiles between noise samples
+	var/noise_sample_step
+	// Noise samples per row of the sample grid
+	var/noise_grid_width
+	// Sampled noise values
+	var/list/height_samples
+	var/list/humidity_samples
+	var/list/heat_samples
+
 
 /datum/map_generator/planet_generator/New(...)
 	// initialize the perlin seeds
@@ -73,6 +82,13 @@
 	cave_area = GLOB.areas_by_type[cave_area_type] || new cave_area_type
 
 	turf_biome_cache = list()
+
+	noise_sample_step = clamp(floor(perlin_zoom / 16), 1, 4) // zoomed in noise changes faster, so it's sampled closer together
+	noise_grid_width = floor((world.maxx + BIOME_RANDOM_SQUARE_DRIFT) / noise_sample_step) + 2
+	var/grid_size = noise_grid_width * (floor((world.maxy + BIOME_RANDOM_SQUARE_DRIFT) / noise_sample_step) + 2)
+	height_samples = new /list(grid_size)
+	humidity_samples = new /list(grid_size)
+	heat_samples = new /list(grid_size)
 	return ..()
 
 /datum/map_generator/planet_generator/generate_turf(turf/gen_turf, changeturf_flags)
@@ -102,6 +118,9 @@
 	var/datum/biome/turf_biome = get_biome(gen_turf)
 	turf_biome.populate_turf(gen_turf, created_features, created_mobs)
 
+/// Blends the four samples around a point, weighted by how close it is to each
+#define BLEND_NOISE(samples, bottom_left, top_left, weight_x, weight_y) LERP(LERP(samples[bottom_left], samples[bottom_left + 1], weight_x), LERP(samples[top_left], samples[top_left + 1], weight_x), weight_y)
+
 /// Checks the turf biome cache for the biome of the passed turf; if none is found, it is generated.
 /datum/map_generator/planet_generator/proc/get_biome(turf/a_turf)
 	// if it's in the turf biome cache, just return that
@@ -110,16 +129,36 @@
 
 	// random offset coordinates to fuzz biome borders.
 	// not actually huge on this for several reasons but it works alright to cover up small perlin artifacts
-	var/drift_x = (a_turf.x + rand(-BIOME_RANDOM_SQUARE_DRIFT, BIOME_RANDOM_SQUARE_DRIFT)) / perlin_zoom
-	var/drift_y = (a_turf.y + rand(-BIOME_RANDOM_SQUARE_DRIFT, BIOME_RANDOM_SQUARE_DRIFT)) / perlin_zoom
+	var/drift_x = a_turf.x + rand(-BIOME_RANDOM_SQUARE_DRIFT, BIOME_RANDOM_SQUARE_DRIFT)
+	var/drift_y = a_turf.y + rand(-BIOME_RANDOM_SQUARE_DRIFT, BIOME_RANDOM_SQUARE_DRIFT)
 
 	var/heat_level
 	var/humidity_level
 
 	var/datum/biome/sel_biome
 
+	// blend the four samples around us
+	var/grid_x = floor(drift_x / noise_sample_step)
+	var/grid_y = floor(drift_y / noise_sample_step)
+	var/blend_x = (drift_x - grid_x * noise_sample_step) / noise_sample_step
+	var/blend_y = (drift_y - grid_y * noise_sample_step) / noise_sample_step
+	var/index_bottom_left = grid_y * noise_grid_width + grid_x + 1
+	var/index_top_left = index_bottom_left + noise_grid_width
+	// most corners are already sampled, so check before calling the proc
+	if(isnull(height_samples[index_bottom_left]))
+		sample_noise(index_bottom_left, grid_x, grid_y)
+	if(isnull(height_samples[index_bottom_left + 1]))
+		sample_noise(index_bottom_left + 1, grid_x + 1, grid_y)
+	if(isnull(height_samples[index_top_left]))
+		sample_noise(index_top_left, grid_x, grid_y + 1)
+	if(isnull(height_samples[index_top_left + 1]))
+		sample_noise(index_top_left + 1, grid_x + 1, grid_y + 1)
+	var/height = BLEND_NOISE(height_samples, index_bottom_left, index_top_left, blend_x, blend_y)
+	var/humidity = BLEND_NOISE(humidity_samples, index_bottom_left, index_top_left, blend_x, blend_y)
+	var/heat = BLEND_NOISE(heat_samples, index_bottom_left, index_top_left, blend_x, blend_y)
+
 	// gets humidity
-	switch(text2num(rustg_noise_get_at_coordinates("[humidity_seed]", "[drift_x]", "[drift_y]")))
+	switch(humidity)
 		if(0 to 0.20)
 			humidity_level = BIOME_LOWEST_HUMIDITY
 		if(0.20 to 0.40)
@@ -131,12 +170,8 @@
 		if(0.80 to 1)
 			humidity_level = BIOME_HIGHEST_HUMIDITY
 
-	// gets heat. we index the biome lists with heat first, but the one we use depends on the height
-	// so we do the humidity first 'cause it's easier that way
-	var/heat = text2num(rustg_noise_get_at_coordinates("[heat_seed]", "[drift_x]", "[drift_y]"))
-
 	// gets height
-	if(text2num(rustg_noise_get_at_coordinates("[height_seed]", "[drift_x]", "[drift_y]")) <= mountain_height)
+	if(height <= mountain_height)
 		switch(heat)
 			if(0 to 0.20)
 				heat_level = BIOME_COLDEST
@@ -167,6 +202,16 @@
 
 	turf_biome_cache[a_turf] = sel_biome
 	return sel_biome
+
+#undef BLEND_NOISE
+
+/// Fills in the noise at a sample grid point.
+/datum/map_generator/planet_generator/proc/sample_noise(index, grid_x, grid_y)
+	var/noise_x = "[grid_x * noise_sample_step / perlin_zoom]"
+	var/noise_y = "[grid_y * noise_sample_step / perlin_zoom]"
+	height_samples[index] = text2num(rustg_noise_get_at_coordinates("[height_seed]", noise_x, noise_y))
+	humidity_samples[index] = text2num(rustg_noise_get_at_coordinates("[humidity_seed]", noise_x, noise_y))
+	heat_samples[index] = text2num(rustg_noise_get_at_coordinates("[heat_seed]", noise_x, noise_y))
 
 #undef BIOME_RANDOM_SQUARE_DRIFT
 

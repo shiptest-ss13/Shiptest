@@ -95,6 +95,7 @@
 	desc = "You shouldn't see this. If for some reason you do... This is the matter cannon thing on the Swiss Cheese. Except broken off somehow."
 	weapon_type = /obj/item/gun/ballistic/swiss_cheese_dma
 	attach_features_flags = ATTACH_NO_SPRITE
+	examine_list_hidden = TRUE // not removable and part of one gun
 
 /obj/item/gun/ballistic/swiss_cheese_dma
 	autowiki_hidden = TRUE //underbarrel
@@ -107,11 +108,22 @@
 	internal_magazine = TRUE
 	load_sound = null
 	wear_rate = 0
+	rack_sound = 'sound/weapons/gun/rifle/ar_cock.ogg'
+
+// snowflake "rack" behavior
+/obj/item/gun/ballistic/swiss_cheese_dma/unique_action(mob/living/user)
+	if (recent_rack > world.time)
+		return
+	recent_rack = world.time + rack_delay
+	playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
+	process_chamber(!chambered, FALSE, TRUE, user)
+	magazine.ammo_list(TRUE)
+	chambered = null
 
 /obj/item/ammo_box/magazine/internal/dma
 	name = "Swiss Cheese DMA Unit Chamber"
 	desc = "report this on the github if you see it in game"
-	ammo_type = /obj/item/ammo_casing/caseless/arrow
+	ammo_type = /obj/item/ammo_casing/caseless/dma_rod
 	start_empty = TRUE
 	caliber = "dmarod"
 	max_ammo = 1

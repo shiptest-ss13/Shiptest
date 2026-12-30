@@ -58,6 +58,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/cybersun/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/cybersun/mini,
+		/obj/item/stock_parts/cell/gun/cybersun/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/ionization)
 
@@ -93,6 +94,7 @@
 	default_ammo_type = /obj/item/stock_parts/cell/gun/cybersun/mini
 	allowed_ammo_types = list(
 		/obj/item/stock_parts/cell/gun/cybersun/mini,
+		/obj/item/stock_parts/cell/gun/cybersun/mini/empty,
 	)
 	ammo_type = list(/obj/item/ammo_casing/energy/ionization/sniper)
 

@@ -25,6 +25,11 @@
 		new /obj/item/tank/internals/plasma(src)
 	update_appearance()
 
+/obj/structure/tank_dispenser/examine(mob/examiner)
+	. = ..()
+	. += span_notice("It is currently holding <b>[oxygentanks]</b> oxygen tanks and <b>[plasmatanks]</b> plasma tanks.")
+	. += span_notice("You could <b>left click</b> to take an oxygen tank and <b>right click</b> to take a plasma tank.")
+
 /obj/structure/tank_dispenser/update_overlays()
 	. = ..()
 	switch(oxygentanks)
@@ -67,40 +72,34 @@
 	to_chat(user, span_notice("You put [I] in [src]."))
 	update_appearance()
 
-/obj/structure/tank_dispenser/ui_state(mob/user)
-	return GLOB.physical_state
-
-/obj/structure/tank_dispenser/ui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "TankDispenser", name)
-		ui.open()
-
-/obj/structure/tank_dispenser/ui_data(mob/user)
-	var/list/data = list()
-	data["oxygen"] = oxygentanks
-	data["plasma"] = plasmatanks
-
-	return data
-
-/obj/structure/tank_dispenser/ui_act(action, params)
+/obj/structure/tank_dispenser/attack_hand(mob/user)
 	. = ..()
-	if(.)
+	if (!oxygentanks)
+		balloon_alert(user, "no oxygen tanks left!")
 		return
-	switch(action)
-		if("plasma")
-			var/obj/item/tank/internals/plasma/tank = locate() in src
-			if(tank && Adjacent(usr))
-				usr.put_in_hands(tank)
-				plasmatanks--
-			. = TRUE
-		if("oxygen")
-			var/obj/item/tank/internals/oxygen/tank = locate() in src
-			if(tank && Adjacent(usr))
-				usr.put_in_hands(tank)
-				oxygentanks--
-			. = TRUE
+	var/obj/item/tank/internals/oxygen/tank = locate() in src
+	if(tank && Adjacent(usr))
+		to_chat(user, span_notice("You take [tank] from [src]."))
+		usr.put_in_hands(tank)
+		oxygentanks--
+		playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE)
+	. = TRUE
 	update_appearance()
+
+/obj/structure/tank_dispenser/attack_hand_secondary(mob/user, list/modifiers)
+	. = ..()
+	if (!plasmatanks)
+		balloon_alert(user, "no plasma tanks left!")
+		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+	var/obj/item/tank/internals/plasma/tank = locate() in src
+	if(tank && Adjacent(usr))
+		to_chat(user, span_notice("You take [tank] from [src]."))
+		usr.put_in_hands(tank)
+		plasmatanks--
+		playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE)
+	. = TRUE
+	update_appearance()
+	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 
 /obj/structure/tank_dispenser/deconstruct(disassembled = TRUE)

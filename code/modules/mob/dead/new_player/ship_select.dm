@@ -156,7 +156,9 @@
 
 			ui.close()
 
-			var/ship_name = tgui_input_text(lobby_mob, "Give your ship a name?", "Name your vessel", , 32, FALSE, timeout = 30 SECONDS)
+			var/ship_name = tgui_input_text(lobby_mob, "Give your ship a name? Leave blank for a random name.", "Name your vessel", null, 32, FALSE)
+			if(isnull(ship_name))
+				return
 
 			var/ship_loc
 			var/datum/overmap_star_system/selected_system //the star system we want to spawn in

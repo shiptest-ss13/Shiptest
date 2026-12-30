@@ -77,6 +77,8 @@
 						if(blocker.density && blocker != controller.current_movement_target)
 							blocked_turf = next_step
 							break
+				if(blocked_turf && controller.pathing_attempts == 1 && controller.blackboard[BB_BASIC_MOB_FLEEING_EXPLOSIVE])
+					COOLDOWN_RESET(controller, repath_cooldown)
 			else if(length(controller.movement_path) >= 2 && new_turf.Adjacent(controller.movement_path[2]) && !new_turf.LinkBlockedWithAccess(controller.movement_path[2], movable_pawn, controller.get_access()))
 				controller.movement_path.Cut(1,2) // ended up beside the step after, so skip to it, but only if we could step there as our pathfinding would judge it. Adjacent() lets reaching over a railing or platform edge count
 		else

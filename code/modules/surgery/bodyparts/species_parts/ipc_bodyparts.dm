@@ -1647,6 +1647,12 @@
 
 // Al'Sa Spotter
 
+/obj/item/bodypart/head/ipc/alsa/alt
+	icon_state = "altsa_head"
+	limb_id = "altsa"
+	eye_state_override = null
+	draw_eyes = FALSE
+
 /obj/item/bodypart/head/ipc/alsa
 	name = "\improper Al'sa 'Spotter' head"
 	examine_id = "\improper Al'sa 'Spotter'"
@@ -1688,6 +1694,12 @@
 	bodytype = BODYTYPE_HUMANOID | BODYTYPE_ROBOTIC | BODYTYPE_DIGITIGRADE
 
 // Custom Al'Sa Spotter
+
+/obj/item/bodypart/head/ipc/customalsa/alt
+	icon_state = "altsac_head"
+	limb_id = "altsac"
+	eye_state_override = null
+	draw_eyes = FALSE
 
 /obj/item/bodypart/head/ipc/customalsa
 	name = "\improper Custom 3D Printed Al'sa 'Spotter' head"

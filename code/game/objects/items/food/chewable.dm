@@ -67,7 +67,7 @@
 //boxes for gum
 /obj/item/storage/box/bubblegum
 	name = "bubblegum packet"
-	desc = "The packaging is entirely in japanese, apparently. You can't make out a single word of it."
+	desc = "A package of bubblegum with a vibrant logo on the front."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "bubblegum_generic"
 	w_class = WEIGHT_CLASS_TINY

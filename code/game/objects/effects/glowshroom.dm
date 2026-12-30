@@ -43,8 +43,8 @@
 		QDEL_NULL(myseed)
 	return ..()
 
-/obj/structure/glowshroom/New(loc, obj/item/seeds/newseed, mutate_stats)
-	..()
+/obj/structure/glowshroom/Initialize(mapload, obj/item/seeds/newseed, mutate_stats)
+	. = ..()
 	if(newseed)
 		myseed = newseed.Copy()
 		myseed.forceMove(src)
@@ -58,12 +58,8 @@
 	delay = delay - myseed.production * 100 //So the delay goes DOWN with better stats instead of up. :I
 	atom_integrity = myseed.endurance
 	max_integrity = myseed.endurance
-	var/datum/plant_gene/trait/glow/G = myseed.get_gene(/datum/plant_gene/trait/glow)
-	if(ispath(G)) // Seeds were ported to initialize so their genes are still typepaths here, luckily their initializer is smart enough to handle us doing this
-		myseed.genes -= G
-		G = new G
-		myseed.genes += G
-	set_light(G.glow_range(myseed), G.glow_power(myseed), G.glow_color)
+	var/datum/plant_gene/trait/glow/glow_gene = myseed.get_gene(/datum/plant_gene/trait/glow)
+	set_light(glow_gene.glow_range(myseed), glow_gene.glow_power(myseed), glow_gene.glow_color)
 	setDir(CalcDir())
 	base_icon_state = initial(icon_state)
 	if(!floor)
@@ -85,7 +81,7 @@
 /obj/structure/glowshroom/proc/Spread()
 	var/turf/ownturf = get_turf(src)
 	var/shrooms_planted = 0
-	for(var/i in 1 to myseed.yield)
+	for(var/attempt in 1 to myseed.yield)
 		if(prob(1/(generation * generation) * 100))//This formula gives you diminishing returns based on generation. 100% with 1st gen, decreasing to 25%, 11%, 6, 4, 2...
 			var/list/possibleLocs = list()
 			var/spreadsIntoAdjacent = FALSE
@@ -147,9 +143,9 @@
 
 	var/list/dirList = list()
 
-	for(var/i=1,i<=16,i <<= 1)
-		if(direction & i)
-			dirList += i
+	for(var/dir_flag = 1, dir_flag <= 16, dir_flag <<= 1)
+		if(direction & dir_flag)
+			dirList += dir_flag
 
 	if(dirList.len)
 		var/newDir = pick(dirList)
@@ -172,6 +168,6 @@
 /obj/structure/glowshroom/acid_act(acidpwr, acid_volume)
 	. = 1
 	visible_message(span_danger("[src] melts away!"))
-	var/obj/effect/decal/cleanable/molten_object/I = new (get_turf(src))
-	I.desc = "Looks like this was \an [src] some time ago."
+	var/obj/effect/decal/cleanable/molten_object/molten_remains = new (get_turf(src))
+	molten_remains.desc = "Looks like this was \an [src] some time ago."
 	qdel(src)

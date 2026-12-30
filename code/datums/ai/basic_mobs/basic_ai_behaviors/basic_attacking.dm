@@ -3,6 +3,13 @@
 	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT | AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION
 	///do we finish this action after hitting once?
 	var/terminate_after_action = FALSE
+	//if TRUE, actively move into range of target to keep attacking
+	var/moves_into_range = TRUE
+
+/datum/ai_behavior/basic_melee_attack/New()
+	. = ..()
+	if(!moves_into_range)
+		behavior_flags &= ~AI_BEHAVIOR_REQUIRE_MOVEMENT
 
 /datum/ai_behavior/basic_melee_attack/setup(datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)
 	. = ..()
@@ -15,7 +22,8 @@
 	if(QDELETED(target))
 		return FALSE
 
-	set_movement_target(controller, target)
+	if(moves_into_range)
+		set_movement_target(controller, target)
 
 // what they're hiding in
 /proc/ai_attack_hiding_location(datum/ai_controller/controller, target_key, datum/targetting_datum/targetting_datum, hiding_location_key)
@@ -40,7 +48,7 @@
 	controller.set_blackboard_key(hiding_location_key, hiding_target)
 
 	var/atom/hit_target = hiding_target || target //Slap it!
-	if(controller.current_movement_target != hit_target)
+	if(moves_into_range && controller.current_movement_target != hit_target)
 		// who we're after changed since we set off, like after downing someone, but we're queued the same, so we'd still be walking to them
 		set_movement_target(controller, hit_target)
 		return AI_BEHAVIOR_INSTANT
@@ -56,8 +64,9 @@
 	for(var/hit in 2 to hits)
 		addtimer(CALLBACK(src, PROC_REF(follow_up_hit), controller, hit_target, targetting_datum), (hit - 1) * action_cooldown / hits)
 	// and duck about between them, for mobs that dodge
-	var/datum/component/ai_dodging/dodging = basic_mob.GetComponent(/datum/component/ai_dodging)
-	dodging?.queue_sidesteps(target, action_cooldown)
+	if(moves_into_range)
+		var/datum/component/ai_dodging/dodging = basic_mob.GetComponent(/datum/component/ai_dodging)
+		dodging?.queue_sidesteps(target, action_cooldown)
 
 	if(terminate_after_action)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
@@ -78,6 +87,15 @@
 
 /datum/ai_behavior/basic_melee_attack/average_speed
 	action_cooldown = 1 SECONDS
+
+// for meleeing someone opportunistically while running elsehwere
+/datum/ai_behavior/basic_melee_attack/in_passing
+	moves_into_range = FALSE
+
+/datum/ai_behavior/basic_melee_attack/in_passing/perform(seconds_per_tick, datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)
+	if(controller.behavior_cooldowns[GET_AI_BEHAVIOR(/datum/ai_behavior/basic_melee_attack)] > world.time)
+		return AI_BEHAVIOR_INSTANT // only just hit them, before we had to run
+	return ..()
 
 /datum/ai_behavior/basic_ranged_attack
 	action_cooldown = 0.6 SECONDS

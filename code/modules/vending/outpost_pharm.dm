@@ -25,6 +25,7 @@
 		/obj/item/reagent_containers/hypospray/medipen/antihol = 8,
 		/obj/item/reagent_containers/hypospray/medipen/anti_rad = 8,
 		/obj/item/reagent_containers/hypospray/medipen/placebatol = 8,
+
 	)
 
 /obj/item/vending_refill/pharm

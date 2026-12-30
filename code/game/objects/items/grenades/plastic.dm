@@ -32,10 +32,10 @@
 	target = null
 	return ..()
 
-/obj/item/grenade/c4/attackby(obj/item/I, mob/user, params)
-	if(I.tool_behaviour == TOOL_SCREWDRIVER)
+/obj/item/grenade/c4/attackby(obj/item/attacking_item, mob/user, params)
+	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		to_chat(user, span_notice("The wire panel can be accessed without a screwdriver."))
-	else if(is_wire_tool(I))
+	else if(is_wire_tool(attacking_item))
 		wires.interact(user)
 	else
 		return ..()
@@ -59,11 +59,26 @@
 		location = get_turf(src)
 	if(location)
 		if(directional && target && target.density)
-			var/turf/T = get_step(location, aim_dir)
-			explosion(get_step(T, aim_dir), boom_sizes[1], boom_sizes[2], boom_sizes[3])
+			var/turf/breach_turf = get_step(location, aim_dir)
+			explosion(get_step(breach_turf, aim_dir), boom_sizes[1], boom_sizes[2], boom_sizes[3])
 		else
 			explosion(location, boom_sizes[1], boom_sizes[2], boom_sizes[3])
 	resolve()
+
+/obj/item/grenade/c4/get_blast_turf()
+	if(!target)
+		return ..()
+	if(QDELETED(target))
+		return null
+	var/turf/planted_turf = get_turf(target)
+	if(directional && target.density && !iswallturf(target))
+		return get_step(get_step(planted_turf, aim_dir), aim_dir)
+	return planted_turf
+
+/obj/item/grenade/c4/proc/start_countdown()
+	var/fuse_time = det_time * 10
+	ai_note_live_explosive(src, max(boom_sizes), fuse_time) // so AI nearby knows to get clear
+	addtimer(CALLBACK(src, PROC_REF(prime)), fuse_time)
 
 //assembly stuff
 /obj/item/grenade/c4/receive_signal()
@@ -71,8 +86,7 @@
 		active = TRUE
 		icon_state = "[item_state]2"
 		balloon_alert_to_viewers("[src] begins ticking!")
-		ai_note_live_explosive(src, max(boom_sizes), det_time*10) // notify nearby mobs/AI
-		addtimer(CALLBACK(src, PROC_REF(prime)), det_time*10)
+		start_countdown()
 	return
 
 /obj/item/grenade/c4/attack_self(mob/user)
@@ -86,18 +100,18 @@
 		det_time = newtime
 		to_chat(user, "Timer set for [det_time] seconds.")
 
-/obj/item/grenade/c4/afterattack_secondary(atom/movable/AM, mob/user, flag)
+/obj/item/grenade/c4/afterattack_secondary(atom/movable/plant_target, mob/user, proximity_flag)
 	. = ..()
-	aim_dir = get_dir(user,AM)
-	if(!flag)
+	aim_dir = get_dir(user,plant_target)
+	if(!proximity_flag)
 		return
 
 	to_chat(user, span_notice("You start planting [src]. The timer is set to [det_time]..."))
 
-	if(do_after(user, 30, target = AM))
+	if(do_after(user, 30, target = plant_target))
 		if(!user.temporarilyRemoveItemFromInventory(src))
 			return
-		target = AM
+		target = plant_target
 
 		message_admins("[ADMIN_LOOKUPFLW(user)] planted [name] on [target.name] at [ADMIN_VERBOSEJMP(target)] with [det_time] second fuse")
 		log_game("[key_name(user)] planted [name] on [target.name] at [AREACOORD(user)] with a [det_time] second fuse")
@@ -106,20 +120,19 @@
 
 		moveToNullspace()	//Yep
 
-		if(istype(AM, /obj/item)) //your crappy throwing star can't fly so good with a giant brick of c4 on it.
-			var/obj/item/I = AM
-			I.throw_speed = max(1, (I.throw_speed - 3))
-			I.throw_range = max(1, (I.throw_range - 3))
-			if(I.embedding)
-				I.embedding["embed_chance"] = 0
-				I.updateEmbedding()
-		else if(istype(AM, /mob/living))
+		if(istype(plant_target, /obj/item)) //your crappy throwing star can't fly so good with a giant brick of c4 on it.
+			var/obj/item/planted_item = plant_target
+			planted_item.throw_speed = max(1, (planted_item.throw_speed - 3))
+			planted_item.throw_range = max(1, min(planted_item.throw_range - 3, throw_range))
+			if(planted_item.embedding)
+				planted_item.embedding["embed_chance"] = 0
+				planted_item.updateEmbedding()
+		else if(istype(plant_target, /mob/living))
 			plastic_overlay.layer = FLOAT_LAYER
 
 		target.add_overlay(plastic_overlay)
 		to_chat(user, span_notice("You plant the bomb. Timer counting down from [det_time]."))
-		ai_note_live_explosive(src, max(boom_sizes), det_time*10) // so AI nearby knows to get clear
-		addtimer(CALLBACK(src, PROC_REF(prime)), det_time*10)
+		start_countdown()
 
 // X4 is an upgraded directional variant of c4 which is relatively safe to be standing next to. And much less safe to be standing on the other side of.
 // C4 is intended to be used for infiltration, and destroying tech. X4 is intended to be used for heavy breaching and tight spaces.

@@ -13,6 +13,8 @@ GLOBAL_DATUM_INIT(cameranet, /datum/cameranet, new)
 	var/list/cameras = list()
 	/// The chunks of the map, mapping the areas that the cameras can see.
 	var/list/chunks = list()
+	/// List of z levels with chunks, so we can skip lookups on empty ones
+	var/list/z_levels_with_chunks = list()
 	var/ready = 0
 
 	/// The object used for the clickable stat() button.
@@ -39,6 +41,8 @@ GLOBAL_DATUM_INIT(cameranet, /datum/cameranet, new)
 
 /// Checks if a chunk has been Generated in x, y, z.
 /datum/cameranet/proc/chunkGenerated(x, y, z)
+	if(!z || z > length(z_levels_with_chunks) || !z_levels_with_chunks[z])
+		return null
 	x &= ~(CHUNK_SIZE - 1)
 	y &= ~(CHUNK_SIZE - 1)
 	return chunks["[x],[y],[z]"]
@@ -52,6 +56,10 @@ GLOBAL_DATUM_INIT(cameranet, /datum/cameranet, new)
 	. = chunks[key]
 	if(!.)
 		chunks[key] = . = new /datum/camerachunk(x, y, z)
+		if(z)
+			if(z > length(z_levels_with_chunks))
+				z_levels_with_chunks.len = z
+			z_levels_with_chunks[z] = TRUE
 
 /// Updates what the aiEye can see. It is recommended you use this when the aiEye moves or it's location is set.
 /datum/cameranet/proc/visibility(list/moved_eyes, client/C, list/other_eyes, use_static = USE_STATIC_OPAQUE)

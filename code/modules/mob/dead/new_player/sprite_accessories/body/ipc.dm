@@ -414,6 +414,11 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/ipc/alsa,
 	)
 
+/datum/sprite_accessory/body/ipc_chassis/altsa
+	name = "Al'sa 'Spotter' Type 2"
+	replacement_bodyparts = list(
+		BODY_ZONE_HEAD = /obj/item/bodypart/head/ipc/alsa/alt,
+	)
 
 //Custom 3D Printed
 
@@ -606,6 +611,14 @@
 		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/ipc/customalsa,
 		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/ipc/customalsa,
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/ipc/customalsa,
+	)
+
+/datum/sprite_accessory/body/ipc_chassis/altsac
+	name = "Custom 3d Printed Al'sa 'Spotter' Type 2"
+	desc = GENERIC_3D_PRINTED_DESC
+	color_src = MUTCOLORS
+	replacement_bodyparts = list(
+		BODY_ZONE_HEAD = /obj/item/bodypart/head/ipc/customalsa/alt,
 	)
 
 /datum/sprite_accessory/body/chumaniform

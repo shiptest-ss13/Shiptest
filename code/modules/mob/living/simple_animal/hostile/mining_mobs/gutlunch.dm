@@ -110,7 +110,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/gutlunch/grublunch/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	..()
-	growth++
+	growth += seconds_per_tick / SSMOBS_DT
 	if(growth > 50) //originally used a timer for this but was more problem that it's worth.
 		growUp()
 
