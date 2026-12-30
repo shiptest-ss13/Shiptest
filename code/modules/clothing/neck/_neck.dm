@@ -10,6 +10,85 @@
 	blood_overlay_type = "mask"
 	greyscale_colors = list(list(15, 20), list(16, 21), list(14, 19))
 	greyscale_icon_state = "scarf"
+	var/obj/item/clothing/attached_neckwear
+
+/obj/item/clothing/neck/Destroy()
+	// drop the clipped item instead of deleting it, unless primary holder is being deleted too
+	if(attached_neckwear && !QDELETED(loc))
+		var/atom/drop_spot = drop_location()
+		if(drop_spot)
+			attached_neckwear.forceMove(drop_spot)
+	return ..()
+
+/obj/item/clothing/neck/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone != attached_neckwear)
+		return
+	if(ismob(loc))
+		attached_neckwear.stop_wearing(loc)
+	attached_neckwear = null
+
+/obj/item/clothing/neck/equipped(mob/user, slot)
+	. = ..()
+	if(slot == ITEM_SLOT_NECK)
+		start_wearing(user)
+		attached_neckwear?.start_wearing(user)
+	else
+		stop_wearing(user)
+		attached_neckwear?.stop_wearing(user)
+
+/obj/item/clothing/neck/dropped(mob/user)
+	. = ..()
+	if(!user)
+		return
+	stop_wearing(user)
+	attached_neckwear?.stop_wearing(user)
+
+/obj/item/clothing/neck/attackby(obj/item/tool, mob/user, params)
+	if(!clippable && istype(tool, /obj/item/clothing))
+		var/obj/item/clothing/neckwear = tool
+		if(neckwear.clippable)
+			attach_neckwear(neckwear, user)
+			return TRUE
+	return ..()
+
+/obj/item/clothing/neck/CtrlClick(mob/user)
+	// only while held or worn, so it doesnt hijack grab pull
+	if(attached_neckwear && loc == user && isliving(user) && can_use(user))
+		detach_neckwear(user)
+		return
+	return ..()
+
+/obj/item/clothing/neck/examine(mob/user)
+	. = ..()
+	if(attached_neckwear)
+		. += span_notice("\A [attached_neckwear] is clipped to it. You could Ctrl-click on [src] while holding or wearing it to remove it.")
+		if(length(attached_neckwear.examine_more(user)))
+			. += span_notice("You could <b>examine</b> it more closely to inspect [attached_neckwear].")
+
+/obj/item/clothing/neck/examine_more(mob/user)
+	. = ..()
+	if(attached_neckwear)
+		. += attached_neckwear.examine_more(user)
+
+/obj/item/clothing/neck/proc/attach_neckwear(obj/item/clothing/neckwear, mob/user)
+	if(attached_neckwear)
+		to_chat(user, span_warning("[src] already has \a [attached_neckwear] clipped to it."))
+		return FALSE
+	if(!user.transferItemToLoc(neckwear, src))
+		return FALSE
+	attached_neckwear = neckwear
+	if(user.get_item_by_slot(ITEM_SLOT_NECK) == src)
+		neckwear.start_wearing(user)
+	to_chat(user, span_notice("You clip [neckwear] onto [src]."))
+	return TRUE
+
+/obj/item/clothing/neck/proc/detach_neckwear(mob/user)
+	var/obj/item/clothing/neckwear = attached_neckwear
+	if(user.put_in_hands(neckwear))
+		to_chat(user, span_notice("You unclip [neckwear] from [src]."))
+	else
+		to_chat(user, span_notice("You unclip [neckwear] from [src] and it falls on the floor."))
 
 /obj/item/clothing/neck/worn_overlays(isinhands = FALSE)
 	. = ..()
@@ -533,6 +612,8 @@
 			to_chat(user, span_warning("You can't tie [src] while wearing it!"))
 			return
 		if(user.is_holding(src))
+			if(attached_neckwear)
+				detach_neckwear(user)
 			var/obj/item/clothing/mask/shemagh/nk = new(src)
 			nk.name = "[name] mask"
 			nk.icon_state = "[icon_state]_over"
@@ -758,6 +839,7 @@
 	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_POCKETS
 	strip_delay = 10
 	pickup_sound = "dogtag"
+	clippable = TRUE
 	var/list/tag_fluff = list()
 
 /obj/item/clothing/neck/dogtag/examine(mob/user)
@@ -774,17 +856,22 @@
 	if(temp_string)
 		. += custom_boxed_message("grey_box center", temp_string)
 
-/obj/item/clothing/neck/dogtag/equipped(mob/user, slot)
-	. = ..()
-	if(slot == ITEM_SLOT_NECK)
-		RegisterSignal(user, COMSIG_MOUSEDROP_ONTO, PROC_REF(on_wearer_dragged), override = TRUE)
-		RegisterSignal(user, COMSIG_ATOM_EXAMINE, PROC_REF(on_wearer_examine), override = TRUE)
-	else
-		UnregisterSignal(user, list(COMSIG_MOUSEDROP_ONTO, COMSIG_ATOM_EXAMINE))
+/obj/item/clothing/neck/dogtag/start_wearing(mob/user)
+	RegisterSignal(user, COMSIG_MOUSEDROP_ONTO, PROC_REF(on_wearer_dragged), override = TRUE)
+	RegisterSignal(user, COMSIG_ATOM_EXAMINE, PROC_REF(on_wearer_examine), override = TRUE)
 
-/obj/item/clothing/neck/dogtag/dropped(mob/user)
-	. = ..()
+/obj/item/clothing/neck/dogtag/stop_wearing(mob/user)
 	UnregisterSignal(user, list(COMSIG_MOUSEDROP_ONTO, COMSIG_ATOM_EXAMINE))
+
+// check if its the neck slot, or clipped to a neck item
+/obj/item/clothing/neck/dogtag/proc/is_worn_by(mob/living/carbon/human/wearer)
+	return wearer.wear_neck && (wearer.wear_neck == src || wearer.wear_neck == loc)
+
+/obj/item/clothing/neck/dogtag/doStrip(mob/stripper, mob/owner)
+	if(loc == owner)
+		return ..()
+	forceMove(owner.drop_location())
+	return TRUE
 
 /obj/item/clothing/neck/dogtag/proc/on_wearer_examine(mob/living/carbon/human/wearer, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -808,7 +895,7 @@
 	add_fingerprint(user)
 	if(!do_after(user, strip_delay, wearer, interaction_key = src))
 		return
-	if(QDELETED(src) || wearer.wear_neck != src || !user.Adjacent(wearer))
+	if(QDELETED(src) || !is_worn_by(wearer) || !user.Adjacent(wearer))
 		return
 	if(!doStrip(user, wearer))
 		return
@@ -824,7 +911,7 @@
 		var/tagfluff = stripped_input(user, "Add to this dogtag.", "Plaque Customization", max_length=60)
 		if(!tagfluff)
 			return
-		tag_fluff = tagfluff
+		tag_fluff += tagfluff
 		to_chat(user, span_notice("You add to the information on [src]!"))
 		return
 
