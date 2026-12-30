@@ -683,42 +683,6 @@
 	..()
 	return TRUE
 
-/datum/reagent/medicine/regenchem
-	name = "WR-493-B"
-	description = "A regenerative substance that causes the subjects body to heal at increased pace. Effects scale with dose. Sideeffects include weakened connective tissues. Safe dose is ~15u"
-	color = "#580c0cab"
-	taste_description = "something almost like blood"
-	reagent_state = LIQUID
-	metabolization_rate = 0.75 * REAGENTS_METABOLISM
-
-
-/datum/reagent/medicine/regenchem/on_mob_metabolize(mob/living/carbon/M)
-	if ishuman(M)
-		M.apply_status_effect(/datum/status_effect/synthflesh)
-
-/datum/reagent/medicine/regenchem/on_mob_life(mob/living/carbon/human/M)
-	var/mob/living/carbon/human/subject = M
-	switch(src.current_cycle)
-		if(-INFINITY to 50)
-			if(prob(1))
-				to_chat(M, span_danger("You feel your flesh move on its own."))
-		if(50 to 100)
-			if(prob(5))
-				M.vomit(0,TRUE,FALSE,1,FALSE, FALSE, FALSE,)
-				SEND_SIGNAL(subject, COMSIG_ADD_MOOD_EVENT, "Synthflesh Blood", /datum/mood_event/synthfleshminor) //Excess synthflesh is exhaled as blood, no mechanical effect but its fun(?)
-				subject.visible_message("<span class='warning'>[subject] coughs up some blood!")
-		if(100 to INFINITY) //This is the part where we "Overdose" not really dangerous but it rapidly clears synthflesh, because we're already at a 4x incoming damage mult and 10 damage healed a tick.
-			if(prob(5))
-				subject.visible_message("<span class='boldwarning'>[subject] suddenly coughs up chunks of flesh!")
-				to_chat(M, span_userdanger("You throw up a mass of what looks like minced meat and blood!"))
-				SEND_SIGNAL(subject, COMSIG_ADD_MOOD_EVENT, "Synthflesh OD", /datum/mood_event/synthfleshOD)
-				M.spawn_gibs()
-				M.vomit(0,TRUE,FALSE,1,FALSE, FALSE, FALSE,)
-				M.AdjustParalyzed(15)
-				M.reagents.remove_reagent(/datum/reagent/medicine/regenchem, 20)
-	return ..()
-
-
 /datum/reagent/medicine/cryoxadone
 	name = "Cryoxadone"
 	description = "A chemical mixture with almost magical healing powers. Its main limitation is that the patient's body temperature must be under 270K for it to metabolise correctly."

@@ -45,8 +45,21 @@
 	///Modifier applied to the parent
 	var/size_mod = 0
 
+	//how does this alter the zoom on a gun?
+	var/zoom_mod = 0
+	var/zoom_out_mod = 0
+	//forced setting to minimum recoil of a gun
+	var/min_recoil_mod = 0
+	//does this slow movement down while aiming
+	var/aim_slowdown_mod = 0
+
 	///Sound to play when attached
 	var/attach_sound = 'sound/weapons/gun/pistol/mag_insert_alt.ogg'
+
+	///Whether this attachment should show up among the examine list of possible attachments. Bad types are hidden regardless of this var.
+	var/examine_list_hidden = FALSE
+
+	bad_type = /obj/item/attachment
 
 /obj/item/attachment/Initialize()
 	. = ..()
@@ -161,8 +174,17 @@
 		gun.spread_unwielded += spread_unwielded_mod
 		gun.wield_delay += wield_delay
 		gun.w_class += size_mod
+		gun.zoom_amt += zoom_mod
+		gun.zoom_out_amt += zoom_out_mod
+		gun.min_recoil_aimed += min_recoil_mod
+		gun.aimed_wield_slowdown += aim_slowdown_mod
+
 	else
 		gun.spread -= spread_mod
 		gun.spread_unwielded -= spread_unwielded_mod
 		gun.wield_delay -= wield_delay
 		gun.w_class -= size_mod
+		gun.zoom_amt -= zoom_mod
+		gun.zoom_out_amt -= zoom_out_mod
+		gun.min_recoil_aimed -= min_recoil_mod
+		gun.aimed_wield_slowdown -= aim_slowdown_mod

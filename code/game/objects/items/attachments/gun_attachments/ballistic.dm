@@ -95,6 +95,7 @@
 	desc = "You shouldn't see this. If for some reason you do... This is the matter cannon thing on the Swiss Cheese. Except broken off somehow."
 	weapon_type = /obj/item/gun/ballistic/swiss_cheese_dma
 	attach_features_flags = ATTACH_NO_SPRITE
+	examine_list_hidden = TRUE // not removable and part of one gun
 
 /obj/item/gun/ballistic/swiss_cheese_dma
 	autowiki_hidden = TRUE //underbarrel

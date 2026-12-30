@@ -174,7 +174,7 @@
 	overmap_vlevel.current_systen = src
 	overmap_vlevel.reserve_margin(MAP_EDGE_PAD)
 	overmap_vlevel.fill_in(/turf/open/overmap, /area/overmap)
-	//overmap_vlevel.selfloop()
+	overmap_vlevel.selfloop()
 	var/area/our_area = get_area(OVERMAP_TOKEN_TURF(1, 1, src))
 
 	our_area.rename_area ("[our_area.name] ([name])")
@@ -258,7 +258,7 @@
  */
 /datum/overmap_star_system/proc/spawn_events()
 	//var/max_clusters = CONFIG_GET(number/max_overmap_event_clusters)
-	var/max_clusters = 5
+	var/max_clusters = 8
 	for(var/i in 1 to max_clusters)
 		spawn_event_cluster(pick(subtypesof(/datum/overmap/event)), get_unused_overmap_square())
 
@@ -276,7 +276,7 @@
 		orbits += "[i]"
 
 	//var/max_clusters = CONFIG_GET(number/max_overmap_event_clusters)
-	var/max_clusters = 5
+	var/max_clusters = 8
 	for(var/i in 1 to max_clusters)
 		if(CONFIG_GET(number/max_overmap_events) <= length(events))
 			return

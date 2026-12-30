@@ -449,7 +449,8 @@ NO_MAG_GUN_HELPER(automatic/marksman/f4/inteq)
 	wield_delay = 1.3 SECONDS
 
 	slot_available = list(
-		ATTACHMENT_SLOT_MUZZLE = 1
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1
 	)
 
 	slot_offsets = list(
@@ -457,7 +458,12 @@ NO_MAG_GUN_HELPER(automatic/marksman/f4/inteq)
 			"x" = 48,
 			"y" = 16,
 		),
+		ATTACHMENT_SLOT_RAIL = list(
+			"x" = 28,
+			"y" = 16,
+	),
 	)
+
 
 	zoom_amt = 10 //Long range, enough to see in front of you, but no tiles behind you.
 	zoom_out_amt = 5

@@ -121,10 +121,17 @@
 		examine_list += span_notice("It has the following attachments:")
 		for(var/obj/item/attach as anything in attachments)
 			examine_list += span_notice("\t- [attach.name]")
+	var/list/buffer = list()
 	if(length(valid_types))
+		for(var/obj/item/attachment/attach_type as anything in valid_types)
+			if(attach_type == initial(attach_type.bad_type))
+				continue
+			if(initial(attach_type.examine_list_hidden))
+				continue
+			buffer += span_notice("\t- [initial(attach_type.name)]")
+	if(length(buffer))
 		examine_list += span_notice("It can accept:")
-		for(var/obj/attach_type as anything in valid_types)
-			examine_list += span_notice("\t- [initial(attach_type.name)]")
+		examine_list += buffer
 	for(var/obj/item/attach as anything in attachments)
 		SEND_SIGNAL(attach, COMSIG_ATTACHMENT_EXAMINE_MORE, user, examine_list)
 
@@ -155,7 +162,7 @@
 		var/atom/parent = src.parent
 		parent.update_icon()
 
-/datum/component/attachment_holder/proc/handle_detach(obj/item/parent,  mob/user, obj/item/tool)
+/datum/component/attachment_holder/proc/handle_detach(obj/item/parent,	mob/user, obj/item/tool)
 	var/list/tool_list = list()
 	var/list/hand_list = list()
 	for(var/obj/item/attachment/attach as anything in attachments)

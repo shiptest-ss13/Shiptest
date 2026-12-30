@@ -279,7 +279,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		else
 			deaf_type = 2
 
-	// Create map text prior to modifying message for goonchat, sign lang edition
+		// Create map text prior to modifying message for goonchat, sign lang edition
 		if (message_mods[MODE_CUSTOM_SAY_ERASE_INPUT])
 			create_chat_message(speaker, null, message_mods[MODE_CUSTOM_SAY_EMOTE], spans, EMOTE_MESSAGE)
 		else
@@ -454,7 +454,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			busy_hands++
 		if(usable_hands - busy_hands < 2)
-			message = stars(message)
+			message = sign_language_stars(message)
 
 	// check for and apply punctuation. thanks, bee
 	var/end = copytext(message, length(message))

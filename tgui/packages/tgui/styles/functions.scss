@@ -76,3 +76,8 @@
     color.alpha($color-rgba) * 100%
   );
 }
+
+// Multiplies viewport units by the display scale
+@function vp($viewportUnit) {
+  @return calc(var(--scaling-amount) * $viewportUnit);
+}

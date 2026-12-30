@@ -8,13 +8,12 @@
 
 /obj/item/clothing/glasses/meson/engine
 	name = "engineering scanner goggles"
-	desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, the T-ray Scanner mode lets you see underfloor objects such as cables and pipes, and the Radiation Scanner mode lets you see objects contaminated by radiation."
+	desc = "Goggles used by engineers. The Meson Scanner mode lets you scan rocks for mineral contents, the T-ray Scanner mode lets you see underfloor objects such as cables and pipes, and the Radiation Scanner mode lets you see objects contaminated by radiation."
 	icon_state = "trayson-meson"
 	item_state = "trayson-meson"
 	actions_types = list(/datum/action/item_action/toggle_mode)
 	glass_colour_type = /datum/client_colour/glass_colour/gray
 
-	vision_flags = NONE
 	darkness_view = 2
 	invis_view = SEE_INVISIBLE_LIVING
 
@@ -24,16 +23,11 @@
 
 /obj/item/clothing/glasses/meson/engine/Initialize()
 	. = ..()
-	START_PROCESSING(SSobj, src)
 	update_appearance()
 
 /obj/item/clothing/glasses/meson/engine/ComponentInitialize()
 	. = ..()
 	AddElement(/datum/element/update_icon_updates_onmob)
-
-/obj/item/clothing/glasses/meson/engine/Destroy()
-	STOP_PROCESSING(SSobj, src)
-	return ..()
 
 /obj/item/clothing/glasses/meson/engine/proc/toggle_mode(mob/user, voluntary)
 	mode = modes[mode]
@@ -41,13 +35,11 @@
 
 	switch(mode)
 		if(MODE_MESON)
-			vision_flags = SEE_TURFS
 			darkness_view = 1
 			lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 			change_glass_color(user, /datum/client_colour/glass_colour/yellow)
 
 		if(MODE_TRAY) //undoes the last mode, meson
-			vision_flags = NONE
 			darkness_view = 2
 			lighting_alpha = null
 			change_glass_color(user, /datum/client_colour/glass_colour/lightblue)
@@ -79,6 +71,9 @@
 	if(user.glasses != src)
 		return
 	switch(mode)
+		if(MODE_MESON)
+			var/turf/where_we_are = get_turf(src)
+			mineral_scan_pulse(where_we_are, 5)
 		if(MODE_TRAY)
 			t_ray_scan(user, 8, range)
 		if(MODE_RAD)
