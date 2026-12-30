@@ -195,14 +195,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	/// This character's native language.
 	var/datum/language/native_language = /datum/language/galactic_common
 
-	/// Associated list with language levels of understanding and their point costs.
-	var/static/list/list/language_level_data = list(
-		LANGUAGE_UNKNOWN = list(0, 0),
-		LANGUAGE_FAMILIAR = list(1, POINT_DISCOUNT_THRESHOLD_LOW),
-		LANGUAGE_CONVERSATIONAL = list(2, POINT_DISCOUNT_THRESHOLD_HIGH),
-		LANGUAGE_FLUENT = list(3, 100),
-	)
-
 	// 0 = character settings, 1 = game preferences
 	var/current_tab = 0
 
@@ -1675,10 +1667,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				ShowChoices(user)
 			if("update")
 				var/quirk = href_list["trait"]
-				if(!SSquirks.quirks[quirk])
+				var/datum/quirk/quirk_datum = SSquirks.quirks[quirk]
+				if(!quirk_datum)
 					return
 				if(quirk in all_quirks)
-					all_quirks -= quirk
+					if(quirk_datum.int_cost_reduction && cached_skill_costs[ABILITY_INT] + quirk_datum.int_cost_reduction > abilities[ABILITY_INT])
+						to_chat(user, span_warning("Removing [quirk] would put your INT cost over the limit!"))
+						return
+					else
+						all_quirks -= quirk
 				else
 					all_quirks += quirk
 				update_skill_costs()
@@ -2832,13 +2829,20 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	character.get_language_holder().selected_language = native_language
 	if(!character_setup)
 		character.physiology.abilities = abilities.Copy()
+		if(roundstart_checks)
+			for(var/ability in abilities)
+				if(cached_skill_costs[ability] > abilities[ability])
+					skills = list()
+					update_skill_costs()
+					to_chat(parent, span_userdanger("Your skills have been reset!"))
+					break
 		if(!character.mind)
 			character.mind_initialize()
 		character.mind.clear_skills()
 		for(var/skill_type in skills)
 			character.mind.add_skill(skill_type)
 		if(CONFIG_GET(flag/roundstart_traits))
-			SSquirks.AssignQuirks(character, character.client, TRUE)
+			SSquirks.AssignQuirks(character, parent, src, TRUE)
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)

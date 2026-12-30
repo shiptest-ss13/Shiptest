@@ -419,9 +419,6 @@
 	if(mind in GLOB.pre_setup_antags)
 		is_antag = TRUE
 
-	client.prefs.copy_to(H, antagonist = is_antag)
-	update_names_joined_list(H.real_name)
-	H.dna.update_dna_identity()
 	if(mind)
 		if(transfer_after)
 			mind.late_joiner = TRUE
@@ -429,6 +426,10 @@
 		mind.original_character_slot_index = client.prefs.default_slot
 		mind.transfer_to(H) //won't transfer key since the mind is not active
 		H.mind.set_original_character(H)
+
+	client.prefs.copy_to(H, antagonist = is_antag)
+	update_names_joined_list(H.real_name)
+	H.dna.update_dna_identity()
 
 	H.name = real_name
 	client.init_verbs()

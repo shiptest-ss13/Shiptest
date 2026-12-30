@@ -52,25 +52,25 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		var/datum/quirk/T = V
 		quirks[initial(T.name)] = T
 
-/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects)
+/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, datum/preferences/prefs, spawn_effects)
 	var/badquirk = FALSE
-	var/list/conflicting_quirks = cli?.prefs.check_quirk_compatibility()
-	conflicting_quirks &= cli?.prefs.all_quirks
+	var/list/conflicting_quirks = prefs.check_quirk_compatibility()
+	conflicting_quirks &= prefs.all_quirks
 
 	if(length(conflicting_quirks) > 0)
 		stack_trace("Conflicting quirks [conflicting_quirks.Join(", ")] in client [cli.ckey] preferences on spawn")
 
-	for(var/V in cli?.prefs.all_quirks)
+	for(var/V in prefs.all_quirks)
 		var/datum/quirk/Q = quirks[V]
 		if(Q)
 			user.add_quirk(Q, cli, spawn_effects)
 		else
 			stack_trace("Invalid quirk \"[V]\" in client [cli.ckey] preferences")
-			cli?.prefs.all_quirks -= V
+			prefs.all_quirks -= V
 			badquirk = TRUE
 
 	if(badquirk)
-		cli?.prefs.save_character()
+		prefs.save_character()
 
 	if(length(conflicting_quirks) > 0)
 		alert(user, "Your quirks have been altered because you had a conflicting or invalid quirk, this was likely caused by mood being disabled or the species locks on a quirk being updated!")
