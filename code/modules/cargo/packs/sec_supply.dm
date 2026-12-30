@@ -189,10 +189,20 @@
 
 /datum/supply_pack/sec_supply/clip_kukri
 	name = "Kukri Sword Crate"
-	desc = "Contains a well-made titanium kukri manufactured on Serene. Intended for Minuteman use."
+	desc = "Contains a well-made titanium kukri manufactured on Ryuunosuke. Intended for Minuteman use."
 	cost = 750
 	contains = list(/obj/item/storage/belt/sabre/kukri)
 	crate_name = "kukri crate"
+	faction = /datum/faction/clip
+	faction_discount = 0
+	faction_locked = TRUE
+
+/datum/supply_pack/sec_supply/clip_hatchet
+	name = "Titanium Hatchet Crate"
+	desc = "Contains a sharp and heavy titanium hatchet manufactured on Serene. Loved as both a utility and as a deadly weapon."
+	cost = 750
+	contains = list(/obj/item/melee/boarding_axe/titanium_hatchet)
+	crate_name = "hatchet crate"
 	faction = /datum/faction/clip
 	faction_discount = 0
 	faction_locked = TRUE
