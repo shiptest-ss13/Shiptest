@@ -159,6 +159,7 @@
 
 //Interactions: attackby (insert disk), AltClick (remove disk), interact (open/close)
 // mousedrop_T, (drag/drop patient), attack_hand_secondary (begin/stop procedure)
+// container_resist_act, (resist to get out), relaymove (move to get out)
 
 //Insert procedure disk
 /obj/machinery/autodoc/attackby(obj/item/thing, mob/user, params)
@@ -249,6 +250,16 @@
 			playsound(src, 'sound/machines/buzz-sigh.ogg', 30, TRUE)
 			say("ERROR: [error_message]")
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+
+//Let people resist out of the autodoc if it's not operating
+/obj/machinery/autodoc/container_resist_act(mob/living/user)
+	if(operating)
+		return
+	toggle_open(user)
+
+//Ditto but for moving
+/obj/machinery/autodoc/relaymove(mob/living/user, direction)
+	container_resist_act(user)
 
 //Open/close behaviour
 /obj/machinery/autodoc/proc/toggle_open(mob/user)
