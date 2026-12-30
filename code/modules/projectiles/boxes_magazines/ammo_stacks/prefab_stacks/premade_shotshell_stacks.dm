@@ -39,7 +39,7 @@ PREFAB_STACK_HELPER(a12g_blank, shotgun/blank)
 	desc = "A box of 12-gauge pulse shells, designed for increased accuracy and destruction."
 	icon_state = "12gbox-pulse"
 
-PREFAB_STACK_HELPER(pulseslug, shotgun/pulseslug)
+PREFAB_STACK_HELPER(a12g_pulseslug, shotgun/pulseslug)
 
 /obj/item/storage/box/ammo/a12g_ion
 	name = "box of ion shells"

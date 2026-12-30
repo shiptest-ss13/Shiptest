@@ -72,28 +72,28 @@ PREFAB_STACK_HELPER(c6mm/hp, caseless/c6mm/hp)
 PREFAB_STACK_HELPER(c6mm/rubber, caseless/c6mm/rubbershot)
 
 // 5.7x39mm (Asp, Sidewinder, etc.)
-/obj/item/storage/box/ammo/c57x39
+/obj/item/storage/box/ammo/c57x39mm
 	name = "box of 5.7x39mm ammo"
 	desc = "A box of standard 5.7x39mm ammo."
 	icon_state = "57x39mmbox"
 
 PREFAB_STACK_HELPER(c57x39mm, c57x39mm)
 
-/obj/item/storage/box/ammo/c57x39/hp
+/obj/item/storage/box/ammo/c57x39mm/hp
 	name = "box of hollow-point 5.7x39mm ammo"
 	desc = "A box of standard 5.7x39mm hollow-point ammo."
 	icon_state = "57x39mmbox-hp"
 
 PREFAB_STACK_HELPER(c57x39mm/hp, c57x39mm/hp)
 
-/obj/item/storage/box/ammo/c57x39/ap
+/obj/item/storage/box/ammo/c57x39mm/ap
 	name = "box of armor-piercing 5.7x39mm ammo"
 	desc = "A box of standard 5.7x39mm armoir-piercing ammo."
 	icon_state = "57x39mmbox-ap"
 
 PREFAB_STACK_HELPER(c57x39mm/ap, c57x39mm/ap)
 
-/obj/item/storage/box/ammo/c57x39/rubber
+/obj/item/storage/box/ammo/c57x39mm/rubber
 	name = "box of 5.7x39mm rubber ammo"
 	desc = "A box of standard 5.7x39mm rubber ammo."
 	icon_state = "57x39mmbox-rubbershot"

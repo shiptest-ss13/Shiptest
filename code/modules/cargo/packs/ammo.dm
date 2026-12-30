@@ -159,19 +159,19 @@
 /datum/supply_pack/ammo/c57x39mm_boxcrate
 	name = "5.7x39mm Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box for PDWs such as the Sidewinder and the Heater."
-	contains = list(/obj/item/storage/box/ammo/c57x39)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm)
 	cost = 295 //5.4 ammo efficiency at 20 damage
 
 /datum/supply_pack/ammo/c57x39mm_ap
 	name = "5.7x39mm AP Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c57x39/ap)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm/ap)
 	cost = 370
 
 /datum/supply_pack/ammo/c57x39mm_hp
 	name = "5.7x39mm HP Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box loaded with hollow-point ammmo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c57x39/hp)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm/hp)
 	cost = 370
 
 /* shotgun shells */
