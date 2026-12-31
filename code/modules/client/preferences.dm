@@ -380,7 +380,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<br><b>Flavor Text: </b>"
 			var/flavortext = "\[...\]"
 			if(length(features["flavor_text"]) > 40)
-				flavortext = copytext_char(features["flavor_text"], 1, 37) + "..."
+				flavortext = strip_html_destructive(copytext_char(features["flavor_text"], 1, 37)) + "..."
 			else if(length(features["flavor_text"]))
 				flavortext = features["flavor_text"]
 			dat += "<a href='byond://?_src_=prefs;preference=flavor_text;task=input'>[flavortext]</a>"

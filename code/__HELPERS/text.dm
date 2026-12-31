@@ -90,6 +90,18 @@
 					return strip_html_simple(input, limit) //if anything not in allowed_tags is found aside from the style tag, sanitize with impunity
 	return input //all tests passed
 
+/proc/strip_html_destructive(sanitized_input)
+	var/arg_start = 1
+	var/arg_end = 1
+	sanitized_input = sanitize_simple(sanitized_input, list("/" = ""))
+	while((findtext(sanitized_input, "<") != 0) || (findtext(sanitized_input, ">") != 0))
+		arg_start = findtext(sanitized_input, "<")
+		arg_end = findtext(sanitized_input, ">")
+		sanitized_input = trimtext(splicetext(sanitized_input, arg_start, arg_end + 1, "")) //removes the entire chain
+		if(arg_start != 0 && arg_end == 0) //accounting for partials
+			sanitized_input = ""
+	return sanitized_input
+
 
 //Removes a few problematic characters
 /proc/sanitize_simple(t,list/repl_chars = list("\n"="#","\t"="#"))

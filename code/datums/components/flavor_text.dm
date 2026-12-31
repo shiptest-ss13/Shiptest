@@ -22,9 +22,9 @@
 	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
 
 	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[copytext(strip_html_destructive(flavor_text), 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN || portrait_url)
-		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[strip_html_destructive(flavor_text)] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 
 	if(!length(_portrait_url) || !length(_portrait_source))
 		return
