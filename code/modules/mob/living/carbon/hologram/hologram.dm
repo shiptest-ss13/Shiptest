@@ -62,8 +62,7 @@
 
 	toggle_density_action.Grant(src)
 
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.add_to_hud(src)
+	add_to_diagnostic_huds()
 
 	if(dex_item)
 		var/obj/item/to_add = new dex_item(src)

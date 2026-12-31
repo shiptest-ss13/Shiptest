@@ -1,8 +1,9 @@
 /* HUD DATUMS */
 
-GLOBAL_LIST_EMPTY(all_huds)
+GLOBAL_LIST_EMPTY(all_huds) // use this instead of huds if you need all huds
 
 //GLOBAL HUD LIST
+// Use this list if you need to access a single or subset of huds, careful iterating through this as it'll give you the keys not the hud
 GLOBAL_LIST_INIT(huds, list(
 	DATA_HUD_SECURITY_BASIC = new/datum/atom_hud/data/human/security/basic(),
 	DATA_HUD_SECURITY_ADVANCED = new/datum/atom_hud/data/human/security/advanced(),
