@@ -3,6 +3,8 @@
 	var/datum/ai_behavior/basic_melee_attack/melee_attack_behavior = /datum/ai_behavior/basic_melee_attack
 	//for mobs that fight from range, chance to shove instead of hitting
 	var/shove_chance = 33
+	//for handling melee foes instead
+	var/enemy_armed_shove_chance = 60
 	//how often we think about shoving, so we don't shove someone back and forth
 	var/shove_interval = 3 SECONDS
 	//how long they have to have been within reach before we think about it, so we dont instantly shove someone in range
@@ -37,10 +39,10 @@
 	var/list/fight_range = get_ai_fight_range(controller)
 	if(fight_range[1] <= 1)
 		return FALSE
-	if(!melee_threat && !ai_target_adjacent_long_enough(controller, shove_grace))
-		return FALSE // someone with a weapon up close gets pushed off straight away, anyone else only once they've hung about
+	if(!ai_target_adjacent_long_enough(controller, shove_grace))
+		return FALSE
 	controller.set_blackboard_key(BB_BASIC_MOB_NEXT_SHOVE_CHECK, world.time + shove_interval)
-	return melee_threat || prob(shove_chance)
+	return prob(melee_threat ? enemy_armed_shove_chance : shove_chance)
 
 // whether we could shoot target right now instead
 /datum/ai_planning_subtree/melee_when_adjacent/proc/can_shoot_now(datum/ai_controller/controller, atom/target)
