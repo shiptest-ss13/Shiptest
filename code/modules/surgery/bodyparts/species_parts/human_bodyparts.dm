@@ -14,6 +14,7 @@
 	desc = "A severed cat tail. Who's wagging now?"
 	icon_state = "cat_tail"
 	limb_id = "cat"
+	can_wag = FALSE
 
 /obj/item/bodypart/tail/human/dog
 	name = "dog tail"

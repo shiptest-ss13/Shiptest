@@ -41,12 +41,21 @@
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_NECK
 	w_class = WEIGHT_CLASS_TINY
 	custom_price = 150
+	clippable = TRUE
 	var/blown_sound = 'sound/misc/whistle.ogg'
 	actions_types = list(/datum/action/item_action/halt)
 	COOLDOWN_DECLARE(whistle_cooldown)
 
 /datum/action/item_action/halt
 	name = "Blow on the whistle!"
+
+/obj/item/clothing/mask/whistle/start_wearing(mob/user)
+	for(var/datum/action/action as anything in actions)
+		action.Grant(user)
+
+/obj/item/clothing/mask/whistle/stop_wearing(mob/user)
+	for(var/datum/action/action as anything in actions)
+		action.Remove(user)
 
 /obj/item/clothing/mask/whistle/ui_action_click(mob/user, action)
 	if(!COOLDOWN_FINISHED(src, whistle_cooldown))
