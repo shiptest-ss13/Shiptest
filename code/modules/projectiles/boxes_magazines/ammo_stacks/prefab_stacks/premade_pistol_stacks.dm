@@ -180,7 +180,7 @@ PREFAB_STACK_HELPER(a4570/explosive, a4570/explosive)
 
 PREFAB_STACK_HELPER(c38, c38)
 
-/obj/item/storage/box/ammo/c38_surplus
+/obj/item/storage/box/ammo/c38/surplus
 	name = "box of surplus .38 ammo"
 	desc = "A box of low-quality .38 Special ammo."
 	icon_state = "38box-surplus"
@@ -221,7 +221,7 @@ PREFAB_STACK_HELPER(a44roum, a44roum)
 
 PREFAB_STACK_HELPER(a44roum/rubber, a44roum/rubber)
 
-/obj/item/storage/box/ammo/a44roum_hp
+/obj/item/storage/box/ammo/a44roum/hp
 	name = "box of hollow-point .44 roumain ammo"
 	desc = "A box of .44 roumain hollow-point ammo, designed to disable targets without causing serious damage."
 	icon_state = "a44roum-hp"

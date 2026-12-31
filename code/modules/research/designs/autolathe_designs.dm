@@ -930,7 +930,7 @@
 	id = "c38_surplus"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 16000)
-	build_path = /obj/item/storage/box/ammo/c38_surplus
+	build_path = /obj/item/storage/box/ammo/c38/surplus
 	category = list("initial", "Security", "Ammo")
 
 /datum/design/c22lr_surplus
