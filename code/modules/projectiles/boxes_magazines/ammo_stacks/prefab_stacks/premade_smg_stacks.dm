@@ -4,28 +4,28 @@
 	desc = "A box of standard 4.6x30mm ammo."
 	icon_state = "46x30mmbox"
 
-PREFAB_STACK_HELPER(c47x30mm, c46x30mm)
+PREFAB_STACK_HELPER(c46x30mm, c46x30mm)
 
 /obj/item/storage/box/ammo/c46x30mm/ap
 	name = "box of armor-piercing 4.6x30mm ammo"
 	desc = "A box of 4.6x30mm armor-piercing ammo."
 	icon_state = "46x30mmbox-ap"
 
-PREFAB_STACK_HELPER(c47x30mm/ap, c46x30mm/ap)
+PREFAB_STACK_HELPER(c46x30mm/ap, c46x30mm/ap)
 
 /obj/item/storage/box/ammo/c46x30mm/hp
 	name = "box of hollow-point 4.6x30mm ammo"
 	desc = "A box of 4.6x30mm hollow-point ammo."
 	icon_state = "46x30mmbox-hp"
 
-PREFAB_STACK_HELPER(c47x30mm/hp, c46x30mm/hp)
+PREFAB_STACK_HELPER(c46x30mm/hp, c46x30mm/hp)
 
 /obj/item/storage/box/ammo/c46x30mm/rubber
 	name = "box of 4.6x30mm rubber ammo"
 	desc = "A box of 4.6x30mm rubber ammo."
 	icon_state = "46x30mmbox-rubbershot"
 
-PREFAB_STACK_HELPER(c47x30mm/rubber, c46x30mm/rubber)
+PREFAB_STACK_HELPER(c46x30mm/rubber, c46x30mm/rubber)
 
 // special tesla stack (no box)
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/c46x30mm/tesla
@@ -39,7 +39,7 @@ PREFAB_STACK_HELPER(c47x30mm/rubber, c46x30mm/rubber)
 
 PREFAB_STACK_HELPER(c47x33mm, caseless/c47x33mm)
 
-// mm HITP caseless (Eiger)
+// 6mm HITP caseless (Eiger)
 /obj/item/ammo_box/magazine/ammo_stack/prefilled/c6mm
 	ammo_type = /obj/item/ammo_casing/caseless/c6mm
 
