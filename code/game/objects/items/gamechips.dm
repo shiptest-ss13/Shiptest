@@ -5,7 +5,7 @@
 	name = "game chip"
 	desc = "If you can see this, please make a bug report. If you're a mapper, use the bundle subtype!"
 	icon = 'icons/obj/economy.dmi'
-	icon_state = "gamechip0"
+	icon_state = "chip0"
 	w_class = WEIGHT_CLASS_TINY
 	var/value = 0
 	grind_results = list(/datum/reagent/silicon = 5)
@@ -67,52 +67,56 @@
 			remaining_value -= i
 			used_denominations.Add(i)
 
-	//have the transformations be applied globally, but prioritize
+	// generate our overlays and position them properly
 	for(var/j in used_denominations)
+		var/is_stack = TRUE
 		if(stack_denominations.Find(j))
-			var/image/stack = image('icons/obj/economy.dmi', "chip[j]")
-			var/matrix/M = matrix()
-			if(used_denominations.len > 1)
-				M.Translate((iter_stack*8)-8, rand(4, 5)) //stacks should go near the top //rand(-6, 6) //if only a single chip is spawned, don't translate it
-			stack.transform = M
-			overlays += stack
-			singles_only = FALSE
+			singles_only = FALSE // change our sound effects
 			iter_stack += 1
-
 		else if(single_denominations.Find(j))
-			var/image/single = image('icons/obj/economy.dmi', "chip[j]")
-			var/matrix/M = matrix()
-			if(used_denominations.len > 1)
-				M.Translate((iter_single*8)-4, -3) //single chips should go near the bottom
-			single.transform = M
-			overlays += single
+			is_stack = FALSE // place from other side of zigzag
 			iter_single += 1
+
+		var/image/chip_to_add = image('icons/obj/economy.dmi', "chip[j]")
+		var/matrix/transform = matrix()
+
+		if(used_denominations.len > 5) // lots of stacks - put wherever
+			transform.Translate(rand(-8, 8), rand(-8, 8))
+		else // place in zigzag formation
+			var/go_here = is_stack ? iter_stack : used_denominations.len + 1 - iter_single
+			if (go_here <= 3)
+				transform.Translate((go_here * 8) - 8, rand(4, 5))
+			else if (go_here <= 5)
+				transform.Translate(((go_here - 3) * 8) - 4, rand(-4, -3))
+
+		chip_to_add.transform = transform
+		overlays += chip_to_add
 
 	if(singles_only)
 		if(value == 1)
 			name = "one game chip"
 			desc = "A single gaming chip. Down on your luck, time for a comeback."
 			drop_sound = 'sound/items/handling/gamechips_few_drop.ogg'
-			pickup_sound =  'sound/items/handling/gamechips_few_pickup.ogg'
+			pickup_sound =	'sound/items/handling/gamechips_few_pickup.ogg'
 		else
 			name = "[value] game chips"
 			desc = "A handful of game chips. Feeling lucky, punk?"
 			gender = PLURAL
 			drop_sound = 'sound/items/handling/gamechips_few_drop.ogg'
-			pickup_sound =  'sound/items/handling/gamechips_few_pickup.ogg'
+			pickup_sound =	'sound/items/handling/gamechips_few_pickup.ogg'
 	else
 		if(value <= 3000)
 			name = "[value] game chips"
 			gender = NEUTER
 			desc = "A pile of game chips. Play your cards right, and it'll grow."
 			drop_sound = 'sound/items/handling/gamechips_lots_drop.ogg'
-			pickup_sound =  'sound/items/handling/gamechips_lots_pickup.ogg'
+			pickup_sound =	'sound/items/handling/gamechips_lots_pickup.ogg'
 		else
 			name = "[value] game chips"
 			gender = NEUTER
 			desc = "A heaping pile of game chips. Aren't you a high roller?"
 			drop_sound = 'sound/items/handling/gamechips_lots_drop.ogg'
-			pickup_sound =  'sound/items/handling/gamechips_lots_pickup.ogg'
+			pickup_sound =	'sound/items/handling/gamechips_lots_pickup.ogg'
 	return ..()
 
 /obj/item/gamechip/bundle/attack_self(mob/user)
