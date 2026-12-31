@@ -346,9 +346,9 @@
 
 /datum/supply_pack/ammo/c8x50mm_tracbox
 	name = "8x50mmR Tracker Crate"
-	desc = "Contains a 30-round 8x50mmR ammo box loaded with tracker ammo, great for sustained hunts."
+	desc = "Contains a 40-round 8x50mmR ammo box loaded with tracker ammo, great for sustained hunts."
 	contains = list(/obj/item/storage/box/ammo/a8_50r/trac)
-	cost = 360 //TTD 385
+	cost = 400 //TTD 385
 
 
 /* .300 */
@@ -361,9 +361,9 @@
 
 /datum/supply_pack/ammo/a300_trac
 	name = ".300 Trac Ammo Box Crate"
-	desc = "Contains a 10-round .300 TRAC ammo box, great for following targets."
+	desc = "Contains a 20-round .300 TRAC ammo box, great for following targets."
 	contains = list(/obj/item/storage/box/ammo/a300/trac)
-	cost = 250 //TTD 310
+	cost = 300 //TTD 310
 
 
 /* .308 */
@@ -396,9 +396,9 @@
 
 /datum/supply_pack/ammo/a65clip_trackers
 	name = "6.5mm CLIP Tracker Shell Crate"
-	desc = "Contains a 10-round 6.5mm CLIP ammo box loaded with tracking ammo, great for following targets."
+	desc = "Contains a 20-round 6.5mm CLIP ammo box loaded with tracking ammo, great for following targets."
 	contains = list(/obj/item/storage/box/ammo/a65clip/trac)
-	cost = 250
+	cost = 300
 
 /* 8x58 */
 
