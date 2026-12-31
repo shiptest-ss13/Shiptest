@@ -21,7 +21,7 @@
 	. = ..()
 	. += span_notice("You can sync the catalog handheld to a cargo console to load an outpost's catalog while docked, or link it to a vessel.")
 	. += span_notice("The [name] is currently [parent_outpost ? "displaying [parent_outpost]'s catalog." : "not linked to any outpost."]")
-	. += span_notice("The [name] is currently linked to [current_ship ? current_ship.name : "no vessel."]")
+	. += span_notice("The [name] is currently linked to [current_ship ? current_ship.name : "no vessel"].")
 
 /obj/item/catalog_handheld/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)

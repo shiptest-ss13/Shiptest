@@ -248,7 +248,7 @@ const SharedContent = (_props, context) => {
           </LabeledList.Item>
           {shipInfo.mass && (
             <LabeledList.Item label="Mass">
-              {shipInfo.mass + 'tonnes'}
+              {shipInfo.mass + ' tonnes'}
             </LabeledList.Item>
           )}
         </LabeledList>

@@ -565,7 +565,7 @@
 	if(.)
 		visible_message(
 			span_notice("[src] takes off [unequipped]."),
-			span_notice("You takes off [unequipped].")
+			span_notice("You take off [unequipped].")
 		)
 
 
