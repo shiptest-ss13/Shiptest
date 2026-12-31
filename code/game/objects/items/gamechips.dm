@@ -57,9 +57,9 @@
 	var/iter_stack = 0
 	var/iter_single = 0
 	var/singles_only = TRUE /// only using this for sound/description
-	var/list/single_denominations = list(10000, 2500, 500, 100, 25, 5, 1)
-	var/list/stack_denominations = list(50000, 40000, 30000, 20000, 7500, 5000, 2000, 1500, 1000, 400, 300, 200, 75, 50, 20, 15, 10, 4, 3, 2)
-	var/list/dual_denominations = list(50000, 40000, 30000, 20000, 10000, 7500, 5000, 2500, 2000, 1500, 1000, 500, 400, 300, 200, 100, 75, 50, 25, 20, 15, 10, 5, 4, 3, 2, 1)
+	var/static/list/single_denominations = list(10000, 2500, 500, 100, 25, 5, 1)
+	var/static/list/stack_denominations = list(50000, 40000, 30000, 20000, 7500, 5000, 2000, 1500, 1000, 400, 300, 200, 75, 50, 20, 15, 10, 4, 3, 2)
+	var/static/list/dual_denominations = list(50000, 40000, 30000, 20000, 10000, 7500, 5000, 2500, 2000, 1500, 1000, 500, 400, 300, 200, 100, 75, 50, 25, 20, 15, 10, 5, 4, 3, 2, 1)
 	var/list/used_denominations = list()
 
 	for(var/i in dual_denominations)
