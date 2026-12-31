@@ -97,26 +97,26 @@
 			name = "one game chip"
 			desc = "A single gaming chip. Down on your luck, time for a comeback."
 			drop_sound = 'sound/items/handling/gamechips_few_drop.ogg'
-			pickup_sound =	'sound/items/handling/gamechips_few_pickup.ogg'
+			pickup_sound = 'sound/items/handling/gamechips_few_pickup.ogg'
 		else
 			name = "[value] game chips"
 			desc = "A handful of game chips. Feeling lucky, punk?"
 			gender = PLURAL
 			drop_sound = 'sound/items/handling/gamechips_few_drop.ogg'
-			pickup_sound =	'sound/items/handling/gamechips_few_pickup.ogg'
+			pickup_sound = 'sound/items/handling/gamechips_few_pickup.ogg'
 	else
 		if(value <= 3000)
 			name = "[value] game chips"
 			gender = NEUTER
 			desc = "A pile of game chips. Play your cards right, and it'll grow."
 			drop_sound = 'sound/items/handling/gamechips_lots_drop.ogg'
-			pickup_sound =	'sound/items/handling/gamechips_lots_pickup.ogg'
+			pickup_sound = 'sound/items/handling/gamechips_lots_pickup.ogg'
 		else
 			name = "[value] game chips"
 			gender = NEUTER
 			desc = "A heaping pile of game chips. Aren't you a high roller?"
 			drop_sound = 'sound/items/handling/gamechips_lots_drop.ogg'
-			pickup_sound =	'sound/items/handling/gamechips_lots_pickup.ogg'
+			pickup_sound = 'sound/items/handling/gamechips_lots_pickup.ogg'
 	return ..()
 
 /obj/item/gamechip/bundle/attack_self(mob/user)
