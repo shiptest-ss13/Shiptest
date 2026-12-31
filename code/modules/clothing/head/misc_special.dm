@@ -210,6 +210,9 @@
 	icon_state = "poppy"
 	body_parts_covered = null
 	w_class = WEIGHT_CLASS_SMALL
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
+	mob_overlay_icon = DEFAULT_HEAD_PATH
 	unique_reskin = list(
 		"Poppy" = "poppy",
 		"Sunflower" = "sunflower",

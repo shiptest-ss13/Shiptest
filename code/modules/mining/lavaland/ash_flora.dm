@@ -272,7 +272,9 @@
 	name = "fire blossom"
 	desc = "A flower from a fire blossom."
 	icon_state = "fireblossom"
-	slot_flags = ITEM_SLOT_HEAD
+	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_EARS
+	alternate_worn_layer = HEAD_LAYER
+	mob_overlay_icon = DEFAULT_HEAD_PATH
 	seed = /obj/item/seeds/lavaland/fireblossom
 	wine_power = 40
 
