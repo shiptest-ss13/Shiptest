@@ -31,6 +31,66 @@
 			index = findtext(t, char)
 	return t
 
+//Tests input HTML tags to check if there are any bad ones in the mix
+/proc/test_complex_html(input, limit = MAX_MESSAGE_LEN)
+	var/list/allowed_tags = list("h1", "h2", "h3", "h4", "h5", "h6", "p", "hr", "br", "pre", "style", "b", "strong", "i", "em", "mark", "small", "del", "ins", "sub", "sup", "blockquote", "q", "table", "tr", "th", "td") //add comments to this <!-- and -->
+	var/list/style_allowed_tags = list("background-color", "color", "border","font-family", "font-size", "text-alignment", "text-align")
+	input = copytext(input, 1, limit) //enforces the flavortext limit
+	var/tested_input = sanitize_simple(input, list("/" = "")) //cuts away the closing tag in the text to aid in evaluation
+	var/arg_start_counter = 1
+	var/arg_close_counter = 1
+	var/final_closing_counter = findlasttext(tested_input, ">") //searches backwards
+	while(arg_close_counter < final_closing_counter)
+		arg_start_counter = findtext(tested_input, "<", arg_close_counter)
+		arg_close_counter = findtext(tested_input, ">", arg_start_counter)
+		var/temp_inner_args = copytext(tested_input, arg_start_counter + 1, arg_close_counter)
+
+		//removes the spaces from style tags to aid in evaluation
+		if(findtext(temp_inner_args, "style=\"") != 0)
+			var/style_start_temp = findtext(temp_inner_args, "style=\"")
+			var/style_end_temp = findlasttext(temp_inner_args, "\"") + 1
+			var/cleaned_temp_style = sanitize_simple(copytext(temp_inner_args, style_start_temp, style_end_temp), list(" " = ""))
+			temp_inner_args =  copytext(temp_inner_args, 1, style_start_temp) + cleaned_temp_style + copytext(temp_inner_args, style_end_temp) //removes spaces in style arguments ahead of time to prevent them from being evaluated incorrectly
+
+		//splits the arguments apart -- crucially, style arguments that require a space are squished together for now
+		var/list/inner_args_list = splittext(temp_inner_args, " ")
+		for(var/inner_arg in inner_args_list)
+			if(!(inner_arg in allowed_tags)) //evaluates to check if a detected tag not in allowed_tags is the style tag. If it is, it continues evaluating
+				if(findtext(inner_arg, "style=\"") != 0) //if it's not a tag in allowed tags and it's not a style tag, kill the formatting
+
+					//if a border argument was used, the original text is copied so that spaces are preserved
+					if(findtext(inner_arg, "border:") != 0)
+						var/arg_border_start = findtext(input, "border:", arg_start_counter)
+						var/arg_border_end = min(findtext(input, ";", arg_border_start), findtext(input, "\"", arg_border_start)) //this checks if it's only part of a series of tags or the last item in a style tag
+						var/border_text = copytext(input, arg_border_start, arg_border_end)
+						var/inner_arg_border_start = findtext(inner_arg, "border:")
+						var/inner_arg_border_end = min(findtext(inner_arg, ";", inner_arg_border_start), findtext(inner_arg, "\"", inner_arg_border_start))
+						inner_arg = copytext(inner_arg, 1, inner_arg_border_start) + border_text + copytext(inner_arg, inner_arg_border_end)
+
+					//if a font-family argument was used, the original text is copied so that spaces are preserved
+					if(findtext(inner_arg, "font-family:") != 0)
+						var/arg_font_family_start = findtext(input, "font-family:", arg_start_counter)
+						var/arg_font_family_end = min(findtext(input, ";", arg_font_family_start), findtext(input, "\"", arg_font_family_start)) //this checks if it's only part of a series of tags or the last item in a style tag
+						var/font_family_text = copytext(input, arg_font_family_start, arg_font_family_end)
+						var/inner_arg_font_family_start = findtext(inner_arg, "font-family:")
+						var/inner_arg_font_family_end = min(findtext(inner_arg, ";", inner_arg_font_family_start), findtext(inner_arg, "\"", inner_arg_font_family_start))
+						inner_arg = copytext(inner_arg, 1, inner_arg_font_family_start) + font_family_text + copytext(inner_arg, inner_arg_font_family_end)
+
+					//evaluates each style argument to see if they are valid
+					var/style_start_counter = findtext(inner_arg, "style=\"") + 7
+					var/style_end_counter = findlasttext(inner_arg, "\"") //works backwards
+					var/temp_inner_style_args = copytext(inner_arg, style_start_counter, style_end_counter)
+					var/list/inner_style_args_list = splittext(temp_inner_style_args, ";")
+					for(var/inner_style_arg in inner_style_args_list)
+						if(inner_style_arg != "")
+							var/list/style_subarguments = splittext(inner_style_arg, ":")
+							if(!(style_subarguments[1] in style_allowed_tags) || (style_subarguments.len != 2)) //evaluates the style arguments to see if the number of arguments equals two, and if the first argument is in style_allowed_tags. If either of these state ments are untrue, the nuclear option should initiate.
+								strip_html_simple(input, limit) //byebye goes the formatting
+				else
+					return strip_html_simple(input, limit) //if anything not in allowed_tags is found aside from the style tag, sanitize with impunity
+	return input //all tests passed
+
+
 //Removes a few problematic characters
 /proc/sanitize_simple(t,list/repl_chars = list("\n"="#","\t"="#"))
 	for(var/char in repl_chars)
