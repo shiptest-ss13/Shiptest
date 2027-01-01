@@ -201,7 +201,7 @@
 			return TRUE
 		if(thermal_protection < FIRE_SUIT_MAX_TEMP_PROTECT)
 			return FALSE
-		return basic_human.ai_controller?.blackboard[BB_BASIC_MOB_TARGET_IN_SIGHT] == TRUE && basic_human.bodytemperature < basic_human.maximum_survivable_temperature - AI_FIRE_SUIT_OVERHEAT_MARGIN
+		return basic_human.bodytemperature < basic_human.maximum_survivable_temperature - AI_FIRE_SUIT_OVERHEAT_MARGIN
 	return isliving(mover) && HAS_TRAIT(mover, TRAIT_RESISTHEAT)
 
 // whether mover's getting out of somewhere that's hurting it, so it'd go through fire to get clear

@@ -31,6 +31,9 @@
 /datum/gear/eyewear/hipster_glasses
 	display_name = "glasses, hipster prescription"
 	path = /obj/item/clothing/glasses/regular/hipster
+/datum/gear/eyewear/tinted_glasses
+	display_name = "glasses, tinted prescription"
+	path = /obj/item/clothing/glasses/regular/tinted
 
 //Misc
 /datum/gear/eyewear/eyepatch

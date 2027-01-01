@@ -33,7 +33,7 @@
 	. = ..()
 	for(var/obj/item/gun/at_risk in get_all_contents())
 		if(at_risk.safety == FALSE && prob(GUN_NO_SAFETY_MALFUNCTION_CHANCE_HIGH))
-			at_risk.discharge("is hits the ground hard")
+			at_risk.discharge("hits the ground hard")
 
 /obj/item/storage/canStrip(mob/who)
 	. = ..()

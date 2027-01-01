@@ -45,7 +45,7 @@
 		var/datum/weakref/buffer_ref = buffer
 		buffer_text = "Its buffer contains [buffer_ref.resolve()]."
 
-	. += buffer_text
+	. += span_notice(buffer_text)
 
 // Syndicate device disguised as a multitool; it will turn red when an AI camera is nearby.
 

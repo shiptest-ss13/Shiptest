@@ -99,7 +99,10 @@
 		. += "[t_He] [t_has] [wear_mask.get_examine_string(user)] on [t_his] face."
 
 	if(wear_neck && !(ITEM_SLOT_NECK in obscured))
-		. += "[t_He] [t_is] wearing [wear_neck.get_examine_string(user)] around [t_his] neck."
+		var/clipped_msg
+		if(istype(wear_neck, /obj/item/clothing/neck) && wear_neck.attached_neckwear)
+			clipped_msg = " with [icon2html(wear_neck.attached_neckwear, user)] \a [wear_neck.attached_neckwear]"
+		. += "[t_He] [t_is] wearing [wear_neck.get_examine_string(user)][clipped_msg] around [t_his] neck."
 
 	//eyes
 	if(!(ITEM_SLOT_EYES in obscured))

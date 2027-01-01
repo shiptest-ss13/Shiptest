@@ -427,6 +427,9 @@
 	radiation_pulse(get_turf(src), 750, log=FALSE, can_contaminate=TRUE)
 	. = ..()
 
+/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste
+	faction = list(FACTION_HIVEBOT)
+
 /mob/living/simple_animal/hostile/automated/walkmine/incendiary
 	name = "G-82 Incendiary Walkmine"
 	desc = "Walking ordinance making use of a flame projecter, a G-82 Incendiary mine seated at its base, and a mechanically pressurized bag filled with a mixture of gasoline, plasma, and napalm. Sometimes captured and used for impromptu cooking."
@@ -457,6 +460,9 @@
 		T.ignite_turf(15, "#fc7b48")
 		new /obj/effect/hotspot(T)
 	. = ..()
+
+/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste
+	faction = list(FACTION_HIVEBOT)
 
 // shotgun hoppers (To-do, make them "jump" around like the antlions do?)
 

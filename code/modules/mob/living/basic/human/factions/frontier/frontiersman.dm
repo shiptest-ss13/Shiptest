@@ -420,7 +420,7 @@
 	r_hand = /obj/item/flamethrower
 	habitable_atmos = IMMUNE_ATMOS_REQS
 	minimum_survivable_temperature = 0
-	maximum_survivable_temperature = 1000
+	maximum_survivable_temperature = INFINITY
 	fires_flames = TRUE
 	fights_while_burning = TRUE
 

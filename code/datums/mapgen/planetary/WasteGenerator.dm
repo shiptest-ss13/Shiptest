@@ -145,6 +145,8 @@
 		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
 		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
 		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste = 10,
+		/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste = 10,
 	)
 
 	flora_spawn_chance = 25
@@ -265,6 +267,8 @@
 		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
 		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
 		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste = 10,
+		/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste = 10,
 		/obj/structure/spawner/hivebot = 15
 	)
 	mob_spawn_chance = 2
@@ -333,6 +337,8 @@
 		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
 		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
 		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste = 10,
+		/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste = 10,
 	)
 
 	flora_spawn_chance = 30
@@ -422,6 +428,8 @@
 		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
 		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
 		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste = 10,
+		/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste = 10,
 		/obj/structure/spawner/hivebot = 15
 	)
 
@@ -461,6 +469,8 @@
 		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
 		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
 		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/incendiary/waste = 10,
+		/mob/living/simple_animal/hostile/automated/walkmine/radmine/waste = 10,
 		/obj/structure/spawner/hivebot = 15
 	)
 

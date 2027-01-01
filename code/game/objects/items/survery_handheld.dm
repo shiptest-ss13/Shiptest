@@ -27,10 +27,10 @@
 	. = ..()
 	if(istype(O, scan_target) && scan_tally < scans_required)
 		if(O?:mission_scanned == TRUE)
-			to_chat(user, span_notice("[O] has already been scanned"))
+			to_chat(user, span_notice("[O] has already been scanned."))
 			playsound(src, 'sound/machines/buzz-sigh.ogg', 20)
 			return FALSE
-		user.visible_message(span_notice("[user] begins scanning the [O]."), span_notice("You begin scanning [O]."), span_notice("Analytic rustles quickly start and stop"))
+		user.visible_message(span_notice("[user] begins scanning the [O]."), span_notice("You begin scanning [O]."), span_notice("Analytic rustles quickly start and stop."))
 		if(do_after(user, 3 SECONDS, O, show_progress = TRUE))
 			if(increment_scan())
 				to_chat(user, span_notice("You add [O] to the scanner's databank."))

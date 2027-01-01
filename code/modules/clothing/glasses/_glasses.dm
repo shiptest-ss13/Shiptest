@@ -243,6 +243,12 @@
 	icon_state = "hipster_glasses"
 	item_state = "hipster_glasses"
 
+/obj/item/clothing/glasses/regular/tinted
+	name = "tinted glasses"
+	desc = "Almost as cool as sunglasses. Almost."
+	icon_state = "tinted"
+	item_state = "tinted"
+
 /obj/item/clothing/glasses/regular/circle
 	name = "circle glasses"
 	desc = "Why would you wear something so controversial yet so brave?"
