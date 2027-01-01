@@ -46,7 +46,7 @@
 	job_icon = "scribe"
 
 	suit = /obj/item/clothing/suit/hazardvest
-	head = /obj/item/clothing/head/soft/darkblue
+	head = /obj/item/clothing/head/clip/utility_cover
 	gloves = /obj/item/clothing/gloves/color/black
 	accessory = /obj/item/clothing/accessory/pocketprotector/full
 	shoes = /obj/item/clothing/shoes/workboots
@@ -65,7 +65,7 @@
 	head = /obj/item/clothing/head/clip/slouch/officer
 	id = /obj/item/card/id/gold
 	ears = /obj/item/radio/headset/clip/alt/captain
-	gloves = /obj/item/clothing/gloves/color/white
+	gloves = /obj/item/clothing/gloves/color/black
 	shoes = /obj/item/clothing/shoes/laceup
 	box = /obj/item/storage/box/survival/clip/command
 //	accessory = /obj/item/clothing/accessory/medal/gold/captain
@@ -89,7 +89,7 @@
 	gloves = /obj/item/clothing/gloves/insulated
 	belt = /obj/item/storage/belt/utility/full
 	shoes = /obj/item/clothing/shoes/workboots
-	head = /obj/item/clothing/head/hardhat/white
+	head = /obj/item/clothing/head/hardhat/clip
 	ears = /obj/item/radio/headset/clip
 	uniform = /obj/item/clothing/under/clip
 	gloves = /obj/item/clothing/gloves/insulated
@@ -144,7 +144,7 @@
 	accessory = /obj/item/clothing/accessory/armband/medblue
 	shoes = /obj/item/clothing/shoes/sneakers/white
 	suit = /obj/item/clothing/suit/toggle/labcoat
-	gloves = /obj/item/clothing/gloves/nitrile
+	gloves = /obj/item/clothing/gloves/nitrile/clip
 	suit_store = /obj/item/flashlight/pen/paramedic
 
 	backpack = /obj/item/storage/backpack/medic
@@ -158,10 +158,10 @@
 	jobtype = /datum/job/paramedic
 
 	uniform = /obj/item/clothing/under/clip/medic
-	head = /obj/item/clothing/head/soft/paramedic
-	shoes = /obj/item/clothing/shoes/sneakers/blue
-	gloves = /obj/item/clothing/gloves/nitrile
-	belt = /obj/item/storage/belt/medical
+	head = /obj/item/clothing/head/clip/paramedic
+	shoes = /obj/item/clothing/shoes/jackboots
+	gloves = /obj/item/clothing/gloves/nitrile/clip
+	belt = /obj/item/storage/belt/medical/webbing/clip/alt
 	l_pocket = /obj/item/flashlight/pen
 
 	backpack = /obj/item/storage/backpack/medic
@@ -177,7 +177,7 @@
 	jobtype = /datum/job/scientist
 
 	shoes = /obj/item/clothing/shoes/sneakers/white
-	suit = /obj/item/clothing/suit/toggle/labcoat/science
+	suit = /obj/item/clothing/suit/toggle/labcoat
 
 	backpack = /obj/item/storage/backpack/science
 	satchel = /obj/item/storage/backpack/satchel/tox
@@ -189,7 +189,7 @@
 	jobtype = /datum/job/mining
 
 	l_pocket = /obj/item/reagent_containers/hypospray/medipen/survival
-	uniform = /obj/item/clothing/under/rank/cargo/miner/hazard
+	uniform = /obj/item/clothing/under/clip
 	alt_uniform = null
 	alt_suit = /obj/item/clothing/suit/toggle/hazard
 
@@ -220,7 +220,7 @@
 
 	uniform = /obj/item/clothing/under/clip
 	accessory = /obj/item/clothing/accessory/armband/engine
-	head = /obj/item/clothing/head/hardhat/dblue
+	head = /obj/item/clothing/head/hardhat/clip
 	suit =  /obj/item/clothing/suit/hazardvest
 
 	backpack_contents = list(/obj/item/modular_computer/tablet/preset/advanced=1)
@@ -328,7 +328,7 @@
 	jobtype = /datum/job/captain
 
 	id = /obj/item/card/id/gold
-	gloves = /obj/item/clothing/gloves/color/captain
+	gloves = /obj/item/clothing/gloves/combat
 //	accessory = /obj/item/clothing/accessory/medal/gold/captain
 	ears = /obj/item/radio/headset/clip/alt/captain
 	uniform = /obj/item/clothing/under/clip/officer
@@ -363,7 +363,7 @@
 	id_assignment = "Admiral"
 	job_icon = "clip_navy6"
 
-	head = /obj/item/clothing/head/clip/bicorne
+	head = /obj/item/clothing/head/clip/peaked_cap
 	suit = /obj/item/clothing/suit/armor/vest/capcarapace/clip/admiral
 
 // bridge officer
@@ -415,9 +415,11 @@
 	courierbag = /obj/item/storage/backpack/messenger/engi
 
 	uniform = /obj/item/clothing/under/clip
+	suit = /obj/item/clothing/suit/hazardvest
 	shoes = /obj/item/clothing/shoes/combat
 	ears = /obj/item/radio/headset/clip
-	suit = null
+	head = /obj/item/clothing/head/hardhat/clip
+	suit = /obj/item/clothing/suit/hazardvest
 
 /datum/outfit/job/clip/minutemen/vehicle_pilot
 	name = "CLIP Minutemen - Vehicle Pilot"
@@ -443,7 +445,7 @@
 	id_assignment = "Vehicle Commander"
 	job_icon = "clip_mech3"
 
-	suit = /obj/item/clothing/suit/jacket/miljacket
+	suit = /obj/item/clothing/suit/jacket/miljacket/clip
 	head = /obj/item/clothing/head/helmet/m10/clip_vc
 	glasses = /obj/item/clothing/glasses/hud/diagnostic/sunglasses
 
@@ -460,10 +462,10 @@
 	duffelbag = /obj/item/storage/backpack/duffelbag/captain
 	courierbag = /obj/item/storage/backpack/messenger/com
 
-	head = /obj/item/clothing/head/clip/slouch
+	head = /obj/item/clothing/head/clip/slouch/officer
 	uniform = /obj/item/clothing/under/clip/minutemen
 	shoes = /obj/item/clothing/shoes/jackboots
-	suit = /obj/item/clothing/suit/hazardvest
+	suit = /obj/item/clothing/suit/jacket/miljacket/clip/command
 
 // engineer (not combat)
 
@@ -481,7 +483,7 @@
 	courierbag = /obj/item/storage/backpack/messenger/engi
 
 	uniform = /obj/item/clothing/under/clip
-	head = /obj/item/clothing/head/soft/utility_navy
+	head = /obj/item/clothing/head/clip/utility_cover
 	suit =  /obj/item/clothing/suit/hazardvest
 
 	backpack_contents = list(/obj/item/modular_computer/tablet/preset/advanced=1)
@@ -608,6 +610,8 @@
 	jobtype = /datum/job/doctor
 
 	accessory = /obj/item/clothing/accessory/armband/medblue
+	uniform = /obj/item/clothing/under/clip/minutemen/medic
+	gloves = /obj/item/clothing/gloves/nitrile/clip/alt
 
 /datum/outfit/job/clip/minutemen/grunt/medic/secaccess
 	name = "CLIP Minutemen - Combat Medic (Security Access)"
@@ -616,7 +620,7 @@
 /datum/outfit/job/clip/minutemen/grunt/medic/dressed
 	name = "CLIP Minutemen - Combat Medic (Dressed)"
 
-	head = /obj/item/clothing/head/helmet/bulletproof/x11/clip
+	head = /obj/item/clothing/head/helmet/bulletproof/x11/clip/medic
 	suit = /obj/item/clothing/suit/armor/vest/bulletproof
 	belt = /obj/item/storage/belt/medical/webbing/clip
 
@@ -676,7 +680,7 @@
 	ears = /obj/item/radio/headset/clip/alt
 	uniform = /obj/item/clothing/under/clip/minutemen
 	gloves = /obj/item/clothing/gloves/combat
-	head = /obj/item/clothing/head/soft/utility_navy
+	head = 	/obj/item/clothing/head/clip/slouch
 	shoes = /obj/item/clothing/shoes/jackboots
 
 	backpack_contents = list(/obj/item/clothing/mask/gas/clip=1)
@@ -707,7 +711,7 @@
 	uniform = /obj/item/clothing/under/clip/officer
 
 	head = /obj/item/clothing/head/clip/slouch/officer
-	suit = /obj/item/clothing/suit/toggle/lawyer/clip/command
+	suit = /obj/item/clothing/suit/toggle/lawyer/clip/field
 
 	shoes = /obj/item/clothing/shoes/jackboots
 	glasses = /obj/item/clothing/glasses/sunglasses
@@ -722,7 +726,7 @@
 	uniform = /obj/item/clothing/under/clip/officer
 
 	head = /obj/item/clothing/head/clip/slouch/officer
-	suit = /obj/item/clothing/suit/armor/clip_trenchcoat
+	suit = /obj/item/clothing/suit/armor/clip_capcoat/major
 
 	shoes = /obj/item/clothing/shoes/jackboots
 
