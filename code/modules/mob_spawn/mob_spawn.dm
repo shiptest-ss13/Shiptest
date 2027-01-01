@@ -170,6 +170,7 @@
 	var/back = -1
 	var/id = -1
 	var/neck = -1
+	var/clippable = -1
 	var/backpack_contents = -1
 	var/suit_store = -1
 
@@ -226,7 +227,7 @@
 	mob.update_hair()
 	mob.update_body()
 	if(outfit)
-		var/static/list/slots = list("uniform", "r_hand", "l_hand", "suit", "shoes", "gloves", "ears", "glasses", "mask", "head", "belt", "r_pocket", "l_pocket", "back", "id", "neck", "backpack_contents", "suit_store")
+		var/static/list/slots = list("uniform", "r_hand", "l_hand", "suit", "shoes", "gloves", "ears", "glasses", "mask", "head", "belt", "r_pocket", "l_pocket", "back", "id", "neck", "clippable", "backpack_contents", "suit_store")
 		for(var/slot in slots)
 			var/slot_value = vars[slot]
 			if(!isnum(slot_value))

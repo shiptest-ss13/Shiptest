@@ -2,6 +2,7 @@
 	name = "Ramzi Clique - Base Outfit"
 
 	uniform = /obj/item/clothing/under/syndicate/ramzi
+	clippable = /obj/item/clothing/neck/dogtag/ramzi
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/combat
 	ears = /obj/item/radio/headset/pirate/alt
@@ -40,6 +41,7 @@
 	job_icon = "captain"
 	jobtype = /datum/job/captain
 	uniform = /obj/item/clothing/under/syndicate/ramzi/officer
+	clippable = /obj/item/clothing/neck/dogtag/gold
 
 	ears = /obj/item/radio/headset/pirate/alt/captain
 	suit = /obj/item/clothing/suit/armor/ramzi/captain

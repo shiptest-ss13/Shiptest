@@ -111,16 +111,16 @@
 					/obj/item/storage/box/ammo/a44roum,
 					/obj/item/storage/box/ammo/a4570,
 					/obj/item/stock_parts/cell/gun/mini))
-				if(istype(back, /obj/item/storage/backpack))
+				if(ispath(back, /obj/item/storage/backpack))
 					backpack_contents += ammotype
 				else
-					H.put_in_hands(ammotype, FALSE)
+					new ammotype(H.drop_location())
 
 	var/weapon = pick(list("Bolt-Action", "Pistol", "Melee"))
 	switch(weapon)
 		if("Bolt-Action")
 			r_hand = /obj/item/gun/ballistic/rifle/illestren
-			if(prob(70) && istype(back, /obj/item/storage/backpack))
+			if(prob(70) && ispath(back, /obj/item/storage/backpack))
 				backpack_contents += list(/obj/item/ammo_box/magazine/illestren_a850r = rand(1,4))
 			if(prob(55))
 				l_pocket = /obj/item/ammo_box/magazine/illestren_a850r
@@ -187,6 +187,7 @@
 	jobtype = /datum/job/ert/commander
 
 	uniform = /obj/item/clothing/under/frontiersmen/officer
+	clippable = /obj/item/clothing/neck/dogtag/gold
 	head = /obj/item/clothing/head/beret/sec/frontier/officer
 	ears = /obj/item/radio/headset/pirate/alt/captain
 	back = /obj/item/storage/backpack/satchel/leather

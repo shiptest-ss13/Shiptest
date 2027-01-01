@@ -112,6 +112,7 @@
 	head = null
 	mask = /obj/item/clothing/mask/gas/ramzi
 	uniform = /obj/item/clothing/under/syndicate/ramzi/overalls
+	clippable = /obj/item/clothing/neck/dogtag/ramzi
 	suit = /obj/item/clothing/suit/space/hardsuit/syndi/ramzi
 	suit_store = /obj/item/gun/ballistic/automatic/assault/hydra
 	belt = /obj/item/storage/belt/security/webbing/ramzi/hydra
@@ -147,6 +148,7 @@
 	jobtype = /datum/job/ert/commander
 
 	uniform = /obj/item/clothing/under/syndicate/ramzi/officer
+	clippable = /obj/item/clothing/neck/dogtag/gold
 	gloves = /obj/item/clothing/gloves/tackler/combat/insulated // funny
 
 	belt = /obj/item/storage/belt/security/webbing/ramzi/bulldog_mixed

@@ -12,7 +12,7 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	head = /obj/item/clothing/head/beret/sec/frontier
 	gloves = /obj/item/clothing/gloves/color/black
-	neck = /obj/item/clothing/neck/dogtag/frontier
+	clippable = /obj/item/clothing/neck/dogtag/frontier
 
 /datum/outfit/frontier/internals
 	name = "Frontiersman Corpse Internals"
@@ -22,12 +22,12 @@
 /datum/outfit/frontier/internals/fake
 	name = "Fake Frontiersman Corpse Internals"
 	head = /obj/item/clothing/head/clip/boonie
-	neck = null
+	clippable = null
 	mask = /obj/item/clothing/mask/gas/frontiersmen
 
 /datum/outfit/frontier/internals/tagless
 	name = "Tagless Frontiersman Corpse Internals"
-	neck = null
+	clippable = null
 
 /obj/effect/mob_spawn/human/corpse/frontier/ranged
 	outfit = /datum/outfit/frontier
@@ -117,7 +117,7 @@
 	shoes = /obj/item/clothing/shoes/combat
 	ears = /obj/item/radio/headset
 	head = /obj/item/clothing/head/frontier/peaked
-	neck = /obj/item/clothing/neck/dogtag/gold
+	clippable = /obj/item/clothing/neck/dogtag/gold
 
 /obj/effect/mob_spawn/human/corpse/frontier/ranged/officer/internals
 	name = "Frontiersman Officer Corpse Internals"

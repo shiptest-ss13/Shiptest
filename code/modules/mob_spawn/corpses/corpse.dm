@@ -23,7 +23,7 @@
 	mask = /obj/item/clothing/mask/gas/ramzi
 	head = /obj/item/clothing/head/helmet/m10/ramzi
 	back = /obj/item/storage/backpack
-	neck = /obj/item/clothing/neck/dogtag/ramzi
+	clippable = /obj/item/clothing/neck/dogtag/ramzi
 	id = /obj/item/card/id/syndicate
 
 /obj/effect/mob_spawn/human/corpse/ramzi/breaker
@@ -43,7 +43,6 @@
 /datum/outfit/ramzi/runt
 	name = "Ramzi Runt Corpse"
 	head = /obj/item/clothing/head/ramzi
-	neck = /obj/item/clothing/neck/dogtag/ramzi
 	ears = /obj/item/radio/headset //civilian
 
 /obj/effect/mob_spawn/human/corpse/ramzi/runt/flapcap
@@ -53,7 +52,6 @@
 /datum/outfit/ramzi/runt/flapcap
 	name = "Flap-Cap Ramzi Runt Corpse"
 	head = /obj/item/clothing/head/ramzi/flap
-	neck = /obj/item/clothing/neck/dogtag/ramzi
 	ears = /obj/item/radio/headset //civilian
 
 /obj/effect/mob_spawn/human/corpse/ramzi/runt/noarmour
@@ -117,7 +115,6 @@
 	belt = /obj/item/storage/belt/security/webbing/ramzi/alt
 	mask = /obj/item/clothing/mask/breath/facemask
 	glasses = /obj/item/clothing/glasses/hud/security/sunglasses/ramzi
-	neck = /obj/item/clothing/neck/dogtag/ramzi
 
 /obj/effect/mob_spawn/human/corpse/ramzi/trooper
 	name = "Ramzi Trooper"
@@ -200,7 +197,7 @@
 	head = /obj/item/clothing/head/ramzi/beret
 	back = null
 	mask = /obj/item/clothing/mask/breath/facemask
-	neck = /obj/item/clothing/neck/dogtag/gold
+	clippable = /obj/item/clothing/neck/dogtag/gold
 
 /obj/effect/mob_spawn/human/corpse/ramzi/officer
 	name = "Ramzi Clique Officer"
@@ -243,7 +240,7 @@
 	head = /obj/item/clothing/head/ngr
 	suit = /obj/item/clothing/suit/armor/ngr/lieutenant
 	glasses = null
-	neck = null
+	clippable = null // no tags for this one
 	mob_gender = FEMALE
 	mob_species = /datum/species/human
 
