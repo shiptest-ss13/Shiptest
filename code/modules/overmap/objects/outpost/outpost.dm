@@ -442,13 +442,15 @@
 			// a dock/undock cycle may leave the stationary port w/ flipped width and height,
 			// due to adjust_dock_to_shuttle(). so we need to check both orderings of the list.
 			if( \
-				!h_dock.current_docking_ticket && !h_dock.docked && \
+				h_dock.enabled && !h_dock.current_docking_ticket && !h_dock.docked && \
 				( \
 					(h_dock.width == h_template.dock_width && h_dock.height == h_template.dock_height) || \
 					(h_dock.width == h_template.dock_height && h_dock.height == h_template.dock_width) \
 				) \
 			)
-				return h_dock
+				// start fresh so we avoid bad state
+				if(fix_docking_port(h_dock))
+					return h_dock
 
 	// we didn't find a valid hangar, so we have to make one
 	var/datum/hangar_shaft/chosen_shaft = pick(shaft_datums)
