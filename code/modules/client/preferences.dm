@@ -1860,7 +1860,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						return
 
 					if(!findtext(url, /datum/component/flavor_text::flavortext_regex))
-						alert(user, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Gyazo or imgbb.")
+						alert(user, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Catbox, Gyazo, or imgbb.")
 						return
 
 					features["flavor_portrait"] = url
