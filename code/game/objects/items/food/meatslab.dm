@@ -343,7 +343,7 @@
 	foodtypes = MEAT | RAW
 
 /obj/item/food/meat/slab/lumpbeast
-	name = "uncooked ikmiezkeer plate"
+	name = "ikmiezkeer plate"
 	desc = "A plate cut of raw ikmiezkeer blue meat."
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "raw_ikmizekeer"
@@ -355,6 +355,7 @@
 	bite_consumption = 5
 	tastes = list("fatty lizard" = 2, "gamey lizard" = 1, "raw lizard fat" = 3)
 	foodtypes = MEAT | RAW
+	microwaved_type = /obj/item/food/meat/steak/lumpbeast
 
 /obj/item/food/meat/slab/lumpbeast/make_grillable()
 	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/lumpbeast, rand(45 SECONDS, 60 SECONDS), TRUE, TRUE)
@@ -613,6 +614,9 @@
 	tastes = list("fatty lizard" = 2, "gamey lizard" = 1, "raw lizard fat" = 3)
 	foodtypes = MEAT | RAW
 	gender = PLURAL
+
+/obj/item/food/meat/rawcube/lumpbeast/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/cube/lumpbeast, rand(35 SECONDS, 50 SECONDS), TRUE, TRUE)
 
 //Cooked cutlets
 
