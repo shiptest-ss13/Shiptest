@@ -32,7 +32,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	var/mob_types = list( // weighted list of mobs to roll from
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 20,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20)
+		/mob/living/basic/lumpbeast/frilled/hostile = 20)
 	var/spawn_text = "emerges from" // text for spawn message
 	var/faction = list(FACTION_HOSTILE, FACTION_MINING) // factions spawned mobs have
 	var/spawn_sound = list('sound/effects/break_stone.ogg') // sound for spawning
@@ -171,7 +171,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 20,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20)
+		/mob/living/basic/lumpbeast/frilled/hostile = 20)
 
 // class 2
 /obj/structure/vein/lavaland/classtwo
@@ -187,7 +187,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/lumpbeast/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 1,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 5,
 		)
@@ -215,7 +215,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/lumpbeast/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 5,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 10,
 		)
@@ -241,7 +241,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	mob_types = list(
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
-		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/basic/lumpbeast/frilled/hostile = 20,
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 5,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 10,
 		)
@@ -886,7 +886,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		/obj/item/stack/ore/bluespace_crystal = 1)
 
 	mob_types = list(
-		/mob/living/basic/bear/cave = 60,
+		/mob/living/basic/lumpbeast/hostile = 60,
 		/mob/living/simple_animal/hostile/carp = 40,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 20,
 		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 10,
@@ -908,7 +908,7 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	max_mobs = 3
 	spawn_time = 10 SECONDS
 	mob_types = list(
-		/mob/living/basic/bear/cave = 50,
+		/mob/living/basic/lumpbeast/hostile = 50,
 		/mob/living/simple_animal/hostile/carp = 30,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 30,
 		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 15,
@@ -930,9 +930,9 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	max_mobs = 3
 	spawn_time = 8 SECONDS
 	mob_types = list(
-		/mob/living/basic/bear/cave = 10,
+		/mob/living/basic/lumpbeast/hostile = 40,
 		/mob/living/simple_animal/hostile/carp = 20,
 		/mob/living/simple_animal/hostile/asteroid/lobstrosity/beach = 10,
-		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 40,
+		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 10,
 		/mob/living/simple_animal/hostile/poison/giant_spider/hunter = 25,
 		/mob/living/simple_animal/hostile/poison/giant_spider/hunter/viper = 5)

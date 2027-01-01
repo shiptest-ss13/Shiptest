@@ -81,6 +81,8 @@
 	var/icon_gib = null
 	///Flip the sprite upside down on death. Mostly here for things lacking custom dead sprites.
 	var/flip_on_death = FALSE
+	///Emote shown above the body on death
+	var/death_message = ""
 
 	///Sentience type, for slime potions. SHOULD BE AN ELEMENT BUT I DONT CARE ABOUT IT FOR NOW
 	var/sentience_type = SENTIENCE_ORGANIC
@@ -200,6 +202,8 @@ GLOBAL_LIST_EMPTY(basic_mobs_awaiting_level)
 /mob/living/basic/death(gibbed)
 	if(stat != DEAD)
 		SEND_SIGNAL(src, COMSIG_BASICMOB_PRE_DEATH, gibbed)
+		if(!gibbed && (death_message || deathsound))
+			emote("deathgasp")
 	. = ..()
 	if(nest)
 		if(QDELETED(nest))
@@ -215,6 +219,11 @@ GLOBAL_LIST_EMPTY(basic_mobs_awaiting_level)
 		if(flip_on_death)
 			transform = transform.Turn(180)
 		density = 0
+
+/mob/living/basic/examine(mob/user)
+	. = ..()
+	if(stat == DEAD)
+		. += span_deadsay("Upon closer examination, [p_they()] appear[p_s()] to be dead.")
 
 /mob/living/basic/proc/melee_attack(atom/target)
 	src.face_atom(target)

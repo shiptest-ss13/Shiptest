@@ -53,6 +53,7 @@
 		/obj/item/mob_trophy/goliath_tentacle,
 		/obj/item/mob_trophy/watcher_wing,
 		/obj/item/mob_trophy/brimdemon_fang,
+		/obj/item/mob_trophy/pristine_frill,
 		/obj/item/mob_trophy/lobster_claw
 	)
 

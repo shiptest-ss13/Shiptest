@@ -140,7 +140,7 @@
 		. = message_monkey
 	else if(isipc(user) && message_ipc)
 		. = message_ipc
-	else if(isanimal(user) && message_simple)
+	else if((isanimal(user) || isbasicmob(user)) && message_simple)
 		. = message_simple
 
 /datum/emote/proc/select_param(mob/user, params)

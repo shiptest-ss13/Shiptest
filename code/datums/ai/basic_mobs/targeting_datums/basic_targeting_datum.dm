@@ -78,3 +78,24 @@
 
 /datum/targetting_datum/basic/ignore_faction/faction_check(mob/living/living_mob, mob/living/the_target)
 	return FALSE
+
+/// Only fights those who've hurt us or stayed in our territory after a warning
+/datum/targetting_datum/basic/territorial
+
+/datum/targetting_datum/basic/territorial/can_attack(mob/living/living_mob, atom/the_target)
+	var/datum/ai_controller/controller = living_mob.ai_controller
+	if(controller && !is_enemy(controller, the_target))
+		return FALSE
+	return ..()
+
+/datum/targetting_datum/basic/territorial/proc/is_enemy(datum/ai_controller/controller, atom/the_target)
+	if(the_target == controller.blackboard[BB_BASIC_MOB_SHOT_BY])
+		return TRUE
+	if(the_target in controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST])
+		return TRUE
+	if(the_target in controller.blackboard[BB_TERRITORY_TRESPASSERS])
+		return TRUE
+	var/obj/mecha/mech = the_target
+	if(istype(mech) && mech.occupant)
+		return is_enemy(controller, mech.occupant)
+	return FALSE
