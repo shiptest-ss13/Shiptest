@@ -32,9 +32,9 @@ export const FlavorText = (props, context) => {
               <Section title="Portrait" fill fitted>
                 <Box className="FlavorText__Portrait">
                   <img src={data.portraitUrl} />
-                </Box>
-                <Box italic textAlign="center">
-                  {data.portraitSource}
+                  <Box italic textAlign="center">
+                    {data.portraitSource}
+                  </Box>
                 </Box>
               </Section>
             </Stack.Item>

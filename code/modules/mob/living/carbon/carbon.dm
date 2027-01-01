@@ -1314,9 +1314,9 @@
 	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
 
 	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
-	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[(copytext(strip_html_destructive(flavor_text), 1, MAX_SHORTFLAVOR_LEN))]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+	else if(length(flavor_text) < MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[flavor_text] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 
 	if(findtext(new_portrait, /datum/component/flavor_text::flavortext_regex))
 		//TODO: remove once I decide whether to stick to the TGUI interface or not
