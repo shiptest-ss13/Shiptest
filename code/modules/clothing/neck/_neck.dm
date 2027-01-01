@@ -71,15 +71,22 @@
 	if(attached_neckwear)
 		. += attached_neckwear.examine_more(user)
 
+/obj/item/clothing/neck/proc/can_clip(obj/item/clothing/neckwear)
+	return !clippable && !attached_neckwear && neckwear.clippable
+
+// neckwear should already be inside us
+/obj/item/clothing/neck/proc/clip_neckwear(obj/item/clothing/neckwear, mob/wearer)
+	attached_neckwear = neckwear
+	if(wearer.get_item_by_slot(ITEM_SLOT_NECK) == src)
+		neckwear.start_wearing(wearer)
+
 /obj/item/clothing/neck/proc/attach_neckwear(obj/item/clothing/neckwear, mob/user)
 	if(attached_neckwear)
 		to_chat(user, span_warning("[src] already has \a [attached_neckwear] clipped to it."))
 		return FALSE
 	if(!user.transferItemToLoc(neckwear, src))
 		return FALSE
-	attached_neckwear = neckwear
-	if(user.get_item_by_slot(ITEM_SLOT_NECK) == src)
-		neckwear.start_wearing(user)
+	clip_neckwear(neckwear, user)
 	to_chat(user, span_notice("You clip [neckwear] onto [src]."))
 	return TRUE
 

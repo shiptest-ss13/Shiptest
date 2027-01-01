@@ -44,6 +44,9 @@
 	/// Type path of item to go in neck slot
 	var/neck = null
 
+	/// Type path of a clippable item. Goes it neck slot if neck is not occupied
+	var/clippable = null
+
 	/// Type path of item to go in ears slot
 	var/ears = null
 
@@ -229,6 +232,9 @@
 				for(var/i in 1 to number)
 					H.equip_to_slot_or_del(new path(H),ITEM_SLOT_BACKPACK, TRUE)
 
+	if(clippable)
+		equip_clippable(H, visualsOnly)
+
 	if(!H.head && toggle_helmet && istype(H.wear_suit, /obj/item/clothing/suit/space/hardsuit))
 		var/obj/item/clothing/suit/space/hardsuit/HS = H.wear_suit
 		HS.ToggleHelmet()
@@ -247,6 +253,24 @@
 
 	H.update_body()
 	return TRUE
+
+/// Puts the clippable item on their neck, clipped to their neckwear, in a pocket, or failing all that on the floor
+/datum/outfit/proc/equip_clippable(mob/living/carbon/human/wearer, visualsOnly = FALSE)
+	var/obj/item/clothing/clip_item = new clippable(wearer)
+	if(!wearer.wear_neck && wearer.equip_to_slot_if_possible(clip_item, ITEM_SLOT_NECK, disable_warning = TRUE, bypass_equip_delay_self = TRUE, initial = TRUE))
+		return
+	if(visualsOnly) // it would not show anywhere else
+		qdel(clip_item)
+		return
+	var/obj/item/clothing/neck/neckwear = wearer.wear_neck
+	if(istype(neckwear) && neckwear.can_clip(clip_item))
+		clip_item.forceMove(neckwear)
+		neckwear.clip_neckwear(clip_item, wearer)
+		return
+	for(var/pocket in list(ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET))
+		if(!wearer.get_item_by_slot(pocket) && wearer.equip_to_slot_if_possible(clip_item, pocket, disable_warning = TRUE, bypass_equip_delay_self = TRUE, initial = TRUE))
+			return
+	clip_item.forceMove(wearer.drop_location())
 
 /**
 	* Apply a fingerprint from the passed in human to all items in the outfit
@@ -298,7 +322,7 @@
 
 /// Return a list of all the types that are required to disguise as this outfit type
 /datum/outfit/proc/get_chameleon_disguise_info()
-	var/list/types = list(uniform, suit, back, belt, gloves, shoes, head, mask, neck, ears, glasses, id, l_pocket, r_pocket, suit_store, r_hand, l_hand)
+	var/list/types = list(uniform, suit, back, belt, gloves, shoes, head, mask, neck, clippable, ears, glasses, id, l_pocket, r_pocket, suit_store, r_hand, l_hand)
 	types += chameleon_extras
 	listclearnulls(types)
 	return types
@@ -318,6 +342,7 @@
 	.["head"] = head
 	.["mask"] = mask
 	.["neck"] = neck
+	.["clippable"] = clippable
 	.["ears"] = ears
 	.["glasses"] = glasses
 	.["id"] = id
@@ -345,6 +370,7 @@
 	head = target.head
 	mask = target.mask
 	neck = target.neck
+	clippable = target.clippable
 	ears = target.ears
 	glasses = target.glasses
 	id = target.id
@@ -383,6 +409,7 @@
 	head = text2path(outfit_data["head"])
 	mask = text2path(outfit_data["mask"])
 	neck = text2path(outfit_data["neck"])
+	clippable = text2path(outfit_data["clippable"])
 	ears = text2path(outfit_data["ears"])
 	glasses = text2path(outfit_data["glasses"])
 	id = text2path(outfit_data["id"])

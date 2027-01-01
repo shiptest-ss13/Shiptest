@@ -4,6 +4,7 @@
 	// faction_icon = "bg_frontiersmen"
 
 	uniform = /obj/item/clothing/under/frontiersmen
+	clippable = /obj/item/clothing/neck/dogtag/frontier
 	r_pocket = /obj/item/radio
 	shoes = /obj/item/clothing/shoes/jackboots
 	ears = /obj/item/radio/headset/pirate
@@ -63,6 +64,7 @@
 
 	ears = /obj/item/radio/headset/pirate/alt/captain
 	uniform = /obj/item/clothing/under/frontiersmen/officer
+	clippable = /obj/item/clothing/neck/dogtag/gold
 	head = /obj/item/clothing/head/frontier/peaked
 	suit = /obj/item/clothing/suit/armor/frontier
 	shoes = /obj/item/clothing/shoes/jackboots

@@ -187,6 +187,7 @@
 	jobtype = /datum/job/ert/commander
 
 	uniform = /obj/item/clothing/under/frontiersmen/officer
+	clippable = /obj/item/clothing/neck/dogtag/gold
 	head = /obj/item/clothing/head/beret/sec/frontier/officer
 	ears = /obj/item/radio/headset/pirate/alt/captain
 	back = /obj/item/storage/backpack/satchel/leather
