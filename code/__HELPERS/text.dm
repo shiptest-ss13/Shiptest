@@ -84,7 +84,7 @@
 					for(var/inner_style_arg in inner_style_args_list)
 						if(inner_style_arg != "")
 							var/list/style_subarguments = splittext(inner_style_arg, ":")
-							if(!(style_subarguments[1] in style_allowed_tags) || (style_subarguments.len != 2)) //evaluates the style arguments to see if the number of arguments equals two, and if the first argument is in style_allowed_tags. If either of these state ments are untrue, the nuclear option should initiate.
+							if(!(style_subarguments[1] in style_allowed_tags) || (style_subarguments.len != 2)) //evaluates the style arguments to see if the number of arguments equals two, and if the first argument is in style_allowed_tags. If either of these statements are untrue, the nuclear option should initiate.
 								strip_html_simple(input, limit) //byebye goes the formatting
 				else
 					return strip_html_simple(input, limit) //if anything not in allowed_tags is found aside from the style tag, sanitize with impunity
