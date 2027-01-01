@@ -1539,10 +1539,6 @@
 /obj/item/cultivator{
 	pixel_y = 1
 	},
-/obj/item/reagent_containers/glass/bottle/nutrient{
-	pixel_x = -11;
-	pixel_y = -9
-	},
 /obj/item/reagent_containers/glass/bottle/charcoal{
 	pixel_y = -9
 	},
@@ -1558,6 +1554,10 @@
 	},
 /obj/item/plant_analyzer,
 /obj/item/seeds/poppy,
+/obj/item/reagent_containers/glass/bottle/nutrient/ez{
+	pixel_x = -11;
+	pixel_y = -9
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/hallway/port)
 "qA" = (
