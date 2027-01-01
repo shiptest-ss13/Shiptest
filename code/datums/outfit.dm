@@ -44,7 +44,7 @@
 	/// Type path of item to go in neck slot
 	var/neck = null
 
-	/// Type path of a clippable item. Goes it neck slot if neck is not occupied
+	/// Type path of a clippable item
 	var/clippable = null
 
 	/// Type path of item to go in ears slot
