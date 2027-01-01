@@ -318,6 +318,10 @@
 
 	dir = final_facing_dir
 	if(shuttle.height > height || shuttle.width > width)
+		// haven't moved yet, so a half-finished rotation would leave bounds in the wrong place
+		dir = olddir
+		height = oldheight
+		width = oldwidth
 		is_adjusting_now = FALSE
 		return
 
@@ -639,12 +643,9 @@
 		if(S.is_adjusting_now)
 			return SHUTTLE_PORT_IS_ADJUSTING
 		//since we width/height is more like a box where the ship can land IN, we can easily check if we can land here
-		if(height > S.height)
-			if (width > S.height && height > S.width)
-				return SHUTTLE_ADJUSTABLE_OUR_HEIGHT_TOO_LARGE
-		if(width > S.width)
-			if (height > S.width && width > S.height)
-				return SHUTTLE_ADJUSTABLE_OUR_WIDTH_TOO_LARGE
+		//the port can rotate, so compare long side to long side and short side to short side
+		if(max(width, height) > max(S.width, S.height) || min(width, height) > min(S.width, S.height))
+			return height > width ? SHUTTLE_ADJUSTABLE_OUR_HEIGHT_TOO_LARGE : SHUTTLE_ADJUSTABLE_OUR_WIDTH_TOO_LARGE
 		//hopefully that reduces the amount of procesing nesaary before running this proc's math
 		if(intention_to_dock)
 			S.adjust_dock_to_shuttle(src)
