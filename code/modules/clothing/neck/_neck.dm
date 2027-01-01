@@ -72,7 +72,7 @@
 		. += attached_neckwear.examine_more(user)
 
 /obj/item/clothing/neck/proc/can_clip(obj/item/clothing/neckwear)
-	return !clippable && !attached_neckwear && neckwear.clippable
+	return !clippable && !attached_neckwear && istype(neckwear) && neckwear.clippable
 
 // neckwear should already be inside us
 /obj/item/clothing/neck/proc/clip_neckwear(obj/item/clothing/neckwear, mob/wearer)
