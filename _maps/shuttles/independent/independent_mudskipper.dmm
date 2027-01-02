@@ -4831,7 +4831,9 @@
 /obj/structure/closet/wall/white/directional/east{
 	name = "kitchen cabinet"
 	},
-/obj/item/cutting_board,
+/obj/item/cutting_board{
+	anchored = 0
+	},
 /obj/item/plate/large,
 /obj/item/plate,
 /obj/item/plate,
