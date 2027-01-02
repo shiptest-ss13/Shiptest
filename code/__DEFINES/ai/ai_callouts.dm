@@ -127,6 +127,8 @@
 #define AI_CALLOUT_SPREADING_FIRE "spreading fire"
 ///One of its own just shot it
 #define AI_CALLOUT_FRIENDLY_FIRE "friendly fire"
+///Starting to patch itself up with its medical supplies
+#define AI_CALLOUT_PATCHING_UP "patching up"
 
 // Answers, said by an ally a moment after the line they answer, so it's a conversation rather than one voice
 ///Asking an ally who just got hurt how they're doing, answered with AI_CALLOUT_STATUS_OK or AI_CALLOUT_STATUS_BAD

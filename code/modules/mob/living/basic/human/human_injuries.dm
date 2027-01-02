@@ -95,11 +95,15 @@
 	. = ..()
 	if(. > 0)
 		note_damage(BRUTE, .)
+	else if(. < 0)
+		forget_noted_damage(BRUTE, -.)
 
 /mob/living/basic/human/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE)
 	. = ..()
 	if(. > 0)
 		note_damage(BURN, .)
+	else if(. < 0)
+		forget_noted_damage(BURN, -.)
 
 /mob/living/basic/human/adjustOxyLoss(amount, updating_health = TRUE, forced = FALSE)
 	. = ..()

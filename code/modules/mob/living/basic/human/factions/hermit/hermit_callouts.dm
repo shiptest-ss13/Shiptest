@@ -289,6 +289,12 @@
 			"Had worse out here!",
 			"It's no worry!"
 		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Tend to it. Quickly.",
+			"Hold still... hold still...",
+			"Easy... easy... there.",
+			"Not today. Not like this."
+		),
 		AI_CALLOUT_STATUS_BAD = list(
 			"It's bad! Real bad!",
 			"I'm bleeding a lot!",

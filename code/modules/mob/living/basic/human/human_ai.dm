@@ -27,6 +27,9 @@
 		/datum/ai_planning_subtree/group/human_melee_closing,
 	)
 
+/datum/ai_controller/basic_controller/human/in_a_fight()
+	return ..() || !isnull(blackboard[BB_BASIC_MOB_PATCH_UP_AT])
+
 /datum/ai_controller/basic_controller/human/ranged
 	blackboard = list(
 		BB_TARGETTING_DATUM = new /datum/targetting_datum/basic,
@@ -47,6 +50,7 @@
 		/datum/ai_planning_subtree/return_home/human,
 		/datum/ai_planning_subtree/call_allies/shout_for_help,
 		/datum/ai_planning_subtree/flee_target,
+		/datum/ai_planning_subtree/patch_up,
 		/datum/ai_planning_subtree/idle_chatter,
 	)
 
@@ -86,6 +90,7 @@
 		/datum/ai_planning_subtree/call_allies,
 		/datum/ai_planning_subtree/order_push,
 		/datum/ai_planning_subtree/broken_fall_back/human,
+		/datum/ai_planning_subtree/patch_up,
 		/datum/ai_planning_subtree/throw_grenade,
 		/datum/ai_planning_subtree/execute_downed,
 	)
@@ -124,6 +129,7 @@
 		/datum/ai_planning_subtree/return_home/post,
 		/datum/ai_planning_subtree/call_allies,
 		/datum/ai_planning_subtree/order_push,
+		/datum/ai_planning_subtree/patch_up,
 		/datum/ai_planning_subtree/throw_grenade,
 		/datum/ai_planning_subtree/group/cover,
 	)

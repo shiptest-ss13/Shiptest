@@ -276,6 +276,12 @@
 			"I'm fine, worry about yourself!",
 			"Still in it!"
 		),
+		AI_CALLOUT_PATCHING_UP = list(
+			"Patching up, nobody touch me!",
+			"Hang on, I'm all busted up!",
+			"Gimme a sec, gotta fix this!",
+			"Ow! Okay, okay, medkit time."
+		),
 		AI_CALLOUT_STATUS_BAD = list(
 			"I'm leaking here!",
 			"Bad! Real bad!",
