@@ -12,10 +12,6 @@
 /obj/item/clothing/glasses/meson{
 	pixel_y = 11
 	},
-/obj/item/storage/belt/utility/full{
-	pixel_x = -6;
-	pixel_y = -6
-	},
 /obj/item/storage/backpack/duffelbag/engineering{
 	pixel_x = 5;
 	pixel_y = -6
@@ -57,6 +53,8 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/siding/thinplating/dark,
+/obj/item/analyzer,
+/obj/item/storage/belt/utility/full/engi,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering)
 "ad" = (
@@ -1392,7 +1390,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/portable_atmospherics/scrubber,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "gi" = (
@@ -1732,11 +1729,13 @@
 	pixel_y = 23;
 	layer = 3.01
 	},
-/obj/machinery/camera/autoname/directional/south,
 /obj/machinery/light_switch{
 	pixel_x = 10;
 	pixel_y = -19;
 	dir = 1
+	},
+/obj/item/storage/wall_firstaid/directional/south{
+	pixel_x = -1
 	},
 /turf/open/floor/plasteel,
 /area/ship/medical/recovery)
@@ -2415,6 +2414,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
+/obj/machinery/computer/helm/viewscreen/directional/west,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/engineering/engine)
 "jS" = (
@@ -3657,6 +3657,7 @@
 	dir = 8;
 	name = "air tank siphon port"
 	},
+/obj/machinery/portable_atmospherics/scrubber,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
 "nA" = (
@@ -5370,6 +5371,7 @@
 	pixel_x = -20;
 	pixel_y = 11
 	},
+/obj/item/storage/wall_firstaid/burn/directional/west,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/maintenance/starboard)
 "ud" = (
@@ -7706,10 +7708,6 @@
 /obj/item/clothing/glasses/meson{
 	pixel_y = 11
 	},
-/obj/item/storage/belt/utility/full{
-	pixel_x = -6;
-	pixel_y = -6
-	},
 /obj/item/storage/backpack/duffelbag/engineering{
 	pixel_x = 5;
 	pixel_y = -6
@@ -7747,6 +7745,8 @@
 	dir = 10
 	},
 /obj/effect/turf_decal/siding/thinplating/dark,
+/obj/item/analyzer,
+/obj/item/storage/belt/utility/full/engi,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering)
 "Cw" = (
@@ -8877,7 +8877,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "GC" = (
@@ -10602,6 +10601,7 @@
 /area/ship/maintenance/starboard)
 "NL" = (
 /obj/structure/rack,
+/obj/item/rcl/pre_loaded,
 /obj/item/gear_pack/anglegrinder{
 	pixel_x = -7;
 	pixel_y = 4
@@ -11547,6 +11547,7 @@
 	pixel_x = -10;
 	layer = 3.21
 	},
+/obj/machinery/camera/autoname/directional/west,
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical/recovery)
 "RA" = (
@@ -13293,12 +13294,6 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /turf/open/floor/plasteel/sepia,
 /area/ship/crew/canteen)
-"XZ" = (
-/obj/structure/closet/crate/bin{
-	pixel_y = 4
-	},
-/turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/storage/eva)
 "Yd" = (
 /obj/structure/closet/secure_closet/armorycage{
 	anchored = 1;
@@ -14788,7 +14783,7 @@ AW
 (19,1,1) = {"
 AW
 TU
-XZ
+TU
 AQ
 YC
 OY

@@ -1,13 +1,21 @@
 /obj/machinery/air_sensor/ship/c_sun/air
 	id_tag = "c_sun_air"
 
-/obj/machinery/air_sensor/ship/c_sun/fuel
-	id_tag = "c_sun_fuel"
+/obj/machinery/air_sensor/ship/c_sun/fuel_port
+	id_tag = "c_sun_fuel_port"
+
+/obj/machinery/air_sensor/ship/c_sun/fuel_starboard
+	id_tag = "c_sun_fuel_starboard"
+
+/obj/machinery/air_sensor/ship/c_sun/burn_chamber
+	id_tag = "c_sun_burn_chamber"
 
 /obj/machinery/computer/atmos_control/ship/c_sun
 	sensors = list(
 		"c_sun_air" = "Air Mix Chamber",
-		"c_sun_fuel" = "Fuel Mix Chamber",
+		"c_sun_fuel_port" = "Port Fuel Mix Chamber",
+		"c_sun_fuel_starboard" = "Starboard Fuel Mix Chamber",
+		"c_sun_burn_chamber" = "Burn Chamber",
 	)
 
 /obj/item/paper/fluff/ship/sun/nail
