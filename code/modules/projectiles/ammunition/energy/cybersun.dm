@@ -2,7 +2,6 @@
 
 /obj/item/ammo_casing/energy/ionization
 	name = "ionization lens"
-	caliber = "ionization"
 	projectile_type = /obj/projectile/beam/ionization
 	e_cost = 350
 	select_name = "ionization"
@@ -11,7 +10,6 @@
 
 /obj/item/ammo_casing/energy/ionization/pdw
 	name = "rapid ionization lens"
-	caliber = "ionization"
 	projectile_type = /obj/projectile/beam/ionization/pdw
 	e_cost = 500
 	select_name = "rapid ionization"
@@ -20,7 +18,6 @@
 
 /obj/item/ammo_casing/energy/ionization/sniper
 	name = "far-reach ionization lens"
-	caliber = "ionization"
 	projectile_type = /obj/projectile/beam/ionization/sniper
 	e_cost = 1000
 	select_name = "far-reach ionization"
@@ -29,7 +26,6 @@
 
 /obj/item/ammo_casing/energy/lorentz
 	name = "lorentz lens"
-	caliber = "lorentz"
 	projectile_type = /obj/projectile/beam/lorentz
 	e_cost = 2000
 
@@ -71,7 +67,6 @@
 //for cybersun/lorentz use ONLY
 /obj/item/ammo_casing/energy/flare
 	name = "plasma flare lens"
-	caliber = "flare"
 	projectile_type = /obj/projectile/beam/flare
 	e_cost = 1
 	select_name = "flare"

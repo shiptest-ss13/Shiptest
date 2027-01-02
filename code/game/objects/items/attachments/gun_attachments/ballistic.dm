@@ -125,5 +125,5 @@
 	desc = "report this on the github if you see it in game"
 	ammo_type = /obj/item/ammo_casing/caseless/dma_rod
 	start_empty = TRUE
-	caliber = "dmarod"
+	caliber = CALIBER_DMA_ROD
 	max_ammo = 1

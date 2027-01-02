@@ -4,7 +4,7 @@
 	name = ".50 BMG bullet casing"
 	desc = "A .50 BMG bullet casing."
 	icon_state = "big-steel"
-	caliber = ".50 BMG"
+	caliber = CALIBER_50
 	projectile_type = /obj/projectile/bullet/p50
 	stack_size = 5
 
@@ -27,7 +27,7 @@
 	name = ".300 Magnum bullet casing"
 	desc = "A .300 Magnum bullet casing."
 	icon_state = "rifle-steel"
-	caliber = "a300"
+	caliber = CALIBER_300
 	projectile_type = /obj/projectile/bullet/a300
 	stack_size = 5
 
@@ -43,7 +43,7 @@
 	name = "6.5mm CLIP bullet casing"
 	desc = "A 6.5mm CLIP bullet casing."
 	icon_state = "big-brass"
-	caliber = "6.5mm CLIP"
+	caliber = CALIBER_65
 	projectile_type = /obj/projectile/bullet/a65clip
 	stack_size = 5
 

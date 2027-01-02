@@ -58,7 +58,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/m17)
 	icon_state = "m17_mag-1"
 	base_icon_state = "m17_mag"
 	ammo_type = /obj/item/ammo_casing/c22lr
-	caliber = "22lr"
+	caliber = CALIBER_22LR
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -115,7 +115,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/m20_auto_elite)
 	icon_state = "cm23_mag-1"
 	base_icon_state = "cm23_mag"
 	ammo_type = /obj/item/ammo_casing/a44roum
-	caliber = ".44 Roumain"
+	caliber = CALIBER_44
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -206,7 +206,7 @@ EMPTY_GUN_HELPER(automatic/m12_sporter)
 	icon_state = "m12_mag-1"
 	base_icon_state = "m12_mag"
 	ammo_type = /obj/item/ammo_casing/c22lr
-	caliber = "22lr"
+	caliber = CALIBER_22LR
 	max_ammo = 25
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -299,7 +299,7 @@ NO_MAG_GUN_HELPER(automatic/marksman/woodsman)
 	icon_state = "woodsman_mag-1"
 	base_icon_state = "woodsman_mag"
 	ammo_type = /obj/item/ammo_casing/a8_50r
-	caliber = "8x50mmR"
+	caliber = CALIBER_850
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -376,7 +376,7 @@ NO_MAG_GUN_HELPER(automatic/m15)
 	icon_state = "p16_mag-1"
 	base_icon_state = "p16_mag"
 	ammo_type = /obj/item/ammo_casing/a762_40
-	caliber = "7.62x40mm"
+	caliber = CALIBER_762
 	max_ammo = 20
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

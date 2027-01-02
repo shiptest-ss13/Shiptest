@@ -57,7 +57,7 @@
 	icon_state = "cm23_mag-1"
 	base_icon_state = "cm23_mag"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 10
 
 /obj/item/ammo_box/magazine/cm23/update_icon_state()
@@ -121,7 +121,7 @@
 	icon_state = "cm70_mag_18"
 	base_icon_state = "cm70_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 18
 
 
@@ -179,7 +179,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/cm357)
 	icon_state = "cm23_mag-1"
 	base_icon_state = "cm23_mag"
 	ammo_type = /obj/item/ammo_casing/a357
-	caliber = ".357"
+	caliber = CALIBER_357
 	max_ammo = 7
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -243,7 +243,7 @@ NO_MAG_GUN_HELPER(automatic/smg/cm5)
 	icon_state = "cm5_mag-1"
 	base_icon_state = "cm5_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -252,7 +252,7 @@ NO_MAG_GUN_HELPER(automatic/smg/cm5)
 
 /obj/item/ammo_box/magazine/cm5_9mm/rubber
 	desc = "A 30-round magazine for the CM-5 submachine gun. These rubber rounds trade lethality for a heavy impact which can incapacitate targets. Performs even worse against armor."
-	caliber = "9mm rubber"
+	caliber = CALIBER_9MM
 	ammo_type = /obj/item/ammo_casing/c9mm/rubber
 
 /obj/item/gun/ballistic/automatic/smg/cm5/compact
@@ -474,7 +474,7 @@ NO_MAG_GUN_HELPER(automatic/marksman/f4/inteq)
 	base_icon_state = "f90_mag"
 	icon_state = "f90_mag-1"
 	ammo_type = /obj/item/ammo_casing/a65clip
-	caliber = "6.5mm CLIP"
+	caliber = CALIBER_65
 	max_ammo = 6
 
 /obj/item/ammo_box/magazine/f90/update_icon_state()
@@ -652,7 +652,7 @@ NO_MAG_GUN_HELPER(automatic/assault/fa2/clip)
 	base_icon_state = "cm40_mag"
 	icon_state = "cm40_mag-1"
 	ammo_type = /obj/item/ammo_casing/a762_40
-	caliber = "7.62x40mm"
+	caliber = CALIBER_762
 	max_ammo = 80
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -741,7 +741,7 @@ NO_MAG_GUN_HELPER(automatic/assault/fa2/clip)
 	base_icon_state = "rottweiler_mag"
 	icon_state = "rottweiler_mag-1"
 	ammo_type = /obj/item/ammo_casing/a308
-	caliber = ".308"
+	caliber = CALIBER_308
 	max_ammo = 50
 	w_class = WEIGHT_CLASS_NORMAL
 	multiple_sprites = AMMO_BOX_FULL_EMPTY

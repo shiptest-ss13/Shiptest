@@ -170,7 +170,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/podium/inteq)
 	icon_state = "podium_mag-12"
 	base_icon_state = "podium_mag"
 	ammo_type = /obj/item/ammo_casing/c46x30mm
-	caliber = "4.6x30mm"
+	caliber = CALIBER_46
 	max_ammo = 12
 
 /obj/item/ammo_box/magazine/m46_30_podium/update_icon_state()
@@ -193,7 +193,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/podium/inteq)
 	icon_state = "commander_mag-15"
 	base_icon_state = "commander_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 15
 
 /obj/item/ammo_box/magazine/co9mm/hp
@@ -322,7 +322,7 @@ NO_MAG_GUN_HELPER(automatic/smg/expedition)
 	icon_state = "expedition_mag-30"
 	base_icon_state = "expedition_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -456,7 +456,7 @@ NO_MAG_GUN_HELPER(automatic/smg/resolution/inteq)
 	icon_state = "resolution_mag-30"
 	base_icon_state = "resolution_mag"
 	ammo_type = /obj/item/ammo_casing/c46x30mm
-	caliber = "4.6x30mm"
+	caliber = CALIBER_46
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

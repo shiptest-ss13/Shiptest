@@ -64,7 +64,7 @@
 /obj/item/ammo_casing/glockroach
 	name = "0.9mm bullet casing"
 	desc = "A... 0.9mm bullet casing? What?"
-	caliber = "0.9mm"
+	caliber = CALIBER_GLOCKROACH
 	projectile_type = /obj/projectile/bullet/glockroach
 
 

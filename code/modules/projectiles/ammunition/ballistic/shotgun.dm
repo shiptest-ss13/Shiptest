@@ -4,7 +4,7 @@
 	name = "shotgun slug"
 	desc = "A 12-gauge lead slug."
 	icon_state = "slug"
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	custom_materials = list(/datum/material/iron=4000)
 	projectile_type = /obj/projectile/bullet/slug
 	stack_size = 8 //Make sure this matches max_ammo variable on prefilled stacks (magazine/ammo_stack/prefilled)
@@ -172,7 +172,7 @@
 	autowiki_hidden = TRUE //twobore only, admeme i think?
 	name = "two-bore shell"
 	desc = "A massive fucking two-bore shell."
-	caliber = "twobore"
+	caliber = CALIBER_2BORE
 	projectile_type = /obj/projectile/bullet/pellet/buckshot/twobore
 	pellets = 6
 	variance = 20
@@ -185,7 +185,7 @@
 	name = "four-bore shell"
 	desc = "A massive four-bore shell."
 	icon_state = "fourbore"
-	caliber = "fourbore"
+	caliber = CALIBER_4BORE
 	projectile_type = /obj/projectile/bullet/pellet/fourbore
 	pellets = 8
 	variance = 20
@@ -198,7 +198,7 @@
 	name = "four-bore shotgun slug"
 	desc = "A hefty four-bore lead-steel alloyed slug capable of wrecking a ship's engine with one round."
 	icon_state = "fourboreslug"
-	caliber = "fourbore"
+	caliber = CALIBER_4BORE
 	custom_materials = list(/datum/material/iron=4000)
 	projectile_type = /obj/projectile/bullet/slug/fourbore
 	transform = matrix(1, 0, 0, 0, 1, 0)
@@ -211,7 +211,6 @@
 	name = "four-bore shrapnel shell"
 	desc = "A four-bore shrapnel shell. Rated for extreme close quarters environments. Use on soft-body targets only."
 	icon_state = "fourboreshrapnel"
-	caliber = "fourbore"
 	projectile_type = /obj/projectile/bullet/pellet/fourbore/shrapnel
 	pellets = 16
 	variance = 30
@@ -225,7 +224,6 @@
 	name = "four-bore flashbang shell"
 	desc = "A four-bore flashbang shell. Often utilized by SWAT breaching teams to quickly clear a room."
 	icon_state = "fourboreflashbang"
-	caliber = "fourbore"
 	custom_materials = list(/datum/material/iron=4000)
 	projectile_type = /obj/projectile/bullet/slug/fourbore/flashbang
 	transform = matrix(1, 0, 0, 0, 1, 0)
@@ -238,7 +236,6 @@
 	name = "four-bore teargas shell"
 	desc = "A four-bore teargas shell. Commonly seen in riot suppression and control. However, it is not uncommon to see them used by policing forces to dissipate a rowdy croud."
 	icon_state = "fourboreteargas"
-	caliber = "fourbore"
 	custom_materials = list(/datum/material/iron=4000)
 	projectile_type = /obj/projectile/bullet/slug/fourbore/teargas
 	transform = matrix(1, 0, 0, 0, 1, 0)
@@ -254,7 +251,7 @@
 	pellets = 4
 	variance = 7
 	stack_size = 20
-	caliber = "needle"
+	caliber = CALIBER_NEEDLE
 	wear_modifier = 1
 
 /obj/item/ammo_casing/thorn
@@ -265,7 +262,7 @@
 	projectile_type = /obj/projectile/bullet/slug/thorn
 	variance = 10
 	stack_size = 25
-	caliber = "thorn"
+	caliber = CALIBER_THORN
 
 	wear_modifier = 1
 
@@ -277,6 +274,6 @@
 	projectile_type = /obj/projectile/bullet/slug/nail
 	variance = 5
 	stack_size = 15
-	caliber = "nail"
+	caliber = CALIBER_NAIL
 
 	wear_modifier = 1

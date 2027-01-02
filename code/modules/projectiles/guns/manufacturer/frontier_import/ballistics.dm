@@ -100,7 +100,7 @@
 	icon_state = "mauler_mag-1"
 	base_icon_state = "mauler_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 10
 
 /obj/item/ammo_box/magazine/m9mm_mauler/extended
@@ -109,7 +109,6 @@
 	icon_state = "mauler_extended_mag-1"
 	base_icon_state = "mauler_extended_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
 	max_ammo = 18
 
 /obj/item/ammo_box/magazine/m9mm_mauler/update_icon_state()
@@ -192,7 +191,7 @@
 	icon_state = "spitter_mag-1"
 	base_icon_state = "spitter_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 30
 
 /obj/item/ammo_box/magazine/spitter_9mm/update_icon_state()
@@ -262,7 +261,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "heater_mag-1"
 	base_icon_state = "heater_mag"
 	ammo_type = /obj/item/ammo_casing/c57x39mm
-	caliber = "5.7x39mm"
+	caliber = CALIBER_57
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -337,7 +336,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "firestorm_pan"
 	base_icon_state = "firestorm_pan"
 	ammo_type = /obj/item/ammo_casing/c22lr
-	caliber = "22lr"
+	caliber = CALIBER_22LR
 	max_ammo = 100
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -394,7 +393,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "shredder_mag-1"
 	base_icon_state = "shredder_mag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 40
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -408,7 +407,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "shredder_mag_slug-1"
 	base_icon_state = "shredder_mag_slug"
 	ammo_type = /obj/item/ammo_casing/shotgun
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 40
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -516,7 +515,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "firestorm_pan"
 	base_icon_state = "firestorm_pan"
 	ammo_type = /obj/item/ammo_casing/a308
-	caliber = ".308"
+	caliber = CALIBER_308
 	max_ammo = 50
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -613,14 +612,11 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 /obj/item/ammo_box/magazine/internal/rocketlauncher/oneshot
 	name = "oneshot rocket launcher magazine"
 	ammo_type = /obj/item/ammo_casing/caseless/rocket
-	caliber = "84mm"
+	caliber = CALIBER_ROCKET
 	max_ammo = 1
 
 /obj/item/ammo_box/magazine/internal/rocketlauncher/oneshot/hedp
-	name = "oneshot rocket launcher magazine"
 	ammo_type = /obj/item/ammo_casing/caseless/rocket/hedp
-	caliber = "84mm"
-	max_ammo = 1
 
 /obj/item/gun/ballistic/shotgun/automatic/slammer
 	name = "\improper Slammer"
@@ -676,7 +672,7 @@ NO_MAG_GUN_HELPER(automatic/smg/heater)
 	icon_state = "slammer_mag-1"
 	base_icon_state = "slammer_mag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 6
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 

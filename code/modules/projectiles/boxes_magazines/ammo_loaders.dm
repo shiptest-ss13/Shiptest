@@ -6,7 +6,7 @@
 	icon_state = "speedloader_357-6"
 	base_icon_state = "speedloader_357"
 	ammo_type = /obj/item/ammo_casing/a357
-	caliber = ".357"
+	caliber = CALIBER_357
 	max_ammo = 6
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	item_flags = NO_MAT_REDEMPTION
@@ -34,7 +34,7 @@
 	icon_state = "speedloader_38-6"
 	base_icon_state = "speedloader_38"
 	ammo_type = /obj/item/ammo_casing/c38
-	caliber = ".38"
+	caliber = CALIBER_38
 	max_ammo = 6
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	custom_materials = list(/datum/material/iron = 15000)
@@ -100,7 +100,7 @@
 	icon_state = "850-5"
 	base_icon_state = "850"
 	ammo_type = /obj/item/ammo_casing/a8_50r
-	caliber = "8x50mmR"
+	caliber = CALIBER_850
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	w_class = WEIGHT_CLASS_TINY
@@ -117,7 +117,7 @@
 	desc = "A 5-round stripper clip for the Scout Rifle. These rounds do great damage with significant armor penetration."
 	icon_state = "300m"
 	ammo_type = /obj/item/ammo_casing/a300
-	caliber = "a300"
+	caliber = CALIBER_300
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	w_class = WEIGHT_CLASS_TINY
@@ -135,7 +135,7 @@
 	icon_state = "850-5"
 	base_icon_state = "850"
 	ammo_type = /obj/item/ammo_casing/a4570
-	caliber = ".45-70"
+	caliber = CALIBER_4570
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	w_class = WEIGHT_CLASS_TINY
@@ -153,7 +153,7 @@
 	icon_state = "300m-5"
 	base_icon_state = "300m"
 	ammo_type = /obj/item/ammo_casing/a762_40
-	caliber = "7.62x40mm"
+	caliber = CALIBER_762
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	w_class = WEIGHT_CLASS_TINY
@@ -171,7 +171,7 @@
 	icon_state = "claris-sl-1"
 	base_icon_state = "claris-sl"
 	ammo_type = /obj/item/ammo_casing/caseless/gauss
-	caliber = "pellet"
+	caliber = CALIBER_GAUSS_PELLET
 	max_ammo = 22
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	item_flags = NO_MAT_REDEMPTION
@@ -196,7 +196,7 @@
 	icon_state = "speedloader_38-6"
 	base_icon_state = "speedloader_38"
 	ammo_type = /obj/item/ammo_casing/a44roum
-	caliber = ".44 Roumain"
+	caliber = CALIBER_44
 	max_ammo = 6
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	custom_materials = list(/datum/material/iron = 15000)

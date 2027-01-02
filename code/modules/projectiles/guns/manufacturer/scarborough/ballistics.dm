@@ -80,7 +80,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/ringneck/indie)
 	icon_state = "ringneck_mag-1"
 	base_icon_state = "ringneck_mag"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -143,7 +143,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/asp)
 	icon_state = "asp_mag-12"
 	base_icon_state = "asp_mag"
 	ammo_type = /obj/item/ammo_casing/c57x39mm
-	caliber = "5.7x39mm"
+	caliber = CALIBER_57
 	max_ammo = 12
 
 /obj/item/ammo_box/magazine/m57_39_asp/update_icon_state()
@@ -386,7 +386,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/rattlesnake/inteq)
 	icon_state = "rattlesnake_mag_18"
 	base_icon_state = "rattlesnake_mag"
 	ammo_type = /obj/item/ammo_casing/c9mm
-	caliber = "9mm"
+	caliber = CALIBER_9MM
 	max_ammo = 18
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -403,7 +403,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/rattlesnake/inteq)
 	icon_state = "rattlesnake_mag_18"
 	base_icon_state = "rattlesnake_mag"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 14
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -478,7 +478,7 @@ NO_MAG_GUN_HELPER(automatic/pistol/himehabu)
 	icon_state = "himehabu_mag-10"
 	base_icon_state = "himehabu_mag"
 	ammo_type = /obj/item/ammo_casing/c22lr
-	caliber = "22lr"
+	caliber = CALIBER_22LR
 	max_ammo = 10
 	w_class = WEIGHT_CLASS_TINY
 	multiple_sprites = AMMO_BOX_PER_BULLET
@@ -567,7 +567,7 @@ NO_MAG_GUN_HELPER(automatic/smg/cobra/indie)
 	icon_state = "cobra_mag-24"
 	base_icon_state = "cobra_mag"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 24
 
 /obj/item/ammo_box/magazine/m10_cobra/update_icon_state()
@@ -655,7 +655,7 @@ NO_MAG_GUN_HELPER(automatic/smg/sidewinder)
 	icon_state = "sidewinder_mag-1"
 	base_icon_state = "sidewinder_mag"
 	ammo_type = /obj/item/ammo_casing/c57x39mm
-	caliber = "5.7x39mm"
+	caliber = CALIBER_57
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -739,7 +739,7 @@ NO_MAG_GUN_HELPER(automatic/marksman/boomslang/indie)
 	base_icon_state = "boomslang"
 	icon_state = "boomslang-10"
 	ammo_type = /obj/item/ammo_casing/a65clip
-	caliber = "6.5mm CLIP"
+	caliber = CALIBER_65
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_PER_BULLET
 
@@ -752,7 +752,7 @@ NO_MAG_GUN_HELPER(automatic/marksman/boomslang/indie)
 	base_icon_state = "boomslang_short"
 	icon_state = "boomslang_short-5"
 	ammo_type = /obj/item/ammo_casing/a65clip
-	caliber = "6.5mm CLIP"
+	caliber = CALIBER_65
 	max_ammo = 5
 	multiple_sprites = AMMO_BOX_PER_BULLET
 
@@ -991,7 +991,7 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	base_icon_state = "python_mag"
 	icon_state = "python_mag-1"
 	ammo_type = /obj/item/ammo_casing/a556_42
-	caliber = "5.56x42mm"
+	caliber = CALIBER_556
 	max_ammo = 90
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -1060,7 +1060,7 @@ NO_MAG_GUN_HELPER(automatic/hmg/python)
 	base_icon_state = "python_mag"
 	icon_state = "python_mag-1"
 	ammo_type = /obj/item/ammo_casing/a65clip
-	caliber = "6.5mm CLIP"
+	caliber = CALIBER_65
 	max_ammo = 40
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -1108,7 +1108,7 @@ NO_MAG_GUN_HELPER(automatic/assault/hydra/dmr)
 	icon_state = "hydra_mag-30"
 	base_icon_state = "hydra_mag"
 	ammo_type = /obj/item/ammo_casing/a556_42
-	caliber = "5.56x42mm"
+	caliber = CALIBER_556
 	max_ammo = 30
 
 /obj/item/ammo_box/magazine/m556_42_hydra/update_icon_state()
@@ -1178,7 +1178,7 @@ NO_MAG_GUN_HELPER(automatic/assault/hydra/dmr)
 	internal_magazine = FALSE
 	casing_ejector = TRUE
 	tac_reloads = TRUE
-	pickup_sound =  'sound/items/handling/rifle_pickup.ogg'
+	pickup_sound =	'sound/items/handling/rifle_pickup.ogg'
 	manufacturer = MANUFACTURER_SCARBOROUGH
 
 	load_sound = 'sound/weapons/gun/rifle/ar_reload.ogg'
@@ -1259,7 +1259,7 @@ NO_MAG_GUN_HELPER(shotgun/automatic/bulldog)
 	icon_state = "bulldog_mag-1"
 	base_icon_state = "bulldog_mag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 8
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -1276,7 +1276,6 @@ NO_MAG_GUN_HELPER(shotgun/automatic/bulldog)
 	icon_state = "bulldog_drum-1"
 	base_icon_state = "bulldog_drum"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
 	max_ammo = 12
 	w_class = WEIGHT_CLASS_NORMAL
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
@@ -1400,7 +1399,7 @@ EMPTY_GUN_HELPER(shotgun/gaboon)
 /obj/item/ammo_box/magazine/internal/mako
 	name = "mako internal magazine"
 	ammo_type = /obj/item/ammo_casing/caseless/rocket/a70mm
-	caliber = "70mm"
+	caliber = CALIBER_MAKO_ROCKET
 	max_ammo = 4
 
 /obj/item/gun/ballistic/rocketlauncher/mako/light
@@ -1413,7 +1412,7 @@ EMPTY_GUN_HELPER(shotgun/gaboon)
 	name = "\improper M-KO-9HE"
 	desc = "A 70mm High Explosive rocket. Fire at mech and pray."
 	icon_state = "srm-8"
-	caliber = "70mm"
+	caliber = CALIBER_MAKO_ROCKET
 	projectile_type = /obj/projectile/bullet/a84mm/he
 	auto_rotate = FALSE
 
@@ -1426,7 +1425,7 @@ EMPTY_GUN_HELPER(shotgun/gaboon)
 /obj/item/ammo_casing/caseless/rocket/a70mm/hedp
 	name = "\improper M-KO-9HEDP"
 	desc = "A 70mm High Explosive Dual Purpose rocket. Pointy end toward armor."
-	caliber = "70mm"
+	caliber = CALIBER_MAKO_ROCKET
 	icon_state = "84mm-hedp"
 	projectile_type = /obj/projectile/bullet/a84mm
 

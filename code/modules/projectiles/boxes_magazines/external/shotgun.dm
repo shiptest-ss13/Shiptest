@@ -4,7 +4,7 @@
 	icon_state = "cm15_mag-1"
 	base_icon_state = "cm15_mag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = "12ga"
+	caliber = CALIBER_12GA
 	max_ammo = 8
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
@@ -15,4 +15,4 @@
 	name = "CM-15 magazine (12g incendiary)"
 	desc = "An almost straight, 8-round magazine designed for the CM-15 shotgun. This one was loaded with incendiary slugs. Be careful!"
 	ammo_type = /obj/item/ammo_casing/shotgun/incendiary
-	caliber = "12ga incendiary"
+	caliber = CALIBER_12GA

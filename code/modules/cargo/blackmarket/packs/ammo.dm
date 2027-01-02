@@ -143,17 +143,6 @@
 	stock_max = 4
 	availability_prob = 0
 
-/datum/blackmarket_item/ammo/proto_gauss_mag
-	name = "Prototype Gauss Rifle Magazine"
-	desc = "A 25 round ferromagnetic pellet magazine for the prototype gauss rifle. Choking hazard, keep pellets away from children under the age of 5."
-	item = /obj/item/ammo_box/magazine/gauss
-
-	cost_min = 225
-	cost_max = 500
-	stock_min = 3
-	stock_max = 5
-	availability_prob = 0
-
 /datum/blackmarket_item/ammo/carbine_mag
 	name = "FA2-v Magazine"
 	desc = "A 30 round magazine of 4.6x30mm for the FA2-v. A hermit classic."

@@ -3,7 +3,7 @@
 /obj/item/ammo_casing/caseless/gauss
 	name = "ferromagnetic pellet"
 	desc = "A small metal pellet."
-	caliber = "pellet"
+	caliber = CALIBER_GAUSS_PELLET
 	icon_state = "gauss-pellet"
 	projectile_type = /obj/projectile/bullet/gauss
 	auto_rotate = FALSE
@@ -15,7 +15,6 @@
 /obj/item/ammo_casing/caseless/gauss/hc
 	name = "high conductivity pellet"
 	desc = "A small crystal-metal pellet."
-	caliber = "pellet"
 	icon_state = "hc-pellet"
 	projectile_type = /obj/projectile/bullet/gauss/hc
 	auto_rotate = FALSE
@@ -25,7 +24,7 @@
 /obj/item/ammo_casing/caseless/gauss/lance
 	name = "ferromagnetic lance"
 	desc = "A sharp metal rod."
-	caliber = "lance"
+	caliber = CALIBER_GAUSS_LANCE
 	icon_state = "gauss-lance"
 	projectile_type = /obj/projectile/bullet/gauss/lance
 	auto_rotate = FALSE
@@ -35,7 +34,6 @@
 /obj/item/ammo_casing/caseless/gauss/lance/hc
 	name = "high conductivity lance"
 	desc = "A sharp crystal-metal lance."
-	caliber = "lance"
 	icon_state = "hc-lance"
 	projectile_type = /obj/projectile/bullet/gauss/lance/hc
 	auto_rotate = FALSE
@@ -45,7 +43,7 @@
 /obj/item/ammo_casing/caseless/gauss/slug
 	name = "ferromagnetic slug"
 	desc = "A large metal slug."
-	caliber = "slug"
+	caliber = CALIBER_GAUSS_SLUG
 	icon_state = "gauss-slug"
 	projectile_type = /obj/projectile/bullet/gauss/slug
 	auto_rotate = FALSE
@@ -55,7 +53,6 @@
 /obj/item/ammo_casing/caseless/gauss/slug/hc
 	name = "high conductivity slug"
 	desc = "A large crystal-metal slug."
-	caliber = "slug"
 	icon_state = "hc-slug"
 	projectile_type = /obj/projectile/bullet/gauss/slug/hc
 	auto_rotate = FALSE
@@ -65,7 +62,7 @@
 /obj/item/ammo_casing/caseless/gauss/rod
 	name = "ferromagnetic rod"
 	desc = "A heavy and incredibly dense alloy rod."
-	caliber = "rod"
+	caliber = CALIBER_GAUSS_ROD
 	icon_state = "gauss-rod"
 	projectile_type = /obj/projectile/bullet/gauss/rod
 	auto_rotate = FALSE
@@ -75,7 +72,7 @@
 /obj/item/ammo_casing/caseless/gauss/flechette
 	name = "ferromagnetic flechette bundle"
 	desc = "A tightly packed bundle of metal flechettes."
-	caliber = "flechette"
+	caliber = CALIBER_GAUSS_FLECHETTE
 	projectile_type = /obj/projectile/bullet/gauss/flechette
 	icon_state = "gauss-slug"
 	auto_rotate = FALSE
@@ -87,7 +84,6 @@
 /obj/item/ammo_casing/caseless/gauss/flechette/hc
 	name = "high conductivity flechette bundle"
 	desc = "A tightly packed bundle of crystal-metal flechettes."
-	caliber = "flechette"
 	projectile_type = /obj/projectile/bullet/gauss/flechette/hc
 	icon_state = "hc-slug"
 	auto_rotate = FALSE
@@ -100,7 +96,7 @@
 /obj/item/ammo_casing/caseless/gauss/tavsha
 	name = "2x15mm Tav'Sha gauss dart"
 	desc = "A small magnetic dart."
-	caliber = "dart"
+	caliber = CALIBER_GAUSS_TAVSHA
 	icon_state = "gauss-lance"
 	projectile_type = /obj/projectile/bullet/gauss/tavsha
 	auto_rotate = FALSE
@@ -115,7 +111,7 @@
 /obj/item/ammo_casing/caseless/gauss/deusha
 	name = "3x20mm Deu'Sha gauss dart"
 	desc = "A small magnetic dart."
-	caliber = "dart"
+	caliber = CALIBER_GAUSS_DESHUA
 	icon_state = "gauss-lance"
 	projectile_type = /obj/projectile/bullet/gauss/deusha
 	auto_rotate = FALSE

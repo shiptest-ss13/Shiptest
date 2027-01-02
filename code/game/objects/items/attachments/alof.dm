@@ -47,6 +47,6 @@
 /obj/item/ammo_box/magazine/internal/shot/alof
 	name = "alof tube internal magazine"
 	ammo_type = /obj/item/ammo_casing/a4570
-	caliber = ".45-70"
+	caliber = CALIBER_4570
 	max_ammo = 3
 	instant_load = TRUE

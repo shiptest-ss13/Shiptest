@@ -4,7 +4,7 @@
 	icon_state = "mongrel_mag-24"
 	base_icon_state = "mongrel_mag"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 24
 
 /obj/item/ammo_box/magazine/smgm10mm/update_icon_state()
@@ -25,7 +25,7 @@
 	icon_state = "c20r45-24"
 	base_icon_state = "c20r45"
 	ammo_type = /obj/item/ammo_casing/c10mm
-	caliber = "10mm"
+	caliber = CALIBER_10MM
 	max_ammo = 24
 
 /obj/item/ammo_box/magazine/m10_cobra/update_icon_state() //This is stupid (whenever ammo is spent, it updates the icon path)
@@ -41,7 +41,7 @@
 	icon_state = "firestorm_mag-1"
 	base_icon_state = "firestorm_mag"
 	ammo_type = /obj/item/ammo_casing/a44roum
-	caliber = ".44 Roumain"
+	caliber = CALIBER_44
 	max_ammo = 24
 
 /obj/item/ammo_box/magazine/c44_firestorm_mag/update_icon_state()

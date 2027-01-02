@@ -2,7 +2,7 @@
 	name = "flare"
 	desc = "A brightly burning flare wrapped within a solid casing. Perfect for lighting the dark."
 	icon_state = "flare"
-	caliber = "flare"
+	caliber = CALIBER_FLARE
 	heavy_metal = FALSE
 	caseless = TRUE
 	projectile_type = /obj/projectile/flare

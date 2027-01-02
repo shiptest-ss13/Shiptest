@@ -4,7 +4,7 @@
 	name = "8x50mmR bullet casing"
 	desc = "A 8x50mmR bullet casing."
 	icon_state = "rifle-brass"
-	caliber = "8x50mmR"
+	caliber = CALIBER_850
 	projectile_type = /obj/projectile/bullet/a8_50r
 	stack_size = 10
 
@@ -32,7 +32,7 @@
 	name = "8x58mm caseless round"
 	desc = "A 8x58mm caseless round."
 	icon_state = "caseless"
-	caliber = "a858"
+	caliber = CALIBER_858
 	projectile_type = /obj/projectile/bullet/a858
 	stack_size = 5
 
@@ -48,7 +48,7 @@
 	name = "5.56x42mm CLIP bullet casing"
 	desc = "A 5.56x42mm CLIP bullet casing."
 	icon_state = "rifle-brass"
-	caliber = "5.56x42mm"
+	caliber = CALIBER_556
 	projectile_type = /obj/projectile/bullet/a556_42
 	stack_size = 15
 
@@ -76,7 +76,7 @@
 	name = "7.62x40mm CLIP bullet casing"
 	desc = "A 7.62x40mm CLIP bullet casing."
 	icon_state = "rifle-brass"
-	caliber = "7.62x40mm"
+	caliber = CALIBER_762
 	projectile_type = /obj/projectile/bullet/a762_40
 	stack_size = 15
 
@@ -104,7 +104,7 @@
 	name = ".308 bullet casing"
 	desc = "A .308 bullet casing."
 	icon_state = "rifle-brass"
-	caliber = ".308"
+	caliber = CALIBER_308
 	projectile_type = /obj/projectile/bullet/a308
 	stack_size = 10
 
@@ -126,6 +126,6 @@
 	name = ".299 Eoehoma caseless bullet casing"
 	desc = "A .299 Eoehoma caseless bullet casing."
 	icon_state = "caseless"
-	caliber = ".299 caseless"
+	caliber = CALIBER_299
 	projectile_type = /obj/projectile/bullet/c299
 	stack_size = 15

@@ -4,7 +4,7 @@
 	name = "5.7x39mm bullet casing"
 	desc = "A 5.7x39mm bullet casing."
 	icon_state = "rifle-steel"
-	caliber = "5.7x39mm"
+	caliber = CALIBER_57
 	projectile_type = /obj/projectile/bullet/c57x39mm
 	stack_size = 20
 
@@ -32,7 +32,7 @@
 	name = "4.6x30mm bullet casing"
 	desc = "A 4.6x30mm bullet casing."
 	icon_state = "rifle-brass"
-	caliber = "4.6x30mm"
+	caliber = CALIBER_46
 	projectile_type = /obj/projectile/bullet/c46x30mm
 	stack_size = 20
 
@@ -40,7 +40,6 @@
 	name = "4.6x30mm recycled bullet casing"
 	desc = "A 4.6x30mm recycled bullet casing."
 	bullet_skin = "surplus"
-	caliber = "4.6x30mm"
 	projectile_type = /obj/projectile/bullet/c46x30mm/recycled
 	stack_size = 15
 	wear_modifier = 2
@@ -75,17 +74,17 @@
 	name = "4.73x33mm caseless round"
 	desc = "A 4.73x33mm caseless round."
 	icon_state = "caseless"
-	caliber = "4.73x33mm caseless"
+	caliber = CALIBER_473
 	projectile_type = /obj/projectile/bullet/c47x33mm
 	stack_size = 15
 
-// 5.56mm HITP caseless (Model E)
+// 6mm HITP caseless (Model E)
 
 /obj/item/ammo_casing/caseless/c6mm
 	name = "6mm HITP caseless round"
 	desc = "A 6mm HITP caseless round."
 	icon_state = "caseless"
-	caliber = "6mm caseless"
+	caliber = CALIBER_6MM
 	projectile_type = /obj/projectile/bullet/c6mm
 
 /obj/item/ammo_casing/caseless/c6mm/ap
