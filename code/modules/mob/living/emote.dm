@@ -635,6 +635,8 @@
 	key = "help"
 
 /datum/emote/living/help/run_emote(mob/user, params, type_override, intentional)
+	. = TRUE
+
 	var/list/keys = list()
 	var/list/message = list("Available emotes, you can use them with say \"*emote\": ")
 

@@ -25,7 +25,7 @@
 
 	var/lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
 	var/datum/mind/mind
-	var/static/next_mob_id = 0
+	var/static/next_mob_tag = 0
 
 	/// List of movement speed modifiers applying to this mob
 	var/list/movespeed_modification				//Lazy list, see mob_movespeed.dm
