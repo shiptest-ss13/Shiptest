@@ -3,54 +3,76 @@ import { toTitleCase } from 'common/string';
 import { useBackend } from '../../backend';
 import { NoticeBox, Section, Stack, Table, Tooltip } from '../../components';
 
-import { getAntagCategories } from './helpers';
+import { getAntagCategories, getShipGroups } from './helpers';
 import { AntagGroup, Observable, OrbitData } from './types';
 import { OrbitSection } from './OrbitSection';
 
 type ContentSection = {
   content: Observable[];
+  key: string;
   title: string;
   color?: string;
+  headerColor?: string;
 };
 
 export const OrbitContent = (props, context) => {
   const { act, data } = useBackend<OrbitData>(context);
   const { antagonists = [], critical = [] } = data;
-  const { searchText, autoObserve } = props;
+  const { searchText, autoObserve, groupByShip } = props;
 
   let antagGroups: AntagGroup[] = [];
   if (antagonists.length) {
     antagGroups = getAntagCategories(antagonists);
   }
 
+  const crewSections: ContentSection[] = groupByShip
+    ? getShipGroups([...data.alive, ...data.dead]).map((group) => ({
+        content: group.members,
+        key: `ship_${group.key}`,
+        title: group.title,
+        color: 'good',
+        headerColor: group.color,
+      }))
+    : [
+        {
+          content: data.alive.sort((a, b) =>
+            a.full_name.localeCompare(b.full_name)
+          ),
+          key: 'alive',
+          title: 'Alive',
+          color: 'good',
+        },
+        {
+          content: data.dead.sort((a, b) =>
+            a.full_name.localeCompare(b.full_name)
+          ),
+          key: 'dead',
+          title: 'Dead',
+        },
+      ];
+
   const sections: readonly ContentSection[] = [
-    {
-      content: data.alive.sort((a, b) =>
-        a.full_name.localeCompare(b.full_name)
-      ),
-      title: 'Alive',
-      color: 'good',
-    },
-    {
-      content: data.dead.sort((a, b) => a.full_name.localeCompare(b.full_name)),
-      title: 'Dead',
-    },
+    ...crewSections,
     {
       content: data.ghosts.sort((a, b) =>
         a.full_name.localeCompare(b.full_name)
       ),
+      key: 'ghosts',
       title: 'Ghosts',
     },
     {
       content: data.ships,
+      key: 'ships',
       title: 'Ships',
     },
     {
       content: data.misc,
+      key: 'misc',
       title: 'Misc',
     },
     {
       content: data.npcs,
+      key: 'npcs',
       title: 'NPCs',
     },
   ];
@@ -89,7 +111,8 @@ export const OrbitContent = (props, context) => {
         {sections.map((section) => (
           <OrbitSection
             color={section.color}
-            key={section.title}
+            headerColor={section.headerColor}
+            key={section.key}
             section={section.content}
             title={section.title}
             searchQuery={searchText}

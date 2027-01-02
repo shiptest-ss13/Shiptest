@@ -23,13 +23,24 @@ export type Observable = {
   // Optionals
 } & Partial<{
   client: BooleanLike;
+  dead: BooleanLike;
   extra: string;
   health: number;
   icon: string;
   job: string;
   name: string;
   orbiters: number;
+  ship: string;
+  ship_color: string;
+  ship_ref: string;
 }>;
+
+export type ShipGroup = {
+  key: string;
+  title: string;
+  color?: string;
+  members: Observable[];
+};
 
 type Critical = {
   extra: string;

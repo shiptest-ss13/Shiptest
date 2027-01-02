@@ -16,6 +16,11 @@ export const Orbit = (props, context) => {
     'autoObserve',
     false
   );
+  const [groupByShip, setGroupByShip] = useLocalState(
+    context,
+    'groupByShip',
+    false
+  );
 
   const orbitMostRelevant = () => {
     const mostRelevant = [
@@ -71,6 +76,15 @@ export const Orbit = (props, context) => {
               <Button
                 inline
                 color="transparent"
+                tooltip="Group by ship"
+                tooltipPosition="bottom-start"
+                selected={groupByShip}
+                icon="ship"
+                onClick={() => setGroupByShip(!groupByShip)}
+              />
+              <Button
+                inline
+                color="transparent"
                 tooltip="Refresh"
                 tooltipPosition="bottom-start"
                 icon="sync-alt"
@@ -79,7 +93,11 @@ export const Orbit = (props, context) => {
             </Flex.Item>
           </Flex>
         </Section>
-        <OrbitContent searchText={searchText} autoObserve={autoObserve} />
+        <OrbitContent
+          searchText={searchText}
+          autoObserve={autoObserve}
+          groupByShip={groupByShip}
+        />
       </Window.Content>
     </Window>
   );

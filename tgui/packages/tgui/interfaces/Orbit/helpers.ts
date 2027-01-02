@@ -1,7 +1,7 @@
 import { createSearch } from '../../../common/string';
 
 import { HEALTH } from './constants';
-import { AntagGroup, Antagonist, Observable } from './types';
+import { AntagGroup, Antagonist, Observable, ShipGroup } from './types';
 
 const PATTERN_NUMBER = / \(([0-9]+)\)$/;
 
@@ -30,6 +30,41 @@ export const getAntagCategories = (antagonists: Antagonist[]): AntagGroup[] => {
   return sorted;
 };
 
+const NO_SHIP_KEY = 'no_ship';
+
+/** Groups crew by their ship, sorted by ship name */
+export const getShipGroups = (crew: Observable[]): ShipGroup[] => {
+  const groups = new Map<string, ShipGroup>();
+
+  for (const member of crew) {
+    const key = member.ship_ref || NO_SHIP_KEY;
+
+    if (!groups.has(key)) {
+      groups.set(key, {
+        key,
+        title: member.ship || 'No ship',
+        color: member.ship_color,
+        members: [],
+      });
+    }
+    groups.get(key)!.members.push(member);
+  }
+
+  const groupList = Array.from(groups.values());
+
+  for (const group of groupList) {
+    group.members.sort((first, second) =>
+      first.full_name.localeCompare(second.full_name)
+    );
+  }
+
+  return groupList.sort((first, second) => {
+    if (first.key === NO_SHIP_KEY) return 1;
+    if (second.key === NO_SHIP_KEY) return -1;
+    return first.title.localeCompare(second.title);
+  });
+};
+
 /** Returns a disguised name in case the person is wearing someone else's ID */
 export const getDisplayName = (
   full_name: string,
@@ -48,6 +83,10 @@ export const getDisplayColor = (
   override?: string
 ): string => {
   const { job, health, orbiters } = item;
+
+  if (item.dead) {
+    return 'grey';
+  }
 
   // Things like blob camera, etc
   if (typeof health !== 'number') {
