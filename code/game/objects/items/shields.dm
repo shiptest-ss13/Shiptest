@@ -8,7 +8,7 @@
 	block_cooldown_time = 0 SECONDS
 	slot_flags = ITEM_SLOT_BACK
 	force = 10
-	item_flags = SLOWS_WHILE_IN_HAND
+	item_flags = SLOWS_WHILE_IN_HAND | NO_BLOCK_CD
 	slowdown = 1.25
 	drag_slowdown = 1.25
 	var/back_slowdown = 0.6

@@ -182,6 +182,26 @@
 	throwforce = 15
 	demolition_mod = 1.5
 
+/obj/item/melee/duelenergy/halberd/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/riposte, needs_wield = TRUE, on_riposte = CALLBACK(src, PROC_REF(do_riposte)), extra_examine = "A successful counter will <b>impale</b> your opponent.")
+
+/obj/item/melee/duelenergy/halberd/proc/do_riposte(mob/living/user, mob/living/target, attack_type = MELEE_ATTACK)
+	var/damage_calc = calculate_damage(user)
+	target.visible_message(
+		span_boldwarning("Ouch! [target] gets impaled on the end of a halberd, that's gotta hurt!"),
+		span_userdanger("Your own momentum plunges the end of a halberd into your chest!"),
+	) // Sam used Impale!
+	target.force_pain_noise(damage_calc * 2)
+	if(iscarbon(target))
+		var/mob/living/carbon/victim = target
+		target.apply_damage(damage_calc, BRUTE, BODY_ZONE_CHEST, 0, wound_bonus = CANT_WOUND, sharpness = SHARP_POINTY)
+		victim.cause_wound_of_type_and_severity(WOUND_PIERCE, victim.get_bodypart(BODY_ZONE_CHEST), WOUND_SEVERITY_CRITICAL) // ouch
+	else // basicmobs can't get wounds so a silly amount of damage will have to do
+		playsound(target, 'sound/effects/wounds/pierce3.ogg', 70, TRUE)
+		target.apply_damage(damage_calc * 2, BRUTE, BODY_ZONE_CHEST, sharpness = SHARP_POINTY)
+		target.Knockdown(3 SECONDS)
+
 /obj/item/melee/duelenergy/halberd/green
 	possible_colors = list("green")
 

@@ -165,7 +165,7 @@
 	name = "prescription optical meson scanner"
 	desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting conditions. This pair also corrects nearsightedness."
 	icon_state = "prescriptionmeson"
-	vision_correction = 1
+	clothing_traits = list(TRAIT_CORRECTED_VISION)
 	flags_cover = GLASSESCOVERSEYES
 
 /obj/item/clothing/glasses/meson/sunglasses

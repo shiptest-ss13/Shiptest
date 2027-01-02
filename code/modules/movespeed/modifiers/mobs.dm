@@ -142,3 +142,4 @@
 /datum/movespeed_modifier/swimming_deep
 	blacklisted_movetypes = MOVETYPES_NOT_TOUCHING_GROUND
 	multiplicative_slowdown = 3
+	variable = TRUE

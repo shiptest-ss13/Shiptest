@@ -49,8 +49,9 @@
 	safety_wording = "hammer"
 
 	// gunslingers love these!
-	gunslinger_recoil_bonus = -1
-	gunslinger_spread_bonus = -8
+	skill_used = /datum/skill/gunslinger
+	skill_recoil_bonus = -1
+	skill_spread_bonus = -8
 
 	// SPINNING //
 	var/spin_delay = 10
@@ -316,7 +317,7 @@
 	var/image/editing_image = chamber_options[gate_load_direction]
 	editing_image.icon_state = "radial_revolver_auto_[gate_load_direction == REVOLVER_AUTO_ROTATE_RIGHT_LOADING ? "right":"left"]_on"
 
-	if(!HAS_TRAIT(user, TRAIT_GUNSLINGER)) //only gunslingers are allowed to flip
+	if(!user.skill_check(/datum/skill/gunslinger)) //only gunslingers are allowed to flip
 		chamber_options -= REVOLVER_FLIP
 
 	if(!gate_loaded) //these are completely redundant if you can reload everything with a speedloader
@@ -419,7 +420,7 @@
 // hammer fanning behavior for gunslingers
 /obj/item/gun/ballistic/revolver/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	var/fan = FALSE
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER) && !semi_auto && !wielded && loc == user && !safety && !user.get_inactive_held_item())
+	if(user.skill_check(/datum/skill/gunslinger) && !semi_auto && !wielded && loc == user && !safety && !user.get_inactive_held_item())
 		fan = TRUE
 		fire_delay = 0 SECONDS
 	. = ..()
@@ -451,7 +452,7 @@
 	tryflip(user)
 
 /obj/item/gun/ballistic/revolver/proc/tryflip(mob/living/user)
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER))
+	if(user.skill_check(/datum/skill/gunslinger))
 		if(COOLDOWN_FINISHED(src, flip_cooldown))
 			COOLDOWN_START(src, flip_cooldown, 0.3 SECONDS)
 			SpinAnimation(5,1)

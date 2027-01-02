@@ -175,6 +175,16 @@
 	var/list/on_aggro_say
 	/// Chance to shout one of on_aggro_say each time
 	var/aggro_say_chance = 0
+	/// Abilities!
+	var/list/mob_stats = list(
+		ABILITY_STR = ABILITY_MIDPOINT,
+		ABILITY_FIN = ABILITY_MIDPOINT,
+		ABILITY_END = ABILITY_MIDPOINT,
+		ABILITY_INT = ABILITY_MIDPOINT,
+		ABILITY_PER = ABILITY_MIDPOINT,
+	)
+	/// List of skills this mob has. Entries must be [skill_type = TRUE] in order to function.
+	var/list/mob_skills = list()
 	speak_chance = 5
 
 /mob/living/basic/human/Initialize(mapload)
@@ -208,6 +218,8 @@
 		ADD_TRAIT(src, TRAIT_SPACEWALK, INNATE_TRAIT) // a jetpack lets us steer in space, not just path across it
 	if(in_hardsuit)
 		set_light(4)
+	if(melee_knockback)
+		AddElement(/datum/element/knockback, 1, melee_knockback, gentle = gentle_knockback)
 	pressure_sealed = in_hardsuit || (mob_spawner && spawner_is_pressure_sealed(mob_spawner)) // a gas mask gives us air, not pressure, so it takes a suit and helmet like a player
 	pepper_proof = in_hardsuit || (mob_spawner && spawner_is_pepper_proof(mob_spawner))
 	if(mob_spawner)
@@ -470,3 +482,12 @@
 			AI_LOG_DECISION(ai_controller, "movement: not pushing [pushed_thing] at [AREACOORD(pushed_thing)], [refusal]")
 			return
 	return ..()
+
+/mob/living/basic/human/get_ability(ability)
+	return mob_stats[ability]
+
+/mob/living/basic/human/get_ability_modifier(ability)
+	return mob_stats[ability] - ABILITY_MIDPOINT
+
+/mob/living/basic/human/skill_check(skill_type)
+	return mob_skills[skill_type]

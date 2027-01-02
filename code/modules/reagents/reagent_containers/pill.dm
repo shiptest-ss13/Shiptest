@@ -216,7 +216,7 @@
 /obj/item/reagent_containers/pill/lsdpsych
 	name = "antipsychotic pill"
 	desc = "Talk to your healthcare provider immediately if hallucinations worsen or new hallucinations emerge."
-	list_reagents = list(/datum/reagent/toxin/mindbreaker = 5)
+	list_reagents = list(/datum/reagent/drug/lsd = 5)
 	icon_state = "pill24"
 	rename_with_volume = TRUE
 
@@ -237,7 +237,7 @@
 /obj/item/reagent_containers/pill/lsd
 	name = "sunshine pill"
 	desc = "Engraved on this split-coloured pill is a half-sun, half-moon."
-	list_reagents = list(/datum/reagent/drug/mushroomhallucinogen = 15, /datum/reagent/toxin/mindbreaker = 15)
+	list_reagents = list(/datum/reagent/drug/mushroomhallucinogen = 15, /datum/reagent/drug/lsd = 15)
 	icon_state = "pill_mindbreaker"
 
 

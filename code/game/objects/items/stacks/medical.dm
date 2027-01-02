@@ -20,8 +20,6 @@
 	var/other_delay = 0
 	/// If we've still got more and the patient is still hurt, should we keep going automatically?
 	var/repeating = FALSE
-	/// How much medical XP is given per use?
-	var/experience_given = 1
 	/// Sound/Sounds to play when this is applied
 	var/apply_sounds
 	/// How much brute we heal per application. This is the only number that matters for simplemobs
@@ -32,15 +30,21 @@
 	var/stop_bleeding
 	/// How much we add to flesh_healing for burn wounds on application
 	var/flesh_regeneration
+	/// Skill required to use it effectively
+	var/skill_req = /datum/skill/first_aid
 
 /obj/item/stack/medical/attack(mob/living/patient, mob/user)
 	. = ..()
 	try_heal(patient, user)
 
 /// In which we print the message that we're starting to heal someone, then we try healing them. Does the do_after whether or not it can actually succeed on a targeted mob
-/obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/user, silent = FALSE)
+/obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/living/user, silent = FALSE)
 	if(!patient.can_inject(user))
 		return
+
+	var/delay_mod = 1.25 - user.get_ability_modifier(ABILITY_INT) / 16
+	if(skill_req && user.skill_check(skill_req))
+		delay_mod -= 0.5
 
 	if(patient == user)
 		playsound(src, islist(apply_sounds) ? pick(apply_sounds) : apply_sounds, 25)
@@ -49,7 +53,7 @@
 				span_notice("[user] starts to apply [src] on [user.p_them()]self..."),
 				span_notice("You begin applying [src] on yourself..."),
 			)
-		if(!do_after(user, self_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
+		if(!do_after(user, self_delay * delay_mod, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
 			return
 
 	else if(other_delay)
@@ -59,7 +63,7 @@
 				span_notice("[user] starts to apply [src] on [patient]."),
 				span_notice("You begin applying [src] on [patient]..."),
 			)
-		if(!do_after(user, other_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
+		if(!do_after(user, other_delay * delay_mod, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
 			return
 
 	if(heal(patient, user))
@@ -69,8 +73,7 @@
 		if(repeating && amount > 0)
 			try_heal(patient, user, TRUE)
 
-/obj/item/stack/medical/proc/heal(mob/living/patient, mob/user)
-
+/obj/item/stack/medical/proc/heal(mob/living/patient, mob/living/user)
 	if(isanimal(patient) && heal_brute) // only brute can heal
 		var/mob/living/simple_animal/critter = patient
 

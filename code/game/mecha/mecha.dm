@@ -643,7 +643,8 @@
 
 	var/move_result = 0
 	var/oldloc = loc
-	if(internal_damage & MECHA_INT_CONTROL_LOST)
+	var/skilled = occupant?.skill_check(/datum/skill/exosuits)
+	if((internal_damage & MECHA_INT_CONTROL_LOST) || (!skilled && prob(10)))
 		set_glide_size(DELAY_TO_GLIDE_SIZE(step_in))
 		move_result = mechsteprand()
 	else if(dir != direction && (!strafe || occupant.client.keys_held["Alt"]))
@@ -654,8 +655,10 @@
 	if(move_result || loc != oldloc)// halfway done diagonal move still returns false
 		use_power(step_energy_drain)
 		can_move = world.time + step_in
-		return 1
-	return 0
+		if(!skilled)
+			can_move += step_in * rand()
+		return TRUE
+	return FALSE
 
 /obj/mecha/proc/mechturn(direction)
 	set_dir_mecha(direction)
@@ -986,6 +989,8 @@
 			var/obj/item/clothing/suit/S = H.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 			if(S.clothing_flags & FAST_EMBARK)
 				final_delay = enter_delay/2
+	if(user.skill_check(/datum/skill/exosuits))
+		final_delay *= 0.5
 
 	if(do_after(user, final_delay, target = src))
 		if(atom_integrity <= 0)
@@ -1084,6 +1089,8 @@
 			var/obj/item/clothing/suit/S = H.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 			if(S.clothing_flags & FAST_EMBARK)
 				final_exit_delay = exit_delay/2
+	if(user.skill_check(/datum/skill/exosuits))
+		final_exit_delay *= 0.5
 
 	if(do_after(occupant, has_gravity() ? final_exit_delay : 0 , target = src))
 		to_chat(occupant, span_notice("You exit the exosuit."))

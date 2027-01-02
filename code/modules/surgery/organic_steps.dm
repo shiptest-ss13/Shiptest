@@ -44,7 +44,6 @@
 		target.apply_damage(15, BRUTE, "[target_zone]")
 
 /datum/surgery_step/incise/nobleed //silly friendly!
-	experience_given = 1 //safer so not as much XP
 	fuckup_damage = 0
 
 /datum/surgery_step/incise/nobleed/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
@@ -53,7 +52,6 @@
 		span_notice("[user] begins to <i>carefully</i> make an incision in [target]'s [parse_zone(target_zone)]."))
 
 /datum/surgery_step/incise/nobleed/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results)
-	user?.mind.adjust_experience(/datum/skill/healing, experience_given)
 	return TRUE
 
 //clamp bleeders

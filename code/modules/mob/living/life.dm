@@ -44,7 +44,7 @@
 		if (QDELETED(src)) // diseases can qdel the mob via transformations
 			return
 
-		SEND_SIGNAL(src, COMSIG_MOB_LIFE)
+		SEND_SIGNAL(src, COMSIG_MOB_LIFE, seconds_per_tick)
 
 		if(stat != DEAD)
 			//Random events (vomiting etc)

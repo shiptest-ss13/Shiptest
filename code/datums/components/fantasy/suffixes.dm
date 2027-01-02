@@ -149,7 +149,7 @@
 /datum/fantasy_affix/strength/apply(datum/component/fantasy/comp, newName)
 	. = ..()
 	var/obj/item/master = comp.parent
-	comp.appliedComponents += master.AddComponent(/datum/component/knockback, CEILING(comp.quality/2, 1), FLOOR(comp.quality/10, 1))
+	comp.appliedComponents += master.AddElement(/datum/element/knockback, CEILING(comp.quality/2, 1), FLOOR(comp.quality/10, 1), needs_wielded = !isnull(master.GetComponent(/datum/component/two_handed)))
 	return "[newName] of strength"
 
 //////////// Bad suffixes

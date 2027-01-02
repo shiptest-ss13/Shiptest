@@ -708,6 +708,7 @@
 	taste_description = "the inside of a reactor"
 	var/irradiation_level = 1
 	material = /datum/material/uranium
+	safety_flags = REAGENT_DANGEROUS
 
 	process_flags = ORGANIC | SYNTHETIC
 
@@ -1466,7 +1467,7 @@
 	description = "Pre-made concrete mix. Ideal for lazy engineers."
 	color = "#c4c0bc"
 	taste_description = "chalky concrete"
-	harmful = TRUE
+	safety_flags = REAGENT_DANGEROUS
 	reagent_state = SOLID
 
 /datum/reagent/cement
@@ -1474,7 +1475,7 @@
 	description = "A sophisticated binding agent used to produce concrete."
 	color = "#c4c0bc"
 	taste_description = "cement"
-	harmful = TRUE
+	safety_flags = REAGENT_DANGEROUS
 	var/potency = 2
 	var/concrete_type = /datum/reagent/concrete
 	var/units_per_aggregate = 5
@@ -2379,7 +2380,6 @@
 	color = "#ED9DAB" // pink goop
 	metabolization_rate = 1.25 * REAGENTS_METABOLISM
 	taste_description = "wriggling"
-	harmful = TRUE
 
 /datum/reagent/medicine/strange_reagent/expose_mob(mob/living/M, method=TOUCH, reac_volume)
 	if(M.stat != DEAD)

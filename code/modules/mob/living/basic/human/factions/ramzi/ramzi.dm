@@ -274,6 +274,7 @@
 	attack_verb_continuous = "smashes"
 	attack_verb_simple = "smash"
 	attack_sound = 'sound/weapons/genhit1.ogg'
+	mob_skills = list(/datum/skill/indomitable)
 
 ///////////////Guns////////////
 
@@ -729,6 +730,7 @@
 	burst_shots = 2
 	retreat_distance = 2
 	engage_distance = 2
+	mob_skills = list(/datum/skill/indomitable)
 
 /mob/living/basic/human/ramzi/ranged/space/stormtrooper/shotgun/incendiary
 	name = "Ramzi Clique Incinerator"

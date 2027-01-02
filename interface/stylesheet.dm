@@ -69,6 +69,7 @@ h1.alert, h2.alert		{color: #000000;}
 .smalldanger			{color: #ff0000; 	font-size: 90%;}
 .warning				{color: #ff0000;	font-style: italic;}
 .boldwarning			{color: #ff0000;	font-style: italic;	font-weight: bold}
+.smallwarning			{color: #ff0000;	font-style: italic; font-size: 90%}
 .announce				{color: #228b22;	font-weight: bold;}
 .boldannounce			{color: #ff0000;	font-weight: bold;}
 .minorannounce			{					font-weight: bold;  font-size: 3;}

@@ -322,22 +322,7 @@
 	if(!appears_dead)
 
 		if(src != user)
-			if(HAS_TRAIT(user, TRAIT_EMPATH))
-				if (a_intent != INTENT_HELP)
-					msg += "[t_He] seem[p_s()] to be on guard.\n"
-				if (getOxyLoss() >= 10)
-					msg += "[t_He] seem[p_s()] winded.\n"
-				if (getToxLoss() >= 10)
-					msg += "[t_He] seem[p_s()] sickly.\n"
-				var/datum/component/mood/mood = src.GetComponent(/datum/component/mood)
-				if(mood.sanity <= SANITY_DISTURBED)
-					msg += "[t_He] seem[p_s()] distressed.\n"
-					SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT, "empath", /datum/mood_event/sad_empath, src)
-				if (is_blind())
-					msg += "[t_He] appear[p_s()] to be staring off into space.\n"
-				if (HAS_TRAIT(src, TRAIT_DEAF))
-					msg += "[t_He] appear[p_s()] to not be responding to noises.\n"
-
+			SEND_SIGNAL(user, COMSIG_MOB_EXAMINE_HUMAN, src)
 			msg += "</span>"
 
 		switch(stat)
@@ -419,6 +404,76 @@
 	. += "</span>"
 
 	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE, user, .)
+
+/mob/living/carbon/human/examine_more(mob/user)
+	var/list/examine_msg = ..()
+
+	// Physique
+	switch(get_ability(ABILITY_STR))
+		if(-INFINITY to 1)
+			examine_msg += span_smallwarning("\t[p_they(TRUE)] look[p_s()] like a gust of wind could blow [p_them()] over!")
+		if(2, 3)
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] [p_do()]n't look particularly strong.")
+		if(4 to 6)
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] [p_have()] an average build.")
+		if(7, 8)
+			examine_msg += span_smallnoticeital("\t[p_they(TRUE)] look[p_s()] pretty tough.")
+		if(9 to INFINITY)
+			examine_msg += span_boldnotice("\t<i>[p_they(TRUE)] [p_have()] a truly imposing figure!</i>")
+		else
+			stack_trace("get_ability returned a strength level outside the bounds of -INF to +INF!")
+
+	if(mob_biotypes & MOB_ROBOTIC)
+		if(user.skill_check(/datum/skill/robotics))
+			return robotics_examine(user, examine_msg)
+		return examine_msg
+
+	if(user.skill_check(/datum/skill/examination))
+		return medical_examine(user, examine_msg)
+
+	return examine_msg
+
+/mob/living/carbon/human/proc/medical_examine(mob/user, list/examine_msg)
+	var/they = p_they(TRUE)
+	var/use_s = p_s()
+
+	// Damage
+	if(getOxyLoss() >= 10)
+		examine_msg += span_warning("\t[they] seem[use_s] winded.") // needs work
+	if(getToxLoss() >= 10)
+		examine_msg += span_warning("\t[they] seem[use_s] sickly.") // needs work
+
+	// Disabilities
+	if(is_blind(TRUE))
+		examine_msg += span_warning("\t[they] appear[use_s] to be staring off into space.")
+	if(HAS_TRAIT(src, TRAIT_DEAF))
+		examine_msg += span_warning("\t[they] appear[use_s] to not be responding to noises.")
+
+	// Organ Problems
+	var/obj/item/organ/liver/dier = getorganslot(ORGAN_SLOT_LIVER)
+	if(isnull(dier) || (dier.organ_flags & ORGAN_FAILING))
+		examine_msg += span_warning("\t<b>[p_their(TRUE)] skin is turning yellow!</b>")
+	var/obj/item/organ/lungs/lungs = getorganslot(ORGAN_SLOT_LUNGS)
+	if(isnull(lungs) || lungs.received_pressure_mult <= 0 || (lungs.organ_flags & ORGAN_FAILING))
+		examine_msg += span_warning("\t<b>[they] [p_are()]n't breathing!</b>")
+	else
+		switch(lungs.received_pressure_mult)
+			if(0 to 0.3)
+				examine_msg += span_danger("\t<b>[they] [p_are()] is hardly breathing at all!</b>")
+			if(0.3 to 0.7)
+				examine_msg += span_danger("\t[they] [p_are()] is struggling for air.")
+			if(0.7 to 0.95)
+				examine_msg += span_danger("\t[p_their(TRUE)] breathing is labored.")
+
+	return examine_msg
+
+/mob/living/carbon/human/proc/robotics_examine(mob/user, list/examine_msg)
+	if(is_blind())
+		examine_msg += span_warning("\t[p_their(TRUE)] 'check optical sensors' light is blinking.")
+	if(HAS_TRAIT(src, TRAIT_DEAF))
+		examine_msg += span_warning("\t[p_their(TRUE)] 'check audio sensors' light is blinking.")
+
+	return examine_msg
 
 /**
  * Shows any and all examine text related to any status effects the user has.

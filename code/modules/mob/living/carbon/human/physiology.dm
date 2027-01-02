@@ -17,9 +17,21 @@
 
 	var/siemens_coeff = 1 	// resistance to shocks
 
+	/// Modifier for unarmed damage
+	var/punch_mod = 0
+
 	var/stun_mod = 1      	// % stun modifier
 	var/bleed_mod = 1     	// % bleeding modifier
 	var/datum/armor/armor 	// internal armor datum
+
+	/// Ability scores
+	var/list/abilities = list(
+		ABILITY_STR = ABILITY_MIDPOINT,
+		ABILITY_FIN = ABILITY_MIDPOINT,
+		ABILITY_END = ABILITY_MIDPOINT,
+		ABILITY_INT = ABILITY_MIDPOINT,
+		ABILITY_PER = ABILITY_MIDPOINT,
+	)
 
 	var/hunger_mod = 1		//% of hunger rate taken per tick.
 

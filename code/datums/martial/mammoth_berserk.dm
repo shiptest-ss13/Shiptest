@@ -3,6 +3,14 @@
 	name = "Berserk!"
 	id = MARTIALART_BERSERK
 
+/datum/martial_art/berserk/teach(mob/living/holder_living, make_temporary)
+	. = ..()
+	holder_living.adjust_ability(ABILITY_STR, 20) // this an utterly absurd level of strength
+
+/datum/martial_art/berserk/on_remove(mob/living/holder_living)
+	holder_living.adjust_ability(ABILITY_STR, -20)
+	return ..()
+
 // HARM - Punch for MASSIVELY increased damage
 /datum/martial_art/berserk/harm_act(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/choice = rand(1, 4)

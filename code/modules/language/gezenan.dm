@@ -27,5 +27,4 @@
 	default_priority = 90
 	mutual_understanding = list(
 		/datum/language/zohil_kalixcian = 70,
-		/datum/language/league_kalixcian = 65,
 	)

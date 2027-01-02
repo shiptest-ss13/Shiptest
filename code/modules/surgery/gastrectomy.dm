@@ -28,7 +28,6 @@
 		/obj/item/melee/knife = 40,
 		/obj/item/shard = 10)
 	time = 52
-	experience_given = (MEDICAL_SKILL_ORGAN_FIX*0.8) //for consistency across organ surgeries
 	fuckup_damage = 15
 
 /datum/surgery_step/gastrectomy/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)

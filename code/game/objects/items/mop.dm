@@ -27,15 +27,10 @@
 
 /obj/item/mop/proc/clean(turf/target, mob/living/cleaner)
 	if(reagents.has_reagent(/datum/reagent/water, 1) || reagents.has_reagent(/datum/reagent/water/holywater, 1) || reagents.has_reagent(/datum/reagent/consumable/ethanol/vodka, 1) || reagents.has_reagent(/datum/reagent/space_cleaner, 1))
-		for(var/obj/effect/decal/cleanable/cleanable_decal in target)
-			cleaner?.mind.adjust_experience(/datum/skill/cleaning, max(round(cleanable_decal.beauty / CLEAN_SKILL_BEAUTY_ADJUSTMENT, 1), 0)) //it is intentional that the mop rounds xp but soap does not, USE THE SACRED TOOL
 		target.wash(CLEAN_SCRUB)
 
 	reagents.expose(target, TOUCH, 10)	//Needed for proper floor wetting.
-	var/val2remove = 1
-	if(cleaner?.mind)
-		val2remove = round(cleaner.mind.get_skill_modifier(/datum/skill/cleaning, SKILL_SPEED_MODIFIER),0.1)
-	reagents.remove_any(val2remove)			//reaction() doesn't use up the reagents
+	reagents.remove_any(1)			//reaction() doesn't use up the reagents
 
 
 /obj/item/mop/afterattack(atom/target, mob/user, proximity)
@@ -56,8 +51,7 @@
 		target.add_overlay(GLOB.cleaning_bubbles)
 		playsound(src, 'sound/misc/slip.ogg', 15, TRUE, -8)
 		user.visible_message(span_notice("[user] begins to clean \the [T] with [src]."), span_notice("You begin to clean \the [T] with [src]..."))
-		var/clean_speedies = user.mind.get_skill_modifier(/datum/skill/cleaning, SKILL_SPEED_MODIFIER)
-		if(do_after(user, mopspeed*clean_speedies, target = T))
+		if(do_after(user, mopspeed, target = T))
 			to_chat(user, span_notice("You finish mopping."))
 			clean(T, user)
 		target.cut_overlay(GLOB.cleaning_bubbles)

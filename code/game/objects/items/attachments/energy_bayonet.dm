@@ -9,6 +9,7 @@
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	attack_verb = list("slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	sharpness = SHARP_NONE
+	item_flags = parent_type::item_flags | FINESSE_WEAPON
 	attack_cooldown = LIGHT_WEAPON_CD
 	slot = ATTACHMENT_SLOT_MUZZLE
 	attach_features_flags = ATTACH_TOGGLE | ATTACH_REMOVABLE_HAND

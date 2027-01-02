@@ -153,7 +153,7 @@
 	if(!damage_slows || stat == DEAD)
 		remove_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown)
 		return
-	var/health_deficiency = (maxHealth - health + staminaloss) * 100 / maxHealth
+	var/health_deficiency = (maxHealth - health + staminaloss) * (100 - get_ability_modifier(ABILITY_END) * 10) / maxHealth
 	if(health_deficiency >= 40)
 		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/damage_slowdown, TRUE, multiplicative_slowdown = health_deficiency / 75)
 	else

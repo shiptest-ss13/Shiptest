@@ -436,6 +436,8 @@
 	if(HAS_TRAIT(owner, TRAIT_EASYDISMEMBER))
 		damage_mult *= 1.1
 
+	damage_mult *= 1 - owner.get_ability_modifier()
+
 	var/wounding_mods = check_woundings_mods(wound_bonus, bare_wound_bonus)
 	var/highest_roll = 0
 	var/highest_wound_type

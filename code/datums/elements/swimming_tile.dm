@@ -75,7 +75,7 @@
 	SIGNAL_HANDLER
 
 	//((!HAS_TRAIT(floater, TRAIT_SWIMMER) && (isnull(floater.buckled) || (!isvehicle(floater.buckled) && !ismob(floater.buckled))) && prob(exhaust_swimmer_prob)))
-	if (((isnull(floater.buckled) && !ismob(floater.buckled))) && prob(exhaust_swimmer_prob))
+	if ((!HAS_TRAIT(floater, TRAIT_SWIMMER) && (isnull(floater.buckled) && !ismob(floater.buckled))) && prob(exhaust_swimmer_prob))
 
 		//First, we determine our effective stamina entry cost baseline. This includes the value from the water, as well as any heavy clothing being worn. The strength trait halves this value.
 		//effective_stamina_entry_cost = HAS_TRAIT(floater, TRAIT_STRENGTH) ? (stamina_entry_cost + clothing_weight(floater)) : ((stamina_entry_cost + clothing_weight(floater)) / 2)
@@ -119,9 +119,12 @@
 	. = ..()
 	//stamina_per_interval = ticking_stamina_cost
 	oxygen_per_interval = ticking_oxy_damage
-	//if (!HAS_TRAIT(owner, TRAIT_SWIMMER))
-	owner.add_movespeed_modifier(/datum/movespeed_modifier/swimming_deep)
+	if(HAS_TRAIT(owner, TRAIT_SWIMMER))
+		on_swim_trait_add()
+	else
+		on_swim_trait_remove()
 	RegisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_IMMERSED), PROC_REF(stop_swimming))
+
 
 /datum/status_effect/swimming/on_remove()
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/swimming_deep)
@@ -157,3 +160,15 @@
 /datum/status_effect/swimming/proc/stop_swimming()
 	SIGNAL_HANDLER
 	qdel(src)
+
+/datum/status_effect/swimming/proc/on_swim_trait_add()
+	SIGNAL_HANDLER
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/swimming_deep, multiplicative_slowdown = 2)
+	RegisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_SWIMMER), PROC_REF(on_swim_trait_remove))
+	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_SWIMMER))
+
+/datum/status_effect/swimming/proc/on_swim_trait_remove()
+	SIGNAL_HANDLER
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/swimming_deep, multiplicative_slowdown = 3)
+	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_SWIMMER), PROC_REF(on_swim_trait_add))
+	UnregisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_SWIMMER))

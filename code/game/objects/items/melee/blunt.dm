@@ -25,6 +25,7 @@
 
 /obj/item/melee/sledgehammer/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/knockback, throw_min, throw_max, TRUE)
 	AddComponent(/datum/component/two_handed, force_unwielded = force, force_wielded = 40, icon_wielded="[base_icon_state]_w")
 
 /obj/item/melee/sledgehammer/update_icon_state()
@@ -57,14 +58,6 @@
 
 	tool_behaviour = null
 
-/obj/item/melee/sledgehammer/gorlex/attack(mob/living/target, mob/living/user)
-	. = ..()
-	if(!HAS_TRAIT(src, TRAIT_WIELDED))
-		return
-	var/atom/throw_target = get_edge_target_turf(target, user.dir)
-	if(!target.anchored)
-		target.throw_at(throw_target, rand(throw_min,throw_max), 2, user, gentle = TRUE)
-
 /obj/item/melee/sledgehammer/gorlex/afterattack(atom/A, mob/user, proximity)
 	. = ..()
 	if(!proximity)
@@ -82,7 +75,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/blunt_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/blunt_righthand.dmi'
 	desc = "A pair of brass knuckles, fit for the common thug or stylish gangster. Can be carried in one hand but are most effective when wielded as a pair."
-	force = 15
+	force = 10
 	wound_bonus = 10
 	throwforce = 5
 	demolition_mod = 1.25
@@ -90,6 +83,7 @@
 	sharpness = SHARP_NONE
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = ITEM_SLOT_POCKETS
+	item_flags = parent_type::item_flags | FINESSE_WEAPON // uses special calculations but throwing this here anyway because it CAN use finesse
 	attack_cooldown = LIGHT_WEAPON_CD
 	attack_verb = list("punched", "wholloped", "hooked", "jabbed", "slammed")
 	hitsound = list('sound/weapons/genhit2.ogg', 'sound/weapons/genhit3.ogg', 'sound/weapons/punch1.ogg', 'sound/weapons/punch2.ogg', 'sound/weapons/punch3.ogg', 'sound/weapons/punch4.ogg', 'sound/weapons/slap.ogg')
@@ -100,6 +94,21 @@
 /obj/item/brass_knuckles/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/two_handed, attack_cooldown_wielded = 4, attack_cooldown_unwielded = LIGHT_WEAPON_CD, icon_wielded="[base_icon_state]_w")
+
+/obj/item/brass_knuckles/calculate_damage(mob/living/user)
+	if(!ishuman(user))
+		return force
+	var/mob/living/carbon/human/goon = user
+	var/skilled_attacker = goon.skill_check(/datum/skill/hand_to_hand)
+	var/damageroll = rand()
+	if(skilled_attacker)
+		damageroll = max(damageroll, rand())
+	var/total_damage = force + LERP(goon.dna.species.punchdamagelow, goon.dna.species.punchdamagehigh, damageroll)
+	total_damage += max(
+		goon.get_ability_modifier(ABILITY_STR),
+		skilled_attacker ? goon.get_ability_modifier(ABILITY_FIN) : 0,
+	) + goon.physiology.punch_mod
+	return total_damage
 
 /obj/item/brass_knuckles/update_icon_state()
 	icon_state = base_icon_state

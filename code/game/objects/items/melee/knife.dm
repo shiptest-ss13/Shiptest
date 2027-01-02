@@ -15,6 +15,7 @@
 	throw_speed = 3
 	throw_range = 6
 	custom_materials = list(/datum/material/iron=2000)
+	item_flags = parent_type::item_flags | FINESSE_WEAPON
 	attack_cooldown = LIGHT_WEAPON_CD
 	attack_verb = list("slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	sharpness = SHARP_POINTY

@@ -526,9 +526,9 @@ block( \
 	//First we spawn a dude.
 	var/mob/living/carbon/human/new_character = new//The mob being spawned.
 
+	new_character.key = G_found.key
 	G_found.client.prefs.copy_to(new_character)
 	new_character.dna.update_dna_identity()
-	new_character.key = G_found.key
 
 	return new_character
 

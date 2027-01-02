@@ -218,6 +218,8 @@
 
 	BLACKBOX_LOG_ADMIN_VERB("Select Equipment")
 	for(var/obj/item/item in human_target.get_equipped_items(delete_pocket))
+		if(item.item_flags & PRESERVE_THROUGH_OUTFITS)
+			continue
 		qdel(item)
 	if(dresscode != "Naked")
 		human_target.equipOutfit(dresscode)

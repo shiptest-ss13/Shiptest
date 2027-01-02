@@ -491,7 +491,7 @@
 	emagged_reagents = list(
 		/datum/reagent/consumable/ethanol/vimukti,
 		/datum/reagent/consumable/ethanol/whiskey_cola,
-		/datum/reagent/toxin/mindbreaker,
+		/datum/reagent/drug/lsd,
 		/datum/reagent/toxin/staminatoxin
 	)
 

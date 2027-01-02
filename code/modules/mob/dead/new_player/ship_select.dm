@@ -76,10 +76,35 @@
 				to_chat(user, span_warning("You cannot join this ship anymore, as its join mode has changed!"))
 				return
 
+			if(user.client.prefs.ability_points_available() != 0 && \
+				tgui_alert(user, "You have unspent ability points! Continue anyway?", "Unspent Ability Points", list("Yes", "No")) != "Yes")
+				return // forgot to set abilities
+
+			if(!user.client.prefs.skills.len && \
+				tgui_alert(user, "You have no skills selected! Continue anyway?", "Skill Issue", list("Yes", "No")) != "Yes")
+				return // forgot to set skills
+
+			for(var/ability in user.client.prefs.abilities)
+				if(user.client.prefs.cached_skill_costs[ability] <= user.client.prefs.abilities[ability])
+					continue
+				if(tgui_alert(user, "You have selected more skills than you are able to. Continuing will reset your skills. Are you sure?", "Skill Issue", list("Yes", "No")) != "Yes")
+					return // abused bugs to select more skills than they should
+				else
+					break
+
 			var/datum/faction/registered_faction = target.shuttle_port.registered_faction
 			var/datum/language/official_lang = initial(registered_faction.official_language)
-			if(official_lang != user.client.prefs.native_language && user.client.prefs.learned_languages[official_lang] != LANGUAGE_FLUENT && \
-				tgui_alert(user, "Your character does not fully understand this faction's official language ([initial(official_lang.name)]), are you sure?", "Official language", list("Yes", "No")) != "Yes")
+			var/has_lang = user.client.prefs.native_language == official_lang
+			if(!has_lang)
+				var/datum/skill/language/skill
+				for(var/skill_type in user.client.prefs.skills)
+					skill = SSskills.all_skills[skill_type]
+					if(istype(skill, /datum/skill/language) && skill.lang_type == official_lang)
+						has_lang = TRUE
+						break
+
+			if(!has_lang && \
+				tgui_alert(user, "Your character does not fully understand this faction's official language ([official_lang::name]), are you sure?", "Official language", list("Yes", "No")) != "Yes")
 				return // pop-up warning for new players that forgot to set their
 
 			ui.close()

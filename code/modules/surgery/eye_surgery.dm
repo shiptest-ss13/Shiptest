@@ -12,7 +12,6 @@
 		TOOL_HEMOSTAT = 100,
 		TOOL_SCREWDRIVER = 40) //ow! my eyes !
 	time = 64
-	experience_given = (MEDICAL_SKILL_ORGAN_FIX*0.6) //repeatable and can be done at any damage
 
 /datum/surgery/eye_surgery/can_start(mob/user, mob/living/carbon/target)
 	var/obj/item/organ/eyes/E = target.getorganslot(ORGAN_SLOT_EYES)
@@ -78,7 +77,6 @@
 		TOOL_SCREWDRIVER = 40)
 	time = 10 SECONDS
 	chems_needed = list(/datum/reagent/medicine/synthflesh)
-	experience_given = MEDICAL_SKILL_ORGAN_FIX
 	// Need this many units of Synthflesh at the end of the repair step to succeed
 	var/synthflesh_needed = 8
 

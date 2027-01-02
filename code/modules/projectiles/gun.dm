@@ -107,8 +107,9 @@
 	var/min_recoil = 0 // recoil is always at least this
 	var/min_recoil_aimed = 0 // do we have a min recoil while aiming
 
-	var/gunslinger_recoil_bonus = 0 // recoil adjustment for gunslinger quirk
-	var/gunslinger_spread_bonus = 0 // spread adjustment for gunslinger quirk
+	var/datum/skill/skill_used
+	var/skill_recoil_bonus = 0 // recoil adjustment for having the requisite skill
+	var/skill_spread_bonus = 0 // spread adjustment for having the requisite skill
 
 	var/burst_size = 3 // shots per burst for burst firing
 	var/burst_delay = 0.15 SECONDS // delay between shots in a burst
@@ -278,6 +279,7 @@
 		. += span_notice("It has clips and hooks for easy carrying.")
 	if(gun_firemodes[firemode_index] == FIREMODE_AIMED)
 		. += span_notice("You can cancel a charged shot by pressing the <b>unique action</b> key. By default, this is <b>space</b>.")
+	. += span_notice("This weapon requires [1 + weapon_weight * 2] strength to use without penalty.")
 
 /obj/item/gun/examine_more(mob/user)
 	. = ..()
@@ -524,9 +526,9 @@
 
 	//if we have a fire delay, set up a cooldown
 	if(fire_delay && (!burst_firing && !currently_firing_burst))
-		start_fire_cooldown(fire_delay)
+		start_fire_cooldown(fire_delay, user)
 	if(burst_firing && iteration >= burst_size)
-		start_fire_cooldown(fire_delay + burst_delay)
+		start_fire_cooldown(fire_delay + burst_delay, user)
 		currently_firing_burst = FALSE
 
 	// update our inhands...
@@ -536,7 +538,7 @@
 	SSblackbox.record_feedback("tally", "gun_fired", 1, type)
 	return TRUE
 
-/obj/item/gun/proc/start_fire_cooldown(duration)
+/obj/item/gun/proc/start_fire_cooldown(duration, mob/living/user)
 	fire_cooldown_end = world.time + duration
 
 /obj/item/gun/proc/on_fire_cooldown()
@@ -726,7 +728,7 @@
 	// lock the gun while the do_after runs
 	var/suicide_delay = 10 SECONDS
 	if(!bypass_timer)
-		start_fire_cooldown(suicide_delay * user.do_after_coefficent() + 1 SECONDS)
+		start_fire_cooldown(suicide_delay * user.do_after_coefficent() + 1 SECONDS, user)
 
 	if(!bypass_timer && (!do_after(user, suicide_delay, target) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
 		if(user)
@@ -777,20 +779,36 @@
 	return
 
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_bonus = 0)
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER))
-		recoil_bonus += gunslinger_recoil_bonus
+	if(skill_used && user.skill_check(skill_used))
+		recoil_bonus += skill_recoil_bonus
+	/*
+		Guns require a minimum strength or will suffer higher recoil
+		Light - STR 3
+		Medium - STR 5
+		Heavy - STR 7
+		Very Heavy - STR 9
+		Maximum penalty is +4 from wielding a Very Heavy weapon with 1 STR
+		Maximum bonus is -75% recoil when wielding a Light weapon with 9 STR
+	*/
+	var/strength_mod = 0.5 + weapon_weight - user.get_ability(ABILITY_STR) / 2
+	if(zoom_amt >= DMR_ZOOM && wielded_fully && user.skill_check(/datum/skill/marksman))
+		strength_mod -= 1
+	if(strength_mod > 0)
+		recoil_bonus += strength_mod
+	else if(strength_mod < 0)
+		recoil_bonus *= 1 + strength_mod / 4
 	recoil_bonus *= user.recoil_effect
 	return clamp(recoil_bonus, min_recoil, INFINITY)
 
-/obj/item/gun/proc/calculate_spread(mob/user, bonus_spread)
+/obj/item/gun/proc/calculate_spread(mob/living/user, bonus_spread)
 	var/final_spread = 0
 	var/randomized_gun_spread = 0
 	var/randomized_bonus_spread = 0
 
 	final_spread += bonus_spread
 
-	if(HAS_TRAIT(user, TRAIT_GUNSLINGER))
-		randomized_bonus_spread += min(gunslinger_spread_bonus, rand(0, gunslinger_spread_bonus))
+	if(skill_used && skill_spread_bonus != 0 && user.skill_check(skill_used))
+		randomized_bonus_spread += min(skill_spread_bonus, rand(0, skill_spread_bonus))
 
 	if(HAS_TRAIT(user, TRAIT_POOR_AIM))
 		randomized_bonus_spread += rand(0, 25)
@@ -799,6 +817,12 @@
 
 	//We will then calculate gun spread depending on if we are fully wielding (after do_after) the gun or not
 	randomized_gun_spread =	rand(0, wielded_fully ? spread : spread_unwielded)
+
+	var/perception_mod = user.get_ability_modifier(ABILITY_PER)
+	if(perception_mod > 0)
+		randomized_gun_spread -= rand(0, perception_mod)
+	else if(perception_mod < 0)
+		randomized_gun_spread += rand(0, -perception_mod)
 
 	final_spread += randomized_gun_spread + randomized_bonus_spread
 
@@ -815,6 +839,13 @@
 
 /obj/item/gun/proc/simulate_recoil(mob/living/user, recoil_bonus = 0, firing_angle)
 	var/total_recoil = calculate_recoil(user, recoil_bonus)
+	if(total_recoil > user.get_ability(ABILITY_STR) * 2) // this is for wazei-marz specifically
+		user.visible_message(
+			span_warning("[user] is knocked over by the recoil!"),
+			span_userdanger("The force of the recoil sends you flying!"),
+		)
+		user.throw_at(get_step(user, turn(user.dir, 180)), 1, 4, user, FALSE)
+		user.Knockdown(2 SECONDS)
 
 	var/actual_angle = firing_angle + rand(-recoil_deviation, recoil_deviation) + 180
 	if(actual_angle > 360)
@@ -913,9 +944,10 @@
 /obj/item/gun/proc/rotate(atom/thing, old_dir, new_dir)
 	SIGNAL_HANDLER
 
-	if(ismob(thing))
-		var/mob/lad = thing
-		lad.client.view_size.zoomOut(zoom_out_amt, zoom_amt, new_dir)
+	if(isliving(thing))
+		var/mob/living/lad = thing
+		var/perception_mod = lad.get_ability_modifier(ABILITY_PER)
+		lad.client.view_size.zoomOut(max(zoom_out_amt + perception_mod / 2, 0), zoom_amt + perception_mod, new_dir)
 
 /obj/item/gun/proc/zoom(mob/living/user, direc, forced_zoom)
 	if(!user || !user.client)
@@ -930,10 +962,16 @@
 	else
 		zoomed = forced_zoom
 
+	var/perception_mod = user.get_ability_modifier(ABILITY_PER)
+	var/zoom_range = zoom_amt + perception_mod
+	if(zoom_range <= 0)
+		to_chat(user, span_danger("You can't see any further!"))
+		zoomed = FALSE
+
 	if(zoomed)
 		RegisterSignal(user, COMSIG_ATOM_DIR_CHANGE, PROC_REF(rotate))
 		ADD_TRAIT(user, TRAIT_AIMING, ref(src))
-		user.client.view_size.zoomOut(zoom_out_amt, zoom_amt, direc)
+		user.client.view_size.zoomOut(max(zoom_out_amt + perception_mod / 2, 0), zoom_range, direc)
 		min_recoil = min_recoil_aimed
 		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/aiming, multiplicative_slowdown = aimed_wield_slowdown)
 	else
@@ -943,6 +981,7 @@
 		min_recoil = initial(min_recoil)
 		user.remove_movespeed_modifier(/datum/movespeed_modifier/aiming)
 	return zoomed
+
 
 //Proc, so that gun accessories/scopes/etc. can easily add zooming.
 /obj/item/gun/proc/build_zooming()

@@ -80,6 +80,9 @@
 ///From mob/living/carbon/human/suicide()
 #define COMSIG_HUMAN_SUICIDE_ACT "human_suicide_act"
 
+///Called on a mob when it examines a human, from /mob/living/carbon/human/examine(): (/mob/user, /mob/living/carbon/human/target)
+#define COMSIG_MOB_EXAMINE_HUMAN "mob_examine_human"
+
 /// A mob has just equipped an item. Called on [/mob] from base of [/obj/item/equipped()]: (/obj/item/equipped_item, slot)
 #define COMSIG_MOB_EQUIPPED_ITEM "mob_equipped_item"
 /// A mob has just unequipped an item.

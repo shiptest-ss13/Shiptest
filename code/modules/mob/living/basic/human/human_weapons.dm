@@ -205,14 +205,6 @@
 		templates[item_type] = template
 	return template
 
-/mob/living/basic/human/melee_attack(atom/target)
-	. = ..()
-	if(!melee_knockback || !isliving(target))
-		return
-	var/mob/living/knocked = target
-	if(!knocked.anchored)
-		knocked.throw_at(get_edge_target_turf(knocked, dir), rand(1, melee_knockback), 2, src, gentle = gentle_knockback)
-
 // How a gun of this type fires in a burst, as list(shots, time between them) or null
 /proc/get_gun_fire_pattern(gun_type)
 	var/static/list/pattern_by_type = list()

@@ -23,7 +23,6 @@
 	preop_sound = 'sound/surgery/hemostat1.ogg'
 	success_sound = 'sound/surgery/hemostat1.ogg'
 	failure_sound = 'sound/surgery/organ2.ogg'
-	experience_given = 0 // per_trauma
 	fuckup_damage = 15
 
 /datum/surgery/brain_surgery/can_start(mob/user, mob/living/carbon/target)
@@ -44,8 +43,6 @@
 	if(target.mind?.has_antag_datum(/datum/antagonist/brainwashed))
 		target.mind.remove_antag_datum(/datum/antagonist/brainwashed)
 	target.setOrganLoss(ORGAN_SLOT_BRAIN, target.getOrganLoss(ORGAN_SLOT_BRAIN) - 50)	//we set damage in this case in order to clear the "failing" flag
-	var/cured_num = target.cure_all_traumas(TRAUMA_RESILIENCE_SURGERY)
-	experience_given = (MEDICAL_SKILL_EASY*2*cured_num)
 	if(target.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
 		to_chat(user, "[target]'s brain looks like it could be fixed further.")
 	return ..()

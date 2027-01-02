@@ -78,6 +78,12 @@
 	if(welding)
 		. += "[initial(icon_state)]-on"
 
+/obj/item/weldingtool/calculate_damage(mob/living/user)
+	if(!isOn())
+		return ..()
+	if(force == 0)
+		return 0
+	return force + max(user.get_ability_modifier(ABILITY_INT), user.get_ability_modifier(ABILITY_PER))
 
 /obj/item/weldingtool/process(seconds_per_tick)
 	switch(welding)

@@ -282,7 +282,7 @@
 
 /datum/chemical_reaction/pax
 	results = list(/datum/reagent/pax = 3)
-	required_reagents  = list(/datum/reagent/toxin/mindbreaker = 1, /datum/reagent/medicine/synaptizine = 1, /datum/reagent/water = 1)
+	required_reagents  = list(/datum/reagent/drug/lsd = 1, /datum/reagent/medicine/synaptizine = 1, /datum/reagent/water = 1)
 
 
 //////////////////EXPANDED MUTATION TOXINS/////////////////////

@@ -29,7 +29,7 @@
 	. = ..()
 	update_appearance()
 
-/obj/item/gun/energy/ionrifle/start_fire_cooldown(duration)
+/obj/item/gun/energy/ionrifle/start_fire_cooldown(duration, mob/living/user)
 	. = ..()
 	addtimer(CALLBACK(src, PROC_REF(on_cooldown_finished)), duration, TIMER_UNIQUE|TIMER_OVERRIDE)
 
