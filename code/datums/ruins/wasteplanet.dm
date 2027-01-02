@@ -38,3 +38,11 @@
 	id = "wasteplanet_smugglerbunker"
 	suffix = "wasteplanet_smugglerbunker.dmm"
 	ruin_tags = list(RUIN_TAG_BOSS_COMBAT, RUIN_TAG_MAJOR_LOOT, RUIN_TAG_SHELTER, RUIN_TAG_HAZARDOUS)
+
+/datum/map_template/ruin/wasteplanet/hiveraid
+	name = "Hardliner Hivebot Raid"
+	description = "A discreet Hardliner base besieged and overrun by hivebots, taking control of the bases security drones."
+	id = "wasteplanet_hiveraid"
+	suffix = "wasteplanet_hiveraid.dmm"
+	ruin_tags = list(RUIN_TAG_MAJOR_LOOT, RUIN_TAG_SHELTER, RUIN_TAG_HAZARDOUS)
+
