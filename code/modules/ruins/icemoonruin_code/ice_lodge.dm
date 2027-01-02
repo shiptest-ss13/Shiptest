@@ -26,4 +26,4 @@
 	mask = /obj/item/clothing/mask/gas/sechailer
 	suit = /obj/item/clothing/suit/armor/vest/marine/frontier
 	back = /obj/item/storage/backpack
-	backpack_contents = list(/obj/item/storage/box/ammo/pulseslug = 2)
+	backpack_contents = list(/obj/item/storage/box/ammo/a12g_pulseslug = 2)

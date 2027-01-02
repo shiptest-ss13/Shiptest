@@ -1,0 +1,6 @@
+/datum/unit_test/empty_ammo_boxes/Run()
+	for(var/box_type in subtypesof(/obj/item/storage/box/ammo) - /obj/item/storage/box/ammo/empty)
+		var/obj/item/storage/box/our_guy = new box_type()
+		if(!our_guy.contents.len)
+			TEST_FAIL("Ammo box spawned without ammo! [our_guy.type]")
+		qdel(our_guy)

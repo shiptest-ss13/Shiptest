@@ -930,7 +930,7 @@
 	id = "c38_surplus"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 16000)
-	build_path = /obj/item/storage/box/ammo/c38_surplus
+	build_path = /obj/item/storage/box/ammo/c38/surplus
 	category = list("initial", "Security", "Ammo")
 
 /datum/design/c22lr_surplus
@@ -973,20 +973,20 @@
 	build_path = /obj/item/storage/box/ammo/foam_darts/riot
 	category = list("initial", "Security")
 
-/datum/design/c10mm_surplus
+/datum/design/c10mm/surplus
 	name = "Ammo Box (10mm surplus)"
 	id = "c10mm-surplus"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 16000)
-	build_path = /obj/item/storage/box/ammo/c10mm_surplus
+	build_path = /obj/item/storage/box/ammo/c10mm/surplus
 	category = list("initial", "Security", "Ammo")
 
-/datum/design/c9mm_surplus
+/datum/design/c9mm/surplus
 	name = "Ammo Box (9mm surplus)"
 	id = "c9mm-surplus"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 16000)
-	build_path = /obj/item/storage/box/ammo/c9mm_surplus
+	build_path = /obj/item/storage/box/ammo/c9mm/surplus
 	category = list("initial", "Security", "Ammo")
 
 /datum/design/buckshot_surplus

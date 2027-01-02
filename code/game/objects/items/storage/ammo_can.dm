@@ -5,7 +5,7 @@
 	icon_state = "ammobox"
 	item_state = "ammobox"
 	drop_sound = 'sound/items/handling/ammobox_drop.ogg'
-	pickup_sound =  'sound/items/handling/ammobox_pickup.ogg'
+	pickup_sound =	'sound/items/handling/ammobox_pickup.ogg'
 	supports_variations = null
 	material_flags = NONE
 	has_latches = FALSE
@@ -138,7 +138,7 @@
 	icon_state = "ammobox_57"
 	current_skin = "5.7x39mm"
 	for (var/i in 1 to 4)
-		new /obj/item/storage/box/ammo/c57x39(src)
+		new /obj/item/storage/box/ammo/c57x39mm(src)
 
 /obj/item/storage/toolbox/ammo/c46/PopulateContents()
 	name = "ammo can (4.6x30mm)"

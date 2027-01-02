@@ -43,19 +43,19 @@
 /datum/supply_pack/ammo/c9mmap_ammo_box
 	name = "9mm AP Ammo Box Crate"
 	desc = "Contains a 60-round 9mm ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c9mm_ap)
+	contains = list(/obj/item/storage/box/ammo/c9mm/ap)
 	cost = 250
 
 /datum/supply_pack/ammo/c9mmhp_ammo_box
 	name = "9mm HP Ammo Box Crate"
 	desc = "Contains a 60-round 9mm ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c9mm_hp)
+	contains = list(/obj/item/storage/box/ammo/c9mm/hp)
 	cost = 250
 
 /datum/supply_pack/ammo/c9mmrubber_ammo_box
 	name = "9mm Rubber Ammo Box Crate"
 	desc = "Contains a 60-round 9mm ammo box loaded with less-than-lethal rubber rounds."
-	contains = list(/obj/item/storage/box/ammo/c9mm_rubber)
+	contains = list(/obj/item/storage/box/ammo/c9mm/rubber)
 	cost = 200
 
 /* .38 */
@@ -78,19 +78,19 @@
 /datum/supply_pack/ammo/c10mmap_ammo_box
 	name = "10mm AP Ammo Box Crate"
 	desc = "Contains a 48-round 10mm ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c10mm_ap)
+	contains = list(/obj/item/storage/box/ammo/c10mm/ap)
 	cost = 260
 
 /datum/supply_pack/ammo/c10mmhp_ammo_box
 	name = "10mm HP Ammo Box Crate"
 	desc = "Contains a 48-round 10mm ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c10mm_hp)
+	contains = list(/obj/item/storage/box/ammo/c10mm/hp)
 	cost = 260
 
 /datum/supply_pack/ammo/c10mmrubber_ammo_box
 	name = "10mm Rubber Ammo Box Crate"
 	desc = "Contains a 48-round 10mm ammo box loaded with less-than-lethal rubber rounds."
-	contains = list(/obj/item/storage/box/ammo/c10mm_rubber)
+	contains = list(/obj/item/storage/box/ammo/c10mm/rubber)
 	cost = 210
 
 /* .357 */
@@ -104,13 +104,13 @@
 /datum/supply_pack/ammo/a357hp_ammo_box
 	name = ".357 HP Ammo Box Crate"
 	desc = "Contains a 48-round .357 ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/a357_hp)
+	contains = list(/obj/item/storage/box/ammo/a357/hp)
 	cost = 320 //375 at 35 base
 
 /datum/supply_pack/ammo/a357match_ammo_box
 	name = ".357 Match Ammo Box Crate"
 	desc = "Contains a 48-round .357 match ammo box for better performance against armor."
-	contains = list(/obj/item/storage/box/ammo/a357_match)
+	contains = list(/obj/item/storage/box/ammo/a357/match)
 	cost = 320 // 375 at 35 base
 
 /* .44 */
@@ -124,13 +124,13 @@
 /datum/supply_pack/ammo/a44roum_rubber
 	name = ".44 Roumain Rubber Ammo Box Crate"
 	desc = "Contains a 48-round .44 roumain ammo box loaded with less-than-lethal rubber rounds."
-	contains = list(/obj/item/storage/box/ammo/a44roum_rubber)
+	contains = list(/obj/item/storage/box/ammo/a44roum/rubber)
 	cost = 210
 
 /datum/supply_pack/ammo/a44roum_hp
 	name = ".44 Roumain Hollow Point Ammo Box Crate"
 	desc = "Contains a 48-round .44 roumain ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/a44roum_hp)
+	contains = list(/obj/item/storage/box/ammo/a44roum/hp)
 	cost = 265
 
 /* 4.6x30 */
@@ -159,19 +159,19 @@
 /datum/supply_pack/ammo/c57x39mm_boxcrate
 	name = "5.7x39mm Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box for PDWs such as the Sidewinder and the Heater."
-	contains = list(/obj/item/storage/box/ammo/c57x39)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm)
 	cost = 295 //5.4 ammo efficiency at 20 damage
 
 /datum/supply_pack/ammo/c57x39mm_ap
 	name = "5.7x39mm AP Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c57x39/ap)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm/ap)
 	cost = 370
 
 /datum/supply_pack/ammo/c57x39mm_hp
 	name = "5.7x39mm HP Ammo Box Crate"
 	desc = "Contains one 80-round 5.7x39mm ammo box loaded with hollow-point ammmo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c57x39/hp)
+	contains = list(/obj/item/storage/box/ammo/c57x39mm/hp)
 	cost = 370
 
 /* shotgun shells */
@@ -204,7 +204,7 @@
 	name = "Pulse Slug Crate"
 	desc = "Contains a box of 32 shells modified to fire a strong pulse projectile. Decent damage and respectable at demolishing fortifications."
 	cost = 300
-	contains = list(/obj/item/storage/box/ammo/pulseslug)
+	contains = list(/obj/item/storage/box/ammo/a12g_pulseslug)
 
 /datum/supply_pack/ammo/incenshells
 	name = "Incendiary Shell Crate"
@@ -247,13 +247,13 @@
 /datum/supply_pack/ammo/a4570_match
 	name = ".45-70 Match Crate"
 	desc = "Contains a 24-round ammo box containing devastatingly powerful .45-70 caliber ammunition, that travels faster, pierces armor better, and ricochets off walls."
-	contains = list(/obj/item/storage/box/ammo/a4570_match)
+	contains = list(/obj/item/storage/box/ammo/a4570/match)
 	cost = 235
 
 /datum/supply_pack/ammo/a4570_hp
 	name = ".45-70 HP Ammo Box Crate"
 	desc = "Contains a 24-round ammo box containing devastatingly powerful .45-70 hollow-point caliber ammunition."
-	contains = list(/obj/item/storage/box/ammo/a4570_hp)
+	contains = list(/obj/item/storage/box/ammo/a4570/hp)
 	cost = 235
 
 /* 7.62 */
@@ -307,19 +307,19 @@
 /datum/supply_pack/ammo/c6mmHITPap_ammo_box
 	name = "6mm Caseless AP Ammo Box Crate"
 	desc = "Contains a 48-round 6mm caseless ammo box loaded with armor-piercing ammo."
-	contains = list(/obj/item/storage/box/ammo/c6mm_ap)
+	contains = list(/obj/item/storage/box/ammo/c6mm/ap)
 	cost = 205
 
 /datum/supply_pack/ammo/c6mmhitphp_ammo_box
 	name = "6mm Caseless HP Ammo Box Crate"
 	desc = "Contains a 48-round 6mm caseless ammo box loaded with hollow-point ammo, great against unarmored targets."
-	contains = list(/obj/item/storage/box/ammo/c6mm_hp)
+	contains = list(/obj/item/storage/box/ammo/c6mm/hp)
 	cost = 205
 
 /datum/supply_pack/ammo/c6HITPrubber_ammo_box
 	name = "6mm Caseless Rubber Ammo Box Crate"
 	desc = "Contains a 48-round 6mm caseless ammo box loaded with less-than-lethal rubber rounds."
-	contains = list(/obj/item/storage/box/ammo/c6mm_rubber)
+	contains = list(/obj/item/storage/box/ammo/c6mm/rubber)
 	cost = 165
 
 /* .299 */
@@ -346,9 +346,9 @@
 
 /datum/supply_pack/ammo/c8x50mm_tracbox
 	name = "8x50mmR Tracker Crate"
-	desc = "Contains a 30-round 8x50mmR ammo box loaded with tracker ammo, great for sustained hunts."
+	desc = "Contains a 40-round 8x50mmR ammo box loaded with tracker ammo, great for sustained hunts."
 	contains = list(/obj/item/storage/box/ammo/a8_50r/trac)
-	cost = 360 //TTD 385
+	cost = 400 //TTD 385
 
 
 /* .300 */
@@ -361,9 +361,9 @@
 
 /datum/supply_pack/ammo/a300_trac
 	name = ".300 Trac Ammo Box Crate"
-	desc = "Contains a 10-round .300 TRAC ammo box, great for following targets."
+	desc = "Contains a 20-round .300 TRAC ammo box, great for following targets."
 	contains = list(/obj/item/storage/box/ammo/a300/trac)
-	cost = 250 //TTD 310
+	cost = 300 //TTD 310
 
 
 /* .308 */
@@ -396,9 +396,9 @@
 
 /datum/supply_pack/ammo/a65clip_trackers
 	name = "6.5mm CLIP Tracker Shell Crate"
-	desc = "Contains a 10-round 6.5mm CLIP ammo box loaded with tracking ammo, great for following targets."
+	desc = "Contains a 20-round 6.5mm CLIP ammo box loaded with tracking ammo, great for following targets."
 	contains = list(/obj/item/storage/box/ammo/a65clip/trac)
-	cost = 250
+	cost = 300
 
 /* 8x58 */
 

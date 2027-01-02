@@ -526,9 +526,9 @@
 
 /obj/item/storage/belt/security/webbing/ngr/alt/pilot/PopulateContents()
 	for(var/i in 1 to 2)
-		new /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/slug(src)
+		new /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_slug(src)
 	for(var/i in 1 to 2)
-		new /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/buckshot(src)
+		new /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_buckshot(src)
 	new /obj/item/binoculars(src)
 	new /obj/item/melee/knife/combat(src)
 

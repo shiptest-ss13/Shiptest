@@ -363,7 +363,7 @@
 /datum/blackmarket_item/ammo/a4570hp
 	name = ".45-70 Hollow Point Ammo Box"
 	desc = "Put the hollow in hollow point by blowing a crater in some random sod with this devastating .45-70 cartridge."
-	item = /obj/item/storage/box/ammo/a4570_hp
+	item = /obj/item/storage/box/ammo/a4570/hp
 
 	cost_min = 500
 	cost_max = 1000
@@ -385,7 +385,7 @@
 /datum/blackmarket_item/ammo/c38hotshot
 	name = ".38 Hearth Ammo Box"
 	desc = "We got our ship cook to marinade some .38 in some hearthflame we pocketed off some hunters. It'll cook your targets to a nice well done."
-	item = /obj/item/storage/box/ammo/c38_hotshot
+	item = /obj/item/storage/box/ammo/c38/hotshot
 
 	cost_min = 200
 	cost_max = 350
@@ -396,7 +396,7 @@
 /datum/blackmarket_item/ammo/c38iceblox
 	name = ".38 Chilled Ammo Box"
 	desc = "One of our runners accidentally spilled some .38 into a fucking pristine wine of ice shipment. It'll freeze your targets faster than our runner froze solid outside for making a mess."
-	item = /obj/item/storage/box/ammo/c38_iceblox
+	item = /obj/item/storage/box/ammo/c38/iceblox
 
 	cost_min = 200
 	cost_max = 350

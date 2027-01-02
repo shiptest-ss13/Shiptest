@@ -7,7 +7,7 @@
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	drop_sound = 'sound/items/handling/cardboardbox_drop.ogg'
-	pickup_sound =  'sound/items/handling/cardboardbox_pickup.ogg'
+	pickup_sound =	'sound/items/handling/cardboardbox_pickup.ogg'
 	throw_speed = 3
 	throw_range = 7
 	slot_flags = ITEM_SLOT_POCKETS
@@ -106,7 +106,7 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/pouch/ammo/police/PopulateContents()
-	var/static/items_inside = list(/obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/beanbag = 1, /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/rubber = 1, /obj/item/ammo_box/magazine/ammo_stack/prefilled/shotgun/buckshot = 1)
+	var/static/items_inside = list(/obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_beanbag = 1, /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_rubbershot = 1, /obj/item/ammo_box/magazine/ammo_stack/prefilled/a12g_buckshot = 1)
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/pouch/engi
