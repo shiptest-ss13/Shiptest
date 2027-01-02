@@ -132,8 +132,9 @@
 	message = copytext(message, customsaypos + 1)
 	if (!message)
 		mods[MODE_CUSTOM_SAY_ERASE_INPUT] = TRUE
-		message = "an interesting thing to say"
+		message = ""
 	return message
+
 ///Check if the mob has a hivemind channel
 /mob/proc/hivecheck()
 	return 0

@@ -69,6 +69,8 @@
 
 #define MODE_SING "sing"
 
+#define MODE_INAUDIBLE "inaudible" /// Not audible, cannot be picked up by radio. Used by emotes and sign language.
+
 #define MODE_CUSTOM_SAY_EMOTE "custom_say"
 #define MODE_CUSTOM_SAY_ERASE_INPUT "erase_input"
 

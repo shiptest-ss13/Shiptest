@@ -21,7 +21,7 @@
 	key_third_person = "roars"
 	message_alien = "roars."
 	message_larva = "softly roars."
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/alien/roar/get_sound(mob/living/user)

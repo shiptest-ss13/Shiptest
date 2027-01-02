@@ -231,6 +231,7 @@
 	key = "groan"
 	key_third_person = "groans"
 	stat_allowed = SOFT_CRIT
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	message = "groans!"
 
 /datum/emote/living/grimace
@@ -279,7 +280,7 @@
 	key = "laugh"
 	key_third_person = "laughs"
 	message = "laughs."
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/laugh/can_run_emote(mob/living/user, status_check = TRUE , intentional)
@@ -317,7 +318,7 @@
 	key = "msqueak"
 	key_third_person = "lets out a tiny squeak"
 	message = "lets out a tiny squeak!"
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	vary = TRUE
 
 /datum/emote/living/carbon/mothsqueak/get_sound(mob/living/user)
@@ -355,7 +356,7 @@
 	key = "scream"
 	key_third_person = "screams"
 	message = "screams."
-	emote_type = EMOTE_AUDIBLE
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	mob_type_blacklist_typecache = list(/mob/living/carbon/human) //Humans get specialized scream.
 
 /datum/emote/living/scream/select_message_type(mob/user, intentional)
@@ -367,20 +368,17 @@
 	key = "scowl"
 	key_third_person = "scowls"
 	message = "scowls."
-	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/shake
 	key = "shake"
 	key_third_person = "shakes"
 	message = "shakes their head."
-	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/shiver
 	key = "shiver"
 	key_third_person = "shiver"
 	message = "shivers."
 	stat_allowed = SOFT_CRIT
-	emote_type = EMOTE_AUDIBLE
 
 #define SHIVER_LOOP_DURATION (1 SECONDS)
 /datum/emote/living/shiver/run_emote(mob/living/user, params, type_override, intentional)
@@ -478,7 +476,6 @@
 	key = "surrender"
 	key_third_person = "surrenders"
 	message = "puts their hands on their head and falls to the ground, they surrender!"
-	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/surrender/run_emote(mob/user, params, type_override, intentional)
 	. = ..()
@@ -554,6 +551,7 @@
 	key = "whimper"
 	key_third_person = "whimpers"
 	stat_allowed = SOFT_CRIT
+	emote_type = EMOTE_AUDIBLE | EMOTE_VOICED
 	message = "whimpers."
 
 /datum/emote/living/wsmile
