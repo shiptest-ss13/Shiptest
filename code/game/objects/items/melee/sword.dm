@@ -149,7 +149,7 @@
 
 /obj/item/melee/sword/kukri
 	name = "kukri sword"
-	desc = "A well-made titanium kukri. A knife with a curve ideal for rapid cuts and chops."
+	desc = "A well-made titanium kukri- with a curve ideal for rapid cuts and chops. The design is sourced from elite guards hired by Ryuunosukan nobility dating to the early foundings of the colony. It has since been adopted by the Minutemen as a formidable sword."
 	icon_state = "kukri"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_BACK
 	w_class = WEIGHT_CLASS_BULKY

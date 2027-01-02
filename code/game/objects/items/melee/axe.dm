@@ -77,6 +77,14 @@
 	demolition_mod = 2
 	bare_wound_bonus = 10
 
+/obj/item/melee/boarding_axe/titanium_hatchet
+	name = "titanium hatchet"
+	desc = "A design originating from Serenian hunters and popularized by Minutemen specialists. It's been widely adopted as a utility item since the 2nd Frontiersmen War, with modern updates improving usability."
+	icon_state = "titanium_hatchet"
+	item_state = "titanium_hatchet"
+	base_icon_state = "titanium_hatchet"
+
+
 /obj/item/melee/axe/frontiersmen_axe
 	name = "hullpiercer axe"
 	desc = "A terrifying combination of a bearded axe and an armor-piercing warpick made of reinforced sharpened plasteel. Most commonly wielded by the most deranged of Frontiersmen. Unless you're hopped up on just as many combat drugs as they are, you might struggle to wield this."
