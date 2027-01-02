@@ -3717,13 +3717,6 @@
 /obj/item/radio/intercom/directional/east{
 	pixel_y = 2
 	},
-/obj/machinery/button/door{
-	dir = 8;
-	id = "vaq_cryo_windows";
-	name = "Exterior Window Lockdown";
-	pixel_x = 21;
-	pixel_y = -12
-	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/cryo)
 "AS" = (
@@ -5915,7 +5908,16 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/noticeboard/directional/south,
+/obj/structure/noticeboard/directional/south{
+	pixel_x = -4
+	},
+/obj/machinery/button/door{
+	dir = 1;
+	id = "vaq_cryo_windows";
+	name = "Exterior Window Lockdown";
+	pixel_x = 11;
+	pixel_y = -21
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/cryo)
 "Ul" = (
