@@ -422,6 +422,17 @@
 	lefthand_file = 'icons/obj/drinks/bottle_lefthand.dmi'
 	righthand_file = 'icons/obj/drinks/bottle_righthand.dmi'
 
+// Holding a beer to your busted arm, now that's classic
+/obj/item/reagent_containers/food/drinks/beer/Initialize(mapload)
+	. = ..()
+	for(var/datum/reagent/consumable/ethanol/beer/contained_beer in reagents.reagent_list)
+		if(contained_beer.volume > 1)
+			AddElement(/datum/element/temperature_pack, \
+				pain_heal_rate = 0.3, \
+				pain_modifier_on_limb = 0.9, \
+				temperature_change = -2)
+			break
+
 /obj/item/reagent_containers/food/drinks/ale
 	name = "RHIMBASA TAP"
 	desc = "An ale that is brewed on Reh'himl, named after the planet that shields it from their sun. Telh'aim Pale Ales are shortened to TAP, with most breweries reducing their names to acronyms alongside it."

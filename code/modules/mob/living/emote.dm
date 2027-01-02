@@ -354,7 +354,7 @@
 /datum/emote/living/scream
 	key = "scream"
 	key_third_person = "screams"
-	message = "screams."
+	message = "screams!"
 	emote_type = EMOTE_AUDIBLE
 	mob_type_blacklist_typecache = list(/mob/living/carbon/human) //Humans get specialized scream.
 
@@ -389,8 +389,8 @@
 		return FALSE
 	animate(user, pixel_w = 1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
 	for(var/i in 1 to SHIVER_LOOP_DURATION / (0.2 SECONDS)) //desired total duration divided by the iteration duration to give the necessary iteration count
-		animate(pixel_w = -2, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
-		animate(pixel_w = 2, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
+		animate(pixel_w = -1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
+		animate(pixel_w = 1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
 	animate(pixel_w = -1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
 #undef SHIVER_LOOP_DURATION
 
@@ -536,6 +536,7 @@
 
 /datum/emote/living/twitch_s
 	key = "twitch_s"
+	key_third_person = "twitch_s"
 	message = "twitches."
 
 /datum/emote/living/twitch_s/run_emote(mob/living/user, params, type_override, intentional)
@@ -764,3 +765,24 @@
 	if(user.usable_hands < 2)
 		return FALSE
 	return ..()
+
+/datum/emote/living/wince
+	key = "wince"
+	key_third_person = "winces"
+	message = "winces."
+	stat_allowed = SOFT_CRIT
+
+/datum/emote/living/inhale_s
+	key = "inhale_s"
+	message = "inhales sharply."
+	stat_allowed = SOFT_CRIT
+
+/datum/emote/living/exhale_s
+	key = "exhale_s"
+	message = "exhales sharply."
+	stat_allowed = SOFT_CRIT
+
+/datum/emote/living/yelp
+	key = "yelp"
+	message = "yelps!"
+	stat_allowed = CONSCIOUS

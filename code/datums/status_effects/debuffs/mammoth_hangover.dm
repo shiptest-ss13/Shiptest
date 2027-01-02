@@ -12,17 +12,13 @@
 /datum/status_effect/mammoth_crash/on_apply()
 	RegisterSignal(owner, COMSIG_MOB_DEATH, PROC_REF(clear_self))
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/reagent/mammoth_crash)
-	if(ishuman(owner))
-		var/mob/living/carbon/human/tweaker = owner
-		tweaker.physiology.do_after_speed += 0.3
+	owner.add_actionspeed_modifier(/datum/actionspeed_modifier/mammoth_crash)
 	return TRUE
 
 /datum/status_effect/mammoth_crash/on_remove()
 	UnregisterSignal(owner, COMSIG_MOB_DEATH)
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/mammoth_crash)
-	if(ishuman(owner))
-		var/mob/living/carbon/human/tweaker = owner
-		tweaker.physiology.do_after_speed -= 0.3
+	owner.remove_actionspeed_modifier(/datum/actionspeed_modifier/mammoth_crash)
 	return TRUE
 
 // remove hangover on death

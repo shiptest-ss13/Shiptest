@@ -23,6 +23,7 @@
 	var/list/mob_type_ignore_stat_typecache
 	var/stat_allowed = CONSCIOUS
 	var/sound //Sound to play when emote is called
+	//we could multiply this by a user pref if anyone is interested in that at a future point
 	var/sound_volume = 50
 	var/vary = FALSE	//used for the honk borg emote
 	var/only_forced_audio = FALSE //can only code call this event instead of the player.
@@ -69,7 +70,7 @@
 
 	var/tmp_sound = get_sound(user)
 	if(tmp_sound && (!only_forced_audio || !intentional))
-		playsound(user, tmp_sound, 50, vary)
+		playsound(user, tmp_sound, sound_volume, vary)
 
 	var/msg = select_message_type(user, intentional)
 	if(params && message_param)
