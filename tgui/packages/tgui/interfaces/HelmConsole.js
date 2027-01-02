@@ -1,4 +1,4 @@
-import { useBackend } from '../backend';
+import { useBackend, useLocalState } from '../backend';
 import {
   Button,
   ByondUi,
@@ -11,6 +11,7 @@ import {
   NumberInput,
   Divider,
   Box,
+  Stack,
 } from '../components';
 import { Window } from '../layouts';
 import { Table } from '../components/Table';
@@ -25,6 +26,7 @@ export const HelmConsole = (_props, context) => {
       <div className="HelmConsole__left">
         <Window.Content>
           {!isViewer && <ShipControlContent />}
+          {!isViewer && <AutopilotContent />}
           <ShipContent />
         </Window.Content>
       </div>
@@ -108,7 +110,9 @@ const SharedContent = (_props, context) => {
           {otherInfo.map((ship) => (
             <Table.Row key={ship.name}>
               <Table.Cell>
-                {ship.hidden ? 'Unidentified ' + ship.object_class : ship.name}
+                {ship.hidden
+                  ? 'Unidentified ' + ship.object_class
+                  : decodeHtmlEntities(ship.name)}
                 {!!ship.time_of_day && (
                   <Box color="label" fontSize="11px">
                     Local time: {ship.time_of_day}
@@ -180,6 +184,7 @@ const SharedContent = (_props, context) => {
           <Table.Row header>
             <Table.Cell fluid>Outpost</Table.Cell>
             <Table.Cell collapsing>Location</Table.Cell>
+            {!isViewer && <Table.Cell collapsing />}
           </Table.Row>
           {outposts &&
             outposts.map((outpost) => (
@@ -190,6 +195,11 @@ const SharedContent = (_props, context) => {
                 <Table.Cell fluid>
                   X{outpost.x}/Y{outpost.y}
                 </Table.Cell>
+                {!isViewer && (
+                  <Table.Cell collapsing>
+                    <AutopilotButton target={outpost.ref} />
+                  </Table.Cell>
+                )}
               </Table.Row>
             ))}
         </Table>
@@ -198,6 +208,7 @@ const SharedContent = (_props, context) => {
           <Table.Row header>
             <Table.Cell fluid>Jump Point</Table.Cell>
             <Table.Cell collapsing>Location</Table.Cell>
+            {!isViewer && <Table.Cell collapsing />}
           </Table.Row>
           {jump_points &&
             jump_points.map((point) => (
@@ -208,6 +219,11 @@ const SharedContent = (_props, context) => {
                 <Table.Cell fluid>
                   X{point.x}/Y{point.y}
                 </Table.Cell>
+                {!isViewer && (
+                  <Table.Cell collapsing>
+                    <AutopilotButton target={point.ref} />
+                  </Table.Cell>
+                )}
               </Table.Row>
             ))}
         </Table>
@@ -215,7 +231,18 @@ const SharedContent = (_props, context) => {
       <Section
         title={
           <Button.Input
-            content={decodeHtmlEntities(shipInfo.prefixed)}
+            maxWidth="calc(100% - 2.5em)"
+            content={
+              <Box
+                style={{
+                  'overflow': 'hidden',
+                  'text-overflow': 'ellipsis',
+                  'white-space': 'nowrap',
+                }}
+              >
+                {decodeHtmlEntities(shipInfo.prefixed)}
+              </Box>
+            }
             currentValue={shipInfo.name}
             disabled={isViewer || !canRename}
             onCommit={(_e, value) =>
@@ -254,6 +281,82 @@ const SharedContent = (_props, context) => {
         </LabeledList>
       </Section>
     </>
+  );
+};
+
+const AutopilotButton = (props, context) => {
+  const { act, data } = useBackend(context);
+  const { target } = props;
+  return (
+    <Button
+      tooltip="Autopilot"
+      tooltipPosition="left"
+      icon="location-arrow"
+      disabled={data.docked || data.docking}
+      onClick={() => act('autopilot_object', { target })}
+    />
+  );
+};
+
+const AutopilotContent = (_props, context) => {
+  const { act, data } = useBackend(context);
+  const { autopilot, autopilotTarget, mapSize } = data;
+  const flyable = !data.docking && !data.docked;
+  const [destX, setDestX] = useLocalState(context, 'autopilotX', 1);
+  const [destY, setDestY] = useLocalState(context, 'autopilotY', 1);
+  return (
+    <Section
+      title="Autopilot"
+      buttons={
+        <>
+          <Button
+            tooltip={autopilot ? 'Change destination' : 'Engage'}
+            tooltipPosition="left"
+            icon="location-arrow"
+            disabled={!flyable}
+            onClick={() => act('autopilot_coords', { x: destX, y: destY })}
+          />
+          <Button
+            tooltip="Disengage"
+            tooltipPosition="left"
+            icon="power-off"
+            color={autopilot ? 'good' : undefined}
+            disabled={!autopilot}
+            onClick={() => act('autopilot_disengage')}
+          />
+        </>
+      }
+    >
+      <LabeledList>
+        <LabeledList.Item label="Destination">
+          {autopilot ? autopilotTarget : 'None'}
+        </LabeledList.Item>
+      </LabeledList>
+      <Stack align="center" mt={1}>
+        <Stack.Item>X</Stack.Item>
+        <Stack.Item grow basis={0}>
+          <NumberInput
+            fluid
+            value={destX}
+            minValue={1}
+            maxValue={mapSize}
+            step={1}
+            onChange={(e, value) => setDestX(value)}
+          />
+        </Stack.Item>
+        <Stack.Item>Y</Stack.Item>
+        <Stack.Item grow basis={0}>
+          <NumberInput
+            fluid
+            value={destY}
+            minValue={1}
+            maxValue={mapSize}
+            step={1}
+            onChange={(e, value) => setDestY(value)}
+          />
+        </Stack.Item>
+      </Stack>
+    </Section>
   );
 };
 
@@ -396,8 +499,11 @@ const ShipControlContent = (_props, context) => {
     burnPercentage,
     speed,
     estThrust,
+    autopilot,
   } = data;
   let flyable = !data.docking && !data.docked;
+  const burnColor = autopilot ? 'average' : 'good';
+  const manualDirection = autopilot ? 0 : burnDirection;
 
   //  DIRECTIONS const idea from Lyra as part of their Haven-Urist project
   const DIRECTIONS = {
@@ -458,7 +564,7 @@ const ShipControlContent = (_props, context) => {
                   icon="arrow-left"
                   iconRotation={45}
                   mb={1}
-                  color={burnDirection === DIRECTIONS.northwest && 'good'}
+                  color={burnDirection === DIRECTIONS.northwest && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -471,7 +577,7 @@ const ShipControlContent = (_props, context) => {
                 <Button
                   icon="arrow-up"
                   mb={1}
-                  color={burnDirection === DIRECTIONS.north && 'good'}
+                  color={burnDirection === DIRECTIONS.north && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -485,7 +591,7 @@ const ShipControlContent = (_props, context) => {
                   icon="arrow-right"
                   iconRotation={-45}
                   mb={1}
-                  color={burnDirection === DIRECTIONS.northeast && 'good'}
+                  color={burnDirection === DIRECTIONS.northeast && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -500,7 +606,7 @@ const ShipControlContent = (_props, context) => {
                 <Button
                   icon="arrow-left"
                   mb={1}
-                  color={burnDirection === DIRECTIONS.west && 'good'}
+                  color={burnDirection === DIRECTIONS.west && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -511,15 +617,15 @@ const ShipControlContent = (_props, context) => {
               </Table.Cell>
               <Table.Cell width={1}>
                 <Button
-                  tooltip={burnDirection === 0 ? 'Slow down' : 'Stop thrust'}
+                  tooltip={manualDirection === 0 ? 'Slow down' : 'Stop thrust'}
                   icon={
-                    burnDirection === 0 || burnDirection === DIRECTIONS.stop
+                    manualDirection === 0 || manualDirection === DIRECTIONS.stop
                       ? 'stop'
                       : 'pause'
                   }
                   mb={1}
-                  color={burnDirection === DIRECTIONS.stop && 'good'}
-                  disabled={!flyable || (burnDirection === 0 && !speed)}
+                  color={burnDirection === DIRECTIONS.stop && burnColor}
+                  disabled={!flyable || (manualDirection === 0 && !speed)}
                   onClick={() => act('stop')}
                 />
               </Table.Cell>
@@ -527,7 +633,7 @@ const ShipControlContent = (_props, context) => {
                 <Button
                   icon="arrow-right"
                   mb={1}
-                  color={burnDirection === DIRECTIONS.east && 'good'}
+                  color={burnDirection === DIRECTIONS.east && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -543,7 +649,7 @@ const ShipControlContent = (_props, context) => {
                   icon="arrow-left"
                   iconRotation={-45}
                   mb={1}
-                  color={burnDirection === DIRECTIONS.southwest && 'good'}
+                  color={burnDirection === DIRECTIONS.southwest && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -556,7 +662,7 @@ const ShipControlContent = (_props, context) => {
                 <Button
                   icon="arrow-down"
                   mb={1}
-                  color={burnDirection === DIRECTIONS.south && 'good'}
+                  color={burnDirection === DIRECTIONS.south && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {
@@ -570,7 +676,7 @@ const ShipControlContent = (_props, context) => {
                   icon="arrow-right"
                   iconRotation={45}
                   mb={1}
-                  color={burnDirection === DIRECTIONS.southeast && 'good'}
+                  color={burnDirection === DIRECTIONS.southeast && burnColor}
                   disabled={!flyable}
                   onClick={() =>
                     act('change_heading', {

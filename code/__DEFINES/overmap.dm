@@ -101,6 +101,11 @@
 #define BURN_NONE 0
 #define BURN_STOP -1
 
+// How the autopilot treats an overmap event
+#define AUTOPILOT_HAZARD_BLOCK "block" // Routed around
+#define AUTOPILOT_HAZARD_FIELD "field" // Flown through under the event's safe_speed
+#define AUTOPILOT_HAZARD_SOFT "soft" // Avoided when a reasonable detour exists
+
 // The filepath used to store the admin-controlled next round outpost map override.
 #define SAFEZONE_OVERRIDE_FILEPATH "data/safezone_override.json"
 //filepath used to store the admin-controlled wilderness overrides
@@ -147,5 +152,3 @@
 
 #define STARSYSTEM_COLOR_PRIMARY_STRUCTURE_COLOR "structure_primary"
 #define STARSYSTEM_COLOR_SECONDARY_STRUCTURE_COLOR "structure_secondary"
-
-

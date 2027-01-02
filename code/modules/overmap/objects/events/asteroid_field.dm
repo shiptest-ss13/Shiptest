@@ -8,6 +8,7 @@
 	chance_to_affect = 15
 	spread_chance = 50
 	interference_power = 15
+	autopilot_hazard = AUTOPILOT_HAZARD_FIELD
 
 	spread_types = list(
 		/datum/overmap/event/meteor/minor = 30,

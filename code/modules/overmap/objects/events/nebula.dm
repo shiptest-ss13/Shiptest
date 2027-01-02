@@ -8,6 +8,7 @@
 	chance_to_affect = 85
 
 	interference_power = 50
+	autopilot_hazard = AUTOPILOT_HAZARD_SOFT
 
 	spread_types = list(
 		/datum/overmap/event/nebula = 100
