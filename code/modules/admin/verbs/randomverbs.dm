@@ -669,10 +669,10 @@
 	var/adding_hud = !has_antag_hud()
 
 	for(var/hudtype in list(DATA_HUD_SECURITY_ADVANCED, DATA_HUD_MEDICAL_ADVANCED, DATA_HUD_DIAGNOSTIC_ADVANCED)) // add data huds
-		var/datum/atom_hud/H = GLOB.huds[hudtype]
-		(adding_hud) ? H.add_hud_to(usr) : H.remove_hud_from(usr)
-	for(var/datum/atom_hud/antag/H in GLOB.huds) // add antag huds
-		(adding_hud) ? H.add_hud_to(usr) : H.remove_hud_from(usr)
+		var/datum/atom_hud/data_hud = GLOB.huds[hudtype]
+		(adding_hud) ? data_hud.add_hud_to(usr) : data_hud.remove_hud_from(usr)
+	for(var/datum/atom_hud/antag/antag_hud in GLOB.all_huds) // add antag huds
+		(adding_hud) ? antag_hud.add_hud_to(usr) : antag_hud.remove_hud_from(usr)
 
 	if(prefs.toggles & COMBOHUD_LIGHTING)
 		if(adding_hud)

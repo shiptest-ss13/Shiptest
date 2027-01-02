@@ -54,8 +54,7 @@
 	faction += "silicon"
 	if(ispath(radio))
 		radio = new radio(src)
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.add_to_hud(src)
+	add_to_diagnostic_huds()
 	diag_hud_set_status()
 	diag_hud_set_health()
 

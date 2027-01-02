@@ -29,8 +29,7 @@
 /obj/machinery/launchpad/Initialize()
 	. = ..()
 	prepare_huds()
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.add_to_hud(src)
+	add_to_diagnostic_huds()
 
 	var/image/holder = hud_list[DIAG_LAUNCHPAD_HUD]
 	var/mutable_appearance/MA = new /mutable_appearance()
@@ -43,8 +42,7 @@
 	update_indicator()
 
 /obj/machinery/launchpad/Destroy()
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.remove_from_hud(src)
+	remove_from_diagnostic_huds()
 	return ..()
 
 /obj/machinery/launchpad/examine(mob/user)

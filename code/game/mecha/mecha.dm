@@ -161,8 +161,7 @@
 	log_message("[src.name] created.", LOG_MECHA)
 	GLOB.mechas_list += src //global mech list
 	prepare_huds()
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.add_to_hud(src)
+	add_to_diagnostic_huds()
 	diag_hud_set_mechhealth()
 	diag_hud_set_mechcell()
 	diag_hud_set_mechstat()
@@ -201,8 +200,7 @@
 	SSpoints_of_interest.remove_point_of_interest(src)
 	equipment.Cut()
 
-	for(var/datum/atom_hud/data/diagnostic/diag_hud in GLOB.huds)
-		diag_hud.remove_from_hud(src)
+	remove_from_diagnostic_huds()
 
 	QDEL_NULL(cell)
 	QDEL_NULL(scanmod)

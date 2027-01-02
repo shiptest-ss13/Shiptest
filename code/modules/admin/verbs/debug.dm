@@ -644,7 +644,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 
 	if(!holder)
 		return
-	debug_variables(GLOB.huds[i])
+	debug_variables(GLOB.all_huds[i])
 
 /client/proc/jump_to_ruin()
 	set category = "Debug"
