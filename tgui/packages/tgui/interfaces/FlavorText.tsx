@@ -24,7 +24,7 @@ export const FlavorText = (props, context) => {
   });
 
   return (
-    <Window title={data.characterName} width={500} height={350}>
+    <Window title={data.characterName} width={900} height={600}>
       <Window.Content>
         <Stack fill>
           {data.portraitUrl && (
@@ -32,9 +32,9 @@ export const FlavorText = (props, context) => {
               <Section title="Portrait" fill fitted>
                 <Box className="FlavorText__Portrait">
                   <img src={data.portraitUrl} />
-                </Box>
-                <Box italic textAlign="center">
-                  {data.portraitSource}
+                  <Box italic textAlign="center">
+                    {data.portraitSource}
+                  </Box>
                 </Box>
               </Section>
             </Stack.Item>

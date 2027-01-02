@@ -378,7 +378,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<br><b>Flavor Text: </b>"
 			var/flavortext = "\[...\]"
 			if(length(features["flavor_text"]) > 40)
-				flavortext = copytext_char(features["flavor_text"], 1, 37) + "..."
+				flavortext = strip_html_destructive(copytext_char(features["flavor_text"], 1, 37)) + "..."
 			else if(length(features["flavor_text"]))
 				flavortext = features["flavor_text"]
 			dat += "<a href='byond://?_src_=prefs;preference=flavor_text;task=input'>[flavortext]</a>"
@@ -1845,12 +1845,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					return TRUE
 
 				if("flavor_portrait")
-					var/url = input(user, "A URL to an image that will be shown when others examine you.", "Flavor Portrait", features["flavor_portrait"]) as text|null
-					if(isnull(url))
+					var/url = input(user, "A URL to an image that will be shown when others examine you. Leave blank to reset.", "Flavor Portrait", features["flavor_portrait"]) as text|null
+					if(isnull(url) || (url == ""))
+						var/confirm_reset_portrait = tgui_input_list(user, "Reset character portrait?", "Character Portrait Reset Confirmation", list("Yes", "No"))
+						if(confirm_reset_portrait == "Yes")
+							url = null
+							features["flavor_portrait"] = null
+							features["flavor_portrait_source"] = null
 						return
 
 					if(!findtext(url, /datum/component/flavor_text::flavortext_regex))
-						alert(user, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Gyazo or imgbb.")
+						alert(user, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Catbox, Gyazo, or imgbb.")
 						return
 
 					features["flavor_portrait"] = url

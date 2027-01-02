@@ -1318,9 +1318,9 @@
 	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
 
 	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
-	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[(copytext(strip_html_destructive(flavor_text), 1, MAX_SHORTFLAVOR_LEN))]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+	else if(length(flavor_text) < MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[flavor_text] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 
 	if(findtext(new_portrait, /datum/component/flavor_text::flavortext_regex))
 		//TODO: remove once I decide whether to stick to the TGUI interface or not
@@ -1340,6 +1340,29 @@
 	set desc = "Temporarily change your character's flavor text."
 
 	tgui_markdown(usr, "Flavor Text", CALLBACK(src, PROC_REF(flavor_text_callback)), flavor_text, MAX_FLAVOR_LEN, "A snippet of text shown when others examine you, describing what you may look like. This can also be used for OOC notes. The first line (up to 100 characters) will be shown directly on examine, while the rest will need to be opened in a separate window. THIS CHANGE IS TEMPORARY.", "Enter flavortext for [real_name].")
+
+/mob/living/carbon/verb/change_flavor_portrait()
+	set name = "Change Flavor Portrait"
+	set category = "IC"
+	set desc = "Temporarily change your character's flavor portrait."
+
+	var/url = input(usr, "A URL to an image that will be shown when others examine you. Leave blank to reset.", "Flavor Portrait") as text|null
+	if(isnull(url) || (url == ""))
+		var/confirm_reset_portrait = tgui_input_list(usr, "Reset character portrait?", "Character Portrait Reset Confirmation", list("Yes", "No"))
+		if(confirm_reset_portrait == "Yes")
+			url = null
+			set_flavor_text(dna.features["flavor_text"], null, null)
+		return
+
+	if(!findtext(url, /datum/component/flavor_text::flavortext_regex))
+		alert(usr, "This is an invalid portrait link! Please either post your image to the Shiptest forums and link it from there, or use Catbox, Gyazo, or imgbb.")
+		return
+
+	var/source = input(usr, "The name of the artist or other source for the specified image.", "Flavor Portrait") as text|null
+	if(isnull(source))
+		set_flavor_text(url)
+		return
+	set_flavor_text(dna.features["flavor_text"], url, source)
 
 /mob/living/carbon/proc/get_eye_scars()
 	var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)

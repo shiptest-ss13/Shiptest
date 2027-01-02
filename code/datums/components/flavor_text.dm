@@ -9,7 +9,7 @@
 	// Imgur removed, as they 404 any img requests with a referrer of 127.0.0.1 for some reason.
 	// If we're ever able to change referrerPolicy on the flavor text img, we can readd this to the regex.
 	// i\.imgur\.com/[0-9A-z]{7}
-	var/static/flavortext_regex = regex(@"https://(?:i\.gyazo\.com/[0-9A-z]{32}|forums\.shiptest\.net/assets/files/.+|i\.ibb\.co/[0-9A-z]{8}/.+)\.(?:png|jpe?g)")
+	var/static/flavortext_regex = regex(@"https://(?:i\.gyazo\.com/[0-9A-z]{32}|files\.catbox\.moe/[A-Za-z0-9].+|forums\.shiptest\.net/assets/files/.+|i\.ibb\.co/[0-9A-z]{8}/.+)\.(?:png|jpe?g)")
 
 /datum/component/flavor_text/Initialize(_flavor_text, _portrait_url, _portrait_source)
 	//You could technically use this on any atom, but... no.
@@ -22,9 +22,9 @@
 	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
 
 	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
-		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[copytext(strip_html_destructive(flavor_text), 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN || portrait_url)
-		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+		flavor_snip = "[copytext(trimtext(strip_html_destructive(flavor_text)), 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
 
 	if(!length(_portrait_url) || !length(_portrait_source))
 		return

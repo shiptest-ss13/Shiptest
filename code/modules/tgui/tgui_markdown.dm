@@ -64,7 +64,7 @@
 	switch(action)
 		if("saveInput")
 			var/markdown = params["text"]
-			markdown = strip_html_simple(markdown, max_length)
+			markdown = test_complex_html(markdown, max_length)
 			if (markdown == initial_value)
 				return
 			on_save.Invoke(usr, markdown)
