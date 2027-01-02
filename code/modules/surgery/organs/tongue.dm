@@ -84,7 +84,7 @@
 
 	speech_args[SPEECH_MESSAGE] = message
 
-// Phorid (sadly)
+// Skeleton
 /obj/item/organ/tongue/bone
 	name = "bone \"tongue\""
 	desc = "Apparently skeletons alter the sounds they produce through oscillation of their teeth, hence their characteristic rattling."
@@ -124,12 +124,6 @@
 			speech_args[SPEECH_SPANS] |= SPAN_SANS
 		if("papyrus")
 			speech_args[SPEECH_SPANS] |= SPAN_PAPYRUS
-
-/obj/item/organ/tongue/bone/plasmaman
-	name = "plasma bone \"tongue\""
-	desc = "Like animated skeletons, Plasmamen vibrate their teeth in order to produce speech."
-	icon_state = "tongueplasma"
-	modifies_speech = FALSE
 
 // Synthetics
 /obj/item/organ/tongue/robot

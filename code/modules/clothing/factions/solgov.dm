@@ -49,23 +49,6 @@
 	item_state = "solgov_captain"
 
 
-/obj/item/clothing/under/plasmaman/solgov
-	name = "\improper SolGov envirosuit"
-	desc = "The pride of Solarian plasmamen everywhere- though this tends to be a somewhat exclusive club, due to Sol's aggressive workplace safety regulations."
-	icon = 'icons/obj/clothing/faction/solgov/uniforms.dmi'
-	mob_overlay_icon = 'icons/mob/clothing/faction/solgov/uniforms.dmi'
-	icon_state = "plasma_solgov"
-	item_state = "plasma_solgov"
-
-
-/obj/item/clothing/head/helmet/space/plasmaman/solgov
-	name = "\improper SolGov envirosuit helmet"
-	desc = "A generic white envirohelmet with a secondary blue."
-	icon = 'icons/obj/clothing/faction/solgov/head.dmi'
-	mob_overlay_icon = 'icons/mob/clothing/faction/solgov/head.dmi'
-	icon_state = "solgov_envirohelm"
-	item_state = "solgov_envirohelm"
-
 // Oversuits
 
 /obj/item/clothing/suit/armor/vest/solgov
@@ -158,7 +141,7 @@
 	icon_state = "hazard_solgov"
 	item_state = "hazard_solgov"
 	blood_overlay_type = "armor"
-	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/t_scanner, /obj/item/radio)
+	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/t_scanner, /obj/item/radio)
 	resistance_flags = NONE
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/exo/large
 

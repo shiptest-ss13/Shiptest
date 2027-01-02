@@ -100,7 +100,6 @@
 #define SPECIES_SARATHI "sarathi"
 #define SPECIES_MONKEY "monkey"
 #define SPECIES_MOTH "moth"
-#define SPECIES_PLASMAMAN "plasmaman"
 #define SPECIES_SKELETON "skeleton"
 #define SPECIES_SNAIL "snail"
 #define SPECIES_RACHNID "rachnid"
@@ -126,7 +125,6 @@
 #define FLAG_HUMAN (1<<0)
 #define FLAG_IPC (1<<1)
 #define FLAG_ELZUOSE (1<<2)
-#define FLAG_PLASMAMAN (1<<3)
 #define FLAG_MOTH (1<<4)
 #define FLAG_LIZARD (1<<5)
 #define FLAG_FLY (1<<6)

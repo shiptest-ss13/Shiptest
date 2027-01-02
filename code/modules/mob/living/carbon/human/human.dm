@@ -1387,9 +1387,6 @@
 /mob/living/carbon/human/species/moth
 	race = /datum/species/moth
 
-/mob/living/carbon/human/species/plasma
-	race = /datum/species/plasmaman
-
 /mob/living/carbon/human/species/skeleton
 	race = /datum/species/skeleton
 

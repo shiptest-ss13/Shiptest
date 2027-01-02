@@ -150,12 +150,6 @@
 	cost = 500
 	contains = list(/obj/item/mod/module/dna_lock)
 
-/datum/supply_pack/modsuits/plasma
-	name = "MOD Plasma Stabalizer Module"
-	desc = "This module creates a stable oxygen-free environment inside the suit for phorrid usage."
-	cost = 100
-	contains = list(/obj/item/mod/module/plasma_stabilizer)
-
 /datum/supply_pack/modsuits/health_analyzer
 	name = "MOD Health Analyzer Module"
 	desc = "An integrated health analyzer that will provide health readouts at the flick of a wrist."

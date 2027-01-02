@@ -112,7 +112,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/deathsound
 	///Special sound for grabbing
 	var/grab_sound
-	/// A path to an outfit that is important for species life e.g. plasmaman outfit
+	/// A path to an outfit that is important for species life (previously used for plasmaman outfits)
 	var/datum/outfit/outfit_important_for_life
 
 	///Used for metabolizing reagents. We're going to assume you're a meatbag unless you say otherwise.
