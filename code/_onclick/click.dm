@@ -325,7 +325,30 @@
 	. = SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, A)
 	if(. & COMSIG_MOB_CANCEL_CLICKON)
 		return
-	swap_hand()
+
+/mob/living/MiddleClickOn(atom/target)
+	if(..() & COMSIG_MOB_CANCEL_CLICKON)
+		return
+
+	var/current_pref = src.client?.prefs.middle_mouse_action
+
+	if(!current_pref || current_pref == MIDDLE_MOUSE_NOTHING) // dont need any of this shit man
+		return
+
+	if(current_pref != MIDDLE_MOUSE_SWAP_HANDS && src.Adjacent(target) && !is_incapacitated(src)) // either toggle storage or try both
+		var/obj/structure/closet/storage
+
+		if(istype(target, /obj/structure/closet))
+			storage = target
+		else
+			storage = locate(/obj/structure/closet) in get_turf(target)
+
+		if(storage)
+			storage.attack_hand(src)
+			return
+
+	if(current_pref != MIDDLE_MOUSE_TOGGLE_STORAGE) // either swap hands or try both
+		swap_hand()
 
 /**
  * Shift click

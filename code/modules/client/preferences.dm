@@ -30,6 +30,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/outline_color = COLOR_BLUE_GRAY
 	var/hotkeys = TRUE
 
+	///What middle mouse click does; open storage, swap active hand, or both
+	var/middle_mouse_action = MIDDLE_MOUSE_TOGGLE_STORAGE
+
 	///Runechat preference. If true, certain messages will be displayed on the map, not ust on the chat area. Boolean.
 	var/chat_on_map = TRUE
 	///Limit preference on the size of the message. Requires chat_on_map to have effect.
@@ -295,6 +298,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		load_character(default_slot) // Reloads the character slot. Prevents random features from overwriting the slot if saved.
 		slot_randomized = FALSE
 	update_preview_icon(show_gear, show_loadout)
+	var/button_name = "If you see this something went wrong."
 	var/list/dat = list("<center>")
 
 	dat += "<a href='byond://?_src_=prefs;preference=tab;tab=0' [current_tab == 0 ? "class='linkOn'" : ""]>Character Setup</a>"
@@ -1032,6 +1036,18 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<b>Outline Color:</b> <span style='border:1px solid #161616; background-color: [outline_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=outline_color'>Change</a><BR>"
 			dat += "<br>"
 			dat += "<b>Hotkey mode:</b> <a href='byond://?_src_=prefs;preference=hotkeys'>[(hotkeys) ? "Hotkeys" : "Default"]</a><br>"
+
+			switch(middle_mouse_action)
+				if(MIDDLE_MOUSE_TOGGLE_STORAGE)
+					button_name = "Open/close storage on tile"
+				if(MIDDLE_MOUSE_SWAP_HANDS)
+					button_name = "Swap active hand"
+				if(MIDDLE_MOUSE_BOTH)
+					button_name = "Both, prioritize storage"
+				if(MIDDLE_MOUSE_NOTHING)
+					button_name = "Do nothing"
+
+			dat += "<b>Middle mouse click action:</b> <a href='byond://?_src_=prefs;preference=middle_mouse_action'>[button_name]</a><br>"
 			dat += "<br>"
 			dat += "<b>PDA Color:</b> <span style='border:1px solid #161616; background-color: [pda_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=pda_color;task=input'>Change</a><BR>"
 			dat += "<b>PDA Style:</b> <a href='byond://?_src_=prefs;task=input;preference=pda_style'>[pda_style]</a><br>"
@@ -1047,7 +1063,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<b>Ghost Form:</b> <a href='byond://?_src_=prefs;task=input;preference=ghostform'>[ghost_form]</a><br>"
 				dat += "<B>Ghost Orbit: </B> <a href='byond://?_src_=prefs;task=input;preference=ghostorbit'>[ghost_orbit]</a><br>"
 
-			var/button_name = "If you see this something went wrong."
 			switch(ghost_accs)
 				if(GHOST_ACCS_FULL)
 					button_name = GHOST_ACCS_FULL_NAME
@@ -2610,6 +2625,17 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 						winset(user, null, "map.focus=true input.background-color=[COLOR_INPUT_DISABLED] mainwindow.macro=default")
 					else
 						winset(user, null, "input.focus=true input.background-color=[COLOR_INPUT_ENABLED] mainwindow.macro=old_default")
+
+				if("middle_mouse_action")
+					switch(middle_mouse_action)
+						if(MIDDLE_MOUSE_SWAP_HANDS)
+							middle_mouse_action = MIDDLE_MOUSE_TOGGLE_STORAGE
+						if(MIDDLE_MOUSE_TOGGLE_STORAGE)
+							middle_mouse_action = MIDDLE_MOUSE_BOTH
+						if(MIDDLE_MOUSE_BOTH)
+							middle_mouse_action = MIDDLE_MOUSE_NOTHING
+						if(MIDDLE_MOUSE_NOTHING)
+							middle_mouse_action = MIDDLE_MOUSE_SWAP_HANDS
 
 				if("keybindings_capture")
 					var/datum/keybinding/kb = GLOB.keybindings_by_name[href_list["keybinding"]]
